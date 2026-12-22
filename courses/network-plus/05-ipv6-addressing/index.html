@@ -91,14 +91,14 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="ipv6">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</h1>
+          <h1 id="فصل-۵-آدرسدهی-و-معماری-ipv6-از-صفر-تا-عمل">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</h1>
 <p>با گسترش موبایل‌ها، سرویس‌های ابری و اینترنت اشیا (<strong>IoT</strong>)، فضای ۳۲ بیتی IPv4 دیگر پاسخگو نیست. <strong>IPv6</strong> علاوه بر حل قطعی کمبود آدرس، مسیریابی را ساده‌تر، امنیت را بومی‌تر و نیاز به NAT را برطرف می‌کند.</p>
 <hr />
-<h2 id="_1">۵.۱ ساختار ۱۲۸ بیتی و دو قانون خلاصه‌نویسی</h2>
+<h2 id="۵۱-ساختار-۱۲۸-بیتی-و-دو-قانون-خلاصهنویسی">۵.۱ ساختار ۱۲۸ بیتی و دو قانون خلاصه‌نویسی</h2>
 <p>یک آدرس IPv6 دقیقاً <strong>۱۲۸ بیت</strong> است ($2^{128} \approx 3.4 \times 10^{38}$ یا ۳۴۰ آندسیلیون آدرس!).
 - به <strong>۸ بلاک (Hextet) ۱۶ بیتی</strong> تقسیم می‌شود که هر بلاک ۴ رقم <strong>هگزادسیمال</strong> است و با دونقطه (<code>:</code>) جدا می‌شوند:
   <code>2001:0db8:0000:0000:0000:0000:0014:0001</code></p>
-<h3 id="rfc-5952">دو قانون استاندارد خلاصه‌نویسی (RFC 5952)</h3>
+<h3 id="دو-قانون-استاندارد-خلاصهنویسی-rfc-5952">دو قانون استاندارد خلاصه‌نویسی (RFC 5952)</h3>
 <ol>
 <li><strong>حذف صفرهای ابتدایی (Leading Zeros) در هر بلاک:</strong>
    <code>0db8</code> ⟶ <code>db8</code> | <code>0000</code> ⟶ <code>0</code> | <code>0014</code> ⟶ <code>14</code>
@@ -110,7 +110,7 @@
 <p><strong>چرا <code>::</code> فقط یک بار مجاز است؟</strong> چون اگر دو بار بیاید، گیرنده نمی‌فهمد هر <code>::</code> چند بلاک صفر را پنهان کرده است! برای <strong>Expand (باز کردن)</strong> یک آدرس، تعداد بلاک‌های موجود را از ۸ کم می‌کنیم تا بفهمیم <code>::</code> چند بلاک <code>0000</code> است.</p>
 </blockquote>
 <hr />
-<h2 id="prefix-ipv6">۵.۲ ساختار پیشوند (Prefix) و انواع آدرس در IPv6</h2>
+<h2 id="۵۲-ساختار-پیشوند-prefix-و-انواع-آدرس-در-ipv6">۵.۲ ساختار پیشوند (Prefix) و انواع آدرس در IPv6</h2>
 <p>در IPv6 دیگر Subnet Mask دسیمال نداریم؛ فقط پیشوند <code>/prefix</code> (به‌طور استاندارد <strong><code>/64</code></strong> برای یک LAN) استفاده می‌شود. ۶۴ بیت اول <strong>Network Prefix</strong> و ۶۴ بیت دوم <strong>Interface ID</strong> است.</p>
 <table>
 <thead>
@@ -173,18 +173,18 @@
 3. <strong>آدرس‌های Special:</strong> دو آدرس کلیدی هستند: Loopback (<code>::1</code>) و Unspecified (<code>::</code>).</p>
 </blockquote>
 <hr />
-<h2 id="slaac-dhcpv6">۵.۳ آدرس‌دهی خودکار (SLAAC در برابر DHCPv6)</h2>
+<h2 id="۵۳-آدرسدهی-خودکار-slaac-در-برابر-dhcpv6">۵.۳ آدرس‌دهی خودکار (SLAAC در برابر DHCPv6)</h2>
 <p>یکی از قابلیت‌های جذاب IPv6، پیکربندی بدون نیاز به سرور DHCP است:
 - <strong>SLAAC (Stateless Address Autoconfiguration):</strong> روتر با پیام <strong>RA (Router Advertisement)</strong> پیشوند <code>/64</code> شبکه را اعلام می‌کند؛ کلاینت خودش یک Interface ID 64 بیتی (با روش EUI-64 از روی MAC یا تصادفی برای حریم خصوصی) می‌سازد و بدون DHCP صاحب IP می‌شود.
 - <strong>DHCPv6:</strong> وقتی سازمان کنترل متمرکز (ثبت Lease، تنظیم DNS و گزینه‌های خاص) می‌خواهد، از DHCPv6 (به شکل Stateful یا Stateless همراه SLAAC) استفاده می‌کند.</p>
 <hr />
-<h2 id="ipv4-ipv6-transition-mechanisms">۵.۴ روش‌های گذار از IPv4 به IPv6 (Transition Mechanisms)</h2>
+<h2 id="۵۴-روشهای-گذار-از-ipv4-به-ipv6-transition-mechanisms">۵.۴ روش‌های گذار از IPv4 به IPv6 (Transition Mechanisms)</h2>
 <p>چون تمام اینترنت یک‌شبه IPv6 نمی‌شود، سه مکانیزم همزیستی داریم:
 1. <strong>Dual-Stack (بهترین و رایج‌ترین):</strong> هر دستگاه و روتر هم‌زمان هم IPv4 و هم IPv6 دارد.
 2. <strong>Tunneling:</strong> قرار دادن بسته‌ی IPv6 داخل بسته‌ی IPv4 برای عبور از یک شبکه‌ی IPv4 (مثل 6to4، Teredo، یا تونل دستی GRE/IPsec).
 3. <strong>Translation (NAT64 / DNS64):</strong> ترجمه‌ی ترافیک بین یک کلاینت فقط-IPv6 و یک سرور فقط-IPv4.</p>
 <hr />
-<h2 id="ipv6_1">۵.۵ مثال عملی: کار با IPv6 در لینوکس و ویندوز</h2>
+<h2 id="۵۵-مثال-عملی-کار-با-ipv6-در-لینوکس-و-ویندوز">۵.۵ مثال عملی: کار با IPv6 در لینوکس و ویندوز</h2>
 <pre><code class="language-bash"># لینوکس: دیدن آدرس‌های IPv6 و تست Loopback
 ip -6 addr show
 ping -6 ::1
@@ -198,14 +198,14 @@ ping ::1
 ipconfig | findstr IPv6
 </code></pre>
 <hr />
-<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
 <p>شرکت <strong>NovaTech</strong> از روز اول با معماری <strong>Dual-Stack</strong> طراحی می‌شود:
 - هر VLAN علاوه بر سابنت IPv4، یک پیشوند تمیز <code>/64</code> از بلوک داخلی <code>fd00:1010::/48</code> دارد که عدد سابنت دقیقاً برابر شماره‌ی VLAN است!
   - <code>VLAN 10</code> (IT/DevOps): <code>fd00:1010:10::/64</code>
   - <code>VLAN 20</code> (Engineering): <code>fd00:1010:20::/64</code>
   - <code>VLAN 50</code> (DMZ): <code>fd00:1010:50::/64</code> (و به محض دریافت بلوک GUA از ISP، رکورد <code>AAAA</code> برای <code>naeim-tech.ir</code> ثبت می‌شود).</p>
 <hr />
-<h2 id="_2">📝 تمرین‌های فصل ۵</h2>
+<h2 id="تمرینهای-فصل-۵">📝 تمرین‌های فصل ۵</h2>
 <p><strong>تمرین ۱:</strong> آدرس <code>2001:0db8:0000:0000:00a0:0000:0000:0005</code> را به کوتاه‌ترین شکل استاندارد بنویسید.</p>
 <p><strong>تمرین ۲:</strong> آدرس خلاصه‌شده‌ی <code>fd00:1010:20::1</code> را به صورت کامل (۳۲ رقم هگزادسیمال) باز کنید.</p>
 <p><strong>تمرین ۳:</strong> روی سیستم شما آدرس <code>fe80::20c:29ff:fe4a:12bc</code> دیده می‌شود. این چه نوع آدرسی است و آیا می‌توانید از تهران به یک سیستم در شیراز با این آدرس <code>ping</code> بگیرید؟</p>

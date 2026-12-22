@@ -91,11 +91,11 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="_1">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</h1>
-<h2 id="_2">۱.۱ تعریف شبکه و اجزای پایه‌ی آن</h2>
+          <h1 id="فصل-۱-مبانی-شبکه-معماریها-توپولوژیها-و-مدلهای-مدیریتی">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</h1>
+<h2 id="۱۱-تعریف-شبکه-و-اجزای-پایهی-آن">۱.۱ تعریف شبکه و اجزای پایه‌ی آن</h2>
 <p><strong>شبکه‌ی کامپیوتری (Computer Network)</strong> مجموعه‌ای از دو یا چند دستگاه است که از طریق یک <strong>رسانه‌ی ارتباطی (Media)</strong> به یکدیگر متصل می‌شوند تا <strong>منابع (Resources)</strong> را به اشتراک بگذارند و داده مبادله کنند.</p>
 <p>در این تعریف دو رکن کلیدی داریم:</p>
-<h3 id="transmission-media">الف) رسانه‌ی ارتباطی (Transmission Media)</h3>
+<h3 id="الف-رسانهی-ارتباطی-transmission-media">الف) رسانه‌ی ارتباطی (Transmission Media)</h3>
 <ul>
 <li><strong>باسیم (Wired / Guided):</strong></li>
 <li>کابل هم‌محور (<strong>Coaxial</strong>) — عمدتاً قدیمی یا در اینترنت کابلی (DOCSIS)</li>
@@ -104,7 +104,7 @@
 <li><strong>بی‌سیم (Wireless / Unguided):</strong></li>
 <li>امواج رادیویی (Wi-Fi، Bluetooth، شبکه‌ی سلولی 4G/5G، ماهواره)</li>
 </ul>
-<h3 id="resource-sharing">ب) اشتراک منابع (Resource Sharing) و انواع سرور</h3>
+<h3 id="ب-اشتراک-منابع-resource-sharing-و-انواع-سرور">ب) اشتراک منابع (Resource Sharing) و انواع سرور</h3>
 <p>منابعی که در شبکه به اشتراک گذاشته می‌شوند سه دسته‌اند:
 1. <strong>سخت‌افزار (Hardware):</strong> مثل پرینتر شبکه. ماشینی که صف چاپ را مدیریت می‌کند <strong>Print Server</strong> نام دارد (امروزه بسیاری از پرینترها خودشان NIC داخلی دارند).
 2. <strong>داده (Data):</strong> اشتراک پوشه و فایل با پروتکل‌هایی مثل SMB یا NFS؛ سرور ارائه‌دهنده <strong>File Server</strong> است.
@@ -115,7 +115,7 @@
 - <strong>تحمل خطا (Fault Tolerance / High Availability):</strong> اگر فقط یک سرور داشته باشید و از کار بیفتد (Single Point of Failure)، کل سرویس قطع می‌شود. وقتی چند سرور فعال دارید، با افتادن <code>File Server 1</code>، سرورهای <code>2</code> و <code>3</code> سرویس را زنده نگه می‌دارند.</p>
 </blockquote>
 <hr />
-<h2 id="device-node-host">۱.۲ تفاوت دقیق Device، Node و Host</h2>
+<h2 id="۱۲-تفاوت-دقیق-device-node-و-host">۱.۲ تفاوت دقیق Device، Node و Host</h2>
 <p>این سه واژه در متون شبکه زیاد تکرار می‌شوند و تفاوت ظریفی دارند:</p>
 <table>
 <thead>
@@ -147,7 +147,7 @@
 <p>سوییچ لایه‌ی ۲ یک <strong>Node</strong> است، ولی تا زمانی که IP مدیریتی به آن ندهید یک <strong>Host</strong> محسوب نمی‌شود.</p>
 </blockquote>
 <hr />
-<h2 id="nic">۱.۳ کارت شبکه (NIC) و شناسه‌های یکتا در شبکه</h2>
+<h2 id="۱۳-کارت-شبکه-nic-و-شناسههای-یکتا-در-شبکه">۱.۳ کارت شبکه (NIC) و شناسه‌های یکتا در شبکه</h2>
 <p>هر دستگاه برای ورود به شبکه نیاز به <strong>کارت شبکه (NIC — Network Interface Card)</strong> دارد:
 - کارت‌های سیمی مدرن پورت <strong>RJ-45</strong> (8 پین) دارند — شبیه پورت تلفن (<strong>RJ-11</strong>، 2 تا 6 پین) اما پهن‌تر.
 - کارت‌های قدیمی‌تر پورت <strong>BNC</strong> (کابل کواکسیال) یا <strong>AUI</strong> داشتند.
@@ -156,7 +156,7 @@
 1. <strong>MAC Address (آدرس فیزیکی):</strong> ۴۸ بیتی (۱۲ رقم هگزادسیمال، مثل <code>00:1A:2B:3C:4D:5E</code>)؛ ۲۴ بیت اول شناسه‌ی سازنده (<strong>OUI</strong>) و ۲۴ بیت دوم شماره‌ی اختصاصی کارت (<strong>Device ID</strong> — تا $2^{24} = 16,777,216$ کارت برای هر OUI) است.
 2. <strong>IP Address (آدرس منطقی):</strong> آدرس شبکه‌ای برای مسیریابی (IPv4 به‌صورت دسیمال و IPv6 به‌صورت هگزادسیمال).
 3. <strong>Hostname / Computer Name:</strong> نام خوانا برای انسان (مثل <code>hq-web-01</code>).</p>
-<h3 id="_3">مثال عملی: مشاهده‌ی شناسه‌ها در ویندوز و لینوکس</h3>
+<h3 id="مثال-عملی-مشاهدهی-شناسهها-در-ویندوز-و-لینوکس">مثال عملی: مشاهده‌ی شناسه‌ها در ویندوز و لینوکس</h3>
 <pre><code class="language-powershell"># ویندوز (CMD / PowerShell)
 ipconfig /all
 hostname
@@ -172,7 +172,7 @@ ifconfig
 hostname
 </code></pre>
 <hr />
-<h2 id="_4">۱.۴ دسته‌بندی شبکه‌ها از نظر وسعت جغرافیایی</h2>
+<h2 id="۱۴-دستهبندی-شبکهها-از-نظر-وسعت-جغرافیایی">۱.۴ دسته‌بندی شبکه‌ها از نظر وسعت جغرافیایی</h2>
 <table>
 <thead>
 <tr>
@@ -214,10 +214,10 @@ hostname
 </tr>
 </tbody>
 </table>
-<h3 id="wan-link">اصطلاح WAN Link</h3>
+<h3 id="اصطلاح-wan-link">اصطلاح WAN Link</h3>
 <p>وقتی دو LAN (هر کدام پشت یک روتر) از طریق زیرساخت مخابراتی به هم وصل شوند، به لینک بین دو روتر <strong>WAN Link</strong> می‌گویند. نمونه‌ها: خطوط اجاره‌ای (<strong>Leased Line</strong> مثل E1/T1 قدیمی)، فیبر تاریک/MPLS، اینترنت پهن‌باند (FTTH/DSL)، لینک بی‌سیم نقطه‌به‌نقطه و ماهواره.</p>
 <hr />
-<h2 id="_5">۱.۵ توپولوژی‌های شبکه (فیزیکی در برابر منطقی)</h2>
+<h2 id="۱۵-توپولوژیهای-شبکه-فیزیکی-در-برابر-منطقی">۱.۵ توپولوژی‌های شبکه (فیزیکی در برابر منطقی)</h2>
 <ul>
 <li><strong>توپولوژی فیزیکی (Physical Topology):</strong> شکل واقعی چیدمان کابل‌ها و دستگاه‌ها.</li>
 <li><strong>توپولوژی منطقی (Logical Topology):</strong> مسیری که سیگنال و داده واقعاً در شبکه طی می‌کند (مثلاً یک شبکه‌ی ظاهراً ستاره‌ای با هاب، از نظر منطقی مثل Bus عمل می‌کند چون همه در یک حوزه‌ی برخورد هستند).</li>
@@ -277,7 +277,7 @@ hostname
 </tbody>
 </table>
 <hr />
-<h2 id="peer-to-peer-clientserver">۱.۶ مدل‌های شبکه از نظر مدیریت (Peer-to-Peer در برابر Client/Server)</h2>
+<h2 id="۱۶-مدلهای-شبکه-از-نظر-مدیریت-peer-to-peer-در-برابر-clientserver">۱.۶ مدل‌های شبکه از نظر مدیریت (Peer-to-Peer در برابر Client/Server)</h2>
 <table>
 <thead>
 <tr>
@@ -320,14 +320,14 @@ hostname
 - <strong>Spine-Leaf (دولایه):</strong> هر سوییچ Leaf به همه‌ی سوییچ‌های Spine وصل است (تاخیر یکسان و مناسب ترافیک East-West در دیتاسنترها و کلود).</p>
 </blockquote>
 <hr />
-<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
 <p>در گام اول، معماری کلان <strong>NovaTech</strong> را این‌گونه انتخاب می‌کنیم:
 1. <strong>مدل مدیریتی:</strong> چون بیش از ۱۱۰ کارمند در تهران و ۲۰ کارمند در شیراز داریم، مدل <strong>Client/Server (Domain)</strong> انتخاب می‌شود.
 2. <strong>توپولوژی فیزیکی دفتر تهران:</strong> <strong>Hybrid (Star-Star / Three-Tier ساده‌شده)</strong> — در هر طبقه یک Access Switch با توپولوژی ستاره‌ای برای میزها، و اتصال همه‌ی طبقات به Core Switch اتاق سرور.
 3. <strong>اتصال شعبه‌ی شیراز:</strong> یک <strong>WAN Link</strong> از طریق اینترنت + تونل رمزنگاری‌شده (در فصل ۱۰).
 4. <strong>دسترس‌پذیری:</strong> برای جلوگیری از Single Point of Failure، دو سرور DNS/AD و دو خط اینترنت در طراحی لحاظ می‌شوند.</p>
 <hr />
-<h2 id="_6">📝 تمرین‌های فصل ۱</h2>
+<h2 id="تمرینهای-فصل-۱">📝 تمرین‌های فصل ۱</h2>
 <p><strong>تمرین ۱:</strong> اگر ۵ روتر را با توپولوژی <strong>Full Mesh</strong> به هم وصل کنیم، به چند لینک ارتباطی نیاز داریم؟</p>
 <p><strong>تمرین ۲:</strong> یک سوییچ لایه‌ی ۲ (بدون IP مدیریتی)، یک سرور لینوکس با IP ثابت و یک پرینتر خاموش بیرون از جعبه داریم. هر کدام را به عنوان <code>Device</code>، <code>Node</code> یا <code>Host</code> دسته‌بندی کنید.</p>
 <p><strong>تمرین ۳:</strong> در شرکت NovaTech چرا مدل Peer-to-Peer (Workgroup) انتخاب اشتباهی است؟ دست‌کم ۳ دلیل عملی بیاورید.</p>

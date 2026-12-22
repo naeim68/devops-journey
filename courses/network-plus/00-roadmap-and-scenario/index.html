@@ -91,16 +91,16 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="comptia-network-novatech">معرفی دوره‌ی CompTIA Network+ و سناریوی یکپارچه‌ی NovaTech</h1>
+          <h1 id="معرفی-دورهی-comptia-network-و-سناریوی-یکپارچهی-novatech">معرفی دوره‌ی CompTIA Network+ و سناریوی یکپارچه‌ی NovaTech</h1>
 <p>این دوره حاصل بازنویسی و تکمیل <strong>جزوات دست‌نویس شبکه‌ی من</strong> به همراه پوشش کامل ۵ دامنه‌ی رسمی آزمون <strong>CompTIA Network+ (N10-009)</strong> است. هدف این نیست که فقط تعاریف تئوری را حفظ کنید؛ هدف این است که در پایان دوره بتوانید شبکه‌ی یک شرکت واقعی را <strong>طراحی، پیاده‌سازی، امن‌سازی، مانیتور و عیب‌یابی</strong> کنید.</p>
-<h2 id="_1">چرا این دوره متفاوت است؟</h2>
+<h2 id="چرا-این-دوره-متفاوت-است">چرا این دوره متفاوت است؟</h2>
 <ol>
 <li><strong>ریشه‌ی عملی از جزوات کلاسی:</strong> تمام نکات، مثال‌های ویندوز/لینوکس، دستورات Packet Tracer و خطاهای رایجی که در کلاس یاد گرفته شده، حفظ و اصلاح فنی شده‌اند.</li>
 <li><strong>پوشش ۱۰۰٪ استاندارد CompTIA N10-009:</strong> مباحثی که معمولاً در کلاس‌های مقدماتی جا می‌مانند (مثل VLSM، Spanning Tree، LACP، DNS Records، SDN/SD-WAN، Zero Trust، Syslog/SNMP، و متدولوژی ۶/۷ مرحله‌ای عیب‌یابی) به‌طور کامل اضافه شده‌اند.</li>
 <li><strong>یک سناریوی واقعی از فصل ۱ تا فصل ۱۲:</strong> به جای مثال‌های پراکنده، در هر فصل یک لایه از شبکه‌ی شرکت فرضی <strong>نوا تک (NovaTech Co.)</strong> را می‌سازیم.</li>
 </ol>
 <hr />
-<h2 id="comptia-network-n10-009">تطبیق دوره با ۵ دامنه‌ی رسمی CompTIA Network+ (N10-009)</h2>
+<h2 id="تطبیق-دوره-با-۵-دامنهی-رسمی-comptia-network-n10-009">تطبیق دوره با ۵ دامنه‌ی رسمی CompTIA Network+ (N10-009)</h2>
 <table>
 <thead>
 <tr>
@@ -138,9 +138,9 @@
 </tbody>
 </table>
 <hr />
-<h2 id="novatech-co">🏢 سناریوی یکپارچه: شبکه‌ی شرکت نوا تک (NovaTech Co.)</h2>
+<h2 id="سناریوی-یکپارچه-شبکهی-شرکت-نوا-تک-novatech-co">🏢 سناریوی یکپارچه: شبکه‌ی شرکت نوا تک (NovaTech Co.)</h2>
 <p>در تمام فصل‌های این دوره، شما نقش <strong>مهندس شبکه‌ی شرکت نوا تک</strong> را دارید. این شرکت نرم‌افزاری به تازگی رشد کرده و نیاز به طراحی اصولی زیرساخت شبکه دارد:</p>
-<h3 id="_2">نیازمندی‌های کسب‌وکار</h3>
+<h3 id="نیازمندیهای-کسبوکار">نیازمندی‌های کسب‌وکار</h3>
 <ul>
 <li><strong>دفتر مرکزی تهران (HQ):</strong> یک ساختمان ۳ طبقه با ۱۱۰ کارمند در بخش‌های مختلف:</li>
 <li><strong>IT و DevOps:</strong> ۱۲ نفر (نیاز به دسترسی مدیریتی به تجهیزات و سرورها)</li>
@@ -153,7 +153,7 @@
 <li><strong>شعبه‌ی شیراز (Branch):</strong> یک دفتر کوچک با ۲۰ کارمند که باید از طریق تونل امن <strong>Site-to-Site VPN</strong> به سرورهای دفتر تهران متصل شود.</li>
 <li><strong>تداوم کسب‌وکار:</strong> دو خط اینترنت (اصلی و پشتیبان)، فایروال مرزی، پشتیبان‌گیری از کانفیگ‌ها و مانیتورینگ ۲۴ ساعته.</li>
 </ul>
-<h3 id="novatech">معماری کلان شبکه‌ی NovaTech</h3>
+<h3 id="معماری-کلان-شبکهی-novatech">معماری کلان شبکه‌ی NovaTech</h3>
 <pre><code class="language-mermaid">flowchart TB
     Internet((&quot;🌐 اینترنت&lt;br/&gt;ISP1 + ISP2&quot;))
     Internet --- FW[&quot;🛡️ Border Firewall / NAT&lt;br/&gt;Edge Router (HQ-R1)&quot;]
@@ -166,7 +166,7 @@
     CoreSW ---|&quot;Trunk 802.1Q&quot;| SW2[&quot;طبقه ۲ • SW-F2&lt;br/&gt;Engineering (VLAN 20)&quot;]
     CoreSW ---|&quot;Trunk 802.1Q&quot;| SW3[&quot;طبقه ۳ • SW-F3&lt;br/&gt;IT/DevOps (VLAN 10) + Servers (VLAN 40)&quot;]
 </code></pre>
-<h3 id="novatech_1">نقشه‌ی آدرس‌دهی یکپارچه‌ی NovaTech (مرجع همه‌ی فصل‌ها)</h3>
+<h3 id="نقشهی-آدرسدهی-یکپارچهی-novatech-مرجع-همهی-فصلها">نقشه‌ی آدرس‌دهی یکپارچه‌ی NovaTech (مرجع همه‌ی فصل‌ها)</h3>
 <p>در فصل ۴ روش محاسبه‌ی دقیق این جدول با <strong>VLSM</strong> را قدم‌به‌قدم یاد می‌گیریم:</p>
 <table>
 <thead>
@@ -248,7 +248,7 @@
 <p><strong>نکته‌ی کلیدی برای آینده:</strong> همین شرکت <strong>NovaTech</strong> در دوره‌ی بعدی (<strong>Linux</strong>) و دوره‌ی سوم (<strong>DevOps</strong>) ادامه پیدا می‌کند! سرورهای <code>VLAN 40</code> و <code>VLAN 50</code> همان سرورهای لینوکسی و کانتینری هستند که بعداً با Docker، Ansible و CI/CD مدیریتشان می‌کنیم.</p>
 </blockquote>
 <hr />
-<h2 id="_3">چطور این دوره را مطالعه کنید؟</h2>
+<h2 id="چطور-این-دوره-را-مطالعه-کنید">چطور این دوره را مطالعه کنید؟</h2>
 <ol>
 <li>هر فصل را به ترتیب بخوانید و حتماً دستورات بخش <strong>مثال عملی</strong> را روی سیستم خودتان (ویندوز، لینوکس یا Packet Tracer) اجرا کنید.</li>
 <li>قبل از باز کردن جواب تمرین‌ها، خودتان روی کاغذ یا در ترمینال حل کنید.</li>

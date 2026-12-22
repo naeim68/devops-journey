@@ -91,12 +91,12 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="osi-tcpip">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</h1>
-<h2 id="_1">۲.۱ چرا به پروتکل و مدل لایه‌بندی نیاز داریم؟</h2>
+          <h1 id="فصل-۲-مدلهای-osi-و-tcpip-پروتکلها-و-پورتهای-کلیدی">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</h1>
+<h2 id="۲۱-چرا-به-پروتکل-و-مدل-لایهبندی-نیاز-داریم">۲.۱ چرا به پروتکل و مدل لایه‌بندی نیاز داریم؟</h2>
 <p>در گذشته هر شرکت زبان ارتباطی اختصاصی خودش را داشت: IBM از <strong>DLC</strong>، اپل از <strong>AppleTalk</strong>، مایکروسافت از <strong>NetBEUI</strong> و Novell از <strong>IPX/SPX</strong> استفاده می‌کرد. برای ارتباط دو سیستم متفاوت نیاز به مترجم (Protocol Translator) بود. با پذیرش جهانی مجموعه‌پروتکل <strong>TCP/IP (Protocol Suite)</strong>، تمام سیستم‌عامل‌ها و دستگاه‌ها یک زبان مشترک پیدا کردند.</p>
 <p>برای درک، طراحی و به‌ویژه <strong>عیب‌یابی (Troubleshooting)</strong> شبکه، ارتباطات را به لایه‌های مستقل تقسیم می‌کنیم.</p>
 <hr />
-<h2 id="osi-tcpip_1">۲.۲ مدل ۷ لایه‌ی OSI در برابر مدل ۴ لایه‌ی TCP/IP</h2>
+<h2 id="۲۲-مدل-۷-لایهی-osi-در-برابر-مدل-۴-لایهی-tcpip">۲.۲ مدل ۷ لایه‌ی OSI در برابر مدل ۴ لایه‌ی TCP/IP</h2>
 <pre><code class="language-mermaid">flowchart LR
     subgraph OSI[&quot;مدل مرجع OSI (۷ لایه)&quot;]
         direction TB
@@ -123,7 +123,7 @@
     L2 --- T1
     L1 --- T1
 </code></pre>
-<h3 id="pdu">شرح دقیق هر لایه، PDU و تجهیزات مربوطه</h3>
+<h3 id="شرح-دقیق-هر-لایه-pdu-و-تجهیزات-مربوطه">شرح دقیق هر لایه، PDU و تجهیزات مربوطه</h3>
 <table>
 <thead>
 <tr>
@@ -192,7 +192,7 @@
 2. <strong>MTU در کدام لایه است؟</strong> حداکثر اندازه‌ی محموله (<strong>MTU — Maximum Transmission Unit</strong>، در اترنت استاندارد <code>1500 byte</code>) ویژگی <strong>لایه‌ی ۲/۳</strong> است؛ اما در لایه‌ی ۴ (TCP) بر اساس MTU، مقدار <strong>MSS (Maximum Segment Size)</strong> محاسبه می‌شود (معمولاً <code>1460 byte</code> در IPv4).</p>
 </blockquote>
 <hr />
-<h2 id="encapsulation">۲.۳ کپسوله‌سازی (Encapsulation) و هدرها</h2>
+<h2 id="۲۳-کپسولهسازی-encapsulation-و-هدرها">۲.۳ کپسوله‌سازی (Encapsulation) و هدرها</h2>
 <p>هنگام ارسال یک صفحه وب از سرور به مرورگر شما، هر لایه هنگام عبور داده به سمت پایین، یک <strong>Header</strong> (و در لایه‌ی ۲ یک <strong>Trailer / FCS</strong>) به آن اضافه می‌کند؛ به این کار <strong>Encapsulation</strong> می‌گویند. در سمت گیرنده دقیقاً برعکس (<strong>Decapsulation</strong>) انجام می‌شود:</p>
 <pre><code>[Data]
   └─ L4: [TCP Header (Src/Dst Port) | Data]                        = Segment
@@ -201,7 +201,7 @@
                  └─ L1: 010110010101...                            = Bits
 </code></pre>
 <hr />
-<h2 id="tcp-udp">۲.۴ مقایسه‌ی TCP در برابر UDP</h2>
+<h2 id="۲۴-مقایسهی-tcp-در-برابر-udp">۲.۴ مقایسه‌ی TCP در برابر UDP</h2>
 <table>
 <thead>
 <tr>
@@ -238,14 +238,14 @@
 </tr>
 </tbody>
 </table>
-<h3 id="three-way-handshake-tcp">Three-Way Handshake در TCP</h3>
+<h3 id="three-way-handshake-در-tcp">Three-Way Handshake در TCP</h3>
 <ol>
 <li>کلاینت ← سرور: <code>SYN</code> (درخواست شروع اتصال با شماره‌ی ترتیب اولیه)</li>
 <li>سرور ← کلاینت: <code>SYN-ACK</code> (تأیید و ارسال شماره‌ی ترتیب سرور)</li>
 <li>کلاینت ← سرور: <code>ACK</code> (اتصال برقرار شد؛ تبادل داده شروع می‌شود)</li>
 </ol>
 <hr />
-<h2 id="port-iana">۲.۵ مفهوم Port و دسته‌بندی IANA</h2>
+<h2 id="۲۵-مفهوم-port-و-دستهبندی-iana">۲.۵ مفهوم Port و دسته‌بندی IANA</h2>
 <p>یک سرور می‌تواند هم‌زمان وب‌سایت، SSH و DNS ارائه دهد. سیستم‌عامل از طریق <strong>شماره‌ی پورت (۱۶ بیتی: 0 تا 65535)</strong> می‌فهمد هر بسته برای کدام برنامه است. ترکیب <code>Protocol + IP + Port</code> یک <strong>Socket</strong> می‌سازد (مثلاً <code>TCP 10.10.2.35:443</code>).</p>
 <table>
 <thead>
@@ -273,7 +273,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="comptia-network-n10-009">جدول جامع پورت‌های ضروری آزمون CompTIA Network+ (N10-009)</h3>
+<h3 id="جدول-جامع-پورتهای-ضروری-آزمون-comptia-network-n10-009">جدول جامع پورت‌های ضروری آزمون CompTIA Network+ (N10-009)</h3>
 <table>
 <thead>
 <tr>
@@ -410,7 +410,7 @@
 <p><strong>نکته‌ی ICMP:</strong> پروتکل <code>ICMP</code> (که <code>ping</code> و <code>tracert</code> از آن استفاده می‌کنند) در <strong>لایه‌ی ۳</strong> است و <strong>شماره‌ی پورت ندارد</strong>! (به جای پورت از Type و Code استفاده می‌کند). همچنین <strong>ARP</strong> بین لایه‌ی ۲ و ۳ است و پورت ندارد و <strong>Non-routable</strong> است (از روتر عبور نمی‌کند).</p>
 </blockquote>
 <hr />
-<h2 id="_2">۲.۶ مثال عملی: مشاهده‌ی پورت‌های باز و اتصالات فعال</h2>
+<h2 id="۲۶-مثال-عملی-مشاهدهی-پورتهای-باز-و-اتصالات-فعال">۲.۶ مثال عملی: مشاهده‌ی پورت‌های باز و اتصالات فعال</h2>
 <pre><code class="language-bash"># لینوکس (ابزار مدرن ss جایگزین netstat)
 ss -tulnp        # نمایش پورت‌های در حال گوش‌دادن (TCP/UDP) + نام پروسه
 cat /etc/services | grep -E '^(http|ssh|dns|https)\b'
@@ -419,19 +419,19 @@ cat /etc/services | grep -E '^(http|ssh|dns|https)\b'
 netstat -ano | findstr LISTENING
 Get-NetTCPConnection -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess
 </code></pre>
-<h3 id="_3">چطور دو کلاینت هم‌زمان به یک وب‌سرور وصل می‌شوند؟</h3>
+<h3 id="چطور-دو-کلاینت-همزمان-به-یک-وبسرور-وصل-میشوند">چطور دو کلاینت هم‌زمان به یک وب‌سرور وصل می‌شوند؟</h3>
 <p>فرض کنید دو توسعه‌دهنده در شبکه‌ی <strong>NovaTech</strong> به وب‌سرور <code>10.10.2.35:443</code> وصل می‌شوند:
 - کلاینت A (<code>10.10.0.10</code>): سوکت مبدأ <code>10.10.0.10:51420</code> ⟶ مقصد <code>10.10.2.35:443</code>
 - کلاینت B (<code>10.10.0.11</code>): سوکت مبدأ <code>10.10.0.11:51420</code> ⟶ مقصد <code>10.10.2.35:443</code></p>
 <p>چون <strong>جفت (Src IP, Src Port, Dst IP, Dst Port, Protocol)</strong> — یعنی 5-Tuple — برای هر نشست یکتاست، سرور پاسخ هر کلاینت را دقیقاً به خودش برمی‌گرداند.</p>
 <hr />
-<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
 <p>در فایروال مرزی <strong>NovaTech</strong> قوانین پورت زیر را تعریف می‌کنیم:
 - از اینترنت به <strong>DMZ (<code>10.10.2.35</code>)</strong>: فقط <code>TCP 80</code> (ریدایرکت به HTTPS) و <code>TCP/UDP 443</code> مجاز است.
 - پورت‌های مدیریتی <strong><code>SSH 22</code></strong> و <strong><code>RDP 3389</code></strong> به هیچ عنوان از اینترنت باز نیستند؛ فقط از شبکه‌ی <strong>IT/DevOps (<code>VLAN 10</code>)</strong> مجازند.
 - سرورهای داخلی (<code>VLAN 40</code>) فقط روی پورت‌های ضروری (<code>DNS 53</code>، <code>DHCP 67</code>، <code>NTP 123</code>، <code>Syslog 514</code>، <code>SNMP 161</code>) به شبکه‌ی داخلی سرویس می‌دهند.</p>
 <hr />
-<h2 id="_4">📝 تمرین‌های فصل ۲</h2>
+<h2 id="تمرینهای-فصل-۲">📝 تمرین‌های فصل ۲</h2>
 <p><strong>تمرین ۱:</strong> کاربری در NovaTech می‌گوید «سایت شرکت باز نمی‌شود، ولی <code>ping 10.10.2.35</code> جواب می‌دهد». با مدل OSI بگویید تا کدام لایه سالم است و مشکل احتمالاً در کدام لایه‌هاست؟</p>
 <p><strong>تمرین ۲:</strong> چرا برای تماس صوتی (VoIP) معمولاً از <strong>UDP</strong> به جای <strong>TCP</strong> استفاده می‌شود؟</p>
 <p><strong>تمرین ۳:</strong> دستور مناسب در لینوکس و ویندوز برای پیدا کردن اینکه کدام برنامه روی پورت <code>443</code> گوش می‌دهد چیست؟</p>

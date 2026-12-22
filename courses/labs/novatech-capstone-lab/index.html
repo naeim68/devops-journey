@@ -91,10 +91,10 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="novatech-co">🧪 لابراتوار یکپارچه‌ی نهایی: شبکه‌ی شرکت نوا تک (NovaTech Co.)</h1>
+          <h1 id="لابراتوار-یکپارچهی-نهایی-شبکهی-شرکت-نوا-تک-novatech-co">🧪 لابراتوار یکپارچه‌ی نهایی: شبکه‌ی شرکت نوا تک (NovaTech Co.)</h1>
 <p>این پروژه تمام مباحثی را که در <strong>۱۲ فصل دوره‌ی Network+</strong> یاد گرفتید (از کابل‌کشی و VLSM تا VLAN، Trunking، Inter-VLAN، OSPF، NAT، DHCP Relay، ACL و عیب‌یابی) در یک سناریوی واقعی به هم گره می‌زند. می‌توانید کل این لابراتوار را مستقیم در <strong>Cisco Packet Tracer</strong> یا <strong>GNS3 / EVE-NG</strong> پیاده‌سازی کنید.</p>
 <hr />
-<h2 id="novatech">۱. دیاگرام کامل شبکه‌ی NovaTech</h2>
+<h2 id="۱-دیاگرام-کامل-شبکهی-novatech">۱. دیاگرام کامل شبکه‌ی NovaTech</h2>
 <pre><code class="language-mermaid">flowchart TB
     ISP((&quot;🌐 اینترنت / ISP&lt;br/&gt;Public: 203.0.113.0/30&quot;))
     ISP ---|&quot;Gi0/0: 203.0.113.2/30&quot;| HQ_R1[&quot;🔀 HQ-R1 (Edge Router + NAT + VPN)&lt;br/&gt;Gi0/1: 172.16.0.1/30&lt;br/&gt;Gi0/2: 10.10.2.33/28 (DMZ)&quot;]
@@ -112,7 +112,7 @@
     SW_F3 ---|&quot;Access VLAN 40&quot;| Srv2[&quot;📊 SRV-MON-01&lt;br/&gt;10.10.1.45/27&lt;br/&gt;Syslog + SNMPv3&quot;]
 </code></pre>
 <hr />
-<h2 id="ipam">۲. جدول مرجع آدرس‌دهی (IPAM)</h2>
+<h2 id="۲-جدول-مرجع-آدرسدهی-ipam">۲. جدول مرجع آدرس‌دهی (IPAM)</h2>
 <table>
 <thead>
 <tr>
@@ -200,8 +200,8 @@
 </tbody>
 </table>
 <hr />
-<h2 id="packet-tracer">۳. کانفیگ کامل تجهیزات (قابل اجرا در Packet Tracer)</h2>
-<h3 id="access-switch-sw-f1-sw-f2-sw-f3">گام ۱: پیکربندی Access Switch (نمونه‌ی <code>SW-F1</code> — برای <code>SW-F2</code> و <code>SW-F3</code> با همین الگو)</h3>
+<h2 id="۳-کانفیگ-کامل-تجهیزات-قابل-اجرا-در-packet-tracer">۳. کانفیگ کامل تجهیزات (قابل اجرا در Packet Tracer)</h2>
+<h3 id="گام-۱-پیکربندی-access-switch-نمونهی-sw-f1-برای-sw-f2-و-sw-f3-با-همین-الگو">گام ۱: پیکربندی Access Switch (نمونه‌ی <code>SW-F1</code> — برای <code>SW-F2</code> و <code>SW-F3</code> با همین الگو)</h3>
 <pre><code class="language-ios">enable
 configure terminal
 hostname SW-F1
@@ -286,7 +286,7 @@ end
 write memory
 </code></pre>
 <hr />
-<h3 id="core-l3-switch-hq-core">گام ۲: پیکربندی Core L3 Switch (<code>HQ-Core</code>)</h3>
+<h3 id="گام-۲-پیکربندی-core-l3-switch-hq-core">گام ۲: پیکربندی Core L3 Switch (<code>HQ-Core</code>)</h3>
 <pre><code class="language-ios">enable
 configure terminal
 hostname HQ-Core
@@ -373,7 +373,7 @@ end
 write memory
 </code></pre>
 <hr />
-<h3 id="hq-r1-nat-overload-dmz-ospf-default-route">گام ۳: پیکربندی روتر مرزی (<code>HQ-R1</code> — NAT Overload، DMZ، OSPF و Default Route)</h3>
+<h3 id="گام-۳-پیکربندی-روتر-مرزی-hq-r1-nat-overload-dmz-ospf-و-default-route">گام ۳: پیکربندی روتر مرزی (<code>HQ-R1</code> — NAT Overload، DMZ، OSPF و Default Route)</h3>
 <pre><code class="language-ios">enable
 configure terminal
 hostname HQ-R1
@@ -421,7 +421,7 @@ end
 write memory
 </code></pre>
 <hr />
-<h2 id="verification">۴. چک‌لیست تست و تأیید نهایی (Verification)</h2>
+<h2 id="۴-چکلیست-تست-و-تأیید-نهایی-verification">۴. چک‌لیست تست و تأیید نهایی (Verification)</h2>
 <p>پس از راه‌اندازی لابراتوار، تک‌تک تست‌های زیر را انجام دهید تا از صحت کل معماری مطمئن شوید:</p>
 <ul>
 <li>[ ] <strong>تست DHCP Relay:</strong> لپ‌تاپ در <code>VLAN 20</code> و <code>VLAN 30</code> خودکار از سرور <code>10.10.1.40</code> آدرس IP، Gateway و DNS صحیح می‌گیرد.</li>
@@ -432,7 +432,7 @@ write memory
 <li>[ ] <strong>تست امنیت SSH:</strong> اتصال Telnet به <code>10.10.2.18</code> رد می‌شود، اما <code>ssh -l netadmin 10.10.2.18</code> با موفقیت وصل می‌شود.</li>
 </ul>
 <hr />
-<h2 id="novatech_1">۵. چالش‌های عیب‌یابی (شبیه‌سازی خرابی روی NovaTech)</h2>
+<h2 id="۵-چالشهای-عیبیابی-شبیهسازی-خرابی-روی-novatech">۵. چالش‌های عیب‌یابی (شبیه‌سازی خرابی روی NovaTech)</h2>
 <p>بعد از اینکه همه‌چیز سبز شد، عمداً این ۵ خرابی را ایجاد کنید و بدون نگاه کردن به پاسخ، با متدولوژی فصل ۱۲ پیدایشان کنید:</p>
 <ol>
 <li><strong>خرابی ۱:</strong> روی <code>HQ-Core</code> در <code>interface vlan 20</code> دستور <code>no ip helper-address 10.10.1.40</code> بزنید. چه اتفاقی برای کلاینت جدید می‌افتد؟</li>
@@ -442,7 +442,7 @@ write memory
 <li><strong>خرابی ۵:</strong> یک دستگاه سوم را به پورت <code>Fa0/1</code> (که <code>port-security maximum 2</code> دارد) وصل کنید و خروجی <code>show port-security interface fa0/1</code> را بررسی کنید.</li>
 </ol>
 <hr />
-<h2 id="naeim-techir">گام بعدی در مسیر <code>naeim-tech.ir</code></h2>
+<h2 id="گام-بعدی-در-مسیر-naeim-techir">گام بعدی در مسیر <code>naeim-tech.ir</code></h2>
 <p>حالا زیرساخت شبکه‌ی شرکت <strong>NovaTech</strong> کامل شده است! در دوره‌ی بعدی (<strong>دوره‌ی ۲: Linux &amp; LPIC-1</strong>) وارد خود سرورهای <code>SRV-CORE-01</code>، <code>SRV-MON-01</code> و <code>Web Server DMZ</code> می‌شویم و سرویس‌های لینوکسی آن‌ها را واقعی پیاده‌سازی می‌کنیم.</p>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/12-network-troubleshooting/"><small>← فصل قبلی</small>فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a><div></div></nav>

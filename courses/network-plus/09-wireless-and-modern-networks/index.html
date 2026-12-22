@@ -91,10 +91,10 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="wi-fi-sdn-zero-trust">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، کلود، SDN و Zero Trust</h1>
+          <h1 id="فصل-۹-شبکههای-بیسیم-wi-fi-کلود-sdn-و-zero-trust">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، کلود، SDN و Zero Trust</h1>
 <p>این فصل هم بخش شبکه‌های بی‌سیم جزوه‌ی کلاسی را کامل و به‌روزرسانی می‌کند و هم مفاهیم مدرن <strong>Cloud و SDN</strong> را که در آزمون <strong>CompTIA N10-009</strong> و دنیای <strong>DevOps</strong> نقشی کلیدی دارند، پوشش می‌دهد.</p>
 <hr />
-<h2 id="ieee-80211-wi-fi">۹.۱ استانداردهای بی‌سیم (IEEE 802.11 / Wi-Fi)</h2>
+<h2 id="۹۱-استانداردهای-بیسیم-ieee-80211-wi-fi">۹.۱ استانداردهای بی‌سیم (IEEE 802.11 / Wi-Fi)</h2>
 <table>
 <thead>
 <tr>
@@ -143,13 +143,13 @@
 </tr>
 </tbody>
 </table>
-<h3 id="_1">مقایسه‌ی باندهای فرکانسی و کانال‌ها</h3>
+<h3 id="مقایسهی-باندهای-فرکانسی-و-کانالها">مقایسه‌ی باندهای فرکانسی و کانال‌ها</h3>
 <ul>
 <li><strong>2.4 GHz:</strong> برد بیشتر و نفوذ بهتر از دیوار، اما سرعت کمتر و بسیار شلوغ (بلوتوث، مایکروویو، همسایه‌ها). فقط <strong>۳ کانال غیرهم‌پوشان</strong> دارد: <strong><code>1</code>، <code>6</code> و <code>11</code></strong>.</li>
 <li><strong>5 GHz:</strong> سرعت بالا و تداخل کم (بیش از ۲۰ کانال غیرهم‌پوشان)، ولی برد و نفوذ از دیوار کمتر است.</li>
 <li><strong>6 GHz (Wi-Fi 6E/7):</strong> فوق‌العاده تمیز و پرسرعت، اما برد بسیار کوتاه (مناسب اتاق‌های باز و دفاتر مدرن).</li>
 </ul>
-<h3 id="wi-fi">حالت‌های عملکرد و مفاهیم Wi-Fi</h3>
+<h3 id="حالتهای-عملکرد-و-مفاهیم-wi-fi">حالت‌های عملکرد و مفاهیم Wi-Fi</h3>
 <ul>
 <li><strong>Ad-Hoc (IBSS):</strong> ارتباط مستقیم دو دستگاه بدون Access Point.</li>
 <li><strong>Infrastructure (BSS / ESS):</strong> کلاینت‌ها به <strong>Access Point (AP)</strong> وصل می‌شوند؛ یک نام شبکه (<strong>SSID</strong>) روی چند AP در ساختمان یک <strong>ESS (Extended Service Set)</strong> می‌سازد تا کاربر حین راه رفتن بین طبقات بدون قطعی جابه‌جا شود (<strong>Roaming</strong>).</li>
@@ -160,7 +160,7 @@
 <p><strong>تذکر مهم درباره‌ی مودم خانگی ADSL/FTTH:</strong> همان‌طور که در جزوه اشاره شده، یک مودم خانگی در واقع ۵ دستگاه در یک جعبه است: <strong>Modem + Router + NAT + DHCP Server + Switch + Access Point</strong>. در شرکت‌ها این نقش‌ها برای کارایی و امنیت از هم جدا می‌شوند.</p>
 </blockquote>
 <hr />
-<h2 id="_2">۹.۲ امنیت شبکه‌های بی‌سیم (از ناامن تا سازمانی)</h2>
+<h2 id="۹۲-امنیت-شبکههای-بیسیم-از-ناامن-تا-سازمانی">۹.۲ امنیت شبکه‌های بی‌سیم (از ناامن تا سازمانی)</h2>
 <p>ترتیب امنیت از ضعیف به قوی:</p>
 <ol>
 <li>❌ <strong>Open / WEP:</strong> کاملاً ناامن (در چند دقیقه شکسته می‌شود؛ هرگز استفاده نکنید).</li>
@@ -168,7 +168,7 @@
 <li>✅ <strong>WPA2 (AES-CCMP):</strong> استاندارد رایج سال‌های اخیر؛ همچنان قابل قبول اگر رمز قوی باشد.</li>
 <li>🌟 <strong>WPA3 (SAE / GCMP):</strong> جدیدترین استاندارد؛ مقاوم در برابر حملات آفلاین فرهنگ‌لغت (Dictionary Attack) و دارای Forward Secrecy.</li>
 </ol>
-<h3 id="personal-psk-enterprise-8021x-radius">Personal (PSK) در برابر Enterprise (802.1X / RADIUS)</h3>
+<h3 id="personal-psk-در-برابر-enterprise-8021x-radius">Personal (PSK) در برابر Enterprise (802.1X / RADIUS)</h3>
 <ul>
 <li><strong>Personal (PSK — Pre-Shared Key):</strong> همه یک رمز مشترک دارند (مناسب خانه و شبکه‌ی کوچک). مشکل شرکتی: با رفتن یک کارمند باید رمز کل شرکت را عوض کرد!</li>
 <li><strong>Enterprise (802.1X + AAA/RADIUS):</strong> هر کارمند با <strong>نام کاربری و رمز شخصی خودش</strong> (یا گواهی دیجیتال) از طریق سرور <strong>RADIUS</strong> احراز هویت می‌شود. دسترسی هر فرد به‌تنهایی قابل قطع کردن است و حتی می‌توان بر اساس نقش کاربر، او را خودکار در VLAN خودش انداخت (<strong>Dynamic VLAN Assignment</strong>).</li>
@@ -177,9 +177,9 @@
 <p><strong>نکته‌ی تکمیلی N10-009 (اتصالات بی‌سیم WAN):</strong> علاوه بر Wi-Fi، شبکه‌های <strong>سلولی (4G LTE / 5G)</strong> به‌عنوان لینک پشتیبان سریع (Failover) برای شعبه‌ها و <strong>ماهواره‌ی LEO</strong> (مثل Starlink) برای مناطق دورافتاده کاربرد گسترده‌ای دارند.</p>
 </blockquote>
 <hr />
-<h2 id="cloud-n10-009">۹.۳ مفاهیم کلود (Cloud) و شبکه‌سازی مدرن (تکمیل N10-009)</h2>
+<h2 id="۹۳-مفاهیم-کلود-cloud-و-شبکهسازی-مدرن-تکمیل-n10-009">۹.۳ مفاهیم کلود (Cloud) و شبکه‌سازی مدرن (تکمیل N10-009)</h2>
 <p>این بخش پل مستقیم از <strong>Network+</strong> به دنیای <strong>DevOps</strong> است:</p>
-<h3 id="_3">مدل‌های سرویس ابری</h3>
+<h3 id="مدلهای-سرویس-ابری">مدل‌های سرویس ابری</h3>
 <table>
 <thead>
 <tr>
@@ -214,7 +214,7 @@
 <li><strong>مدل‌های استقرار:</strong> <strong>Public Cloud</strong> (اشتراکی)، <strong>Private Cloud</strong> (اختصاصی روی سرورهای خود شرکت)، <strong>Hybrid Cloud</strong> (ترکیب هر دو — بسیار رایج در سازمان‌ها) و <strong>Multi-Cloud</strong>.</li>
 <li><strong>VPC (Virtual Private Cloud):</strong> شبکه‌ی خصوصی مجازی شما داخل کلود با سابنت‌های Public/Private، Route Table، Internet Gateway و Security Group (فایروال مجازی).</li>
 </ul>
-<h3 id="sdn-sd-wan-vxlan-zero-trust">SDN، SD-WAN، VXLAN و Zero Trust</h3>
+<h3 id="sdn-sd-wan-vxlan-و-zero-trust">SDN، SD-WAN، VXLAN و Zero Trust</h3>
 <ul>
 <li><strong>SDN (Software-Defined Networking):</strong> جداسازی <strong>Control Plane</strong> (مغز تصمیم‌گیرنده) از <strong>Data Plane</strong> (انتقال بسته) و مدیریت کل شبکه با یک کنترلر نرم‌افزاری و API — پایه‌ی <strong>Infrastructure as Code (IaC)</strong> در DevOps.</li>
 <li><strong>SD-WAN:</strong> اعمال همین هوشمندی روی لینک‌های WAN بین شعبه‌ها؛ مثلاً ترافیک VoIP را خودکار روی لینک با کمترین تأخیر و بکاپ را روی خط ارزان‌تر می‌فرستد.</li>
@@ -222,7 +222,7 @@
 <li><strong>Zero Trust Architecture (اعتماد صفر):</strong> اصل <em>«هرگز اعتماد نکن، همیشه راستی‌آزمایی کن (Never Trust, Always Verify)»</em>. صرف اینکه کاربری داخل شبکه‌ی دفتر است به او اعتماد نمی‌شود؛ هر درخواست بر اساس هویت، سلامت دستگاه و حداقل دسترسی (<strong>Least Privilege</strong>) بررسی می‌شود.</li>
 </ul>
 <hr />
-<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
 <p>در طراحی بی‌سیم و ابری <strong>NovaTech</strong>:
 1. در هر طبقه یک Access Point با <strong>Wi-Fi 6 (802.11ax)</strong> و تغذیه‌ی <strong>PoE+</strong> نصب می‌شود؛ کانال‌های 2.4GHz به ترتیب <code>1</code>، <code>6</code> و <code>11</code> برای جلوگیری از تداخل بین طبقات تنظیم می‌شوند.
 2. دو SSID روی همه‌ی APها پخش می‌شود:
@@ -230,7 +230,7 @@
    - <strong><code>NovaTech-Guest</code>:</strong> متصل به <strong><code>VLAN 60</code></strong> با <strong>Captive Portal</strong> و ایزوله‌ی کامل کلاینت‌ها (<strong>Client Isolation</strong>) — بدون هیچ دسترسی به شبکه‌ی داخلی.
 3. شعبه‌ی شیراز علاوه بر خط فیبر، یک مودم <strong>5G/LTE</strong> به‌عنوان خط پشتیبان خودکار (WAN Failover) دارد.</p>
 <hr />
-<h2 id="_4">📝 تمرین‌های فصل ۹</h2>
+<h2 id="تمرینهای-فصل-۹">📝 تمرین‌های فصل ۹</h2>
 <p><strong>تمرین ۱:</strong> در یک ساختمان ۳ طبقه، هر سه اکسس‌پوینت روی باند 2.4 GHz و کانال <code>6</code> تنظیم شده‌اند و کاربران از افت شدید سرعت شکایت دارند. مشکل چیست و راه‌حل دقیق کدام است؟</p>
 <p><strong>تمرین ۲:</strong> چرا مخفی کردن نام شبکه (<strong>Hide SSID</strong>) به تنهایی یک روش امنیتی مطمئن محسوب نمی‌شود؟</p>
 <p><strong>تمرین ۳:</strong> تفاوت کلیدی <strong>Control Plane</strong> و <strong>Data Plane</strong> در معماری SDN چیست؟</p>

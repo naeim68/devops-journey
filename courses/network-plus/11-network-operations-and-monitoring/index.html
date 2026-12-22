@@ -91,10 +91,10 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="ha">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</h1>
+          <h1 id="فصل-۱۱-عملیات-شبکه-دسترسپذیری-بالا-ha-مستندسازی-و-مانیتورینگ">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</h1>
 <p>ساختن شبکه فقط نیمی از کار است؛ <strong>نگهداری پایدار، پیشگیری از قطعی و دیدن مشکلات قبل از اینکه کاربران تماس بگیرند</strong> همان چیزی است که یک مهندس حرفه‌ای شبکه و DevOps را متمایز می‌کند. این فصل مستقیماً <strong>۱۹٪ آزمون CompTIA N10-009 (Domain 3)</strong> را پوشش می‌دهد.</p>
 <hr />
-<h2 id="high-availability">۱۱.۱ دسترس‌پذیری بالا (High Availability) و تداوم کسب‌وکار</h2>
+<h2 id="۱۱۱-دسترسپذیری-بالا-high-availability-و-تداوم-کسبوکار">۱۱.۱ دسترس‌پذیری بالا (High Availability) و تداوم کسب‌وکار</h2>
 <p>در فصل ۱ با دو مفهوم <strong>Load Balancing</strong> و <strong>Fault Tolerance</strong> آشنا شدیم. حالا ابزارهای واقعی آن‌ها را در لایه‌های مختلف شبکه ببینیم:</p>
 <table>
 <thead>
@@ -132,7 +132,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="sla-disaster-recovery">شاخص‌های حیاتی SLA و بازیابی بحران (Disaster Recovery)</h3>
+<h3 id="شاخصهای-حیاتی-sla-و-بازیابی-بحران-disaster-recovery">شاخص‌های حیاتی SLA و بازیابی بحران (Disaster Recovery)</h3>
 <table>
 <thead>
 <tr>
@@ -169,14 +169,14 @@
 </tr>
 </tbody>
 </table>
-<h3 id="dr-sites">انواع سایت‌های بازیابی بحران (DR Sites)</h3>
+<h3 id="انواع-سایتهای-بازیابی-بحران-dr-sites">انواع سایت‌های بازیابی بحران (DR Sites)</h3>
 <ul>
 <li><strong>Cold Site:</strong> فقط یک اتاق خالی با برق و کولر (ارزان‌ترین؛ RTO چند روز تا چند هفته).</li>
 <li><strong>Warm Site:</strong> تجهیزات و رک‌ها نصب‌اند اما داده‌ها با آخرین بکاپ به‌روز می‌شوند (RTO چند ساعت).</li>
 <li><strong>Hot Site:</strong> کپی زنده و هم‌زمان دیتاسنتر اصلی (گران‌ترین؛ RTO نزدیک به صفر).</li>
 </ul>
 <hr />
-<h2 id="lifecycle">۱۱.۲ مستندسازی، مدیریت تغییرات و چرخه‌ی عمر (Lifecycle)</h2>
+<h2 id="۱۱۲-مستندسازی-مدیریت-تغییرات-و-چرخهی-عمر-lifecycle">۱۱.۲ مستندسازی، مدیریت تغییرات و چرخه‌ی عمر (Lifecycle)</h2>
 <p>یک شبکه‌ی بدون مستندات، بمب ساعتی است! اسناد ضروری هر سازمان:
 1. <strong>دیاگرام منطقی (Logical Diagram):</strong> شامل VLANها، سابنت‌ها، IPها، پروتکل‌های مسیریابی و قوانین فایروال.
 2. <strong>دیاگرام فیزیکی و نقشه رک (Physical &amp; Rack Diagram):</strong> کدام کابل از کدام پورت Patch Panel به کدام پورت سوییچ رفته، محل MDF/IDF و چیدمان <code>U</code>های رک.
@@ -185,9 +185,9 @@
 5. <strong>مدیریت تغییر (Change Management):</strong> هر تغییر مهم (آپدیت فریمور فایروال یا تغییر مسیر) باید پیشاپیش در یک پنجره‌ی نگهداری (<strong>Maintenance Window</strong>) با <strong>برنامه‌ی بازگشت (Rollback Plan)</strong>، تست در محیط آزمایشی و تأیید تیم انجام شود.
 6. <strong>مدیریت چرخه‌ی عمر (Lifecycle):</strong> پیگیری تاریخ <strong>EoL (End of Life)</strong> و <strong>EoS (End of Support)</strong> تجهیزات تا روتر بدون آپدیت امنیتی در شبکه باقی نماند.</p>
 <hr />
-<h2 id="baseline">۱۱.۳ مانیتورینگ، لاگینگ و Baseline</h2>
+<h2 id="۱۱۳-مانیتورینگ-لاگینگ-و-baseline">۱۱.۳ مانیتورینگ، لاگینگ و Baseline</h2>
 <p>برای تشخیص اینکه «الان شبکه غیرعادی است»، اول باید بدانید حالت عادی آن چیست! به اندازه‌گیری وضعیت سالم شبکه در ساعات معمولی <strong>Baseline</strong> می‌گویند (مثلاً مصرف عادی CPU روتر ۱۵٪، پهنای باند ۲۰٪، تأخیر داخلی زیر ۲ms).</p>
-<h3 id="observability">چهار ابزار اصلی مشاهده‌پذیری (Observability)</h3>
+<h3 id="چهار-ابزار-اصلی-مشاهدهپذیری-observability">چهار ابزار اصلی مشاهده‌پذیری (Observability)</h3>
 <table>
 <thead>
 <tr>
@@ -219,7 +219,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="syslog-n10-009">۸ سطح شدت لاگ در Syslog (ضروری برای N10-009)</h3>
+<h3 id="۸-سطح-شدت-لاگ-در-syslog-ضروری-برای-n10-009">۸ سطح شدت لاگ در Syslog (ضروری برای N10-009)</h3>
 <table>
 <thead>
 <tr>
@@ -272,14 +272,14 @@
 </tbody>
 </table>
 <hr />
-<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
 <p>در اتاق سرور <strong><code>VLAN 40</code></strong> یک سرور مانیتورینگ (<code>10.10.1.45</code>) راه‌اندازی می‌کنیم:
 1. تمام سوییچ‌ها (<code>SW-F1..3</code>, <code>HQ-Core</code>) و روترها (<code>HQ-R1</code>, <code>BR-R1</code>) لاگ‌های خود را با سطح <code>Warning (4)</code> و بالاتر به <strong>Syslog Server</strong> (<code>10.10.1.45:514</code>) ارسال می‌کنند.
 2. وضعیت پورت‌ها، پهنای باند لینک LACP و دمای رک با <strong>SNMPv3</strong> پایش می‌شود (در دوره‌ی DevOps همین‌ها را با Prometheus و Grafana مصورسازی می‌کنیم!).
 3. هر شب ساعت ۲ بامداد کانفیگ سوییچ‌ها و روترها به‌صورت خودکار بکاپ‌گیری و در Git ذخیره می‌شود.
 4. برای روتر مرزی و Core، طرح ارتقا به جفت <strong>Active/Standby با VRRP</strong> و <strong>Dual-ISP</strong> با هدف <strong>RTO زیر ۱۵ دقیقه</strong> و <strong>RPO برابر ۱ ساعت</strong> تعریف شده است.</p>
 <hr />
-<h2 id="_1">📝 تمرین‌های فصل ۱۱</h2>
+<h2 id="تمرینهای-فصل-۱۱">📝 تمرین‌های فصل ۱۱</h2>
 <p><strong>تمرین ۱:</strong> مدیر مالی NovaTech می‌گوید: «در صورت سوختن سرور مالی، باید حداکثر ظرف ۲ ساعت سیستم برگردد و نباید بیش از ۳۰ دقیقه از تراکنش‌های ثبت‌شده از بین برود.» مقادیر <strong>RTO</strong> و <strong>RPO</strong> را مشخص کنید.</p>
 <p><strong>تمرین ۲:</strong> چرا استفاده از <strong>SNMPv2c</strong> با رشته‌ی پیش‌فرض <code>public</code> و <code>private</code> در شبکه‌ی سازمانی یک ریسک امنیتی جدی است و جایگزین استاندارد چیست؟</p>
 <p><strong>تمرین ۳:</strong> می‌خواهید بدانید کدام کاربر در ساعت ۳ بعدازظهر کل پهنای باند ۱۰۰ مگابیتی اینترنت شرکت را اشغال کرده است (بدون نیاز به دیدن محتوای فایل‌ها). بین Syslog، NetFlow و Port Mirroring کدام ابزار کارآمدتر است؟</p>

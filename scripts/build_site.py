@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 import markdown
+from markdown.extensions.toc import slugify_unicode
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
@@ -1588,27 +1589,22 @@ def chapter_badge_num(slug: str) -> str:
     return m.group(1) if m else "LAB"
 
 
-def convert_markdown(body: str, current_url_prefix: str) -> str:
+def convert_markdown(body: str, src_path: Path, src_to_href: dict[Path, str]) -> str:
     # Ensure Markdown inside <details> blocks (e.g. exercise answers) is parsed to HTML
     body = re.sub(r"<details(\s*>)", r'<details markdown="1"\1', body)
     md = markdown.Markdown(
-        extensions=["fenced_code", "tables", "toc", "attr_list", "md_in_html", "sane_lists"]
+        extensions=["fenced_code", "tables", "toc", "attr_list", "md_in_html", "sane_lists"],
+        extension_configs={"toc": {"slugify": slugify_unicode}},
     )
     rendered = md.convert(body)
 
     def rewrite_md_href(m: re.Match[str]) -> str:
-        target = m.group(1)
+        target = m.group(1) + ".md"
         anchor = m.group(2) or ""
-        # Resolve relative markdown link (e.g. 01-foo.md or ../labs/bar.md) to clean /courses/.../ URL
-        base_parts = [p for p in current_url_prefix.strip("/").split("/") if p]
-        for part in target.split("/"):
-            if part == "..":
-                if base_parts:
-                    base_parts.pop()
-            elif part and part != ".":
-                base_parts.append(part)
-        clean = "/" + "/".join(base_parts) + "/"
-        return f'href="{clean}{anchor}"'
+        resolved = (src_path.parent / target).resolve()
+        if resolved in src_to_href:
+            return f'href="{src_to_href[resolved]}{anchor}"'
+        return m.group(0)
 
     rendered = re.sub(
         r'href="((?!https?:|mailto:)[^"#]+)\.md(#[^"]*)?"',
@@ -1864,6 +1860,7 @@ def build_site() -> int:
     net_pages = collect_pages(DOCS / "01-network-plus", "courses/network-plus")
     lab_pages = collect_pages(LABS / "network-plus", "courses/labs")
     all_pages = net_pages + lab_pages
+    src_to_href = {p["src"].resolve(): p["href"] for p in all_pages}
 
     total_minutes = sum(p["minutes"] for p in all_pages)
     sitemap_urls: list[tuple[str, str, str]] = [(f"{SITE_URL}/", "weekly", "1.0")]
@@ -1918,7 +1915,7 @@ def build_site() -> int:
             else "/courses/network-plus/00-roadmap-and-scenario/"
         )
         notes_meta = f'<span>📓 {html.escape(page["notes_ref"])}</span>' if page["notes_ref"] else ""
-        content_html = convert_markdown(page["body"], page["url_prefix"])
+        content_html = convert_markdown(page["body"], page["src"], src_to_href)
 
         body_html = f"""
   <div class="article-shell">

@@ -91,17 +91,17 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="ethernet">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</h1>
+          <h1 id="فصل-۳-لایهی-فیزیکی-کابلکشی-مسی-فیبر-نوری-استانداردهای-ethernet-و-اتاق-سرور">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</h1>
 <p>بخش بزرگی از قطعی‌های واقعی شبکه در <strong>لایه‌ی ۱ (Physical)</strong> اتفاق می‌افتد. شناخت دقیق کابل‌ها، استانداردها و تجهیزات اتاق سرور پایه‌ی کار هر مهندس شبکه است.</p>
 <hr />
-<h2 id="twisted-pair">۳.۱ کابل‌های زوج‌به‌هم‌تابیده (Twisted Pair)</h2>
+<h2 id="۳۱-کابلهای-زوجبههمتابیده-twisted-pair">۳.۱ کابل‌های زوج‌به‌هم‌تابیده (Twisted Pair)</h2>
 <p>کابل اترنت از <strong>۴ زوج (۸ رشته)</strong> سیم مسی تشکیل شده که دو به دو به هم تابیده شده‌اند تا تداخل الکترومغناطیسی (<strong>EMI</strong>) و هم‌شنوایی بین سیم‌ها (<strong>Crosstalk</strong>) را خنثی کنند.</p>
 <ul>
 <li><strong>UTP (Unshielded Twisted Pair):</strong> بدون شیلد؛ ارزان‌تر و رایج‌ترین گزینه در دفاتر.</li>
 <li><strong>STP / FTP (Shielded / Foiled):</strong> دارای شیلد فلزی برای محیط‌های پرنویز (کنار کابل برق سه‌فاز یا موتورهای صنعتی)؛ نیازمند اتصال زمین (Grounding).</li>
 <li><strong>Plenum در برابر PVC (Riser):</strong> اگر کابل از فضای گردش هوای سقف کاذب (Plenum) عبور می‌کند، به دلیل ایمنی آتش‌سوزی باید روکش <strong>Plenum (CMP)</strong> داشته باشد تا هنگام حریق دود سمی تولید نکند.</li>
 </ul>
-<h3 id="categories">دسته‌بندی کابل‌های مسی (Categories)</h3>
+<h3 id="دستهبندی-کابلهای-مسی-categories">دسته‌بندی کابل‌های مسی (Categories)</h3>
 <table>
 <thead>
 <tr>
@@ -161,7 +161,7 @@
 <p><strong>نکته‌ی مهم از جزوه:</strong> برای داشتن لینک واقعی <strong>1 Gbps (1000 Mbps)</strong>، <strong>هر سه حلقه</strong> باید گیگابیتی باشند: کارت شبکه‌ی سیستم + پورت سوییچ + کابل حداقل <strong>Cat 5e</strong>. علاوه بر این، محدودیت طول کل کانال مسی <strong>۱۰۰ متر</strong> است (۹۰ متر کابل افقی داخل داکت/دیوار + حداکثر ۱۰ متر Patch Cord در دو سر).</p>
 </blockquote>
 <hr />
-<h2 id="t568a-t568b-straight-cross">۳.۲ استاندارد رنگ‌بندی T568A و T568B، کابل Straight و Cross</h2>
+<h2 id="۳۲-استاندارد-رنگبندی-t568a-و-t568b-کابل-straight-و-cross">۳.۲ استاندارد رنگ‌بندی T568A و T568B، کابل Straight و Cross</h2>
 <p>پین‌های سوکت <strong>RJ-45</strong> (وقتی گیره پشت است و پین‌های مسی روبه‌روی شما، از چپ به راست شماره ۱ تا ۸):</p>
 <table>
 <thead>
@@ -223,7 +223,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="straight-crossover">چه زمانی Straight و چه زمانی Crossover؟</h3>
+<h3 id="چه-زمانی-straight-و-چه-زمانی-crossover">چه زمانی Straight و چه زمانی Crossover؟</h3>
 <ul>
 <li>دستگاه‌ها از نظر چیدمان پین دو نوع‌اند: <strong>MDI</strong> (کامپیوتر، روتر، سرور) و <strong>MDI-X</strong> (سوییچ، هاب).</li>
 <li><strong>کابل مستقیم (Straight-Through — هر دو سر 568B):</strong> برای اتصال دستگاه‌های <strong>ناهم‌نوع</strong> (MDI به MDI-X، مثل PC به Switch یا Router به Switch).</li>
@@ -231,7 +231,7 @@
 <li><strong>Auto-MDIX:</strong> تقریباً تمام سوییچ‌ها و کارت شبکه‌های مدرن (به‌ویژه گیگابیت) قابلیت <strong>Auto-MDIX</strong> دارند و خودکار جابه‌جایی ارسال/دریافت را تشخیص می‌دهند؛ اما در آزمون Network+ و تجهیزات قدیمی باید قاعده‌ی Straight/Cross را دقیق بدانید.</li>
 </ul>
 <hr />
-<h2 id="structured-cabling">۳.۳ کابل‌کشی ساختاریافته (Structured Cabling) و اتاق سرور</h2>
+<h2 id="۳۳-کابلکشی-ساختاریافته-structured-cabling-و-اتاق-سرور">۳.۳ کابل‌کشی ساختاریافته (Structured Cabling) و اتاق سرور</h2>
 <p>برای اینکه شبکه‌ی یک شرکت مثل کابل‌های درهم‌ریخته نشود، از ساختار استاندارد استفاده می‌کنیم:</p>
 <pre><code>[PC] ──(Patch Cord)──► [Keystone Jack در دیوار] ══(کابل افقی داخل داکت ≤90m)══► [Patch Panel در رک] ──(Patch Cord)──► [Switch]
 </code></pre>
@@ -244,13 +244,13 @@
 <li><strong>رک (Rack) و واحد U:</strong> رک استاندارد ۱۹ اینچ عرض دارد و ارتفاعش با واحد <strong>U</strong> (هر <code>1U = 1.75 اینچ ≈ 4.45 سانتی‌متر</code>) سنجیده می‌شود (رک ایستاده‌ی کامل معمولاً <code>42U</code>).</li>
 <li><strong>برق و سرمایش:</strong> استفاده از <strong>UPS</strong> (برق اضطراری)، <strong>PDU</strong> (توزیع‌کننده‌ی برق رکی با توان مانیتورینگ)، و چیدمان <strong>Hot Aisle / Cold Aisle</strong> (راهروی سرد و گرم) برای کنترل دما و رطوبت.</li>
 </ul>
-<h3 id="poe-power-over-ethernet">برق روی کابل شبکه (PoE — Power over Ethernet)</h3>
+<h3 id="برق-روی-کابل-شبکه-poe-power-over-ethernet">برق روی کابل شبکه (PoE — Power over Ethernet)</h3>
 <p>به جای کشیدن کابل برق جدا برای تلفن IP، دوربین مداربسته و Access Point، برق را روی همان کابل شبکه می‌فرستیم:
 - <strong>PoE (802.3af):</strong> تا <strong>15.4 وات</strong> روی پورت سوییچ.
 - <strong>PoE+ (802.3at):</strong> تا <strong>30 وات</strong> (مناسب APهای مدرن و دوربین PTZ).
 - <strong>PoE++ (802.3bt):</strong> نوع ۳ تا <strong>60 وات</strong> و نوع ۴ تا <strong>100 وات</strong>.</p>
 <hr />
-<h2 id="fiber-optic-transceivers">۳.۴ فیبر نوری (Fiber Optic) و ترنسیورها (Transceivers)</h2>
+<h2 id="۳۴-فیبر-نوری-fiber-optic-و-ترنسیورها-transceivers">۳.۴ فیبر نوری (Fiber Optic) و ترنسیورها (Transceivers)</h2>
 <p>فیبر نوری به جای الکتریسیته از <strong>پالس نور</strong> درون تار شیشه‌ای (Core + Cladding) استفاده می‌کند؛ در نتیجه ضد نویز الکترومغناطیسی، امن‌تر در برابر شنود و مناسب مسافت‌های طولانی و Backbone است.</p>
 <table>
 <thead>
@@ -288,21 +288,21 @@
 </tr>
 </tbody>
 </table>
-<h3 id="_1">کانکتورهای رایج فیبر</h3>
+<h3 id="کانکتورهای-رایج-فیبر">کانکتورهای رایج فیبر</h3>
 <ul>
 <li><strong>LC (Lucent Connector):</strong> کوچک‌ترین و رایج‌ترین کانکتور امروز در ماژول‌های SFP (با گیره‌ی شبیه RJ45).</li>
 <li><strong>SC (Subscriber Connector):</strong> مربعی با مکانیزم فشاری (Push-Pull) — رایج در مودم‌های FTTH.</li>
 <li><strong>ST (Straight Tip):</strong> گرد و پیچی (Bayonet) — بیشتر در نصب‌های قدیمی.</li>
 <li><strong>MPO / MTP:</strong> چندتار (۱۲ تا ۲۴ تار هم‌زمان) برای لینک‌های 40G/100G در دیتاسنتر.</li>
 </ul>
-<h3 id="transceiver-twinax">ماژول‌های Transceiver و کابل Twinax</h3>
+<h3 id="ماژولهای-transceiver-و-کابل-twinax">ماژول‌های Transceiver و کابل Twinax</h3>
 <ul>
 <li><strong>SFP:</strong> تا 1 Gbps | <strong>SFP+:</strong> تا 10 Gbps | <strong>SFP28:</strong> تا 25 Gbps | <strong>QSFP+ / QSFP28:</strong> 40 / 100 Gbps.</li>
 <li><strong>BiDi (Bidirectional):</strong> ارسال و دریافت روی یک تار فیبر با دو طول‌موج مختلف (در برابر Duplex که دو تار می‌خواهد).</li>
 <li><strong>DAC (Direct Attach Copper / Twinax):</strong> کابل مسی کوتاه (زیر ۵–۷ متر) با سر SFP+ برای اتصال ارزان و کم‌تأخیر سرور به سوییچ داخل یک رک.</li>
 </ul>
 <hr />
-<h2 id="ethernet-ieee-8023">۳.۵ استانداردهای Ethernet (IEEE 802.3)</h2>
+<h2 id="۳۵-استانداردهای-ethernet-ieee-8023">۳.۵ استانداردهای Ethernet (IEEE 802.3)</h2>
 <p>در نام‌گذاری مثل <code>1000BASE-T</code>: عدد اول <strong>سرعت (Mbps/Gbps)</strong>، کلمه‌ی <code>BASE</code> یعنی <strong>Baseband</strong> (کل پهنای باند یک کانال برای ارسال دیجیتال — در برابر Broadband که کانال را با FDM تقسیم می‌کند)، و پسوند آخر نوع رسانه/مسافت است.</p>
 <table>
 <thead>
@@ -384,14 +384,14 @@
 <p><strong>اصلاح یک نکته‌ی جزوه:</strong> در بخش 09 برای <code>10GBASE-T</code> به اشتباه نیاز به Cat 6 تا ۱۰۰ متر فرض شده بود؛ در استاندارد واقعی، <strong>Cat 6 فقط تا ۵۵ متر</strong> سرعت 10G می‌دهد و برای <strong>۱۰۰ متر کامل 10GBASE-T</strong> باید از <strong>Cat 6a</strong> استفاده کرد.</p>
 </blockquote>
 <hr />
-<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
 <p>طراحی لایه‌ی فیزیکی ساختمان ۳ طبقه‌ی <strong>NovaTech</strong>:
 1. <strong>MDF در طبقه‌ی ۳ (اتاق سرور):</strong> یک رک 42U با UPS دوگانه، سرورها، فایروال و Core Switch. اتصال سرورها به Core Switch با <strong>DAC Twinax 10G</strong> انجام می‌شود.
 2. <strong>IDF در طبقات ۱ و ۲:</strong> رک‌های دیواری 12U با Patch Panel و سوییچ Access مجهز به <strong>PoE+ (802.3at)</strong> برای تغذیه‌ی اکسس‌پوینت‌های Wi-Fi و تلفن‌های VoIP.
 3. <strong>اتصال بین طبقات (Backbone):</strong> لینک فیبر نوری <strong>MMF OM4</strong> با ماژول <strong>10GBASE-SR (کانکتور LC)</strong> بین Core Switch و سوییچ هر طبقه.
 4. <strong>کابل‌کشی تا میز کارمندان:</strong> کابل <strong>Cat 6a (استاندارد T568B)</strong> تا Keystone میزها (همه‌ی مسیرها زیر ۷۰ متر).</p>
 <hr />
-<h2 id="_2">📝 تمرین‌های فصل ۳</h2>
+<h2 id="تمرینهای-فصل-۳">📝 تمرین‌های فصل ۳</h2>
 <p><strong>تمرین ۱:</strong> فاصله‌ی بین ساختمان اداری و انبار یک کارخانه <strong>۴۵۰ متر</strong> است و محیط کنار تابلوهای برق فشار قوی قرار دارد. کدام رسانه را انتخاب می‌کنید و چرا؟</p>
 <p><strong>تمرین ۲:</strong> کابل‌کشی یک شرکت با Cat 5e انجام شده و همه‌ی سیستم‌ها کارت شبکه‌ی 1Gbps دارند، ولی سرعت کپی فایل از سرور از 11 MB/s بالاتر نمی‌رود. اولین چیزی که در لایه‌ی ۱ چک می‌کنید چیست؟</p>
 <p><strong>تمرین ۳:</strong> می‌خواهید یک Access Point سقفی با مصرف ۲۲ وات نصب کنید ولی پریز برق در سقف نیست. سوییچ شما باید از کدام استاندارد پشتیبانی کند؟</p>

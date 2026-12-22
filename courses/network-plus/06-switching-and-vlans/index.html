@@ -91,8 +91,8 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="vlan-trunking-8021q-stp-lacp">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</h1>
-<h2 id="mac-address-table">۶.۱ هاب در برابر سوییچ و MAC Address Table</h2>
+          <h1 id="فصل-۶-سوییچینگ-vlan-trunking-8021q-stp-و-lacp">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</h1>
+<h2 id="۶۱-هاب-در-برابر-سوییچ-و-mac-address-table">۶.۱ هاب در برابر سوییچ و MAC Address Table</h2>
 <table>
 <thead>
 <tr>
@@ -129,7 +129,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="mac-learning">سوییچ چطور یاد می‌گیرد؟ (MAC Learning)</h3>
+<h3 id="سوییچ-چطور-یاد-میگیرد-mac-learning">سوییچ چطور یاد می‌گیرد؟ (MAC Learning)</h3>
 <ol>
 <li>وقتی کامپیوتر A فریمی به پورت <code>Fa0/1</code> می‌فرستد، سوییچ <strong>Source MAC</strong> را در جدول <code>MAC Table</code> کنار <code>Fa0/1</code> ثبت می‌کند.</li>
 <li>سپس <strong>Destination MAC</strong> را در جدول جستجو می‌کند:
@@ -137,11 +137,11 @@
    - اگر پیدا نشد (Unknown Unicast) یا مقصد Broadcast بود (<code>FF:FF:FF:FF:FF:FF</code>) ← به همه‌ی پورت‌های همان VLAN جز پورت ورودی می‌فرستد (<strong>Flooding</strong>).</li>
 </ol>
 <hr />
-<h2 id="vlan-virtual-lan-subnet-segment">۶.۲ مفهوم VLAN (Virtual LAN) و تفاوت Subnet با Segment</h2>
+<h2 id="۶۲-مفهوم-vlan-virtual-lan-و-تفاوت-subnet-با-segment">۶.۲ مفهوم VLAN (Virtual LAN) و تفاوت Subnet با Segment</h2>
 <p>فرض کنید در ساختمان ۳ طبقه‌ی <strong>NovaTech</strong>، کارمندان تیم‌های <strong>IT</strong>، <strong>Engineering</strong> و <strong>Finance</strong> در هر سه طبقه پخش شده‌اند.
 - <strong>راه‌حل غیرمنطقی:</strong> خریدن ۳ سوییچ جدا برای هر طبقه (مجموعاً ۹ سوییچ!) و کابل‌کشی تکراری.
 - <strong>راه‌حل استاندارد (VLAN):</strong> روی همان سوییچ ۲۴ پورتی هر طبقه، پورت‌ها را به صورت <strong>منطقی</strong> به شبکه‌های جدا (VLAN 10، VLAN 20، VLAN 30) تقسیم می‌کنیم!</p>
-<h3 id="vlan">مزایای کلیدی VLAN</h3>
+<h3 id="مزایای-کلیدی-vlan">مزایای کلیدی VLAN</h3>
 <ol>
 <li><strong>کوچک کردن Broadcast Domain:</strong> ترافیک Broadcast تیم مهمان (Guest) به سیستم‌های مالی نمی‌رسد.</li>
 <li><strong>امنیت و ایزولاسیون:</strong> دو کامپیوتر کنار هم روی یک سوییچ، اگر در دو VLAN متفاوت باشند بدون روتر (و مجوز ACL/فایروال) اصلاً هم را نمی‌بینند.</li>
@@ -151,7 +151,7 @@
 <p><strong>تفاوت Subnet و Segment:</strong> هر VLAN یک <strong>Broadcast Domain</strong> (لایه ۲) و معمولاً یک <strong>Subnet</strong> (لایه ۳) اختصاصی است؛ در حالی که <strong>Segment</strong> به بخشی از رسانه‌ی فیزیکی (مثلاً یک لینک یا یک حوزه‌ی برخورد) گفته می‌شود.</p>
 </blockquote>
 <hr />
-<h2 id="access-trunk-ieee-8021q">۶.۳ پورت Access در برابر پورت Trunk و تگ‌زنی IEEE 802.1Q</h2>
+<h2 id="۶۳-پورت-access-در-برابر-پورت-trunk-و-تگزنی-ieee-8021q">۶.۳ پورت Access در برابر پورت Trunk و تگ‌زنی IEEE 802.1Q</h2>
 <ul>
 <li><strong>Access Port:</strong> فقط متعلق به <strong>یک VLAN</strong> است (مثلاً پورت متصل به کامپیوتر کارمند یا پرینتر). فریم‌های عبوری روی این پورت بدون تگ (Untagged) هستند.</li>
 <li><strong>Trunk Port:</strong> لینک بین دو سوییچ (یا سوییچ و روتر) که ترافیک <strong>چندین VLAN</strong> را هم‌زمان عبور می‌دهد. برای اینکه سوییچ مقابل بفهمد هر فریم متعلق به کدام VLAN است، یک برچسب (<strong>Tag</strong>) به فریم اضافه می‌شود.</li>
@@ -162,7 +162,7 @@
     SW1 ===|&quot;Trunk 802.1Q (Tagged: 10, 20)&quot;| SW2[&quot;Core Switch&quot;]
     SW2 ---|&quot;Access&quot;| SRV1[&quot;Server-IT&lt;br/&gt;VLAN 10&quot;]
 </code></pre>
-<h3 id="8021q-dot1q-isl">مقایسه‌ی 802.1Q (dot1q) و ISL</h3>
+<h3 id="مقایسهی-8021q-dot1q-و-isl">مقایسه‌ی 802.1Q (dot1q) و ISL</h3>
 <ul>
 <li><strong>ISL (Inter-Switch Link):</strong> اختصاصی سیسکو، <strong>منسوخ‌شده</strong>؛ کل فریم را با هدر ۲۶ بایتی + CRC 4 بایتی (جمعاً ۳۰ بایت سربار) کپسوله می‌کرد.</li>
 <li><strong>IEEE 802.1Q (dot1q — استاندارد جهانی امروز):</strong> یک تگ <strong>۴ بایتی</strong> داخل هدر اترنت (بین Source MAC و Type) درج می‌کند شامل:</li>
@@ -172,7 +172,7 @@
 <li><code>VID (VLAN ID)</code> (12 بیت — امکان تعریف تا $2^{12} = 4096$ شناسه؛ بازه‌ی مجاز <code>1–4094</code>)</li>
 <li><strong>Native VLAN:</strong> در 802.1Q، ترافیک یک VLAN خاص (پیش‌فرض <code>VLAN 1</code>) بدون تگ از روی Trunk عبور می‌کند. <strong>قاعده‌ی امنیتی:</strong> در هر دو سر Trunk باید Native VLAN یکسان و به یک VLAN بلااستفاده تغییر داده شود (جلوگیری از حمله‌ی VLAN Hopping).</li>
 </ul>
-<h3 id="cisco-ios-novatech">پیکربندی عملی روی Cisco IOS (از جزوه و سناریوی NovaTech)</h3>
+<h3 id="پیکربندی-عملی-روی-cisco-ios-از-جزوه-و-سناریوی-novatech">پیکربندی عملی روی Cisco IOS (از جزوه و سناریوی NovaTech)</h3>
 <pre><code class="language-ios">enable
 configure terminal
 hostname SW-F1
@@ -215,7 +215,7 @@ show mac address-table
 2. در پروتکل DTP سیسکو، حالت <code>auto</code> در مقابل <code>auto</code> هرگز Trunk نمی‌سازد! بهترین روش حرفه‌ای، تنظیم صریح <code>switchport mode trunk</code> و غیرفعال‌سازی مذاکره‌ی خودکار (<code>switchport nonegotiate</code>) است.</p>
 </blockquote>
 <hr />
-<h2 id="stp-rstp-n10-009">۶.۴ جلوگیری از حلقه‌ی سوییچینگ با STP / RSTP (تکمیلی N10-009)</h2>
+<h2 id="۶۴-جلوگیری-از-حلقهی-سوییچینگ-با-stp-rstp-تکمیلی-n10-009">۶.۴ جلوگیری از حلقه‌ی سوییچینگ با STP / RSTP (تکمیلی N10-009)</h2>
 <p>وقتی برای <strong>افزونگی (Redundancy)</strong> دو سوییچ را با دو کابل (یا سه سوییچ را مثلثی) به هم وصل می‌کنیم، یک <strong>حلقه‌ی لایه‌ی ۲ (Switching Loop)</strong> ایجاد می‌شود. چون فریم لایه‌ی ۲ فیلد <code>TTL</code> ندارد، یک فریم Broadcast تا ابد می‌چرخد و در چند ثانیه کل شبکه را نابود می‌کند (<strong>Broadcast Storm</strong>).</p>
 <p><strong>راه‌حل: Spanning Tree Protocol (STP — IEEE 802.1D) و نسخه‌ی سریع آن RSTP (IEEE 802.1w):</strong>
 1. سوییچ‌ها پیام <strong>BPDU</strong> تبادل کرده و سوییچ با کمترین <strong>Bridge ID</strong> (ترکیب Priority + MAC) را به عنوان <strong>Root Bridge</strong> انتخاب می‌کنند.
@@ -224,18 +224,18 @@ show mac address-table
 - <strong>PortFast:</strong> روی پورت‌های Access (متصل به PC) فعال می‌شود تا بلافاصله Forwarding شوند (بدون ۳۰ ثانیه انتظار).
 - <strong>BPDU Guard:</strong> اگر کسی اشتباهاً یک سوییچ به پورت Access وصل کرد، پورت را فوری خاموش (<code>err-disabled</code>) می‌کند.</p>
 <hr />
-<h2 id="link-aggregation-lacp-ieee-8023ad">۶.۵ تجمیع لینک‌ها: Link Aggregation / LACP (IEEE 802.3ad)</h2>
+<h2 id="۶۵-تجمیع-لینکها-link-aggregation-lacp-ieee-8023ad">۶.۵ تجمیع لینک‌ها: Link Aggregation / LACP (IEEE 802.3ad)</h2>
 <p>اگر بین <code>SW-F2</code> و <code>HQ-Core</code> دو کابل 1G بکشیم، STP یکی را مسدود می‌کند و فقط 1G پهنای باند داریم. با <strong>Link Aggregation (EtherChannel / Port-Channel)</strong> دو یا چند لینک فیزیکی را به <strong>یک لینک منطقی واحد</strong> (مثلاً 2G یا 20G) تبدیل می‌کنیم:
 - هم <strong>پهنای باند تجمیعی</strong> می‌دهد، هم <strong>تحمل خطا</strong> (اگر یک کابل قطع شود، بقیه بدون قطعی ادامه می‌دهند) و هم STP آن را به عنوان یک لینک می‌بیند.
 - پروتکل استاندارد و باز آن <strong>LACP (802.3ad / 802.1AX)</strong> است (حالت‌های <code>Active</code> و <code>Passive</code>).</p>
 <hr />
-<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
 <p>در ساختمان ۳ طبقه‌ی <strong>NovaTech</strong>:
 1. تمام سوییچ‌های طبقات (<code>SW-F1</code>، <code>SW-F2</code>، <code>SW-F3</code>) با <strong>دو لینک فیبر 10G تجمیع‌شده با LACP (20 Gbps)</strong> به <code>HQ-Core</code> متصل می‌شوند.
 2. <code>HQ-Core</code> به عنوان <strong>Root Bridge</strong> در <strong>RSTP</strong> (با <code>priority 4096</code>) تنظیم می‌شود تا انتخاب مسیر بهینه باشد.
 3. روی تمام پورت‌های میز کارمندان <code>PortFast</code> و <code>BPDU Guard</code> فعال است، و تمام VLANها (<code>10, 20, 30, 40, 50, 60, 99</code>) روی Trunkها مجاز و کنترل شده‌اند.</p>
 <hr />
-<h2 id="_1">📝 تمرین‌های فصل ۶</h2>
+<h2 id="تمرینهای-فصل-۶">📝 تمرین‌های فصل ۶</h2>
 <p><strong>تمرین ۱:</strong> دو کامپیوتر در <code>VLAN 20</code> روی دو سوییچ مختلف (<code>SW-F1</code> و <code>SW-F2</code>) نمی‌توانند هم را <code>ping</code> کنند، ولی کامپیوترهای <code>VLAN 10</code> روی همان دو سوییچ بدون مشکل ارتباط دارند. محتمل‌ترین علت چیست؟</p>
 <p><strong>تمرین ۲:</strong> چرا نباید روی یک پورت <strong>Trunk</strong> بین دو سوییچ، قابلیت <code>PortFast</code> را فعال کرد؟</p>
 <p><strong>تمرین ۳:</strong> بین دو سوییچ ۲ لینک فیبر 10G کشیده‌ایم و می‌خواهیم هر دو هم‌زمان فعال باشند و 20G پهنای باند بدهند. کدام فناوری را پیکربندی می‌کنیم؟</p>

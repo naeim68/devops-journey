@@ -91,12 +91,12 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="dhcp-dns-ntp-arp">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</h1>
+          <h1 id="فصل-۸-سرویسهای-حیاتی-شبکه-dhcp-dns-ntp-و-arp">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</h1>
 <p>بدون چهار سرویس زیر، حتی اگر همه‌ی کابل‌ها و روترها سالم باشند، کاربران احساس می‌کنند «شبکه قطع است»!</p>
 <hr />
-<h2 id="dhcp-ip">۸.۱ سرویس DHCP (اختصاص خودکار IP)</h2>
+<h2 id="۸۱-سرویس-dhcp-اختصاص-خودکار-ip">۸.۱ سرویس DHCP (اختصاص خودکار IP)</h2>
 <p>پروتکل <strong>DHCP (UDP 67 سرور / UDP 68 کلاینت)</strong> به‌جای تنظیم دستی تک‌تک سیستم‌ها، به‌صورت خودکار <strong>IP، Subnet Mask، Default Gateway و DNS Server</strong> را تحویل می‌دهد.</p>
-<h3 id="dora">فرآیند ۴ مرحله‌ای DORA</h3>
+<h3 id="فرآیند-۴-مرحلهای-dora">فرآیند ۴ مرحله‌ای DORA</h3>
 <pre><code class="language-mermaid">sequenceDiagram
     participant C as Client (0.0.0.0)
     participant S as DHCP Server (10.10.1.40)
@@ -105,7 +105,7 @@
     C-&gt;&gt;S: 3. DHCP Request (Broadcast — پذیرش پیشنهاد)
     S-&gt;&gt;C: 4. DHCP ACK (تأیید نهایی و ثبت Lease)
 </code></pre>
-<h3 id="dhcp">مفاهیم کلیدی تنظیم DHCP (و نکات پیاده‌سازی)</h3>
+<h3 id="مفاهیم-کلیدی-تنظیم-dhcp-و-نکات-پیادهسازی">مفاهیم کلیدی تنظیم DHCP (و نکات پیاده‌سازی)</h3>
 <ul>
 <li><strong>Scope / Pool:</strong> بازه‌ی آدرس‌های قابل توزیع (مثلاً <code>10.10.0.10 – 10.10.0.60</code>).</li>
 <li><strong>Exclusion Range:</strong> آدرس‌هایی که سرورهای استاتیک (مثل Gateway و سرور لینوکس) دارند تا <strong>تداخل IP (IP Conflict)</strong> رخ ندهد! <em>(اصلاح جزوه‌ی 02: در تمرین کلاسی، IP استاتیک لینوکس <code>.20</code> نباید داخل استخر <code>.11–.20</code> می‌بود؛ همیشه IPهای استاتیک را خارج از Pool یا در Exclusion بگذارید.)</em></li>
@@ -119,16 +119,16 @@ ipconfig /release
 ipconfig /renew
 </code></pre>
 <hr />
-<h2 id="dns-name-resolution">۸.۲ سرویس DNS و انواع رکوردها (Name Resolution)</h2>
+<h2 id="۸۲-سرویس-dns-و-انواع-رکوردها-name-resolution">۸.۲ سرویس DNS و انواع رکوردها (Name Resolution)</h2>
 <p>تمام ارتباطات شبکه در نهایت با <strong>IP</strong> انجام می‌شود؛ <strong>DNS (پورت 53)</strong> نام‌های خوانا (مثل <code>naeim-tech.ir</code>) را به IP ترجمه می‌کند.</p>
 <p><em>(در جزوه به <strong>WINS</strong> و <strong>NetBIOS</strong> هم اشاره شده؛ توجه کنید WINS منسوخ شده و امروزه ترجمه‌ی نام عملاً با <strong>DNS</strong> و در شبکه‌ی محلی با mDNS/LLMNR انجام می‌شود.)</em></p>
-<h3 id="dns-resolution">سلسله‌مراتب حل نام (DNS Resolution)</h3>
+<h3 id="سلسلهمراتب-حل-نام-dns-resolution">سلسله‌مراتب حل نام (DNS Resolution)</h3>
 <ol>
 <li>کش محلی سیستم‌عامل و فایل <code>hosts</code> (<code>/etc/hosts</code> یا <code>C:\Windows\System32\drivers\etc\hosts</code>).</li>
 <li><strong>Recursive Resolver</strong> (سرور DNS داخلی یا عمومی مثل <code>1.1.1.1</code> و <code>8.8.8.8</code>).</li>
 <li>پرس‌وجوی سلسله‌مراتبی از <strong>Root Servers (<code>.</code>)</strong> ← <strong>TLD (<code>.ir</code>, <code>.com</code>)</strong> ← <strong>Authoritative Name Server</strong> دامنه.</li>
 </ol>
-<h3 id="dns-n10-009-devops">جدول رکوردهای حیاتی DNS (ضروری در N10-009 و DevOps)</h3>
+<h3 id="جدول-رکوردهای-حیاتی-dns-ضروری-در-n10-009-و-devops">جدول رکوردهای حیاتی DNS (ضروری در N10-009 و DevOps)</h3>
 <table>
 <thead>
 <tr>
@@ -185,12 +185,12 @@ ipconfig /renew
 </tr>
 </tbody>
 </table>
-<h3 id="dns-n10-009">امنیت DNS (تکمیلی N10-009)</h3>
+<h3 id="امنیت-dns-تکمیلی-n10-009">امنیت DNS (تکمیلی N10-009)</h3>
 <ul>
 <li><strong>DNSSEC:</strong> امضای دیجیتال رکوردهای DNS برای جلوگیری از جعل پاسخ (<strong>DNS Spoofing/Poisoning</strong>).</li>
 <li><strong>DoH (DNS over HTTPS — پورت 443)</strong> و <strong>DoT (DNS over TLS — پورت 853):</strong> رمزنگاری پرس‌وجوهای DNS بین کلاینت و Resolver تا در مسیر شنود نشوند.</li>
 </ul>
-<h3 id="dns">مثال عملی: عیب‌یابی DNS در لینوکس و ویندوز</h3>
+<h3 id="مثال-عملی-عیبیابی-dns-در-لینوکس-و-ویندوز">مثال عملی: عیب‌یابی DNS در لینوکس و ویندوز</h3>
 <pre><code class="language-bash"># لینوکس: ابزار قدرتمند dig
 dig naeim-tech.ir A +short
 dig naeim-tech.ir MX +short
@@ -202,7 +202,7 @@ nslookup -type=MX naeim-tech.ir 1.1.1.1
 Resolve-DnsName naeim-tech.ir -Type A
 </code></pre>
 <hr />
-<h2 id="ntp-network-time-protocol">۸.۳ همگام‌سازی زمان با NTP (Network Time Protocol)</h2>
+<h2 id="۸۳-همگامسازی-زمان-با-ntp-network-time-protocol">۸.۳ همگام‌سازی زمان با NTP (Network Time Protocol)</h2>
 <p>شاید در نگاه اول ساعت سیستم کم‌اهمیت به نظر برسد، اما در شبکه‌ی واقعی <strong>اختلاف چند دقیقه‌ای ساعت</strong> باعث فاجعه می‌شود:
 - احراز هویت <strong>Kerberos / Active Directory</strong> (اختلاف بیش از ۵ دقیقه) از کار می‌افتد!
 - گواهی‌های <strong>TLS/HTTPS</strong> نامعتبر شناخته می‌شوند!
@@ -213,7 +213,7 @@ Resolve-DnsName naeim-tech.ir -Type A
 - <strong>Stratum 2 / 3:</strong> سرورهای اینترنتی (<code>pool.ntp.org</code>) و سرور NTP داخلی سازمان.
 - <em>(در محیط‌های دقیق‌تر مالی/مخابراتی از <strong>PTP — Precision Time Protocol</strong> با دقت نانوثانیه استفاده می‌شود.)</em></p>
 <hr />
-<h2 id="arp-address-resolution-protocol">۸.۴ پروتکل ARP (Address Resolution Protocol)</h2>
+<h2 id="۸۴-پروتکل-arp-address-resolution-protocol">۸.۴ پروتکل ARP (Address Resolution Protocol)</h2>
 <p>در یک LAN، سیستم شما IP مقصد (یا IP گیت‌وی) را می‌داند، اما برای ساختن <strong>Frame لایه‌ی ۲</strong> به <strong>MAC Address</strong> نیاز دارد:
 1. سیستم یک <strong>ARP Request</strong> به صورت Broadcast می‌فرستد: <em>«هر کس IP <code>10.10.0.1</code> را دارد، MAC خودش را به من بگوید!»</em>
 2. صاحب آن IP با یک <strong>ARP Reply</strong> به صورت Unicast پاسخ می‌دهد و هر دو در <strong>ARP Cache</strong> ذخیره می‌کنند.</p>
@@ -223,14 +223,14 @@ ip neigh show       # دستور مدرن لینوکس
 arp -d *            # پاک‌سازی کش ARP در ویندوز (با دسترسی Admin)
 </code></pre>
 <hr />
-<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
 <p>در شبکه‌ی <strong>NovaTech</strong>:
 1. سرورهای داخلی <code>10.10.1.40</code> (اصلی) و <code>10.10.1.41</code> (پشتیبان) در <strong><code>VLAN 40</code></strong> نقش <strong>DNS + DHCP + NTP</strong> را دارند.
 2. روی سوییچ <code>HQ-Core</code> در تمام VLANهای کاربری (<code>10, 20, 30, 60</code>) دستور <code>ip helper-address 10.10.1.40</code> و <code>10.10.1.41</code> تنظیم می‌شود تا همه‌ی کارمندان خودکار IP بگیرند.
 3. برای <strong>Guest Wi-Fi (<code>VLAN 60</code>)</strong>، Lease Time برابر <strong>۲ ساعت</strong> و DNS برابر <code>1.1.1.1</code> تنظیم می‌شود تا مهمان‌ها به DNS داخلی دسترسی نداشته باشند.
 4. دامنه‌ی داخلی <code>corp.novatech.local</code> از دامنه‌ی عمومی <code>naeim-tech.ir</code> جداست (<strong>Split-Horizon DNS</strong>).</p>
 <hr />
-<h2 id="_1">📝 تمرین‌های فصل ۸</h2>
+<h2 id="تمرینهای-فصل-۸">📝 تمرین‌های فصل ۸</h2>
 <p><strong>تمرین ۱:</strong> کارمند جدیدی لپ‌تاپش را به شبکه‌ی <code>VLAN 20</code> وصل کرده و <code>ipconfig</code> آدرس <code>169.254.81.14</code> را نشان می‌دهد. دو علت بسیار محتمل چیست؟</p>
 <p><strong>تمرین ۲:</strong> ایمیل‌های ارسالی از دامنه‌ی یک شرکت مدام به پوشه‌ی Spam می‌روند و ایمیل‌های ورودی هم نمی‌رسند. کدام رکوردهای DNS را باید بررسی کنید؟</p>
 <p><strong>تمرین ۳:</strong> سرور DHCP در <code>VLAN 40</code> است و کلاینت‌ها در <code>VLAN 20</code> هستند. چرا بدون تنظیم اضافه روی روتر، کلاینت‌ها IP نمی‌گیرند و راه‌حل چیست؟</p>

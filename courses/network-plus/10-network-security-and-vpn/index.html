@@ -91,17 +91,17 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="pkitls-vpn">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</h1>
+          <h1 id="فصل-۱۰-امنیت-شبکه-رمزنگاری-pkitls-فایروال-vpn-و-سختسازی">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</h1>
 <p>امنیت در شبکه یک «محصول واحد» نیست که بخرید و تمام شود؛ یک <strong>دفاع چندلایه (Defense in Depth)</strong> از قفل فیزیکی اتاق سرور تا رمزنگاری TLS است.</p>
 <hr />
-<h2 id="cia-aaa">۱۰.۱ اصول بنیادین: مثلث CIA و AAA</h2>
-<h3 id="cia">مثلث CIA (اهداف اصلی امنیت)</h3>
+<h2 id="۱۰۱-اصول-بنیادین-مثلث-cia-و-aaa">۱۰.۱ اصول بنیادین: مثلث CIA و AAA</h2>
+<h3 id="مثلث-cia-اهداف-اصلی-امنیت">مثلث CIA (اهداف اصلی امنیت)</h3>
 <ol>
 <li><strong>محرمانگی (Confidentiality):</strong> داده فقط برای افراد مجاز قابل خواندن باشد (ابزارها: <strong>رمزنگاری</strong>، کنترل دسترسی، VLAN).</li>
 <li><strong>یکپارچگی (Integrity):</strong> داده در مسیر دستکاری نشده باشد (ابزارها: <strong>Hash / SHA-256</strong>، امضای دیجیتال، HMAC).</li>
 <li><strong>دسترس‌پذیری (Availability):</strong> سرویس در زمان نیاز در دسترس باشد (ابزارها: افزونگی، UPS، ضد-DDoS، بکاپ).</li>
 </ol>
-<h3 id="aaa">مدل AAA (مدیریت هویت و دسترسی)</h3>
+<h3 id="مدل-aaa-مدیریت-هویت-و-دسترسی">مدل AAA (مدیریت هویت و دسترسی)</h3>
 <ul>
 <li><strong>Authentication (احراز هویت):</strong> «تو کی هستی؟» (رمز عبور، کلید SSH، توکن MFA، گواهی دیجیتال).</li>
 <li><strong>Authorization (مجوزدهی):</strong> «اجازه‌ی چه کاری را داری؟» (RBAC، اصل حداقل دسترسی <strong>Least Privilege</strong>).</li>
@@ -109,7 +109,7 @@
 <li><em>(نکته: <strong>RADIUS</strong> روی UDP 1812/1813 برای دسترسی کاربران و Wi-Fi 802.1X؛ <strong>TACACS+</strong> روی TCP 49 برای مدیریت تجهیزات شبکه سیسکو با کنترل تک‌تک دستورات CLI.)</em></li>
 </ul>
 <hr />
-<h2 id="pki-https">۱۰.۲ رمزنگاری، PKI و سازوکار HTTPS (تکمیل و اصلاح جزوه)</h2>
+<h2 id="۱۰۲-رمزنگاری-pki-و-سازوکار-https-تکمیل-و-اصلاح-جزوه">۱۰.۲ رمزنگاری، PKI و سازوکار HTTPS (تکمیل و اصلاح جزوه)</h2>
 <table>
 <thead>
 <tr>
@@ -137,7 +137,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="https-ca-csr-crt">HTTPS و گواهی دیجیتال (CA / CSR / CRT) چطور کار می‌کنند؟</h3>
+<h3 id="https-و-گواهی-دیجیتال-ca-csr-crt-چطور-کار-میکنند">HTTPS و گواهی دیجیتال (CA / CSR / CRT) چطور کار می‌کنند؟</h3>
 <ol>
 <li>وب‌سرور (مثلاً <code>naeim-tech.ir</code>) یک جفت کلید عمومی/خصوصی تولید می‌کند.</li>
 <li>سرور یک <strong>CSR (Certificate Signing Request)</strong> — حاوی <strong>کلید عمومی + نام دامنه و مشخصات مالک</strong> — می‌سازد و برای یک مرجع معتبر (<strong>CA — Certificate Authority</strong> مثل Let's Encrypt یا DigiCert) می‌فرستد. <em>(اصلاح جزوه‌ی 02، ص ۲۰: کلید خصوصی هرگز داخل CSR قرار نمی‌گیرد و هیچ‌گاه از سرور خارج نمی‌شود!)</em></li>
@@ -145,11 +145,11 @@
 <li>هنگام اتصال مرورگر شما با <strong>TLS 1.3</strong>: مرورگر امضای CA را چک می‌کند (احراز هویت سرور)، دو طرف به‌صورت امن یک <strong>کلید متقارن نشست (Session Key)</strong> می‌سازند (با Diffie-Hellman / ECDHE)، و کل ادامه‌ی ارتباط با رمزنگاری سریع متقارن انجام می‌شود!</li>
 </ol>
 <hr />
-<h2 id="vpn">۱۰.۳ تونل‌های VPN و دسترسی از راه دور امن</h2>
+<h2 id="۱۰۳-تونلهای-vpn-و-دسترسی-از-راه-دور-امن">۱۰.۳ تونل‌های VPN و دسترسی از راه دور امن</h2>
 <p><strong>VPN (Virtual Private Network)</strong> یک تونل رمزنگاری‌شده روی شبکه‌ی عمومی (اینترنت) می‌سازد:
 - <strong>Site-to-Site VPN:</strong> اتصال دائمی دو دفتر (مثلاً دفتر مرکزی تهران و شعبه‌ی شیراز NovaTech).
 - <strong>Remote Access (Client-to-Site) VPN:</strong> اتصال لپ‌تاپ کارمند دورکار به شبکه‌ی شرکت.</p>
-<h3 id="vpn_1">مقایسه‌ی پروتکل‌های VPN</h3>
+<h3 id="مقایسهی-پروتکلهای-vpn">مقایسه‌ی پروتکل‌های VPN</h3>
 <ul>
 <li><strong>IPsec (IKEv2 / ESP / AH):</strong> استاندارد طلایی اتصال <strong>Site-to-Site</strong> بین روترها و فایروال‌ها؛ دو حالت <strong>Tunnel Mode</strong> (رمز کل بسته) و <strong>Transport Mode</strong> (فقط Payload).</li>
 <li><strong>WireGuard:</strong> بسیار سریع، مدرن، سبک (روی UDP 51820) و فوق‌العاده محبوب در لینوکس و DevOps.</li>
@@ -157,13 +157,13 @@
 <li><strong>SSTP:</strong> مبتنی بر SSL/TLS (مخصوص ویندوز).</li>
 <li>❌ <strong>PPTP و L2TP بدون IPsec:</strong> منسوخ و ناامن؛ استفاده نکنید.</li>
 </ul>
-<h3 id="_1">دسترسی مدیریتی امن</h3>
+<h3 id="دسترسی-مدیریتی-امن">دسترسی مدیریتی امن</h3>
 <ul>
 <li>همیشه به جای <code>Telnet (23)</code> از <strong><code>SSH (22)</code></strong> با احراز هویت کلید عمومی (<code>Ed25519</code>) استفاده کنید.</li>
 <li>هرگز <strong><code>RDP (3389)</code></strong> را مستقیم روی اینترنت باز نکنید؛ دسترسی RDP باید فقط از داخل VPN یا <strong>Jump Host (Bastion Server)</strong> باشد.</li>
 </ul>
 <hr />
-<h2 id="zone-acl">۱۰.۴ فایروال‌ها، Zoneها و ACL</h2>
+<h2 id="۱۰۴-فایروالها-zoneها-و-acl">۱۰.۴ فایروال‌ها، Zoneها و ACL</h2>
 <table>
 <thead>
 <tr>
@@ -193,7 +193,7 @@
 <ul>
 <li><strong>ناحیه‌بندی امنیتی (Segmentation / Screened Subnet — DMZ):</strong> سرورهای عمومی مثل وب‌سایت باید در ناحیه‌ی <strong>DMZ (<code>VLAN 50</code>)</strong> باشند تا اگر هک شدند، مهاجم نتواند به سرورهای داخلی (<code>VLAN 40</code>) و سیستم‌های مالی (<code>VLAN 30</code>) برسد.</li>
 </ul>
-<h3 id="ufw-firewalld-acl-cisco">مثال عملی: فایروال در لینوکس (UFW / Firewalld) و ACL در Cisco</h3>
+<h3 id="مثال-عملی-فایروال-در-لینوکس-ufw-firewalld-و-acl-در-cisco">مثال عملی: فایروال در لینوکس (UFW / Firewalld) و ACL در Cisco</h3>
 <pre><code class="language-bash"># اوبونتو / دبیان با UFW (بسیار ساده و تمیز)
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
@@ -212,7 +212,7 @@ interface vlan 60
  ip access-group BLOCK_GUEST_TO_LAN in
 </code></pre>
 <hr />
-<h2 id="hardening">۱۰.۵ حملات رایج شبکه و روش‌های سخت‌سازی (Hardening)</h2>
+<h2 id="۱۰۵-حملات-رایج-شبکه-و-روشهای-سختسازی-hardening">۱۰.۵ حملات رایج شبکه و روش‌های سخت‌سازی (Hardening)</h2>
 <table>
 <thead>
 <tr>
@@ -264,17 +264,17 @@ interface vlan 60
 </tr>
 </tbody>
 </table>
-<h3 id="physical-security">امنیت فیزیکی (Physical Security)</h3>
+<h3 id="امنیت-فیزیکی-physical-security">امنیت فیزیکی (Physical Security)</h3>
 <p>اتاق سرور (MDF) باید قفل الکترونیکی با کارت/بیومتریک، دوربین مداربسته، <strong>Access Control Vestibule (Mantrap)</strong> در دیتاسنترهای حساس، قفل رک و سنسور دما/آب/دود داشته باشد.</p>
 <hr />
-<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
 <p>چک‌لیست سخت‌سازی شبکه‌ی <strong>NovaTech</strong>:
 1. <strong>ارتباط تهران–شیراز:</strong> تونل <strong>Site-to-Site IPsec (IKEv2 + AES-256)</strong> بین <code>HQ-R1</code> و <code>BR-R1</code>.
 2. <strong>کارمندان دورکار:</strong> اتصال از طریق <strong>WireGuard VPN</strong> با احراز هویت دو مرحله‌ای.
 3. <strong>سوییچ‌های طبقات:</strong> فعال‌سازی <strong>Port Security</strong> (حداکثر ۲ MAC روی هر پورت)، <strong>DHCP Snooping</strong>، <strong>DAI</strong>، خاموش کردن تمام پورت‌های بدون استفاده (<code>shutdown</code>) و انتقال آن‌ها به یک VLAN سیاه‌چاله.
 4. <strong>فایروال و ACL:</strong> جداسازی کامل <strong>DMZ (<code>VLAN 50</code>)</strong>، مسدود کردن کامل دسترسی <strong>Guest (<code>VLAN 60</code>)</strong> به شبکه‌های داخلی، و محدود کردن <strong>Management (<code>VLAN 99</code>)</strong> فقط به تیم IT (<code>VLAN 10</code>).</p>
 <hr />
-<h2 id="_2">📝 تمرین‌های فصل ۱۰</h2>
+<h2 id="تمرینهای-فصل-۱۰">📝 تمرین‌های فصل ۱۰</h2>
 <p><strong>تمرین ۱:</strong> یکی از کارمندان اشتباهاً یک مودم خانگی را به پریز دیوار طبقه‌ی ۲ وصل کرده و حالا نیمی از کاربران آن طبقه IP با رنج <code>192.168.1.x</code> می‌گیرند و اینترنتشان قطع شده! این چه نوع مشکلی است و کدام قابلیت سوییچ جلوی آن را می‌گرفت؟</p>
 <p><strong>تمرین ۲:</strong> در یک ACL سیسکو، دو سطر زیر نوشته شده است. آیا سیستم <code>10.10.2.5</code> می‌تواند به <code>10.10.1.40</code> روی پورت <code>22</code> وصل شود؟</p>
 <pre><code class="language-ios">deny tcp 10.10.2.0 0.0.0.15 any eq 22

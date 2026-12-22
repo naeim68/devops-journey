@@ -91,17 +91,17 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="ipv4-cidr-vlsm-nat">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</h1>
+          <h1 id="فصل-۴-آدرسدهی-ipv4-سابنتینگ-cidr-vlsm-و-nat">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</h1>
 <p>این فصل مهم‌ترین مهارت محاسباتی شبکه‌ی <strong>Network+</strong> است. اگر سابنتینگ را عمیق بفهمید، مسیریابی، VLAN و فایروال برایتان مثل آب خوردن می‌شود.</p>
 <hr />
-<h2 id="ipv4">۴.۱ ساختار IPv4 و مبنای دودویی</h2>
+<h2 id="۴۱-ساختار-ipv4-و-مبنای-دودویی">۴.۱ ساختار IPv4 و مبنای دودویی</h2>
 <p>یک آدرس IPv4 دقیقاً <strong>۳۲ بیت</strong> است که به ۴ بخش ۸ بیتی (<strong>Octet</strong>) تقسیم می‌شود و به صورت دسیمال با نقطه جدا می‌گردد (<code>W.X.Y.Z</code>):
 - مقدار هر Octet بین <code>0</code> تا <code>255</code> است ($2^8 = 256$ حالت).
 - کل فضای IPv4 برابر است با: $2^{32} = 4,294,967,296$ آدرس.</p>
 <blockquote>
 <p><strong>اصلاح تاریخی از جزوه:</strong> در جزوه سال اتمام IPv4 حدود ۲۰۰۵ یادداشت شده بود؛ در واقع ذخیره‌ی مرکزی <strong>IANA</strong> در فوریه‌ی <strong>۲۰۱۱</strong> به پایان رسید و دفاتر منطقه‌ای (مثل RIPE NCC در اروپا و خاورمیانه) در سال‌های بعد به کمبود رسیدند. دو راه‌حل اصلی برای ادامه حیات اینترنت، <strong>NAT</strong> (کوتاه‌مدت) و <strong>IPv6</strong> (بلندمدت) بودند.</p>
 </blockquote>
-<h3 id="octet">ارزش مکانی ۸ بیت یک Octet (جدول طلایی)</h3>
+<h3 id="ارزش-مکانی-۸-بیت-یک-octet-جدول-طلایی">ارزش مکانی ۸ بیت یک Octet (جدول طلایی)</h3>
 <table>
 <thead>
 <tr>
@@ -153,7 +153,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="netid-hostid-subnet-mask">۴.۲ NetID، HostID و Subnet Mask</h2>
+<h2 id="۴۲-netid-hostid-و-subnet-mask">۴.۲ NetID، HostID و Subnet Mask</h2>
 <p>هر آدرس IP مثل آدرس پستی از دو بخش تشکیل شده است:
 - <strong>NetID (بخش شبکه):</strong> مثل نام خیابان — تمام سیستم‌های یک LAN باید NetID یکسان داشته باشند.
 - <strong>HostID (بخش میزبان):</strong> مثل پلاک خانه — درون یک شبکه باید برای هر سیستم یکتا باشد.</p>
@@ -163,19 +163,19 @@
    - <code>/24</code> ⟶ <code>11111111.11111111.11111111.00000000</code> ⟶ <code>255.255.255.0</code>
    - <code>/28</code> ⟶ <code>11111111.11111111.11111111.11110000</code> ⟶ <code>255.255.255.240</code>
    - <code>/21</code> ⟶ <code>11111111.11111111.11111000.00000000</code> ⟶ <code>255.255.248.0</code></p>
-<h3 id="and">عملیات منطقی AND (چگونه سیستم تشخیص می‌دهد مقصد در شبکه‌ی خودش است؟)</h3>
+<h3 id="عملیات-منطقی-and-چگونه-سیستم-تشخیص-میدهد-مقصد-در-شبکهی-خودش-است">عملیات منطقی AND (چگونه سیستم تشخیص می‌دهد مقصد در شبکه‌ی خودش است؟)</h3>
 <p>وقتی سیستم شما با IP مبدأ می‌خواهد بسته‌ای بفرستد، <strong>IP مقصد را با Subnet Mask خودش AND بیتی</strong> می‌کند:
 - اگر NetID حاصل برابر NetID خودش شد ← مقصد در همان LAN است (مستقیم با ARP می‌فرستد).
 - اگر برابر نبود ← مقصد بیرون شبکه است؛ بسته را به <strong>Default Gateway (روتر)</strong> تحویل می‌دهد.</p>
 <hr />
-<h2 id="_1">۴.۳ محاسبه‌ی ۵ مقدار حیاتی هر سابنت</h2>
+<h2 id="۴۳-محاسبهی-۵-مقدار-حیاتی-هر-سابنت">۴.۳ محاسبه‌ی ۵ مقدار حیاتی هر سابنت</h2>
 <p>اگر تعداد بیت‌های Host را $h$ بنامیم ($h = 32 - \text{prefix}$):
 1. <strong>Network Number (NN):</strong> همه‌ی بیت‌های HostID برابر <strong>صفر</strong> (قابل اختصاص به سیستم نیست).
 2. <strong>Broadcast Address (BC):</strong> همه‌ی بیت‌های HostID برابر <strong>یک</strong> (پیام به همه‌ی هاست‌های همان شبکه؛ قابل اختصاص نیست).
 3. <strong>First Valid IP:</strong> یک عدد بعد از NN.
 4. <strong>Last Valid IP:</strong> یک عدد قبل از BC.
 5. <strong>Maximum Valid Hosts:</strong> برابر $2^h - 2$ (دو آدرس کم‌شده همان NN و BC هستند).</p>
-<h3 id="2002002311419">مثال حل‌شده (از جزوه): <code>200.200.231.14/19</code></h3>
+<h3 id="مثال-حلشده-از-جزوه-2002002311419">مثال حل‌شده (از جزوه): <code>200.200.231.14/19</code></h3>
 <ul>
 <li>پیشوند <code>/19</code> یعنی دو Octet اول کامل (16 بیت) + ۳ بیت از Octet سوم جزو NetID است.</li>
 <li>Octet سوم (<code>231</code>) در دودویی: <code>11100111</code></li>
@@ -193,7 +193,7 @@
 در مثال <code>/19</code> (ماسک <code>255.255.224.0</code>): Block Size برابر $256 - 224 = 32$ است. پس شبکه‌ها در Octet سوم مضرب ۳۲ هستند: <code>0, 32, 64, 96, 128, 160, 192, 224</code>. عدد <code>231</code> بین <code>224</code> و <code>256</code> است ← پس NN برابر <code>224.0</code> و BC برابر <code>255.255</code> است!</p>
 </blockquote>
 <hr />
-<h2 id="ipv4-classful-classless">۴.۴ کلاس‌های IPv4، Classful در برابر Classless و آدرس‌های ویژه</h2>
+<h2 id="۴۴-کلاسهای-ipv4-classful-در-برابر-classless-و-آدرسهای-ویژه">۴.۴ کلاس‌های IPv4، Classful در برابر Classless و آدرس‌های ویژه</h2>
 <table>
 <thead>
 <tr>
@@ -247,7 +247,7 @@
 1. ماسک پیش‌فرض کلاس A برابر <strong><code>/8</code></strong> است (در جدول صفحه‌ی ۱۴ جزوه اشتباهاً <code>/18</code> نوشته شده بود).
 2. رنج کلاس E تا <strong><code>255</code></strong> است (<code>240.0.0.0/4</code>)، نه <code>254</code>.</p>
 </blockquote>
-<h3 id="rfc-1918">آدرس‌های خصوصی (RFC 1918) و ویژه</h3>
+<h3 id="آدرسهای-خصوصی-rfc-1918-و-ویژه">آدرس‌های خصوصی (RFC 1918) و ویژه</h3>
 <table>
 <thead>
 <tr>
@@ -290,10 +290,10 @@
 </tr>
 </tbody>
 </table>
-<h3 id="ip-public">سلسله‌مراتب توزیع IP عمومی (Public)</h3>
+<h3 id="سلسلهمراتب-توزیع-ip-عمومی-public">سلسله‌مراتب توزیع IP عمومی (Public)</h3>
 <p>IPهای عمومی در اینترنت یکتا و پولی هستند: <strong>IANA</strong> بلوک‌ها را به ۵ دفتر منطقه‌ای (<strong>RIR</strong>، مثل <strong>RIPE NCC</strong> برای اروپا و ایران) می‌دهد ← RIRها به <strong>ISP</strong>ها ← ISPها به سازمان‌ها و کاربران.</p>
 <hr />
-<h2 id="cast-types">۴.۵ انواع ارسال ترافیک (Cast Types)</h2>
+<h2 id="۴۵-انواع-ارسال-ترافیک-cast-types">۴.۵ انواع ارسال ترافیک (Cast Types)</h2>
 <ul>
 <li><strong>Unicast:</strong> یک‌به‌یک (یک فرستنده به یک گیرنده‌ی مشخص).</li>
 <li><strong>Broadcast:</strong> یک‌به‌همه در همان سابنت (مقصد: آدرس BC سابنت یا <code>255.255.255.255</code>). روتر Broadcast را عبور نمی‌دهد.</li>
@@ -301,16 +301,16 @@
 <li><strong>Anycast:</strong> یک آدرس روی چند سرور جغرافیایی؛ شبکه بسته را به <strong>نزدیک‌ترین</strong> سرور می‌رساند (مثل DNS <code>1.1.1.1</code> و <code>8.8.8.8</code>).</li>
 </ul>
 <hr />
-<h2 id="vlsm-variable-length-subnet-masking">۴.۶ طراحی سابنتینگ با VLSM (Variable Length Subnet Masking)</h2>
+<h2 id="۴۶-طراحی-سابنتینگ-با-vlsm-variable-length-subnet-masking">۴.۶ طراحی سابنتینگ با VLSM (Variable Length Subnet Masking)</h2>
 <p>در سیستم قدیمی <strong>Classful</strong> اگر ۴۰۰ IP می‌خواستید، مجبور بودید یک کلاس B (با ۶۵٬۵۳۴ آدرس!) بگیرید و ۶۵ هزار IP هدر می‌رفت. با <strong>CIDR و VLSM</strong> دقیقاً به اندازه‌ی نیاز هر بخش، ماسک متناسب انتخاب می‌کنیم (مثلاً برای ۴۰۰ IP یک <code>/23</code> می‌گیریم که $2^9 - 2 = 510$ آدرس می‌دهد).</p>
-<h3 id="vlsm">قاعده‌ی طلایی VLSM (گام‌به‌گام)</h3>
+<h3 id="قاعدهی-طلایی-vlsm-گامبهگام">قاعده‌ی طلایی VLSM (گام‌به‌گام)</h3>
 <ol>
 <li>نیاز بخش‌ها را از <strong>بزرگ‌ترین به کوچک‌ترین</strong> مرتب کنید.</li>
 <li>برای هر بخش کوچک‌ترین توان ۲ را بیابید که $2^h - 2 \ge \text{تعداد نیاز}$.</li>
 <li>از ابتدای بلوک، بدون هم‌پوشانی (Overlap)، به ترتیب اختصاص دهید.</li>
 </ol>
 <hr />
-<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
 <p>بلوک اختصاصی دفتر تهران شرکت <strong>NovaTech</strong> برابر <code>10.10.0.0/22</code> است. بیایید ۷ شبکه‌ی دفتر تهران را با <strong>VLSM</strong> بدون هدررفت طراحی کنیم:</p>
 <table>
 <thead>
@@ -400,7 +400,7 @@
 </table>
 <p><em>(دقت کنید رنج‌های <code>10.10.0.128/25</code> و <code>10.10.1.64/26</code> برای رشد آینده‌ی تیم‌ها رزرو باقی مانده‌اند — یک عادت حرفه‌ای در طراحی واقعی!)</em></p>
 <hr />
-<h2 id="nat-pat-private">۴.۷ NAT و PAT (عبور از شبکه‌ی Private به اینترنت)</h2>
+<h2 id="۴۷-nat-و-pat-عبور-از-شبکهی-private-به-اینترنت">۴.۷ NAT و PAT (عبور از شبکه‌ی Private به اینترنت)</h2>
 <p>چون روترهای اینترنت بسته‌های دارای IP مبدأ Private را دور می‌ریزند، روتر مرزی (یا فایروال) از <strong>NAT (Network Address Translation)</strong> استفاده می‌کند:</p>
 <table>
 <thead>
@@ -434,7 +434,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="_2">📝 تمرین‌های فصل ۴</h2>
+<h2 id="تمرینهای-فصل-۴">📝 تمرین‌های فصل ۴</h2>
 <p><strong>تمرین ۱:</strong> برای آدرس <code>172.16.45.200/22</code> مقادیر Subnet Mask، Network Number، First IP، Last IP، Broadcast و تعداد هاست معتبر را محاسبه کنید.</p>
 <p><strong>تمرین ۲:</strong> یک لینک نقطه‌به‌نقطه بین دو روتر داریم (مثل لینک تهران–شیراز). بهترین پیشوند CIDR که کمترین IP را هدر دهد کدام است و چند هاست می‌دهد؟</p>
 <p><strong>تمرین ۳:</strong> آیا سیستم <code>10.10.1.25/27</code> و سیستم <code>10.10.1.35/27</code> بدون روتر می‌توانند با هم ارتباط بگیرند؟ با روش AND یا Block Size اثبات کنید.</p>

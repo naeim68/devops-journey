@@ -91,12 +91,12 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="routing-inter-vlan-routing">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</h1>
+          <h1 id="فصل-۷-مسیریابی-routing-پروتکلهای-پویا-و-inter-vlan-routing">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</h1>
 <p>هر وقت دو دستگاه در دو سابنت (یا دو VLAN) متفاوت بخواهند با هم صحبت کنند، نیاز به <strong>مسیریابی در لایه‌ی ۳ (Routing)</strong> دارند.</p>
 <hr />
-<h2 id="routing-table">۷.۱ جدول مسیریابی (Routing Table) و قانون انتخاب بهترین مسیر</h2>
+<h2 id="۷۱-جدول-مسیریابی-routing-table-و-قانون-انتخاب-بهترین-مسیر">۷.۱ جدول مسیریابی (Routing Table) و قانون انتخاب بهترین مسیر</h2>
 <p><strong>Router</strong> برای هر بسته‌ی ورودی، <strong>Destination IP</strong> آن را در جدول مسیریابی خودش (<code>show ip route</code> در Cisco، <code>ip route</code> در لینوکس، <code>route print</code> در ویندوز) جستجو می‌کند.</p>
-<h3 id="_1">سه قانون طلایی انتخاب مسیر (به ترتیب اولویت!)</h3>
+<h3 id="سه-قانون-طلایی-انتخاب-مسیر-به-ترتیب-اولویت">سه قانون طلایی انتخاب مسیر (به ترتیب اولویت!)</h3>
 <ol>
 <li><strong>طولانی‌ترین تطابق پیشوند (Longest Prefix Match):</strong> مهم‌ترین قانون مسیریابی! هر چه پیشوند دقیق‌تر (بزرگ‌تر) باشد برنده است — حتی اگر Metric بالاتری داشته باشد!
    - ترتیب اولویت: <strong>Host Route (<code>/32</code>)</strong> ← <strong>Network Route (مثلاً <code>/28</code> بر <code>/24</code> برتری دارد)</strong> ← <strong>Default Route (<code>0.0.0.0/0</code>)</strong>.</li>
@@ -108,7 +108,7 @@
 <p><strong>اصلاح یک نکته‌ی جزوه (فایل 08، ص ۱۳):</strong> در جدول نمونه‌ی جزوه تصور شده بود اگر Default Route متریک <code>1</code> داشته باشد و مسیر شبکه‌ی <code>/24</code> متریک <code>2</code>، ممکن است متریک مقایسه شود؛ در واقع <strong>ابتدا Longest Prefix Match</strong> بررسی می‌شود، پس <code>/24</code> همیشه بر <code>0.0.0.0/0</code> پیروز است!</p>
 </blockquote>
 <hr />
-<h2 id="static-dynamic">۷.۲ مسیریابی ایستا (Static) در برابر پویا (Dynamic)</h2>
+<h2 id="۷۲-مسیریابی-ایستا-static-در-برابر-پویا-dynamic">۷.۲ مسیریابی ایستا (Static) در برابر پویا (Dynamic)</h2>
 <table>
 <thead>
 <tr>
@@ -135,7 +135,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="n10-009">مقایسه‌ی پروتکل‌های مسیریابی پویا (N10-009)</h3>
+<h3 id="مقایسهی-پروتکلهای-مسیریابی-پویا-n10-009">مقایسه‌ی پروتکل‌های مسیریابی پویا (N10-009)</h3>
 <table>
 <thead>
 <tr>
@@ -186,13 +186,13 @@
 <p><strong>توضیح دقیق فرمول EIGRP (تکمیل جزوه):</strong> در فرمول واقعی، متریک پیش‌فرض برابر $256 \times \left(\frac{10^7}{\text{Min Bandwidth (kbps)}} + \frac{\sum \text{Delay}}{10}\right)$ است؛ پارامترهای Load و Reliability فقط در صورت تغییر ضرایب <code>K</code> وارد محاسبه می‌شوند.</p>
 </blockquote>
 <hr />
-<h2 id="vlan-inter-vlan-routing">۷.۳ مسیریابی بین VLANها (Inter-VLAN Routing)</h2>
+<h2 id="۷۳-مسیریابی-بین-vlanها-inter-vlan-routing">۷.۳ مسیریابی بین VLANها (Inter-VLAN Routing)</h2>
 <p>چون هر VLAN یک سابنت جداست، برای ارتباط بین <code>VLAN 10</code> و <code>VLAN 20</code> دو روش استاندارد داریم:
 1. <strong>Router-on-a-Stick:</strong> یک روتر با یک کابل Trunk به سوییچ وصل می‌شود و روی اینترفیس روتر <strong>Sub-interface</strong> تعریف می‌کنیم (<code>gi0/0.10</code> با <code>encapsulation dot1Q 10</code>). مناسب دفاتر کوچک (مثل شعبه‌ی شیراز).
 2. <strong>Layer 3 Switch با SVI (Switched Virtual Interface):</strong> سوییچ Core خودش قابلیت مسیریابی سخت‌افزاری با سرعت سیمی دارد و برای هر VLAN یک <code>interface vlan 10</code> می‌سازیم. <strong>مناسب دفتر مرکزی NovaTech!</strong></p>
 <hr />
-<h2 id="cisco-ios">۷.۴ پیاده‌سازی عملی (Cisco IOS، لینوکس و ویندوز سرور)</h2>
-<h3 id="core-l3-switch-svi-staticospf-cisco-ios">الف) پیکربندی Core L3 Switch (SVI) و Static/OSPF روی Cisco IOS</h3>
+<h2 id="۷۴-پیادهسازی-عملی-cisco-ios-لینوکس-و-ویندوز-سرور">۷.۴ پیاده‌سازی عملی (Cisco IOS، لینوکس و ویندوز سرور)</h2>
+<h3 id="الف-پیکربندی-core-l3-switch-svi-و-staticospf-روی-cisco-ios">الف) پیکربندی Core L3 Switch (SVI) و Static/OSPF روی Cisco IOS</h3>
 <pre><code class="language-ios">enable
 configure terminal
 hostname HQ-Core
@@ -233,7 +233,7 @@ router ospf 1
 end
 </code></pre>
 <p><em>(اگر در تمرین Packet Tracer جزوه از RIPv2 استفاده می‌کنید: دستورات <code>router rip</code> ← <code>version 2</code> ← <code>no auto-summary</code> ← <code>network 192.168.100.0</code> و <code>network 10.0.0.0</code> را در دو سطر جدا وارد کنید؛ و برای حذف مسیر دستی، شکل کامل <code>no ip route &lt;net&gt; &lt;mask&gt; &lt;next-hop&gt;</code> لازم است.)</em></p>
-<h3 id="06">ب) تبدیل یک سرور لینوکس یا ویندوز به روتر (مثال جزوه‌ی 06)</h3>
+<h3 id="ب-تبدیل-یک-سرور-لینوکس-یا-ویندوز-به-روتر-مثال-جزوهی-06">ب) تبدیل یک سرور لینوکس یا ویندوز به روتر (مثال جزوه‌ی 06)</h3>
 <ul>
 <li><strong>در لینوکس (بسیار کاربردی در DevOps و کلود):</strong>
   <code>bash
@@ -245,7 +245,7 @@ end
 <li><strong>در ویندوز سرور (RRAS — Routing and Remote Access):</strong> سرور با دو کارت شبکه (مثلاً <code>192.168.33.1/24</code> و <code>192.168.44.1/24</code>) ← نصب نقش Remote Access ← اجرای <code>rrasmgmt.msc</code> و فعال‌سازی LAN Routing.</li>
 </ul>
 <hr />
-<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
 <pre><code class="language-mermaid">flowchart LR
     VLANs[&quot;VLAN 10..60&lt;br/&gt;(10.10.0.0/22)&quot;] --- Core[&quot;HQ-Core (L3 Switch)&lt;br/&gt;SVI Gateways&lt;br/&gt;172.16.0.2/30&quot;]
     Core ---|&quot;OSPF Area 0&quot;| Edge[&quot;HQ-R1 / Firewall&lt;br/&gt;172.16.0.1/30&quot;]
@@ -258,7 +258,7 @@ end
 <li><strong>ارتباط با شعبه‌ی شیراز (<code>10.20.0.0/27</code>):</strong> از طریق Static Route (یا OSPF روی تونل VPN) هدایت می‌شود.</li>
 </ul>
 <hr />
-<h2 id="_2">📝 تمرین‌های فصل ۷</h2>
+<h2 id="تمرینهای-فصل-۷">📝 تمرین‌های فصل ۷</h2>
 <p><strong>تمرین ۱:</strong> جدول مسیریابی روتری سه ورودی زیر را دارد. بسته‌ای با مقصد <strong><code>10.10.1.25</code></strong> از کدام مسیر ارسال می‌شود؟
 - <code>0.0.0.0/0</code> via <code>172.16.0.1</code> (Metric 1)
 - <code>10.10.0.0/16</code> via <code>172.16.0.5</code> (Metric 5)

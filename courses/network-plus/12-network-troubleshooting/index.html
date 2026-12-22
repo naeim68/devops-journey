@@ -91,10 +91,10 @@
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="comptia">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</h1>
+          <h1 id="فصل-۱۲-متدولوژی-عیبیابی-comptia-ابزارها-و-دفترچهی-رفع-خطا">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</h1>
 <p>عیب‌یابی (<strong>Troubleshooting</strong>) با <strong>۲۴٪ وزن</strong>، بزرگ‌ترین بخش آزمون CompTIA Network+ و ارزشمندترین مهارت یک مهندس شبکه در کار روزمره است. تفاوت مبتدی و حرفه‌ای در این است که حرفه‌ای حدس تصادفی نمی‌زند؛ با یک <strong>روش علمی و مرحله‌به‌مرحله</strong> جلو می‌رود.</p>
 <hr />
-<h2 id="comptia_1">۱۲.۱ متدولوژی رسمی عیب‌یابی CompTIA (۷ گام استاندارد)</h2>
+<h2 id="۱۲۱-متدولوژی-رسمی-عیبیابی-comptia-۷-گام-استاندارد">۱۲.۱ متدولوژی رسمی عیب‌یابی CompTIA (۷ گام استاندارد)</h2>
 <pre><code class="language-mermaid">flowchart TD
     S1[&quot;1️⃣ شناسایی مشکل (Identify the problem)&quot;] --&gt; S2[&quot;2️⃣ طرح فرضیه‌ی علت (Establish a theory)&quot;]
     S2 --&gt; S3[&quot;3️⃣ آزمایش فرضیه (Test the theory)&quot;]
@@ -114,7 +114,7 @@
 <li><strong>مستندسازی:</strong> ثبت علت، راه‌حل و درس‌آموخته در پایگاه دانش (Knowledge Base) برای مراجعه‌ی بعدی تیم.</li>
 </ol>
 <hr />
-<h2 id="_1">۱۲.۲ ابزارهای سخت‌افزاری عیب‌یابی (لایه‌ی ۱)</h2>
+<h2 id="۱۲۲-ابزارهای-سختافزاری-عیبیابی-لایهی-۱">۱۲.۲ ابزارهای سخت‌افزاری عیب‌یابی (لایه‌ی ۱)</h2>
 <table>
 <thead>
 <tr>
@@ -150,7 +150,7 @@
 </tbody>
 </table>
 <hr />
-<h2 id="_2">۱۲.۳ ابزارهای نرم‌افزاری و خط فرمان (جعبه ابزار روزمره‌ی مهندس)</h2>
+<h2 id="۱۲۳-ابزارهای-نرمافزاری-و-خط-فرمان-جعبه-ابزار-روزمرهی-مهندس">۱۲.۳ ابزارهای نرم‌افزاری و خط فرمان (جعبه ابزار روزمره‌ی مهندس)</h2>
 <table>
 <thead>
 <tr>
@@ -217,7 +217,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="_3">زنجیره‌ی طلایی ۵ تست سریع (در کمتر از ۶۰ ثانیه)</h3>
+<h3 id="زنجیرهی-طلایی-۵-تست-سریع-در-کمتر-از-۶۰-ثانیه">زنجیره‌ی طلایی ۵ تست سریع (در کمتر از ۶۰ ثانیه)</h3>
 <p>وقتی کاربری گفت «اینترنت/سایت قطع است»، دقیقاً این ۵ دستور را به ترتیب بزنید:</p>
 <pre><code class="language-bash"># 1. آیا پشته‌ی TCP/IP خود سیستم سالم است؟
 ping -c 2 127.0.0.1
@@ -235,7 +235,7 @@ ping -c 2 1.1.1.1
 dig naeim-tech.ir +short
 </code></pre>
 <hr />
-<h2 id="troubleshooting-playbook">۱۲.۴ دفترچه‌ی رفع خطاهای رایج (Troubleshooting Playbook)</h2>
+<h2 id="۱۲۴-دفترچهی-رفع-خطاهای-رایج-troubleshooting-playbook">۱۲.۴ دفترچه‌ی رفع خطاهای رایج (Troubleshooting Playbook)</h2>
 <table>
 <thead>
 <tr>
@@ -283,7 +283,7 @@ dig naeim-tech.ir +short
 </tbody>
 </table>
 <hr />
-<h2 id="novatech">🏢 سناریوی عیب‌یابی واقعی در شرکت NovaTech</h2>
+<h2 id="سناریوی-عیبیابی-واقعی-در-شرکت-novatech">🏢 سناریوی عیب‌یابی واقعی در شرکت NovaTech</h2>
 <p><strong>تیکت اضطراری #402:</strong> <em>«صبح دوشنبه یکی از توسعه‌دهندگان جدید در طبقه‌ی ۲ (<code>VLAN 20</code>) گزارش می‌دهد که می‌تواند همکارانش را در همان طبقه <code>ping</code> کند، اما نه به سرور داخلی در <code>VLAN 40</code> (<code>10.10.1.40</code>) می‌رسد و نه به اینترنت!»</em></p>
 <p><strong>روند عیب‌یابی مهندسی:</strong>
 1. <strong>شناسایی:</strong> فقط یک سیستم درگیر است یا کل <code>VLAN 20</code>؟ ← فقط همین لپ‌تاپ! (پس <code>HQ-Core</code> و لینک Trunk سالم‌اند).
@@ -294,7 +294,7 @@ dig naeim-tech.ir +short
 3. <strong>اجرا و تأیید:</strong> تغییر کارت شبکه به DHCP (دریافت خودکار Gateway صحیح <code>10.10.0.1</code>) ← تست <code>ping 10.10.1.40</code> و <code>curl -I https://naeim-tech.ir</code> ← موفق!
 4. <strong>مستندسازی:</strong> بستن تیکت و یادآوری به تیم IT که تمام لپ‌تاپ‌های کارمندان روی DHCP باشند.</p>
 <hr />
-<h2 id="_4">📝 تمرین‌های فصل ۱۲</h2>
+<h2 id="تمرینهای-فصل-۱۲">📝 تمرین‌های فصل ۱۲</h2>
 <p><strong>تمرین ۱:</strong> کاربری می‌تواند با IP به <code>1.1.1.1</code> پینگ بگیرد، اما <code>ping naeim-tech.ir</code> خطای <code>Could not find host</code> می‌دهد. علت دقیقاً چیست و با چه دستوری اثبات می‌کنید؟</p>
 <p><strong>تمرین ۲:</strong> دستور <code>show interfaces fa0/5</code> روی سوییچ <code>SW-F2</code> تعداد زیادی <strong>Late Collisions</strong> و <strong>CRC Errors</strong> نشان می‌دهد و سرعت کاربر به شدت پایین است. دو علت اصلی را نام ببرید.</p>
 <p><strong>تمرین ۳:</strong> در شرکت NovaTech تونل VPN بین تهران و شیراز وصل است و <code>ping</code> کار می‌کند، اما باز کردن صفحات وب داخلی از شیراز وسط بارگذاری گیر می‌کند (Hang). با چه دستوری فرضیه مشکل <strong>MTU</strong> را تست می‌کنید؟</p>
