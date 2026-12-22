@@ -283,11 +283,11 @@ permit ip any any
 <p><strong>تمرین ۳:</strong> تفاوت کلیدی <strong>IDS</strong> و <strong>IPS</strong> چیست؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
-
-1. این یک نمونه‌ی کلاسیک از **Rogue DHCP Server** است (مودم خانگی DHCP داخلی روشن دارد). قابلیت **DHCP Snooping** روی سوییچ Access جلوی ارسال پیام‌های `DHCP Offer/ACK` را روی تمام پورت‌های Untrusted می‌گیرد.
-2. **خیر!** چون ACL از **بالا به پایین** اجرا می‌شود و با اولین تطابق (First Match) متوقف می‌گردد. آدرس `10.10.2.5` با سطر اول (`deny tcp ... eq 22`) تطابق دارد و بسته مسدود می‌شود؛ اصلاً به سطر `permit ip any any` نمی‌رسد.
-3. **IDS (Intrusion Detection System)** فقط ترافیک را کپی/بررسی می‌کند و در صورت تشخیص حمله **هشدار (Alert)** می‌دهد (منفعل/Out-of-Band). اما **IPS (Intrusion Prevention System)** مستقیماً در مسیر ترافیک (**Inline**) قرار می‌گیرد و می‌تواند حملات را **به‌صورت خودکار مسدود (Drop/Block)** کند.
-
+<ol>
+<li>این یک نمونه‌ی کلاسیک از <strong>Rogue DHCP Server</strong> است (مودم خانگی DHCP داخلی روشن دارد). قابلیت <strong>DHCP Snooping</strong> روی سوییچ Access جلوی ارسال پیام‌های <code>DHCP Offer/ACK</code> را روی تمام پورت‌های Untrusted می‌گیرد.</li>
+<li><strong>خیر!</strong> چون ACL از <strong>بالا به پایین</strong> اجرا می‌شود و با اولین تطابق (First Match) متوقف می‌گردد. آدرس <code>10.10.2.5</code> با سطر اول (<code>deny tcp ... eq 22</code>) تطابق دارد و بسته مسدود می‌شود؛ اصلاً به سطر <code>permit ip any any</code> نمی‌رسد.</li>
+<li><strong>IDS (Intrusion Detection System)</strong> فقط ترافیک را کپی/بررسی می‌کند و در صورت تشخیص حمله <strong>هشدار (Alert)</strong> می‌دهد (منفعل/Out-of-Band). اما <strong>IPS (Intrusion Prevention System)</strong> مستقیماً در مسیر ترافیک (<strong>Inline</strong>) قرار می‌گیرد و می‌تواند حملات را <strong>به‌صورت خودکار مسدود (Drop/Block)</strong> کند.</li>
+</ol>
 </details>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/09-wireless-and-modern-networks/"><small>← فصل قبلی</small>فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a><a class="next" href="/courses/network-plus/11-network-operations-and-monitoring/"><small>فصل بعدی →</small>فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></nav>

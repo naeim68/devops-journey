@@ -211,11 +211,11 @@ ipconfig | findstr IPv6
 <p><strong>تمرین ۳:</strong> روی سیستم شما آدرس <code>fe80::20c:29ff:fe4a:12bc</code> دیده می‌شود. این چه نوع آدرسی است و آیا می‌توانید از تهران به یک سیستم در شیراز با این آدرس <code>ping</code> بگیرید؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
-
-1. `2001:db8::a0:0:0:5` (چون دو گروه صفر مساوی داریم، طبق RFC 5952 اولی از سمت چپ به `::` تبدیل می‌شود؛ توجه کنید `00a0` می‌شود `a0` نه `a`!).
-2. `fd00:1010:0020:0000:0000:0000:0000:0001` (۳ بلاک سمت چپ + ۱ بلاک سمت راست = ۴ بلاک موجود ← پس `::` نماینده‌ی ۴ بلاک `0000` است).
-3. این یک آدرس **Link-Local** (`fe80::/10`) است. **خیر!** آدرس Link-Local فقط درون همان سگمنت محلی (یک LAN) معتبر است و روتر آن را به شبکه‌ی شیراز فوروارد نمی‌کند.
-
+<ol>
+<li><code>2001:db8::a0:0:0:5</code> (چون دو گروه صفر مساوی داریم، طبق RFC 5952 اولی از سمت چپ به <code>::</code> تبدیل می‌شود؛ توجه کنید <code>00a0</code> می‌شود <code>a0</code> نه <code>a</code>!).</li>
+<li><code>fd00:1010:0020:0000:0000:0000:0000:0001</code> (۳ بلاک سمت چپ + ۱ بلاک سمت راست = ۴ بلاک موجود ← پس <code>::</code> نماینده‌ی ۴ بلاک <code>0000</code> است).</li>
+<li>این یک آدرس <strong>Link-Local</strong> (<code>fe80::/10</code>) است. <strong>خیر!</strong> آدرس Link-Local فقط درون همان سگمنت محلی (یک LAN) معتبر است و روتر آن را به شبکه‌ی شیراز فوروارد نمی‌کند.</li>
+</ol>
 </details>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/"><small>← فصل قبلی</small>فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a><a class="next" href="/courses/network-plus/06-switching-and-vlans/"><small>فصل بعدی →</small>فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></nav>

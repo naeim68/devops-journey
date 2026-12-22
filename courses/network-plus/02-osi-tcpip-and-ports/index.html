@@ -437,11 +437,11 @@ Get-NetTCPConnection -State Listen | Select-Object LocalAddress, LocalPort, Owni
 <p><strong>تمرین ۳:</strong> دستور مناسب در لینوکس و ویندوز برای پیدا کردن اینکه کدام برنامه روی پورت <code>443</code> گوش می‌دهد چیست؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
-
-1. چون `ping` (ICMP) جواب می‌دهد، لایه‌های **۱ (Physical)**، **۲ (Data Link)** و **۳ (Network)** تا سرور سالم هستند. مشکل در لایه‌ی **۴ (پورت 80/443 بسته در فایروال)**، لایه‌ی **۶ (خطای گواهی TLS)** یا لایه‌ی **۷ (خاموش بودن Nginx/Apache یا خطای DNS)** است.
-2. در مکالمه‌ی زنده، تأخیر و ارسال مجدد بسته‌ی چند ثانیه قبل (رفتار TCP) باعث قطع‌ووصل آزاردهنده می‌شود؛ در UDP از دست رفتن چند میلی‌ثانیه صدا قابل‌تحمل‌تر از مکث و تأخیر است.
-3. لینوکس: `sudo ss -tulnp | grep :443` — ویندوز: `netstat -ano | findstr :443` و سپس پیدا کردن نام پروسه با `tasklist /FI "PID eq <PID>"`.
-
+<ol>
+<li>چون <code>ping</code> (ICMP) جواب می‌دهد، لایه‌های <strong>۱ (Physical)</strong>، <strong>۲ (Data Link)</strong> و <strong>۳ (Network)</strong> تا سرور سالم هستند. مشکل در لایه‌ی <strong>۴ (پورت 80/443 بسته در فایروال)</strong>، لایه‌ی <strong>۶ (خطای گواهی TLS)</strong> یا لایه‌ی <strong>۷ (خاموش بودن Nginx/Apache یا خطای DNS)</strong> است.</li>
+<li>در مکالمه‌ی زنده، تأخیر و ارسال مجدد بسته‌ی چند ثانیه قبل (رفتار TCP) باعث قطع‌ووصل آزاردهنده می‌شود؛ در UDP از دست رفتن چند میلی‌ثانیه صدا قابل‌تحمل‌تر از مکث و تأخیر است.</li>
+<li>لینوکس: <code>sudo ss -tulnp | grep :443</code> — ویندوز: <code>netstat -ano | findstr :443</code> و سپس پیدا کردن نام پروسه با <code>tasklist /FI "PID eq &lt;PID&gt;"</code>.</li>
+</ol>
 </details>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/01-network-fundamentals/"><small>← فصل قبلی</small>فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a><a class="next" href="/courses/network-plus/03-physical-media-and-cabling/"><small>فصل بعدی →</small>فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></nav>

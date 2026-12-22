@@ -267,11 +267,11 @@ end
 <p><strong>تمرین ۳:</strong> در تست <code>ping</code> روی Packet Tracer، مقدار <code>TTL</code> پاسخ برابر <code>127</code> است. سیستم مقصد احتمالاً چه سیستم‌عاملی دارد و از چند روتر عبور کرده است؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
-
-1. از مسیر سوم (`10.10.1.0/27` via `172.16.0.9`)! چون طبق قانون **Longest Prefix Match**، پیشوند `/27` از `/16` و `/0` دقیق‌تر است (متریک اینجا نقشی ندارد).
-2. زیرا **OSPF** یک استاندارد باز (RFC 2328) و چندبرندی است، بر اساس پهنای باند واقعی (Cost) تصمیم می‌گیرد، همگرایی بسیار سریعی دارد و محدودیت ۱۵ گام RIP را ندارد.
-3. سیستم‌عامل ویندوز پیش‌فرض `TTL = 128` دارد (لینوکس `64`، سیسکو `255`). مقدار `127` یعنی سیستم مقصد احتمالاً **Windows** است و بسته از **۱ روتر** عبور کرده است.
-
+<ol>
+<li>از مسیر سوم (<code>10.10.1.0/27</code> via <code>172.16.0.9</code>)! چون طبق قانون <strong>Longest Prefix Match</strong>، پیشوند <code>/27</code> از <code>/16</code> و <code>/0</code> دقیق‌تر است (متریک اینجا نقشی ندارد).</li>
+<li>زیرا <strong>OSPF</strong> یک استاندارد باز (RFC 2328) و چندبرندی است، بر اساس پهنای باند واقعی (Cost) تصمیم می‌گیرد، همگرایی بسیار سریعی دارد و محدودیت ۱۵ گام RIP را ندارد.</li>
+<li>سیستم‌عامل ویندوز پیش‌فرض <code>TTL = 128</code> دارد (لینوکس <code>64</code>، سیسکو <code>255</code>). مقدار <code>127</code> یعنی سیستم مقصد احتمالاً <strong>Windows</strong> است و بسته از <strong>۱ روتر</strong> عبور کرده است.</li>
+</ol>
 </details>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/06-switching-and-vlans/"><small>← فصل قبلی</small>فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a><a class="next" href="/courses/network-plus/08-core-network-services/"><small>فصل بعدی →</small>فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></nav>

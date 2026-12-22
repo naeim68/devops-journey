@@ -236,11 +236,11 @@
 <p><strong>تمرین ۳:</strong> تفاوت کلیدی <strong>Control Plane</strong> و <strong>Data Plane</strong> در معماری SDN چیست؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
-
-1. **تداخل هم‌کانال (Co-Channel Interference):** چون هر سه روی کانال ۶ هستند، همگی برای یک فضای فرکانسی رقابت می‌کنند. راه‌حل: تنظیم کانال‌ها روی ۳ کانال غیرهم‌پوشان **`1`، `6` و `11`** (هر طبقه یک کانال) و انتقال کاربران مدرن به باند **5 GHz**.
-2. چون در هر بار اتصال کلاینت (Probe Request / Association)، نام SSID به‌صورت متن ساده در هوا ارسال می‌شود و با هر ابزار ساده (مثل Wireshark) در چند ثانیه قابل مشاهده است. امنیت واقعی با **WPA3 / WPA2-Enterprise** ایجاد می‌شود.
-3. **Control Plane** تصمیم می‌گیرد بسته‌ها از کجا بروند (محاسبه‌ی مسیر و سیاست‌ها)، در حالی که **Data Plane** فقط بسته‌ها را با سرعت سخت‌افزاری فوروارد می‌کند. SDN کنترل را متمرکز و قابل‌برنامه‌ریزی می‌کند.
-
+<ol>
+<li><strong>تداخل هم‌کانال (Co-Channel Interference):</strong> چون هر سه روی کانال ۶ هستند، همگی برای یک فضای فرکانسی رقابت می‌کنند. راه‌حل: تنظیم کانال‌ها روی ۳ کانال غیرهم‌پوشان <strong><code>1</code>، <code>6</code> و <code>11</code></strong> (هر طبقه یک کانال) و انتقال کاربران مدرن به باند <strong>5 GHz</strong>.</li>
+<li>چون در هر بار اتصال کلاینت (Probe Request / Association)، نام SSID به‌صورت متن ساده در هوا ارسال می‌شود و با هر ابزار ساده (مثل Wireshark) در چند ثانیه قابل مشاهده است. امنیت واقعی با <strong>WPA3 / WPA2-Enterprise</strong> ایجاد می‌شود.</li>
+<li><strong>Control Plane</strong> تصمیم می‌گیرد بسته‌ها از کجا بروند (محاسبه‌ی مسیر و سیاست‌ها)، در حالی که <strong>Data Plane</strong> فقط بسته‌ها را با سرعت سخت‌افزاری فوروارد می‌کند. SDN کنترل را متمرکز و قابل‌برنامه‌ریزی می‌کند.</li>
+</ol>
 </details>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/08-core-network-services/"><small>← فصل قبلی</small>فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a><a class="next" href="/courses/network-plus/10-network-security-and-vpn/"><small>فصل بعدی →</small>فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></nav>

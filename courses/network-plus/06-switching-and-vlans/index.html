@@ -241,11 +241,11 @@ show mac address-table
 <p><strong>تمرین ۳:</strong> بین دو سوییچ ۲ لینک فیبر 10G کشیده‌ایم و می‌خواهیم هر دو هم‌زمان فعال باشند و 20G پهنای باند بدهند. کدام فناوری را پیکربندی می‌کنیم؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
-
-1. در تنظیمات پورت **Trunk** بین دو سوییچ (با دستور `switchport trunk allowed vlan ...`)، شناسه‌ی **VLAN 20** مجاز نشده (یا روی یکی از سوییچ‌ها اصلاً VLAN 20 تعریف نشده است). با `show interfaces trunk` و `show vlan brief` بلافاصله مشخص می‌شود.
-2. چون `PortFast` مرحله‌ی گوش‌دادن به BPDU را رد می‌کند و بلافاصله پورت را Forwarding می‌گذارد که روی لینک بین سوییچ‌ها می‌تواند باعث **Switching Loop** موقت و Broadcast Storm شود.
-3. **Link Aggregation (EtherChannel)** با پروتکل استاندارد **LACP (IEEE 802.3ad)**.
-
+<ol>
+<li>در تنظیمات پورت <strong>Trunk</strong> بین دو سوییچ (با دستور <code>switchport trunk allowed vlan ...</code>)، شناسه‌ی <strong>VLAN 20</strong> مجاز نشده (یا روی یکی از سوییچ‌ها اصلاً VLAN 20 تعریف نشده است). با <code>show interfaces trunk</code> و <code>show vlan brief</code> بلافاصله مشخص می‌شود.</li>
+<li>چون <code>PortFast</code> مرحله‌ی گوش‌دادن به BPDU را رد می‌کند و بلافاصله پورت را Forwarding می‌گذارد که روی لینک بین سوییچ‌ها می‌تواند باعث <strong>Switching Loop</strong> موقت و Broadcast Storm شود.</li>
+<li><strong>Link Aggregation (EtherChannel)</strong> با پروتکل استاندارد <strong>LACP (IEEE 802.3ad)</strong>.</li>
+</ol>
 </details>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/05-ipv6-addressing/"><small>← فصل قبلی</small>فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a><a class="next" href="/courses/network-plus/07-routing-fundamentals/"><small>فصل بعدی →</small>فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></nav>

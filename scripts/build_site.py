@@ -1011,11 +1011,12 @@ body {
 .article details {
   background: var(--surface-soft);
   border: 1.5px solid var(--border-strong);
-  border-radius: 14px;
-  padding: .9rem 1.2rem;
-  margin: 1.2rem 0;
+  border-radius: 16px;
+  padding: 1rem 1.3rem;
+  margin: 1.3rem 0;
+  transition: border-color .15s, background .15s;
 }
-.article details[open] { border-color: var(--primary); background: var(--surface); }
+.article details[open] { border-color: var(--primary); background: var(--surface); box-shadow: var(--shadow-sm); }
 .article summary {
   cursor: pointer;
   font-weight: 800;
@@ -1025,6 +1026,14 @@ body {
   align-items: center;
   justify-content: space-between;
 }
+.article summary::-webkit-details-marker { display: none; }
+.article details[open] summary {
+  padding-bottom: .75rem;
+  margin-bottom: .9rem;
+  border-bottom: 1px solid var(--border);
+}
+.article details ol, .article details ul { margin-bottom: 0; }
+.article details li { margin: .65rem 0; line-height: 2.1; }
 .article summary::after { content: "▾"; font-size: 1rem; color: var(--fg-muted); }
 .article details[open] summary::after { content: "▴"; }
 
@@ -1580,6 +1589,8 @@ def chapter_badge_num(slug: str) -> str:
 
 
 def convert_markdown(body: str, current_url_prefix: str) -> str:
+    # Ensure Markdown inside <details> blocks (e.g. exercise answers) is parsed to HTML
+    body = re.sub(r"<details(\s*>)", r'<details markdown="1"\1', body)
     md = markdown.Markdown(
         extensions=["fenced_code", "tables", "toc", "attr_list", "md_in_html", "sane_lists"]
     )

@@ -300,13 +300,12 @@ dig naeim-tech.ir +short
 <p><strong>تمرین ۳:</strong> در شرکت NovaTech تونل VPN بین تهران و شیراز وصل است و <code>ping</code> کار می‌کند، اما باز کردن صفحات وب داخلی از شیراز وسط بارگذاری گیر می‌کند (Hang). با چه دستوری فرضیه مشکل <strong>MTU</strong> را تست می‌کنید؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
-
-1. مشکل در **DNS (Name Resolution)** است. با دستور `nslookup naeim-tech.ir` (بررسی DNS پیش‌فرض سیستم) و سپس `nslookup naeim-tech.ir 1.1.1.1` اثبات می‌کنیم آیا سرور DNS داخلی از کار افتاده یا تنظیمات DNS کلاینت اشتباه است.
-2. (۱) **Duplex Mismatch** (یک سمت Half-Duplex و سمت دیگر Full-Duplex) و (۲) **خرابی فیزیکی کابل** یا تداخل شدید EMI.
-3. ارسال `ping` با بیت **Don't Fragment (DF)** و اندازه‌های مختلف: در ویندوز `ping -f -l 1472 10.10.1.40` (و کاهش تدریجی تا مثلاً `1380`) یا در لینوکس `ping -M do -s 1472 10.10.1.40`؛ اگر بسته بزرگ خطای `Packet needs to be fragmented` داد ولی سایز `1360` رد شد، باید MTU/TCP MSS Clamping روی تونل VPN تنظیم شود.
-
+<ol>
+<li>مشکل در <strong>DNS (Name Resolution)</strong> است. با دستور <code>nslookup naeim-tech.ir</code> (بررسی DNS پیش‌فرض سیستم) و سپس <code>nslookup naeim-tech.ir 1.1.1.1</code> اثبات می‌کنیم آیا سرور DNS داخلی از کار افتاده یا تنظیمات DNS کلاینت اشتباه است.</li>
+<li>(۱) <strong>Duplex Mismatch</strong> (یک سمت Half-Duplex و سمت دیگر Full-Duplex) و (۲) <strong>خرابی فیزیکی کابل</strong> یا تداخل شدید EMI.</li>
+<li>ارسال <code>ping</code> با بیت <strong>Don't Fragment (DF)</strong> و اندازه‌های مختلف: در ویندوز <code>ping -f -l 1472 10.10.1.40</code> (و کاهش تدریجی تا مثلاً <code>1380</code>) یا در لینوکس <code>ping -M do -s 1472 10.10.1.40</code>؛ اگر بسته بزرگ خطای <code>Packet needs to be fragmented</code> داد ولی سایز <code>1360</code> رد شد، باید MTU/TCP MSS Clamping روی تونل VPN تنظیم شود.</li>
+</ol>
 </details>
-
 <hr />
 <p>🎉 <strong>تبریک!</strong> همه‌ی ۱۲ فصل دوره‌ی <strong>CompTIA Network+ (N10-009)</strong> را به پایان رساندید. حالا زمان جمع‌بندی همه‌چیز در یک پروژه‌ی واقعی است: برویم سراغ <strong><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی شبکه‌ی شرکت NovaTech</a></strong>!</p>
         </article>

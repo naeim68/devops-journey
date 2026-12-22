@@ -236,11 +236,11 @@ arp -d *            # پاک‌سازی کش ARP در ویندوز (با دست�
 <p><strong>تمرین ۳:</strong> سرور DHCP در <code>VLAN 40</code> است و کلاینت‌ها در <code>VLAN 20</code> هستند. چرا بدون تنظیم اضافه روی روتر، کلاینت‌ها IP نمی‌گیرند و راه‌حل چیست؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
-
-1. آدرس `169.254.x.x` یعنی **APIPA** و شکست فرآیند DHCP. علل محتمل: (الف) خاموش بودن سرویس DHCP یا پر شدن Scope، (ب) نبود `ip helper-address` روی روتر/SVI، یا (ج) وصل بودن پورت به VLAN اشتباه.
-2. برای ایمیل‌های **ورودی**: رکورد **`MX`** (و رکورد `A` سرور ایمیل). برای جلوگیری از رفتن ایمیل‌های **خروجی** به Spam: رکوردهای **`TXT`** مربوط به **SPF، DKIM و DMARC** و رکورد **`PTR`** (Reverse DNS) آی‌پی سرور ایمیل.
-3. چون `DHCP Discover` یک بسته‌ی **Broadcast** است و روتر Broadcast را از یک VLAN به VLAN دیگر عبور نمی‌دهد. راه‌حل: فعال‌سازی **DHCP Relay (`ip helper-address`)** روی رابط `VLAN 20` در روتر/L3 Switch.
-
+<ol>
+<li>آدرس <code>169.254.x.x</code> یعنی <strong>APIPA</strong> و شکست فرآیند DHCP. علل محتمل: (الف) خاموش بودن سرویس DHCP یا پر شدن Scope، (ب) نبود <code>ip helper-address</code> روی روتر/SVI، یا (ج) وصل بودن پورت به VLAN اشتباه.</li>
+<li>برای ایمیل‌های <strong>ورودی</strong>: رکورد <strong><code>MX</code></strong> (و رکورد <code>A</code> سرور ایمیل). برای جلوگیری از رفتن ایمیل‌های <strong>خروجی</strong> به Spam: رکوردهای <strong><code>TXT</code></strong> مربوط به <strong>SPF، DKIM و DMARC</strong> و رکورد <strong><code>PTR</code></strong> (Reverse DNS) آی‌پی سرور ایمیل.</li>
+<li>چون <code>DHCP Discover</code> یک بسته‌ی <strong>Broadcast</strong> است و روتر Broadcast را از یک VLAN به VLAN دیگر عبور نمی‌دهد. راه‌حل: فعال‌سازی <strong>DHCP Relay (<code>ip helper-address</code>)</strong> روی رابط <code>VLAN 20</code> در روتر/L3 Switch.</li>
+</ol>
 </details>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/07-routing-fundamentals/"><small>← فصل قبلی</small>فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a><a class="next" href="/courses/network-plus/09-wireless-and-modern-networks/"><small>فصل بعدی →</small>فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></nav>
