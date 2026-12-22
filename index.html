@@ -3,55 +3,272 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="یادداشت‌ها، دوره‌های منظم و لابراتوارهای عملی شبکه، لینوکس و DevOps">
-  <title>خانه | نعیم تک | Naeim Tech</title>
+  <title>نعیم تک | آموزش رایگان و پروژه‌محور شبکه (+Network)، لینوکس و DevOps</title>
+  <meta name="description" content="دوره‌های رایگان و پروژه‌محور شبکه (+Network)، لینوکس و DevOps به زبان فارسی">
+  <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
+  <meta name="author" content="نعیم">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#0b032d">
+  <link rel="canonical" href="https://naeim-tech.ir/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
+  <meta property="og:title" content="نعیم تک | آموزش رایگان و پروژه‌محور شبکه (+Network)، لینوکس و DevOps">
+  <meta property="og:description" content="دوره‌های رایگان و پروژه‌محور شبکه (+Network)، لینوکس و DevOps به زبان فارسی">
+  <meta property="og:url" content="https://naeim-tech.ir/">
+  <meta property="og:image" content="https://naeim-tech.ir/assets/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="نعیم تک | آموزش رایگان و پروژه‌محور شبکه (+Network)، لینوکس و DevOps">
+  <meta name="twitter:description" content="دوره‌های رایگان و پروژه‌محور شبکه (+Network)، لینوکس و DevOps به زبان فارسی">
+  <meta name="twitter:image" content="https://naeim-tech.ir/assets/og-banner.png">
+
   <link rel="stylesheet" href="assets/style.css">
   
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "نعیم تک (Naeim Tech)", "url": "https://naeim-tech.ir/", "inLanguage": "fa", "description": "دوره‌های رایگان و پروژه‌محور شبکه (+Network)، لینوکس و DevOps به زبان فارسی"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009) به زبان فارسی", "description": "آموزش رایگان، منظم و پروژه‌محور شبکه‌های کامپیوتری مطابق با ۵ دامنه‌ی رسمی CompTIA Network+ N10-009 همراه با مثال، تمرین و لابراتوار یکپارچه‌ی شرکت NovaTech.", "inLanguage": "fa", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "نعیم تک", "sameAs": "https://naeim-tech.ir"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT1H"}}</script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-logo">NT</span>
-        <span>نعیم تک | Naeim Tech</span>
+  <header id="siteHeader" class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="نعیم تک">
+        <span class="brand-mark">NT</span>
+        <span>
+          نعیم تک
+          <span class="brand-sub">naeim-tech.ir</span>
+        </span>
       </a>
-      <nav class="top-links">
-        <button id="menuToggle" class="menu-btn" type="button">☰ فهرست</button>
+      <nav id="mainNav" class="main-nav" aria-label="منوی اصلی">
         <a class="active" href="index.html">خانه</a>
-        <a href="courses/network-plus/00-roadmap-and-scenario.html">دوره‌ی Network+</a>
-        <a href="courses/labs/novatech-capstone-lab.html">لابراتوار NovaTech</a>
-        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
-        <button id="themeToggle" class="theme-btn" type="button">🌙 تیره</button>
+        <a href="courses/network-plus/00-roadmap-and-scenario.html">دوره‌ی +Network</a>
+        <a href="courses/labs/novatech-capstone-lab.html">پروژه‌ی NovaTech</a>
+        <a href="index.html#syllabus">فهرست مقالات</a>
+        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">گیت‌هاب</a>
       </nav>
+      <div class="header-actions">
+        <button id="openSearch" class="icon-btn" type="button" title="جستجو (Ctrl+K)" aria-label="جستجو در سایت">🔍</button>
+        <button id="themeToggle" class="icon-btn" type="button" title="تغییر تم" aria-label="تغییر تم">🌙</button>
+        <a class="btn btn-dark header-cta" href="courses/network-plus/00-roadmap-and-scenario.html">شروع رایگان دوره</a>
+        <button id="mobileToggle" class="icon-btn mobile-toggle" type="button" aria-label="باز کردن منو">☰</button>
+      </div>
     </div>
   </header>
-  
+
+  <div class="ambient-wrap">
+    
   <main class="container">
-    <section class="hero">
-      <span class="hero-tag">🚀 naeim-tech.ir • مسیر مهندسی شبکه، لینوکس و DevOps</span>
-      <h1>یادداشت‌های دست‌نویس، تبدیل‌شده به دوره‌های منظم و پروژه‌محور</h1>
-      <p>
-        این وبلاگ حاصل تبدیل جزوات دست‌نویس من به مقالات ساختارمند، مثال‌های واقعی و تمرین‌های عملی است.
-        تمام مباحث بر پایه‌ی استانداردهای جهانی (شروع از <strong>CompTIA Network+ N10-009</strong>) تکمیل شده‌اند
-        و در قالب یک سناریوی واحد — طراحی و راه‌اندازی شبکه‌ی واقعی شرکت <strong>NovaTech</strong> — به هم متصل می‌شوند.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="courses/network-plus/00-roadmap-and-scenario.html">شروع دوره‌ی Network+</a>
-        <a class="btn btn-outline" href="courses/labs/novatech-capstone-lab.html">🧪 مشاهده‌ی پروژه‌ی نهایی NovaTech</a>
+    <section class="hero-split">
+      <div>
+        <span class="hero-pill">✨ آکادمی شخصی مهندسی زیرساخت • naeim-tech.ir</span>
+        <h1 class="hero-title">یادگیری <mark>شبکه، لینوکس و DevOps</mark> از جزوه‌ی واقعی تا پروژه‌ی سازمانی</h1>
+        <p class="hero-desc">
+          به‌جای مقالات پراکنده و تئوری خشک، اینجا تمام جزوات دست‌نویس من بر پایه‌ی استاندارد جهانی
+          <strong>CompTIA Network+ (N10-009)</strong> تکمیل شده و با مثال، تمرین و لابراتوار در قالب
+          طراحی شبکه‌ی واقعی شرکت <strong>نوا تک (NovaTech)</strong> یکپارچه شده‌اند.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="courses/network-plus/00-roadmap-and-scenario.html">شروع رایگان دوره‌ی +Network</a>
+          <a class="btn btn-outline" href="courses/labs/novatech-capstone-lab.html">🧪 مشاهده‌ی پروژه‌ی NovaTech</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-icon">📘</div>
+            <div><strong>13 فصل منظم + لابراتوار</strong><span>پوشش ۱۰۰٪ دامنه‌های N10-009</span></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">⏱</div>
+            <div><strong>~111 دقیقه مطالعه‌ی خالص</strong><span>همراه با مثال، کد و تمرین حل‌شده</span></div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">🎯</div>
+            <div><strong>۱۰۰٪ رایگان و فارسی</strong><span>متن‌باز و به‌روزرسانی مستمر</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="دیاگرام معماری شبکه‌ی شرکت NovaTech">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b032d"/>
+      <stop offset="100%" stop-color="#1d1157"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fcbf17"/>
+      <stop offset="100%" stop-color="#ffd966"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="360" rx="18" fill="url(#bgGrad)"/>
+  <circle cx="480" cy="60" r="110" fill="#fcbf17" fill-opacity="0.09"/>
+  <circle cx="70" cy="310" r="100" fill="#25b577" fill-opacity="0.10"/>
+
+  <!-- Connection lines -->
+  <line x1="280" y1="74" x2="280" y2="142" stroke="#fcbf17" stroke-width="2.5"/>
+  <line x1="280" y1="74" x2="455" y2="142" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="280" y1="74" x2="105" y2="142" stroke="#25b577" stroke-width="2"/>
+  <line x1="280" y1="194" x2="110" y2="262" stroke="#a5b4fc" stroke-width="2"/>
+  <line x1="280" y1="194" x2="280" y2="262" stroke="#a5b4fc" stroke-width="2"/>
+  <line x1="280" y1="194" x2="450" y2="262" stroke="#a5b4fc" stroke-width="2"/>
+
+  <!-- Top: Border Firewall / HQ-R1 -->
+  <rect x="175" y="28" width="210" height="48" rx="12" fill="url(#goldGrad)"/>
+  <text x="280" y="50" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="900" font-size="13" fill="#0b032d">HQ-R1 • Firewall + NAT</text>
+  <text x="280" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#0b032d">203.0.113.2/30 • OSPF</text>
+
+  <!-- Middle Left: DMZ -->
+  <rect x="28" y="142" width="154" height="52" rx="12" fill="#181048" stroke="#25b577" stroke-width="1.6"/>
+  <text x="105" y="164" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="12" fill="#ffffff">DMZ • VLAN 50</text>
+  <text x="105" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#34d399">10.10.2.35 :443</text>
+
+  <!-- Middle Center: Core L3 Switch -->
+  <rect x="198" y="142" width="164" height="52" rx="12" fill="#24099a" stroke="#fcbf17" stroke-width="2"/>
+  <text x="280" y="164" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="12.5" fill="#ffffff">HQ-Core (L3 Switch)</text>
+  <text x="280" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#fcbf17">LACP + RSTP + SVIs</text>
+
+  <!-- Middle Right: Shiraz Branch VPN -->
+  <rect x="378" y="142" width="154" height="52" rx="12" fill="#181048" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="455" y="164" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="12" fill="#ffffff">شعبه‌ی شیراز (VPN)</text>
+  <text x="455" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#7dd3fc">10.20.0.0/27 IPsec</text>
+
+  <!-- Bottom 3 Floors -->
+  <rect x="28" y="262" width="158" height="62" rx="12" fill="#140d3a" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="107" y="286" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="11.5" fill="#ffffff">طبقه ۱ • SW-F1</text>
+  <text x="107" y="307" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#c7d2fe">VLAN 30 Finance • 60 Guest</text>
+
+  <rect x="201" y="262" width="158" height="62" rx="12" fill="#140d3a" stroke="#6366f1" stroke-width="1.4"/>
+  <text x="280" y="286" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="11.5" fill="#ffffff">طبقه ۲ • SW-F2</text>
+  <text x="280" y="307" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#c7d2fe">VLAN 20 Engineering /26</text>
+
+  <rect x="374" y="262" width="158" height="62" rx="12" fill="#140d3a" stroke="#fcbf17" stroke-width="1.4"/>
+  <text x="453" y="286" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="11.5" fill="#ffffff">طبقه ۳ • SW-F3</text>
+  <text x="453" y="307" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#fde68a">VLAN 10 IT • VLAN 40 Srv</text>
+</svg>
       </div>
     </section>
 
-    <h2 class="section-title">📚 نقشه و دوره‌های آموزشی</h2>
-    <div class="grid"><a class="card" href="courses/network-plus/00-roadmap-and-scenario.html"><span class="card-badge">دوره‌ی ۱ • فعال</span><h3>دوره‌ی جامع CompTIA Network+ (N10-009)</h3><p>از تعریف شبکه و سابنتینگ تا VLAN، مسیریابی، IPv6، امنیت، مانیتورینگ و عیب‌یابی — بر پایه‌ی جزوات دست‌نویس، سرفصل‌های رسمی CompTIA N10-009 و سناریوی یکپارچه‌ی شرکت NovaTech.</p><div class="card-meta"><span>13 فصل آموزشی + لابراتوار</span><span>شروع مطالعه ←</span></div></a><div class="card"><span class="card-badge soon">دوره‌ی ۲ • به‌زودی</span><h3>دوره‌ی مدیریت سیستم لینوکس (LPIC-1 &amp; Admin)</h3><p>راه‌اندازی سرورهای لینوکسی شرکت NovaTech، مدیریت سرویس‌ها، systemd، فایروال، اسکریپت‌نویسی Bash و امن‌سازی.</p><div class="card-meta"><span>در دست تهیه</span><span>به‌زودی</span></div></div><div class="card"><span class="card-badge soon">دوره‌ی ۳ • به‌زودی</span><h3>دوره‌ی مهندسی DevOps و زیرساخت</h3><p>کانتینرسازی با Docker، خودکارسازی با Ansible و Terraform، پایپ‌لاین CI/CD و مانیتورینگ زیرساخت NovaTech.</p><div class="card-meta"><span>در دست تهیه</span><span>به‌زودی</span></div></div></div>
+    <section id="courses">
+      <div class="section-head">
+        <div class="section-head-center"><h2>مسیر و دوره‌های آموزشی</h2></div>
+        <a class="btn btn-outline" href="courses/network-plus/00-roadmap-and-scenario.html">نقشه‌ی راه کامل ←</a>
+      </div>
+      <div class="course-grid"><article class="course-card" style="--card-accent:#fcbf17">  <div class="course-banner"><div class="course-emblem">NET</div></div>  <div class="course-body">    <div class="course-title-row"><h3>دوره‌ی جامع CompTIA Network+ (N10-009)</h3><span class="badge-free">رایگان</span></div>    <p class="course-desc">یادگیری عمیق و اصولی شبکه بر پایه‌ی ۵ دامنه‌ی رسمی CompTIA N10-009؛ از سابنتینگ و VLSM تا VLAN، OSPF، IPv6، امنیت، مانیتورینگ و سناریوی واقعی شرکت NovaTech.</p>    <div class="course-meta-row">      <span>📊 مقدماتی تا پیشرفته</span>      <span>📘 13 فصل + لابراتوار</span>      <span>📝 مقاله‌ای + لابراتوار عملی</span>    </div>    <a class="btn btn-dark course-cta" href="courses/network-plus/00-roadmap-and-scenario.html">مشاهده و شروع دوره ←</a>  </div></article><article class="course-card" style="--card-accent:#24099a">  <div class="course-banner"><div class="course-emblem">LNX</div></div>  <div class="course-body">    <div class="course-title-row"><h3>دوره‌ی مدیریت سرور لینوکس (LPIC-1)</h3><span class="badge-soon">به‌زودی</span></div>    <p class="course-desc">راه‌اندازی سرورهای لینوکسی شرکت NovaTech، مدیریت سیستم‌فایل و کاربران، systemd، فایروال UFW/nftables، اسکریپت‌نویسی Bash و امن‌سازی.</p>    <div class="course-meta-row">      <span>📊 مقدماتی تا متوسط</span>      <span>📘 به‌زودی</span>      <span>📝 مقاله‌ای + تمرین خط فرمان</span>    </div>    <span class="btn btn-outline course-cta" style="opacity:.6;cursor:default">در حال تدوین</span>  </div></article><article class="course-card" style="--card-accent:#25b577">  <div class="course-banner"><div class="course-emblem">OPS</div></div>  <div class="course-body">    <div class="course-title-row"><h3>دوره‌ی مهندسی DevOps و زیرساخت</h3><span class="badge-soon">به‌زودی</span></div>    <p class="course-desc">کانتینرسازی با Docker، خودکارسازی با Ansible و Terraform، پایپ‌لاین CI/CD و مانیتورینگ کامل زیرساخت NovaTech با Prometheus و Grafana.</p>    <div class="course-meta-row">      <span>📊 متوسط تا پیشرفته</span>      <span>📘 به‌زودی</span>      <span>📝 پروژه‌محور واقعی</span>    </div>    <span class="btn btn-outline course-cta" style="opacity:.6;cursor:default">در حال تدوین</span>  </div></article></div>
+    </section>
 
-    <h2 class="section-title">🧭 فصل‌های دوره‌ی CompTIA Network+ (N10-009)</h2>
-    <div class="grid"><a class="card" href="courses/network-plus/00-roadmap-and-scenario.html"><span class="card-badge">نقشه‌ی راه • N10-009</span><h3>معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</h3><p>آشنایی با ساختار دوره‌ی Network+، تطبیق کامل با ۵ دامنه‌ی رسمی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech که در تمام فصل‌ها ساخته می‌شود.</p><div class="card-meta"><span>⏱ 5 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/network-plus/01-network-fundamentals.html"><span class="card-badge">Domain 1 • Networking Concepts</span><h3>فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</h3><p>تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.</p><div class="card-meta"><span>⏱ 9 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/network-plus/02-osi-tcpip-and-ports.html"><span class="card-badge">Domain 1 • Networking Concepts</span><h3>فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</h3><p>تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.</p><div class="card-meta"><span>⏱ 9 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/network-plus/03-physical-media-and-cabling.html"><span class="card-badge">Domain 1 &amp; 2 • Physical Infrastructure</span><h3>فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</h3><p>کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.</p><div class="card-meta"><span>⏱ 10 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/network-plus/04-ipv4-subnetting-and-vlsm.html"><span class="card-badge">Domain 1 • Networking Concepts</span><h3>فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</h3><p>مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.</p><div class="card-meta"><span>⏱ 10 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/network-plus/05-ipv6-addressing.html"><span class="card-badge">Domain 1 • Networking Concepts</span><h3>فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</h3><p>ساختار ۱۲۸ بیتی IPv6، دو قانون خلاصه‌سازی، انواع آدرس (Global Unicast، Link-Local، ULA، Multicast، Anycast)، SLAAC، روش‌های گذار (Dual-Stack/Tunneling) و تنظیم در ویندوز و لینوکس.</p><div class="card-meta"><span>⏱ 6 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/network-plus/06-switching-and-vlans.html"><span class="card-badge">Domain 2 • Network Implementation</span><h3>فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</h3><p>تفاوت هاب و سوییچ (MAC Table و حوزه‌های Collision/Broadcast)، مفهوم و پیاده‌سازی VLAN، پورت Access و Trunk، تگ‌زنی 802.1Q در برابر ISL، جلوگیری از حلقه با STP/RSTP و تجمیع لینک با LACP.</p><div class="card-meta"><span>⏱ 8 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/network-plus/07-routing-fundamentals.html"><span class="card-badge">Domain 2 • Network Implementation</span><h3>فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</h3><p>نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.</p><div class="card-meta"><span>⏱ 7 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/network-plus/08-core-network-services.html"><span class="card-badge">Domain 2 • Network Implementation</span><h3>فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</h3><p>فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.</p><div class="card-meta"><span>⏱ 7 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/network-plus/09-wireless-and-modern-networks.html"><span class="card-badge">Domain 1 &amp; 2 • Wireless &amp; Modern Architectures</span><h3>فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</h3><p>استانداردهای IEEE 802.11 (Wi-Fi 4 تا 7)، باندهای 2.4/5/6 GHz و کانال‌های غیرهم‌پوشان، حالت‌های Ad-Hoc/Infrastructure، امنیت WPA2/WPA3 و 802.1X، مدل‌های کلود، SDN/SD-WAN، VXLAN و معماری Zero Trust.</p><div class="card-meta"><span>⏱ 7 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/network-plus/10-network-security-and-vpn.html"><span class="card-badge">Domain 4 • Network Security</span><h3>فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</h3><p>مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.</p><div class="card-meta"><span>⏱ 8 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/network-plus/11-network-operations-and-monitoring.html"><span class="card-badge">Domain 3 • Network Operations</span><h3>فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</h3><p>پوشش کامل دامنه‌ی سوم N10-009: افزونگی و FHRP (HSRP/VRRP)، Load Balancing، شاخص‌های SLA/RPO/RTO/MTTR/MTBF، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، Syslog، NetFlow و Baseline.</p><div class="card-meta"><span>⏱ 7 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/network-plus/12-network-troubleshooting.html"><span class="card-badge">Domain 5 • Network Troubleshooting</span><h3>فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</h3><p>پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.</p><div class="card-meta"><span>⏱ 9 دقیقه</span><span>مطالعه ←</span></div></a><a class="card" href="courses/labs/novatech-capstone-lab.html"><span class="card-badge lab">🧪 سناریوی نهایی یکپارچه</span><h3>لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</h3><p>پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.</p><div class="card-meta"><span>⏱ 9 دقیقه</span><span>مشاهده‌ی لابراتوار ←</span></div></a></div>
+    <section id="capstone">
+      <div class="section-head">
+        <div class="section-head-center"><h2>سناریوی یکپارچه‌ی واقعی: شرکت نوا تک (NovaTech)</h2></div>
+      </div>
+      <div class="capstone-card">
+        <div>
+          <span class="domain-chip">🧪 پروژه‌ی محورِ تمام دوره‌ها</span>
+          <h3>یک شبکه‌ی شرکتی ۳ طبقه + شعبه‌ی شیراز؛ ساخته شده فصل‌به‌فصل!</h3>
+          <p>
+            از فصل اول تا فصل دوازدهم، هر مفهومی که می‌خوانید مستقیم روی شبکه‌ی شرکت NovaTech پیاده‌سازی می‌شود:
+            از سابنتینگ VLSM و کابل‌کشی MDF/IDF گرفته تا LACP، RSTP، Inter-VLAN، OSPF، NAT Overload،
+            ایزوله‌سازی Guest با ACL، تونل Site-to-Site VPN و ۵ سناریوی عیب‌یابی واقعی در Packet Tracer.
+          </p>
+          <div class="chip-list">
+            <span class="chip">VLSM &amp; IPv6</span>
+            <span class="chip">VLAN 802.1Q</span>
+            <span class="chip">LACP &amp; RSTP</span>
+            <span class="chip">OSPF Area 0</span>
+            <span class="chip">NAT / DMZ</span>
+            <span class="chip">DHCP Relay</span>
+            <span class="chip">ACL &amp; IPsec</span>
+            <span class="chip">Syslog / SNMPv3</span>
+          </div>
+          <a class="btn btn-primary" href="courses/labs/novatech-capstone-lab.html">باز کردن لابراتوار و کانفیگ کامل Cisco IOS ←</a>
+        </div>
+        <div class="capstone-panel">
+          <div><span class="k">HQ-Core#</span> show ip route ospf</div>
+          <div><span class="g">O*E2</span> 0.0.0.0/0 via 172.16.0.1</div>
+          <div><span class="g">O   </span> 10.10.2.32/28 [110/2] DMZ</div>
+          <div style="margin-top:.6rem"><span class="k">SW-F1#</span> show interfaces trunk</div>
+          <div>Po1  on  802.1q  trunking  <span class="g">99</span></div>
+          <div>Allowed: 10,20,30,60,99</div>
+          <div style="margin-top:.6rem"><span class="k">Status:</span> <span class="g">ALL 7 VLANS ONLINE ✓</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="syllabus">
+      <div class="section-head">
+        <div class="section-head-center"><h2>سرفصل‌ها و مقالات دوره‌ی CompTIA Network+</h2></div>
+      </div>
+      <div class="filter-bar" role="tablist" aria-label="فیلتر بر اساس دامنه‌ی CompTIA">
+        <button class="filter-btn active" type="button" data-filter="all">همه‌ی فصل‌ها (14)</button>
+        <button class="filter-btn" type="button" data-filter="Domain 1">Domain 1 • مفاهیم (23%)</button>
+        <button class="filter-btn" type="button" data-filter="Domain 2">Domain 2 • پیاده‌سازی (20%)</button>
+        <button class="filter-btn" type="button" data-filter="Domain 3">Domain 3 • عملیات (19%)</button>
+        <button class="filter-btn" type="button" data-filter="Domain 4">Domain 4 • امنیت (14%)</button>
+        <button class="filter-btn" type="button" data-filter="Domain 5">Domain 5 • عیب‌یابی (24%)</button>
+        <button class="filter-btn" type="button" data-filter="Capstone">🧪 لابراتوار نهایی</button>
+      </div>
+      <div class="lesson-grid"><a class="lesson-card" href="courses/network-plus/00-roadmap-and-scenario.html" data-domain="نقشه‌ی راه • N10-009">  <div class="lesson-num">00</div>  <div class="lesson-info">    <span class="lesson-domain">نقشه‌ی راه • N10-009</span>    <h3>معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</h3>    <p>آشنایی با ساختار دوره‌ی Network+، تطبیق کامل با ۵ دامنه‌ی رسمی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech که در تمام فصل‌ها ساخته می‌شود.</p>    <div class="lesson-foot">      <span>⏱ حدود 5 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/network-plus/01-network-fundamentals.html" data-domain="Domain 1 • Networking Concepts">  <div class="lesson-num">01</div>  <div class="lesson-info">    <span class="lesson-domain">Domain 1 • Networking Concepts</span>    <h3>فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</h3>    <p>تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.</p>    <div class="lesson-foot">      <span>⏱ حدود 9 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/network-plus/02-osi-tcpip-and-ports.html" data-domain="Domain 1 • Networking Concepts">  <div class="lesson-num">02</div>  <div class="lesson-info">    <span class="lesson-domain">Domain 1 • Networking Concepts</span>    <h3>فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</h3>    <p>تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.</p>    <div class="lesson-foot">      <span>⏱ حدود 9 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/network-plus/03-physical-media-and-cabling.html" data-domain="Domain 1 &amp; 2 • Physical Infrastructure">  <div class="lesson-num">03</div>  <div class="lesson-info">    <span class="lesson-domain">Domain 1 &amp; 2 • Physical Infrastructure</span>    <h3>فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</h3>    <p>کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.</p>    <div class="lesson-foot">      <span>⏱ حدود 10 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/network-plus/04-ipv4-subnetting-and-vlsm.html" data-domain="Domain 1 • Networking Concepts">  <div class="lesson-num">04</div>  <div class="lesson-info">    <span class="lesson-domain">Domain 1 • Networking Concepts</span>    <h3>فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</h3>    <p>مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.</p>    <div class="lesson-foot">      <span>⏱ حدود 10 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/network-plus/05-ipv6-addressing.html" data-domain="Domain 1 • Networking Concepts">  <div class="lesson-num">05</div>  <div class="lesson-info">    <span class="lesson-domain">Domain 1 • Networking Concepts</span>    <h3>فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</h3>    <p>ساختار ۱۲۸ بیتی IPv6، دو قانون خلاصه‌سازی، انواع آدرس (Global Unicast، Link-Local، ULA، Multicast، Anycast)، SLAAC، روش‌های گذار (Dual-Stack/Tunneling) و تنظیم در ویندوز و لینوکس.</p>    <div class="lesson-foot">      <span>⏱ حدود 6 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/network-plus/06-switching-and-vlans.html" data-domain="Domain 2 • Network Implementation">  <div class="lesson-num">06</div>  <div class="lesson-info">    <span class="lesson-domain">Domain 2 • Network Implementation</span>    <h3>فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</h3>    <p>تفاوت هاب و سوییچ (MAC Table و حوزه‌های Collision/Broadcast)، مفهوم و پیاده‌سازی VLAN، پورت Access و Trunk، تگ‌زنی 802.1Q در برابر ISL، جلوگیری از حلقه با STP/RSTP و تجمیع لینک با LACP.</p>    <div class="lesson-foot">      <span>⏱ حدود 8 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/network-plus/07-routing-fundamentals.html" data-domain="Domain 2 • Network Implementation">  <div class="lesson-num">07</div>  <div class="lesson-info">    <span class="lesson-domain">Domain 2 • Network Implementation</span>    <h3>فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</h3>    <p>نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.</p>    <div class="lesson-foot">      <span>⏱ حدود 7 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/network-plus/08-core-network-services.html" data-domain="Domain 2 • Network Implementation">  <div class="lesson-num">08</div>  <div class="lesson-info">    <span class="lesson-domain">Domain 2 • Network Implementation</span>    <h3>فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</h3>    <p>فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.</p>    <div class="lesson-foot">      <span>⏱ حدود 7 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/network-plus/09-wireless-and-modern-networks.html" data-domain="Domain 1 &amp; 2 • Wireless &amp; Modern Architectures">  <div class="lesson-num">09</div>  <div class="lesson-info">    <span class="lesson-domain">Domain 1 &amp; 2 • Wireless &amp; Modern Architectures</span>    <h3>فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</h3>    <p>استانداردهای IEEE 802.11 (Wi-Fi 4 تا 7)، باندهای 2.4/5/6 GHz و کانال‌های غیرهم‌پوشان، حالت‌های Ad-Hoc/Infrastructure، امنیت WPA2/WPA3 و 802.1X، مدل‌های کلود، SDN/SD-WAN، VXLAN و معماری Zero Trust.</p>    <div class="lesson-foot">      <span>⏱ حدود 7 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/network-plus/10-network-security-and-vpn.html" data-domain="Domain 4 • Network Security">  <div class="lesson-num">10</div>  <div class="lesson-info">    <span class="lesson-domain">Domain 4 • Network Security</span>    <h3>فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</h3>    <p>مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.</p>    <div class="lesson-foot">      <span>⏱ حدود 8 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/network-plus/11-network-operations-and-monitoring.html" data-domain="Domain 3 • Network Operations">  <div class="lesson-num">11</div>  <div class="lesson-info">    <span class="lesson-domain">Domain 3 • Network Operations</span>    <h3>فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</h3>    <p>پوشش کامل دامنه‌ی سوم N10-009: افزونگی و FHRP (HSRP/VRRP)، Load Balancing، شاخص‌های SLA/RPO/RTO/MTTR/MTBF، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، Syslog، NetFlow و Baseline.</p>    <div class="lesson-foot">      <span>⏱ حدود 7 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/network-plus/12-network-troubleshooting.html" data-domain="Domain 5 • Network Troubleshooting">  <div class="lesson-num">12</div>  <div class="lesson-info">    <span class="lesson-domain">Domain 5 • Network Troubleshooting</span>    <h3>فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</h3>    <p>پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.</p>    <div class="lesson-foot">      <span>⏱ حدود 9 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a><a class="lesson-card" href="courses/labs/novatech-capstone-lab.html" data-domain="Capstone Lab • Packet Tracer &amp; Linux">  <div class="lesson-num">LAB</div>  <div class="lesson-info">    <span class="lesson-domain">Capstone Lab • Packet Tracer &amp; Linux</span>    <h3>لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</h3>    <p>پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.</p>    <div class="lesson-foot">      <span>⏱ حدود 9 دقیقه</span>      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>    </div>  </div></a></div>
+    </section>
   </main>
 
-  <footer>
-    ساخته‌شده با علاقه در مسیر مهندسی زیرساخت و DevOps • دامنه‌ی <strong>naeim-tech.ir</strong> •
-    <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">مخزن متن‌باز در GitHub</a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="index.html">
+          <span class="brand-mark">NT</span>
+          <span>نعیم تک</span>
+        </a>
+        <p>
+          آکادمی شخصی و وبلاگ فنی مسیر مهندسی شبکه، لینوکس و DevOps. تمام مقالات بر پایه‌ی جزوات واقعی،
+          سرفصل‌های استاندارد جهانی (CompTIA Network+ N10-009) و یک سناریوی عملی یکپارچه نوشته شده‌اند تا یادگیری
+          عمیق، کاربردی و رایگان در دسترس همه باشد.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>دوره‌های آموزشی</h4>
+        <ul>
+          <li><a href="courses/network-plus/00-roadmap-and-scenario.html">دوره‌ی جامع CompTIA Network+</a></li>
+          <li><a href="courses/labs/novatech-capstone-lab.html">لابراتوار یکپارچه‌ی NovaTech</a></li>
+          <li><a href="index.html#courses">دوره‌ی لینوکس LPIC-1 (به‌زودی)</a></li>
+          <li><a href="index.html#courses">دوره‌ی مهندسی DevOps (به‌زودی)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>دسترسی سریع</h4>
+        <ul>
+          <li><a href="courses/network-plus/04-ipv4-subnetting-and-vlsm.html">آموزش سابنتینگ و VLSM</a></li>
+          <li><a href="courses/network-plus/06-switching-and-vlans.html">سوییچینگ، VLAN و Trunking</a></li>
+          <li><a href="courses/network-plus/10-network-security-and-vpn.html">امنیت شبکه، فایروال و VPN</a></li>
+          <li><a href="courses/network-plus/12-network-troubleshooting.html">متدولوژی عیب‌یابی CompTIA</a></li>
+          <li><a href="sitemap.xml">نقشه‌ی سایت (Sitemap)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ۲۰۲۵–۲۰۲۶ نعیم تک (naeim-tech.ir) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
+      <div class="social-pill">
+        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
   </footer>
+
+  <!-- Instant Global Search Modal -->
+  <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-label="جستجو در مقالات">
+    <div class="search-box">
+      <input id="globalSearchInput" type="search" placeholder="جستجو در عنوان و مباحث (مثلاً VLSM، OSPF، VLAN، DNS…)" autocomplete="off">
+      <ul id="globalSearchResults" class="search-results"></ul>
+    </div>
+  </div>
+
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech", "summary": "آشنایی با ساختار دوره‌ی Network+، تطبیق کامل با ۵ دامنه‌ی رسمی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech که در تمام فصل‌ها ساخته می‌شود.", "domain": "نقشه‌ی راه • N10-009", "url": "courses/network-plus/00-roadmap-and-scenario.html"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.", "domain": "Domain 1 • Networking Concepts", "url": "courses/network-plus/01-network-fundamentals.html"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.", "domain": "Domain 1 • Networking Concepts", "url": "courses/network-plus/02-osi-tcpip-and-ports.html"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "courses/network-plus/03-physical-media-and-cabling.html"}, {"title": "فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT", "summary": "مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.", "domain": "Domain 1 • Networking Concepts", "url": "courses/network-plus/04-ipv4-subnetting-and-vlsm.html"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "ساختار ۱۲۸ بیتی IPv6، دو قانون خلاصه‌سازی، انواع آدرس (Global Unicast، Link-Local، ULA، Multicast، Anycast)، SLAAC، روش‌های گذار (Dual-Stack/Tunneling) و تنظیم در ویندوز و لینوکس.", "domain": "Domain 1 • Networking Concepts", "url": "courses/network-plus/05-ipv6-addressing.html"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "تفاوت هاب و سوییچ (MAC Table و حوزه‌های Collision/Broadcast)، مفهوم و پیاده‌سازی VLAN، پورت Access و Trunk، تگ‌زنی 802.1Q در برابر ISL، جلوگیری از حلقه با STP/RSTP و تجمیع لینک با LACP.", "domain": "Domain 2 • Network Implementation", "url": "courses/network-plus/06-switching-and-vlans.html"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.", "domain": "Domain 2 • Network Implementation", "url": "courses/network-plus/07-routing-fundamentals.html"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.", "domain": "Domain 2 • Network Implementation", "url": "courses/network-plus/08-core-network-services.html"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "استانداردهای IEEE 802.11 (Wi-Fi 4 تا 7)، باندهای 2.4/5/6 GHz و کانال‌های غیرهم‌پوشان، حالت‌های Ad-Hoc/Infrastructure، امنیت WPA2/WPA3 و 802.1X، مدل‌های کلود، SDN/SD-WAN، VXLAN و معماری Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "courses/network-plus/09-wireless-and-modern-networks.html"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "courses/network-plus/10-network-security-and-vpn.html"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "پوشش کامل دامنه‌ی سوم N10-009: افزونگی و FHRP (HSRP/VRRP)، Load Balancing، شاخص‌های SLA/RPO/RTO/MTTR/MTBF، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، Syslog، NetFlow و Baseline.", "domain": "Domain 3 • Network Operations", "url": "courses/network-plus/11-network-operations-and-monitoring.html"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.", "domain": "Domain 5 • Network Troubleshooting", "url": "courses/network-plus/12-network-troubleshooting.html"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "courses/labs/novatech-capstone-lab.html"}];</script>
   <script src="assets/app.js"></script>
   
   
