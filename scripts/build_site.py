@@ -1579,14 +1579,29 @@ def chapter_badge_num(slug: str) -> str:
     return m.group(1) if m else "LAB"
 
 
-def convert_markdown(body: str) -> str:
+def convert_markdown(body: str, current_url_prefix: str) -> str:
     md = markdown.Markdown(
         extensions=["fenced_code", "tables", "toc", "attr_list", "md_in_html", "sane_lists"]
     )
     rendered = md.convert(body)
+
+    def rewrite_md_href(m: re.Match[str]) -> str:
+        target = m.group(1)
+        anchor = m.group(2) or ""
+        # Resolve relative markdown link (e.g. 01-foo.md or ../labs/bar.md) to clean /courses/.../ URL
+        base_parts = [p for p in current_url_prefix.strip("/").split("/") if p]
+        for part in target.split("/"):
+            if part == "..":
+                if base_parts:
+                    base_parts.pop()
+            elif part and part != ".":
+                base_parts.append(part)
+        clean = "/" + "/".join(base_parts) + "/"
+        return f'href="{clean}{anchor}"'
+
     rendered = re.sub(
         r'href="((?!https?:|mailto:)[^"#]+)\.md(#[^"]*)?"',
-        r'href="\1.html\2"',
+        rewrite_md_href,
         rendered,
     )
     return rendered
@@ -1602,13 +1617,16 @@ def collect_pages(folder: Path, url_prefix: str) -> list[dict[str, Any]]:
         raw = p.read_text(encoding="utf-8")
         meta, body = parse_frontmatter(raw)
         title = meta.get("title") or extract_title(body, p.stem)
+        clean_path = f"/{url_prefix}/{p.stem}/"
         pages.append(
             {
                 "src": p,
                 "slug": p.stem,
                 "num": chapter_badge_num(p.stem),
-                "href": f"{url_prefix}/{p.stem}.html",
-                "canonical": f"{SITE_URL}/{url_prefix}/{p.stem}.html",
+                "url_prefix": url_prefix,
+                "out_rel": f"{url_prefix}/{p.stem}/index.html",
+                "href": clean_path,
+                "canonical": f"{SITE_URL}{clean_path}",
                 "title": title,
                 "domain": meta.get("domain", "CompTIA Network+"),
                 "summary": meta.get("summary", SITE_TAGLINE),
@@ -1679,7 +1697,7 @@ def render_shell(
   <meta name="robots" content="{robots_val}">
   <meta name="theme-color" content="#0b032d">
   <link rel="canonical" href="{html.escape(canonical_url)}">
-  <link rel="icon" type="image/svg+xml" href="{root_prefix}assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -1700,14 +1718,14 @@ def render_shell(
   <meta name="twitter:description" content="{html.escape(description)}">
   <meta name="twitter:image" content="{og_image}">
 
-  <link rel="stylesheet" href="{root_prefix}assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css">
   {math_head}
   {ld_scripts}
 </head>
 <body>
   <header id="siteHeader" class="site-header">
     <div class="header-inner">
-      <a class="brand" href="{root_prefix}index.html" aria-label="{SITE_NAME}">
+      <a class="brand" href="/" aria-label="{SITE_NAME}">
         <span class="brand-mark">NT</span>
         <span>
           {SITE_NAME}
@@ -1715,16 +1733,16 @@ def render_shell(
         </span>
       </a>
       <nav id="mainNav" class="main-nav" aria-label="منوی اصلی">
-        <a{nav_cls('home')} href="{root_prefix}index.html">خانه</a>
-        <a{nav_cls('network-plus')} href="{root_prefix}courses/network-plus/00-roadmap-and-scenario.html">دوره‌ی +Network</a>
-        <a{nav_cls('labs')} href="{root_prefix}courses/labs/novatech-capstone-lab.html">پروژه‌ی NovaTech</a>
-        <a href="{root_prefix}index.html#syllabus">فهرست مقالات</a>
+        <a{nav_cls('home')} href="/">خانه</a>
+        <a{nav_cls('network-plus')} href="/courses/network-plus/00-roadmap-and-scenario/">دوره‌ی +Network</a>
+        <a{nav_cls('labs')} href="/courses/labs/novatech-capstone-lab/">پروژه‌ی NovaTech</a>
+        <a href="/#syllabus">فهرست مقالات</a>
         <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">گیت‌هاب</a>
       </nav>
       <div class="header-actions">
         <button id="openSearch" class="icon-btn" type="button" title="جستجو (Ctrl+K)" aria-label="جستجو در سایت">🔍</button>
         <button id="themeToggle" class="icon-btn" type="button" title="تغییر تم" aria-label="تغییر تم">🌙</button>
-        <a class="btn btn-dark header-cta" href="{root_prefix}courses/network-plus/00-roadmap-and-scenario.html">شروع رایگان دوره</a>
+        <a class="btn btn-dark header-cta" href="/courses/network-plus/00-roadmap-and-scenario/">شروع رایگان دوره</a>
         <button id="mobileToggle" class="icon-btn mobile-toggle" type="button" aria-label="باز کردن منو">☰</button>
       </div>
     </div>
@@ -1737,7 +1755,7 @@ def render_shell(
   <footer class="site-footer">
     <div class="footer-grid">
       <div class="footer-col">
-        <a class="brand" href="{root_prefix}index.html">
+        <a class="brand" href="/">
           <span class="brand-mark">NT</span>
           <span>{SITE_NAME}</span>
         </a>
@@ -1750,20 +1768,20 @@ def render_shell(
       <div class="footer-col">
         <h4>دوره‌های آموزشی</h4>
         <ul>
-          <li><a href="{root_prefix}courses/network-plus/00-roadmap-and-scenario.html">دوره‌ی جامع CompTIA Network+</a></li>
-          <li><a href="{root_prefix}courses/labs/novatech-capstone-lab.html">لابراتوار یکپارچه‌ی NovaTech</a></li>
-          <li><a href="{root_prefix}index.html#courses">دوره‌ی لینوکس LPIC-1 (به‌زودی)</a></li>
-          <li><a href="{root_prefix}index.html#courses">دوره‌ی مهندسی DevOps (به‌زودی)</a></li>
+          <li><a href="/courses/network-plus/00-roadmap-and-scenario/">دوره‌ی جامع CompTIA Network+</a></li>
+          <li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی NovaTech</a></li>
+          <li><a href="/#courses">دوره‌ی لینوکس LPIC-1 (به‌زودی)</a></li>
+          <li><a href="/#courses">دوره‌ی مهندسی DevOps (به‌زودی)</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>دسترسی سریع</h4>
         <ul>
-          <li><a href="{root_prefix}courses/network-plus/04-ipv4-subnetting-and-vlsm.html">آموزش سابنتینگ و VLSM</a></li>
-          <li><a href="{root_prefix}courses/network-plus/06-switching-and-vlans.html">سوییچینگ، VLAN و Trunking</a></li>
-          <li><a href="{root_prefix}courses/network-plus/10-network-security-and-vpn.html">امنیت شبکه، فایروال و VPN</a></li>
-          <li><a href="{root_prefix}courses/network-plus/12-network-troubleshooting.html">متدولوژی عیب‌یابی CompTIA</a></li>
-          <li><a href="{root_prefix}sitemap.xml">نقشه‌ی سایت (Sitemap)</a></li>
+          <li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">آموزش سابنتینگ و VLSM</a></li>
+          <li><a href="/courses/network-plus/06-switching-and-vlans/">سوییچینگ، VLAN و Trunking</a></li>
+          <li><a href="/courses/network-plus/10-network-security-and-vpn/">امنیت شبکه، فایروال و VPN</a></li>
+          <li><a href="/courses/network-plus/12-network-troubleshooting/">متدولوژی عیب‌یابی CompTIA</a></li>
+          <li><a href="/sitemap.xml">نقشه‌ی سایت (Sitemap)</a></li>
         </ul>
       </div>
     </div>
@@ -1771,7 +1789,7 @@ def render_shell(
       <span>© ۲۰۲۵–۲۰۲۶ {SITE_NAME} ({SITE_DOMAIN}) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
       <div class="social-pill">
         <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
-        <a href="{root_prefix}sitemap.xml">Sitemap</a>
+        <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
   </footer>
@@ -1785,7 +1803,7 @@ def render_shell(
   </div>
 
   <script>window.__NT_SEARCH__ = {search_json};</script>
-  <script src="{root_prefix}assets/app.js"></script>
+  <script src="/assets/app.js"></script>
   {mermaid_tag}
   {math_script}
 </body>
@@ -1839,13 +1857,13 @@ def build_site() -> int:
     total_minutes = sum(p["minutes"] for p in all_pages)
     sitemap_urls: list[tuple[str, str, str]] = [(f"{SITE_URL}/", "weekly", "1.0")]
 
-    def search_payload(root_prefix: str) -> str:
+    def search_payload() -> str:
         items = [
             {
                 "title": p["title"],
                 "summary": p["summary"],
                 "domain": p["domain"],
-                "url": f"{root_prefix}{p['href']}",
+                "url": p["href"],
             }
             for p in all_pages
         ]
@@ -1853,12 +1871,12 @@ def build_site() -> int:
 
     built = 0
 
-    # Render Course & Lab Articles
+    # Render Course & Lab Articles as clean directory URLs (.../<slug>/index.html)
     for idx, page in enumerate(all_pages):
         is_lab = page in lab_pages
-        out_path = ROOT / page["href"]
+        out_path = ROOT / page["out_rel"]
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        root_prefix = "../../"
+        root_prefix = "/"
         sitemap_urls.append((page["canonical"], "monthly", "0.9" if is_lab or idx == 0 else "0.85"))
 
         # Sidebar syllabus links
@@ -1866,17 +1884,17 @@ def build_site() -> int:
         for item in all_pages:
             cls = ' class="active"' if item is page else ""
             syl_items.append(
-                f'<li><a{cls} href="{root_prefix}{item["href"]}">{html.escape(item["title"])}</a></li>'
+                f'<li><a{cls} href="{item["href"]}">{html.escape(item["title"])}</a></li>'
             )
 
         prev_link = (
-            f'<a href="{root_prefix}{all_pages[idx - 1]["href"]}">'
+            f'<a href="{all_pages[idx - 1]["href"]}">'
             f'<small>← فصل قبلی</small>{html.escape(all_pages[idx - 1]["title"])}</a>'
             if idx > 0
             else "<div></div>"
         )
         next_link = (
-            f'<a class="next" href="{root_prefix}{all_pages[idx + 1]["href"]}">'
+            f'<a class="next" href="{all_pages[idx + 1]["href"]}">'
             f'<small>فصل بعدی →</small>{html.escape(all_pages[idx + 1]["title"])}</a>'
             if idx + 1 < len(all_pages)
             else "<div></div>"
@@ -1884,17 +1902,17 @@ def build_site() -> int:
 
         section_label = "لابراتوار یکپارچه" if is_lab else "دوره‌ی CompTIA Network+"
         section_url = (
-            f"{root_prefix}courses/labs/novatech-capstone-lab.html"
+            "/courses/labs/novatech-capstone-lab/"
             if is_lab
-            else f"{root_prefix}courses/network-plus/00-roadmap-and-scenario.html"
+            else "/courses/network-plus/00-roadmap-and-scenario/"
         )
         notes_meta = f'<span>📓 {html.escape(page["notes_ref"])}</span>' if page["notes_ref"] else ""
-        content_html = convert_markdown(page["body"])
+        content_html = convert_markdown(page["body"], page["url_prefix"])
 
         body_html = f"""
   <div class="article-shell">
     <nav class="breadcrumbs" aria-label="مسیر صفحه">
-      <a href="{root_prefix}index.html">خانه</a>
+      <a href="/">خانه</a>
       <span>/</span>
       <a href="{section_url}">{section_label}</a>
       <span>/</span>
@@ -1930,7 +1948,7 @@ def build_site() -> int:
           <p style="margin:0 0 .85rem;font-size:.86rem;color:var(--fg-secondary);line-height:1.85">
             تمام مباحث این فصل بخشی از شبکه‌ی واقعی شرکت نوا تک است.
           </p>
-          <a class="btn btn-dark" style="width:100%;font-size:.86rem;padding:.52rem" href="{root_prefix}courses/labs/novatech-capstone-lab.html">مشاهده‌ی لابراتوار کامل ←</a>
+          <a class="btn btn-dark" style="width:100%;font-size:.86rem;padding:.52rem" href="/courses/labs/novatech-capstone-lab/">مشاهده‌ی لابراتوار کامل ←</a>
         </div>
 
         <div class="side-card">
@@ -1973,7 +1991,7 @@ def build_site() -> int:
                 "isPartOf": {
                     "@type": "Course",
                     "name": "دوره‌ی جامع CompTIA Network+ (N10-009)",
-                    "url": f"{SITE_URL}/courses/network-plus/00-roadmap-and-scenario.html",
+                    "url": f"{SITE_URL}/courses/network-plus/00-roadmap-and-scenario/",
                 },
             },
             {
@@ -1985,7 +2003,7 @@ def build_site() -> int:
                         "@type": "ListItem",
                         "position": 2,
                         "name": section_label,
-                        "item": f"{SITE_URL}/courses/network-plus/00-roadmap-and-scenario.html",
+                        "item": f"{SITE_URL}{section_url}",
                     },
                     {"@type": "ListItem", "position": 3, "name": page["title"], "item": page["canonical"]},
                 ],
@@ -1999,7 +2017,7 @@ def build_site() -> int:
             canonical_url=page["canonical"],
             body_html=body_html,
             root_prefix=root_prefix,
-            search_json=search_payload(root_prefix),
+            search_json=search_payload(),
             json_ld_objects=json_ld,
             active_nav="labs" if is_lab else "network-plus",
             og_type="article",
@@ -2187,8 +2205,8 @@ def build_site() -> int:
             description=SITE_TAGLINE,
             canonical_url=f"{SITE_URL}/",
             body_html=home_body,
-            root_prefix="",
-            search_json=search_payload(""),
+            root_prefix="/",
+            search_json=search_payload(),
             json_ld_objects=home_ld,
             active_nav="home",
             og_type="website",
@@ -2203,7 +2221,7 @@ def build_site() -> int:
     <span class="hero-pill">خطای ۴۰۴</span>
     <h1 class="hero-title" style="margin-top:1rem">صفحه‌ای که دنبالش بودید پیدا نشد</h1>
     <p class="hero-desc" style="margin:0 auto 2rem">آدرس را بررسی کنید یا از کلید جستجو (Ctrl+K) برای یافتن فصل مورد نظر استفاده کنید.</p>
-    <a class="btn btn-primary" href="/index.html">بازگشت به صفحه‌ی اصلی</a>
+    <a class="btn btn-primary" href="/">بازگشت به صفحه‌ی اصلی</a>
   </main>
 """
     (ROOT / "404.html").write_text(
@@ -2214,7 +2232,7 @@ def build_site() -> int:
             canonical_url=f"{SITE_URL}/404.html",
             body_html=not_found_body,
             root_prefix="/",
-            search_json=search_payload("/"),
+            search_json=search_payload(),
             json_ld_objects=[],
             noindex=True,
         ),
