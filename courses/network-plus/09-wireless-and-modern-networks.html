@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="استانداردهای IEEE 802.11 (Wi-Fi 4 تا 7)، باندهای 2.4/5/6 GHz و کانال‌های غیرهم‌پوشان، حالت‌های Ad-Hoc/Infrastructure، امنیت WPA2/WPA3 و 802.1X، مدل‌های کلود، SDN/SD-WAN، VXLAN و معماری Zero Trust.">
+  <title>فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust | نعیم تک | Naeim Tech</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-logo">NT</span>
+        <span>نعیم تک | Naeim Tech</span>
+      </a>
+      <nav class="top-links">
+        <button id="menuToggle" class="menu-btn" type="button">☰ فهرست</button>
+        <a href="../../index.html">خانه</a>
+        <a class="active" href="../../courses/network-plus/00-roadmap-and-scenario.html">دوره‌ی Network+</a>
+        <a href="../../courses/labs/novatech-capstone-lab.html">لابراتوار NovaTech</a>
+        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <button id="themeToggle" class="theme-btn" type="button">🌙 تیره</button>
+      </nav>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <h3>فهرست دوره</h3>
+      <input id="navSearch" type="search" placeholder="جستجو در فصل‌ها…" autocomplete="off">
+      <ul><div class="sidebar-sep">📘 دوره‌ی CompTIA Network+</div><li><a href="../../courses/network-plus/00-roadmap-and-scenario.html">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="../../courses/network-plus/01-network-fundamentals.html">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="../../courses/network-plus/02-osi-tcpip-and-ports.html">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="../../courses/network-plus/03-physical-media-and-cabling.html">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="../../courses/network-plus/04-ipv4-subnetting-and-vlsm.html">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="../../courses/network-plus/05-ipv6-addressing.html">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="../../courses/network-plus/06-switching-and-vlans.html">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="../../courses/network-plus/07-routing-fundamentals.html">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="../../courses/network-plus/08-core-network-services.html">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a class="active" href="../../courses/network-plus/09-wireless-and-modern-networks.html">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="../../courses/network-plus/10-network-security-and-vpn.html">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="../../courses/network-plus/11-network-operations-and-monitoring.html">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="../../courses/network-plus/12-network-troubleshooting.html">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><div class="sidebar-sep">🧪 لابراتوار یکپارچه</div><li><a href="../../courses/labs/novatech-capstone-lab.html">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+    </aside>
+    <main class="article-wrap">
+      <div class="article-meta"><span class="pill">Domain 1 &amp; 2 • Wireless &amp; Modern Architectures</span><span>⏱ حدود 7 دقیقه مطالعه</span><span>📓 جزوه‌ی جلسات ۶ و ۷ (فایل‌های 04 و 08) + تکمیل کامل Domain 1 &amp; 2 از N10-009</span></div>
+      <article class="article">
+        <h1 id="wi-fi-sdn-zero-trust">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، کلود، SDN و Zero Trust</h1>
+<p>این فصل هم بخش شبکه‌های بی‌سیم جزوه‌ی کلاسی را کامل و به‌روزرسانی می‌کند و هم مفاهیم مدرن <strong>Cloud و SDN</strong> را که در آزمون <strong>CompTIA N10-009</strong> و دنیای <strong>DevOps</strong> نقشی کلیدی دارند، پوشش می‌دهد.</p>
+<hr />
+<h2 id="ieee-80211-wi-fi">۹.۱ استانداردهای بی‌سیم (IEEE 802.11 / Wi-Fi)</h2>
+<table>
+<thead>
+<tr>
+<th>نام تجاری</th>
+<th>استاندارد IEEE</th>
+<th>باند فرکانسی</th>
+<th>حداکثر سرعت تئوری</th>
+<th>ویژگی برجسته</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(تاریخی)</td>
+<td><code>802.11b / a / g</code></td>
+<td>2.4 / 5 GHz</td>
+<td>11 تا 54 Mbps</td>
+<td>منسوخ</td>
+</tr>
+<tr>
+<td><strong>Wi-Fi 4</strong></td>
+<td><code>802.11n</code></td>
+<td>2.4 و 5 GHz</td>
+<td>تا 600 Mbps</td>
+<td>معرفی <strong>MIMO</strong> (چند آنتن هم‌زمان)</td>
+</tr>
+<tr>
+<td><strong>Wi-Fi 5</strong></td>
+<td><code>802.11ac</code></td>
+<td>فقط <strong>5 GHz</strong></td>
+<td>تا ~6.9 Gbps</td>
+<td><strong>MU-MIMO</strong> (ارسال هم‌زمان به چند کاربر)، کانال‌های پهن‌تر</td>
+</tr>
+<tr>
+<td><strong>Wi-Fi 6 / 6E</strong></td>
+<td><code>802.11ax</code></td>
+<td>2.4، 5 (و <strong>6 GHz</strong> در 6E)</td>
+<td>تا 9.6 Gbps</td>
+<td><strong>OFDMA</strong> (عملکرد عالی در محیط‌های شلوغ)، بهینه‌سازی باتری</td>
+</tr>
+<tr>
+<td><strong>Wi-Fi 7</strong></td>
+<td><code>802.11be</code></td>
+<td>2.4، 5 و 6 GHz</td>
+<td>تا 46 Gbps</td>
+<td><strong>MLO</strong> (اتصال هم‌زمان روی چند باند)، کانال 320 MHz</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_1">مقایسه‌ی باندهای فرکانسی و کانال‌ها</h3>
+<ul>
+<li><strong>2.4 GHz:</strong> برد بیشتر و نفوذ بهتر از دیوار، اما سرعت کمتر و بسیار شلوغ (بلوتوث، مایکروویو، همسایه‌ها). فقط <strong>۳ کانال غیرهم‌پوشان</strong> دارد: <strong><code>1</code>، <code>6</code> و <code>11</code></strong>.</li>
+<li><strong>5 GHz:</strong> سرعت بالا و تداخل کم (بیش از ۲۰ کانال غیرهم‌پوشان)، ولی برد و نفوذ از دیوار کمتر است.</li>
+<li><strong>6 GHz (Wi-Fi 6E/7):</strong> فوق‌العاده تمیز و پرسرعت، اما برد بسیار کوتاه (مناسب اتاق‌های باز و دفاتر مدرن).</li>
+</ul>
+<h3 id="wi-fi">حالت‌های عملکرد و مفاهیم Wi-Fi</h3>
+<ul>
+<li><strong>Ad-Hoc (IBSS):</strong> ارتباط مستقیم دو دستگاه بدون Access Point.</li>
+<li><strong>Infrastructure (BSS / ESS):</strong> کلاینت‌ها به <strong>Access Point (AP)</strong> وصل می‌شوند؛ یک نام شبکه (<strong>SSID</strong>) روی چند AP در ساختمان یک <strong>ESS (Extended Service Set)</strong> می‌سازد تا کاربر حین راه رفتن بین طبقات بدون قطعی جابه‌جا شود (<strong>Roaming</strong>).</li>
+<li><strong>کانترولر مرکزی (WLC) / Cloud-Managed AP:</strong> در شرکت‌ها به جای تنظیم جداگانه‌ی ۱۰ اکسس‌پوینت، همه‌ی APها از یک کنسول مرکزی مدیریت می‌شوند.</li>
+<li><strong>آنتن‌ها:</strong> <strong>Omnidirectional</strong> (پخش ۳۶۰ درجه برای سقف دفاتر) در برابر <strong>Directional</strong> (متمرکز مثل Yagi/Dish برای لینک‌های نقطه‌به‌نقطه بین دو ساختمان).</li>
+</ul>
+<blockquote>
+<p><strong>تذکر مهم درباره‌ی مودم خانگی ADSL/FTTH:</strong> همان‌طور که در جزوه اشاره شده، یک مودم خانگی در واقع ۵ دستگاه در یک جعبه است: <strong>Modem + Router + NAT + DHCP Server + Switch + Access Point</strong>. در شرکت‌ها این نقش‌ها برای کارایی و امنیت از هم جدا می‌شوند.</p>
+</blockquote>
+<hr />
+<h2 id="_2">۹.۲ امنیت شبکه‌های بی‌سیم (از ناامن تا سازمانی)</h2>
+<p>ترتیب امنیت از ضعیف به قوی:</p>
+<ol>
+<li>❌ <strong>Open / WEP:</strong> کاملاً ناامن (در چند دقیقه شکسته می‌شود؛ هرگز استفاده نکنید).</li>
+<li>⚠️ <strong>WPA (TKIP):</strong> قدیمی و آسیب‌پذیر.</li>
+<li>✅ <strong>WPA2 (AES-CCMP):</strong> استاندارد رایج سال‌های اخیر؛ همچنان قابل قبول اگر رمز قوی باشد.</li>
+<li>🌟 <strong>WPA3 (SAE / GCMP):</strong> جدیدترین استاندارد؛ مقاوم در برابر حملات آفلاین فرهنگ‌لغت (Dictionary Attack) و دارای Forward Secrecy.</li>
+</ol>
+<h3 id="personal-psk-enterprise-8021x-radius">Personal (PSK) در برابر Enterprise (802.1X / RADIUS)</h3>
+<ul>
+<li><strong>Personal (PSK — Pre-Shared Key):</strong> همه یک رمز مشترک دارند (مناسب خانه و شبکه‌ی کوچک). مشکل شرکتی: با رفتن یک کارمند باید رمز کل شرکت را عوض کرد!</li>
+<li><strong>Enterprise (802.1X + AAA/RADIUS):</strong> هر کارمند با <strong>نام کاربری و رمز شخصی خودش</strong> (یا گواهی دیجیتال) از طریق سرور <strong>RADIUS</strong> احراز هویت می‌شود. دسترسی هر فرد به‌تنهایی قابل قطع کردن است و حتی می‌توان بر اساس نقش کاربر، او را خودکار در VLAN خودش انداخت (<strong>Dynamic VLAN Assignment</strong>).</li>
+</ul>
+<blockquote>
+<p><strong>نکته‌ی تکمیلی N10-009 (اتصالات بی‌سیم WAN):</strong> علاوه بر Wi-Fi، شبکه‌های <strong>سلولی (4G LTE / 5G)</strong> به‌عنوان لینک پشتیبان سریع (Failover) برای شعبه‌ها و <strong>ماهواره‌ی LEO</strong> (مثل Starlink) برای مناطق دورافتاده کاربرد گسترده‌ای دارند.</p>
+</blockquote>
+<hr />
+<h2 id="cloud-n10-009">۹.۳ مفاهیم کلود (Cloud) و شبکه‌سازی مدرن (تکمیل N10-009)</h2>
+<p>این بخش پل مستقیم از <strong>Network+</strong> به دنیای <strong>DevOps</strong> است:</p>
+<h3 id="_3">مدل‌های سرویس ابری</h3>
+<table>
+<thead>
+<tr>
+<th>مدل</th>
+<th>چه چیزی را کلود مدیریت می‌کند؟</th>
+<th>چه چیزی بر عهده‌ی شماست؟</th>
+<th>مثال</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IaaS</strong></td>
+<td>سخت‌افزار، شبکه، مجازی‌ساز</td>
+<td>سیستم‌عامل، نرم‌افزار، داده</td>
+<td>AWS EC2، سرور ابری (VPS)</td>
+</tr>
+<tr>
+<td><strong>PaaS</strong></td>
+<td>تا سطح Runtime و دیتابیس مدیریت‌شده</td>
+<td>فقط کد برنامه و داده</td>
+<td>Heroku، AWS RDS، Liara</td>
+</tr>
+<tr>
+<td><strong>SaaS</strong></td>
+<td>همه‌چیز</td>
+<td>فقط کاربری و تنظیمات سطح بالا</td>
+<td>Gmail، GitHub، Jira</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>مدل‌های استقرار:</strong> <strong>Public Cloud</strong> (اشتراکی)، <strong>Private Cloud</strong> (اختصاصی روی سرورهای خود شرکت)، <strong>Hybrid Cloud</strong> (ترکیب هر دو — بسیار رایج در سازمان‌ها) و <strong>Multi-Cloud</strong>.</li>
+<li><strong>VPC (Virtual Private Cloud):</strong> شبکه‌ی خصوصی مجازی شما داخل کلود با سابنت‌های Public/Private، Route Table، Internet Gateway و Security Group (فایروال مجازی).</li>
+</ul>
+<h3 id="sdn-sd-wan-vxlan-zero-trust">SDN، SD-WAN، VXLAN و Zero Trust</h3>
+<ul>
+<li><strong>SDN (Software-Defined Networking):</strong> جداسازی <strong>Control Plane</strong> (مغز تصمیم‌گیرنده) از <strong>Data Plane</strong> (انتقال بسته) و مدیریت کل شبکه با یک کنترلر نرم‌افزاری و API — پایه‌ی <strong>Infrastructure as Code (IaC)</strong> در DevOps.</li>
+<li><strong>SD-WAN:</strong> اعمال همین هوشمندی روی لینک‌های WAN بین شعبه‌ها؛ مثلاً ترافیک VoIP را خودکار روی لینک با کمترین تأخیر و بکاپ را روی خط ارزان‌تر می‌فرستد.</li>
+<li><strong>VXLAN:</strong> کپسوله‌سازی فریم‌های لایه‌ی ۲ داخل بسته‌های UDP (لایه ۳) برای ساخت شبکه‌های مجازی بسیار بزرگ در دیتاسنتر و Kubernetes (با بیش از ۱۶ میلیون شناسه در برابر محدودیت ۴۰۹۶ تایی VLAN!).</li>
+<li><strong>Zero Trust Architecture (اعتماد صفر):</strong> اصل <em>«هرگز اعتماد نکن، همیشه راستی‌آزمایی کن (Never Trust, Always Verify)»</em>. صرف اینکه کاربری داخل شبکه‌ی دفتر است به او اعتماد نمی‌شود؛ هر درخواست بر اساس هویت، سلامت دستگاه و حداقل دسترسی (<strong>Least Privilege</strong>) بررسی می‌شود.</li>
+</ul>
+<hr />
+<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<p>در طراحی بی‌سیم و ابری <strong>NovaTech</strong>:
+1. در هر طبقه یک Access Point با <strong>Wi-Fi 6 (802.11ax)</strong> و تغذیه‌ی <strong>PoE+</strong> نصب می‌شود؛ کانال‌های 2.4GHz به ترتیب <code>1</code>، <code>6</code> و <code>11</code> برای جلوگیری از تداخل بین طبقات تنظیم می‌شوند.
+2. دو SSID روی همه‌ی APها پخش می‌شود:
+   - <strong><code>NovaTech-Corp</code>:</strong> امنیت <strong>WPA3/WPA2-Enterprise (802.1X + RADIUS)</strong> متصل به VLANهای داخلی.
+   - <strong><code>NovaTech-Guest</code>:</strong> متصل به <strong><code>VLAN 60</code></strong> با <strong>Captive Portal</strong> و ایزوله‌ی کامل کلاینت‌ها (<strong>Client Isolation</strong>) — بدون هیچ دسترسی به شبکه‌ی داخلی.
+3. شعبه‌ی شیراز علاوه بر خط فیبر، یک مودم <strong>5G/LTE</strong> به‌عنوان خط پشتیبان خودکار (WAN Failover) دارد.</p>
+<hr />
+<h2 id="_4">📝 تمرین‌های فصل ۹</h2>
+<p><strong>تمرین ۱:</strong> در یک ساختمان ۳ طبقه، هر سه اکسس‌پوینت روی باند 2.4 GHz و کانال <code>6</code> تنظیم شده‌اند و کاربران از افت شدید سرعت شکایت دارند. مشکل چیست و راه‌حل دقیق کدام است؟</p>
+<p><strong>تمرین ۲:</strong> چرا مخفی کردن نام شبکه (<strong>Hide SSID</strong>) به تنهایی یک روش امنیتی مطمئن محسوب نمی‌شود؟</p>
+<p><strong>تمرین ۳:</strong> تفاوت کلیدی <strong>Control Plane</strong> و <strong>Data Plane</strong> در معماری SDN چیست؟</p>
+<details>
+<summary>نمایش پاسخ تمرین‌ها</summary>
+
+1. **تداخل هم‌کانال (Co-Channel Interference):** چون هر سه روی کانال ۶ هستند، همگی برای یک فضای فرکانسی رقابت می‌کنند. راه‌حل: تنظیم کانال‌ها روی ۳ کانال غیرهم‌پوشان **`1`، `6` و `11`** (هر طبقه یک کانال) و انتقال کاربران مدرن به باند **5 GHz**.
+2. چون در هر بار اتصال کلاینت (Probe Request / Association)، نام SSID به‌صورت متن ساده در هوا ارسال می‌شود و با هر ابزار ساده (مثل Wireshark) در چند ثانیه قابل مشاهده است. امنیت واقعی با **WPA3 / WPA2-Enterprise** ایجاد می‌شود.
+3. **Control Plane** تصمیم می‌گیرد بسته‌ها از کجا بروند (محاسبه‌ی مسیر و سیاست‌ها)، در حالی که **Data Plane** فقط بسته‌ها را با سرعت سخت‌افزاری فوروارد می‌کند. SDN کنترل را متمرکز و قابل‌برنامه‌ریزی می‌کند.
+
+</details>
+      </article>
+      <nav class="pager"><a href="../../courses/network-plus/08-core-network-services.html"><small>← درس قبلی</small>فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a><a class="next" href="../../courses/network-plus/10-network-security-and-vpn.html"><small>درس بعدی →</small>فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></nav>
+    </main>
+  </div>
+
+  <footer>
+    ساخته‌شده با علاقه در مسیر مهندسی زیرساخت و DevOps • دامنه‌ی <strong>naeim-tech.ir</strong> •
+    <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">مخزن متن‌باز در GitHub</a>
+  </footer>
+  <script src="../../assets/app.js"></script>
+  
+  
+</body>
+</html>

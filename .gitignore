@@ -1,0 +1,13 @@
+# Local raw notes & scratch (never published to public repo)
+_source/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

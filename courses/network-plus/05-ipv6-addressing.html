@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ساختار ۱۲۸ بیتی IPv6، دو قانون خلاصه‌سازی، انواع آدرس (Global Unicast، Link-Local، ULA، Multicast، Anycast)، SLAAC، روش‌های گذار (Dual-Stack/Tunneling) و تنظیم در ویندوز و لینوکس.">
+  <title>فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل | نعیم تک | Naeim Tech</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-logo">NT</span>
+        <span>نعیم تک | Naeim Tech</span>
+      </a>
+      <nav class="top-links">
+        <button id="menuToggle" class="menu-btn" type="button">☰ فهرست</button>
+        <a href="../../index.html">خانه</a>
+        <a class="active" href="../../courses/network-plus/00-roadmap-and-scenario.html">دوره‌ی Network+</a>
+        <a href="../../courses/labs/novatech-capstone-lab.html">لابراتوار NovaTech</a>
+        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <button id="themeToggle" class="theme-btn" type="button">🌙 تیره</button>
+      </nav>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <h3>فهرست دوره</h3>
+      <input id="navSearch" type="search" placeholder="جستجو در فصل‌ها…" autocomplete="off">
+      <ul><div class="sidebar-sep">📘 دوره‌ی CompTIA Network+</div><li><a href="../../courses/network-plus/00-roadmap-and-scenario.html">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="../../courses/network-plus/01-network-fundamentals.html">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="../../courses/network-plus/02-osi-tcpip-and-ports.html">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="../../courses/network-plus/03-physical-media-and-cabling.html">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="../../courses/network-plus/04-ipv4-subnetting-and-vlsm.html">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a class="active" href="../../courses/network-plus/05-ipv6-addressing.html">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="../../courses/network-plus/06-switching-and-vlans.html">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="../../courses/network-plus/07-routing-fundamentals.html">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="../../courses/network-plus/08-core-network-services.html">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="../../courses/network-plus/09-wireless-and-modern-networks.html">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="../../courses/network-plus/10-network-security-and-vpn.html">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="../../courses/network-plus/11-network-operations-and-monitoring.html">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="../../courses/network-plus/12-network-troubleshooting.html">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><div class="sidebar-sep">🧪 لابراتوار یکپارچه</div><li><a href="../../courses/labs/novatech-capstone-lab.html">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+    </aside>
+    <main class="article-wrap">
+      <div class="article-meta"><span class="pill">Domain 1 • Networking Concepts</span><span>⏱ حدود 6 دقیقه مطالعه</span><span>📓 جزوه‌ی جلسات ۷ و ۸ (فایل‌های 05 و 08)</span></div>
+      <article class="article">
+        <h1 id="ipv6">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</h1>
+<p>با گسترش موبایل‌ها، سرویس‌های ابری و اینترنت اشیا (<strong>IoT</strong>)، فضای ۳۲ بیتی IPv4 دیگر پاسخگو نیست. <strong>IPv6</strong> علاوه بر حل قطعی کمبود آدرس، مسیریابی را ساده‌تر، امنیت را بومی‌تر و نیاز به NAT را برطرف می‌کند.</p>
+<hr />
+<h2 id="_1">۵.۱ ساختار ۱۲۸ بیتی و دو قانون خلاصه‌نویسی</h2>
+<p>یک آدرس IPv6 دقیقاً <strong>۱۲۸ بیت</strong> است ($2^{128} \approx 3.4 \times 10^{38}$ یا ۳۴۰ آندسیلیون آدرس!).
+- به <strong>۸ بلاک (Hextet) ۱۶ بیتی</strong> تقسیم می‌شود که هر بلاک ۴ رقم <strong>هگزادسیمال</strong> است و با دونقطه (<code>:</code>) جدا می‌شوند:
+  <code>2001:0db8:0000:0000:0000:0000:0014:0001</code></p>
+<h3 id="rfc-5952">دو قانون استاندارد خلاصه‌نویسی (RFC 5952)</h3>
+<ol>
+<li><strong>حذف صفرهای ابتدایی (Leading Zeros) در هر بلاک:</strong>
+   <code>0db8</code> ⟶ <code>db8</code> | <code>0000</code> ⟶ <code>0</code> | <code>0014</code> ⟶ <code>14</code>
+   <em>(هرگز صفرهای انتهایی را حذف نکنید! <code>0010</code> می‌شود <code>10</code> نه <code>1</code>.)</em></li>
+<li><strong>جایگزینی طولانی‌ترین رشته‌ی متوالی از بلاک‌های صفر با <code>::</code> (فقط یک بار در کل آدرس!):</strong>
+   <code>2001:db8:0:0:0:0:14:1</code> ⟶ <strong><code>2001:db8::14:1</code></strong></li>
+</ol>
+<blockquote>
+<p><strong>چرا <code>::</code> فقط یک بار مجاز است؟</strong> چون اگر دو بار بیاید، گیرنده نمی‌فهمد هر <code>::</code> چند بلاک صفر را پنهان کرده است! برای <strong>Expand (باز کردن)</strong> یک آدرس، تعداد بلاک‌های موجود را از ۸ کم می‌کنیم تا بفهمیم <code>::</code> چند بلاک <code>0000</code> است.</p>
+</blockquote>
+<hr />
+<h2 id="prefix-ipv6">۵.۲ ساختار پیشوند (Prefix) و انواع آدرس در IPv6</h2>
+<p>در IPv6 دیگر Subnet Mask دسیمال نداریم؛ فقط پیشوند <code>/prefix</code> (به‌طور استاندارد <strong><code>/64</code></strong> برای یک LAN) استفاده می‌شود. ۶۴ بیت اول <strong>Network Prefix</strong> و ۶۴ بیت دوم <strong>Interface ID</strong> است.</p>
+<table>
+<thead>
+<tr>
+<th>نوع آدرس</th>
+<th>پیشوند</th>
+<th>معادل در IPv4</th>
+<th>توضیح و کاربرد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Global Unicast (GUA)</strong></td>
+<td><code>2000::/3</code> (مثل <code>2001:...</code>)</td>
+<td>Public IP</td>
+<td>یکتا در اینترنت؛ ساختار: 48 بیت Global Routing Prefix + <strong>16 بیت Subnet ID</strong> + 64 بیت Interface ID</td>
+</tr>
+<tr>
+<td><strong>Unique Local (ULA)</strong></td>
+<td><code>fc00::/7</code> (در عمل <strong><code>fd00::/8</code></strong>)</td>
+<td>Private IP (RFC 1918)</td>
+<td>برای شبکه‌های داخلی؛ در اینترنت مسیریابی نمی‌شود</td>
+</tr>
+<tr>
+<td><strong>Link-Local</strong></td>
+<td><strong><code>fe80::/10</code></strong></td>
+<td>شبیه APIPA (<code>169.254/16</code>)</td>
+<td>روی <strong>هر اینترفیس فعال IPv6 اجباری</strong> و خودکار ساخته می‌شود؛ از روتر عبور نمی‌کند</td>
+</tr>
+<tr>
+<td><strong>Loopback</strong></td>
+<td><strong><code>::1/128</code></strong></td>
+<td><code>127.0.0.1</code></td>
+<td>تست پشته‌ی IPv6 خود سیستم (<code>ping ::1</code>)</td>
+</tr>
+<tr>
+<td><strong>Unspecified</strong></td>
+<td><strong><code>::/128</code></strong></td>
+<td><code>0.0.0.0</code></td>
+<td>یعنی هنوز IP ندارد (یا در Route برابر Default Route <code>::/0</code>)</td>
+</tr>
+<tr>
+<td><strong>Multicast</strong></td>
+<td><strong><code>ff00::/8</code></strong></td>
+<td><code>224.0.0.0/4</code></td>
+<td>جایگزین کامل Broadcast! (مثلاً <code>ff02::1</code> همه‌ی نودها، <code>ff02::2</code> همه‌ی روترها)</td>
+</tr>
+<tr>
+<td><strong>Anycast</strong></td>
+<td>از فضای Unicast</td>
+<td>Anycast IPv4</td>
+<td>یک آدرس روی چند سرور؛ بسته به نزدیک‌ترین سرور می‌رسد</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>اصلاح سه نکته‌ی جزوه:</strong>
+1. <strong>چرا Broadcast در IPv6 حذف شده؟</strong> دلیل اصلی نه صرفاً بحث Sniffing، بلکه <strong>کارایی و جلوگیری از بیدار کردن بی‌دلیل تمام CPUهای شبکه</strong> است؛ IPv6 به جای Broadcast از <strong>Multicast هدفمند</strong> و <strong>NDP (Neighbor Discovery Protocol)</strong> استفاده می‌کند (حتی جایگزین ARP!).
+2. <strong>اندازه‌ی Subnet ID در GUA:</strong> برابر <strong>16 بیت</strong> است ($48 + 16 + 64 = 128$)، نه ۱۴ بیت.
+3. <strong>آدرس‌های Special:</strong> دو آدرس کلیدی هستند: Loopback (<code>::1</code>) و Unspecified (<code>::</code>).</p>
+</blockquote>
+<hr />
+<h2 id="slaac-dhcpv6">۵.۳ آدرس‌دهی خودکار (SLAAC در برابر DHCPv6)</h2>
+<p>یکی از قابلیت‌های جذاب IPv6، پیکربندی بدون نیاز به سرور DHCP است:
+- <strong>SLAAC (Stateless Address Autoconfiguration):</strong> روتر با پیام <strong>RA (Router Advertisement)</strong> پیشوند <code>/64</code> شبکه را اعلام می‌کند؛ کلاینت خودش یک Interface ID 64 بیتی (با روش EUI-64 از روی MAC یا تصادفی برای حریم خصوصی) می‌سازد و بدون DHCP صاحب IP می‌شود.
+- <strong>DHCPv6:</strong> وقتی سازمان کنترل متمرکز (ثبت Lease، تنظیم DNS و گزینه‌های خاص) می‌خواهد، از DHCPv6 (به شکل Stateful یا Stateless همراه SLAAC) استفاده می‌کند.</p>
+<hr />
+<h2 id="ipv4-ipv6-transition-mechanisms">۵.۴ روش‌های گذار از IPv4 به IPv6 (Transition Mechanisms)</h2>
+<p>چون تمام اینترنت یک‌شبه IPv6 نمی‌شود، سه مکانیزم همزیستی داریم:
+1. <strong>Dual-Stack (بهترین و رایج‌ترین):</strong> هر دستگاه و روتر هم‌زمان هم IPv4 و هم IPv6 دارد.
+2. <strong>Tunneling:</strong> قرار دادن بسته‌ی IPv6 داخل بسته‌ی IPv4 برای عبور از یک شبکه‌ی IPv4 (مثل 6to4، Teredo، یا تونل دستی GRE/IPsec).
+3. <strong>Translation (NAT64 / DNS64):</strong> ترجمه‌ی ترافیک بین یک کلاینت فقط-IPv6 و یک سرور فقط-IPv4.</p>
+<hr />
+<h2 id="ipv6_1">۵.۵ مثال عملی: کار با IPv6 در لینوکس و ویندوز</h2>
+<pre><code class="language-bash"># لینوکس: دیدن آدرس‌های IPv6 و تست Loopback
+ip -6 addr show
+ping -6 ::1
+# پرس‌وجوی رکورد AAAA (آدرس IPv6 یک دامنه)
+dig AAAA google.com +short
+</code></pre>
+<pre><code class="language-powershell"># ویندوز: پرس‌وجوی رکورد A و AAAA با nslookup
+nslookup -type=AAAA google.com
+# تست Loopback و بررسی Link-Local
+ping ::1
+ipconfig | findstr IPv6
+</code></pre>
+<hr />
+<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<p>شرکت <strong>NovaTech</strong> از روز اول با معماری <strong>Dual-Stack</strong> طراحی می‌شود:
+- هر VLAN علاوه بر سابنت IPv4، یک پیشوند تمیز <code>/64</code> از بلوک داخلی <code>fd00:1010::/48</code> دارد که عدد سابنت دقیقاً برابر شماره‌ی VLAN است!
+  - <code>VLAN 10</code> (IT/DevOps): <code>fd00:1010:10::/64</code>
+  - <code>VLAN 20</code> (Engineering): <code>fd00:1010:20::/64</code>
+  - <code>VLAN 50</code> (DMZ): <code>fd00:1010:50::/64</code> (و به محض دریافت بلوک GUA از ISP، رکورد <code>AAAA</code> برای <code>naeim-tech.ir</code> ثبت می‌شود).</p>
+<hr />
+<h2 id="_2">📝 تمرین‌های فصل ۵</h2>
+<p><strong>تمرین ۱:</strong> آدرس <code>2001:0db8:0000:0000:00a0:0000:0000:0005</code> را به کوتاه‌ترین شکل استاندارد بنویسید.</p>
+<p><strong>تمرین ۲:</strong> آدرس خلاصه‌شده‌ی <code>fd00:1010:20::1</code> را به صورت کامل (۳۲ رقم هگزادسیمال) باز کنید.</p>
+<p><strong>تمرین ۳:</strong> روی سیستم شما آدرس <code>fe80::20c:29ff:fe4a:12bc</code> دیده می‌شود. این چه نوع آدرسی است و آیا می‌توانید از تهران به یک سیستم در شیراز با این آدرس <code>ping</code> بگیرید؟</p>
+<details>
+<summary>نمایش پاسخ تمرین‌ها</summary>
+
+1. `2001:db8::a0:0:0:5` (چون دو گروه صفر مساوی داریم، طبق RFC 5952 اولی از سمت چپ به `::` تبدیل می‌شود؛ توجه کنید `00a0` می‌شود `a0` نه `a`!).
+2. `fd00:1010:0020:0000:0000:0000:0000:0001` (۳ بلاک سمت چپ + ۱ بلاک سمت راست = ۴ بلاک موجود ← پس `::` نماینده‌ی ۴ بلاک `0000` است).
+3. این یک آدرس **Link-Local** (`fe80::/10`) است. **خیر!** آدرس Link-Local فقط درون همان سگمنت محلی (یک LAN) معتبر است و روتر آن را به شبکه‌ی شیراز فوروارد نمی‌کند.
+
+</details>
+      </article>
+      <nav class="pager"><a href="../../courses/network-plus/04-ipv4-subnetting-and-vlsm.html"><small>← درس قبلی</small>فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a><a class="next" href="../../courses/network-plus/06-switching-and-vlans.html"><small>درس بعدی →</small>فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></nav>
+    </main>
+  </div>
+
+  <footer>
+    ساخته‌شده با علاقه در مسیر مهندسی زیرساخت و DevOps • دامنه‌ی <strong>naeim-tech.ir</strong> •
+    <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">مخزن متن‌باز در GitHub</a>
+  </footer>
+  <script src="../../assets/app.js"></script>
+  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
+</body>
+</html>

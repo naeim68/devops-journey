@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تفاوت هاب و سوییچ (MAC Table و حوزه‌های Collision/Broadcast)، مفهوم و پیاده‌سازی VLAN، پورت Access و Trunk، تگ‌زنی 802.1Q در برابر ISL، جلوگیری از حلقه با STP/RSTP و تجمیع لینک با LACP.">
+  <title>فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP | نعیم تک | Naeim Tech</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-logo">NT</span>
+        <span>نعیم تک | Naeim Tech</span>
+      </a>
+      <nav class="top-links">
+        <button id="menuToggle" class="menu-btn" type="button">☰ فهرست</button>
+        <a href="../../index.html">خانه</a>
+        <a class="active" href="../../courses/network-plus/00-roadmap-and-scenario.html">دوره‌ی Network+</a>
+        <a href="../../courses/labs/novatech-capstone-lab.html">لابراتوار NovaTech</a>
+        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <button id="themeToggle" class="theme-btn" type="button">🌙 تیره</button>
+      </nav>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <h3>فهرست دوره</h3>
+      <input id="navSearch" type="search" placeholder="جستجو در فصل‌ها…" autocomplete="off">
+      <ul><div class="sidebar-sep">📘 دوره‌ی CompTIA Network+</div><li><a href="../../courses/network-plus/00-roadmap-and-scenario.html">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="../../courses/network-plus/01-network-fundamentals.html">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="../../courses/network-plus/02-osi-tcpip-and-ports.html">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="../../courses/network-plus/03-physical-media-and-cabling.html">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="../../courses/network-plus/04-ipv4-subnetting-and-vlsm.html">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="../../courses/network-plus/05-ipv6-addressing.html">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a class="active" href="../../courses/network-plus/06-switching-and-vlans.html">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="../../courses/network-plus/07-routing-fundamentals.html">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="../../courses/network-plus/08-core-network-services.html">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="../../courses/network-plus/09-wireless-and-modern-networks.html">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="../../courses/network-plus/10-network-security-and-vpn.html">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="../../courses/network-plus/11-network-operations-and-monitoring.html">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="../../courses/network-plus/12-network-troubleshooting.html">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><div class="sidebar-sep">🧪 لابراتوار یکپارچه</div><li><a href="../../courses/labs/novatech-capstone-lab.html">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+    </aside>
+    <main class="article-wrap">
+      <div class="article-meta"><span class="pill">Domain 2 • Network Implementation</span><span>⏱ حدود 8 دقیقه مطالعه</span><span>📓 جزوه‌ی جلسات ۵، ۷ و ۸ (فایل‌های 04، 05، 06 و 09)</span></div>
+      <article class="article">
+        <h1 id="vlan-trunking-8021q-stp-lacp">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</h1>
+<h2 id="mac-address-table">۶.۱ هاب در برابر سوییچ و MAC Address Table</h2>
+<table>
+<thead>
+<tr>
+<th>ویژگی</th>
+<th><strong>Hub</strong> (منسوخ)</th>
+<th><strong>Layer 2 Switch</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>لایه‌ی OSI</td>
+<td>لایه‌ی ۱ (Physical)</td>
+<td>لایه‌ی ۲ (Data Link)</td>
+</tr>
+<tr>
+<td>رفتار ارسال</td>
+<td>هر فریم را روی همه‌ی پورت‌ها تکرار می‌کند</td>
+<td>بر اساس <strong>MAC Address Table</strong> فقط به پورت مقصد می‌فرستد</td>
+</tr>
+<tr>
+<td>حوزه‌ی برخورد (Collision Domain)</td>
+<td>تمام پورت‌ها در <strong>یک</strong> حوزه‌ی برخورد</td>
+<td><strong>هر پورت</strong> یک حوزه‌ی برخورد جداگانه (Full-Duplex بدون برخورد)</td>
+</tr>
+<tr>
+<td>حوزه‌ی Broadcast</td>
+<td>همه در یک Broadcast Domain</td>
+<td>پیش‌فرض همه‌ی پورت‌ها در یک Broadcast Domain (مگر <strong>VLAN</strong> ببندیم)</td>
+</tr>
+<tr>
+<td>سیستم‌عامل و مدیریت</td>
+<td>ندارد</td>
+<td>مدل‌های Manageable دارای IOS/CLI، VLAN، SSH و SNMP هستند</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mac-learning">سوییچ چطور یاد می‌گیرد؟ (MAC Learning)</h3>
+<ol>
+<li>وقتی کامپیوتر A فریمی به پورت <code>Fa0/1</code> می‌فرستد، سوییچ <strong>Source MAC</strong> را در جدول <code>MAC Table</code> کنار <code>Fa0/1</code> ثبت می‌کند.</li>
+<li>سپس <strong>Destination MAC</strong> را در جدول جستجو می‌کند:
+   - اگر پیدا شد ← فقط به همان پورت می‌فرستد (<strong>Unicast Forwarding</strong>).
+   - اگر پیدا نشد (Unknown Unicast) یا مقصد Broadcast بود (<code>FF:FF:FF:FF:FF:FF</code>) ← به همه‌ی پورت‌های همان VLAN جز پورت ورودی می‌فرستد (<strong>Flooding</strong>).</li>
+</ol>
+<hr />
+<h2 id="vlan-virtual-lan-subnet-segment">۶.۲ مفهوم VLAN (Virtual LAN) و تفاوت Subnet با Segment</h2>
+<p>فرض کنید در ساختمان ۳ طبقه‌ی <strong>NovaTech</strong>، کارمندان تیم‌های <strong>IT</strong>، <strong>Engineering</strong> و <strong>Finance</strong> در هر سه طبقه پخش شده‌اند.
+- <strong>راه‌حل غیرمنطقی:</strong> خریدن ۳ سوییچ جدا برای هر طبقه (مجموعاً ۹ سوییچ!) و کابل‌کشی تکراری.
+- <strong>راه‌حل استاندارد (VLAN):</strong> روی همان سوییچ ۲۴ پورتی هر طبقه، پورت‌ها را به صورت <strong>منطقی</strong> به شبکه‌های جدا (VLAN 10، VLAN 20، VLAN 30) تقسیم می‌کنیم!</p>
+<h3 id="vlan">مزایای کلیدی VLAN</h3>
+<ol>
+<li><strong>کوچک کردن Broadcast Domain:</strong> ترافیک Broadcast تیم مهمان (Guest) به سیستم‌های مالی نمی‌رسد.</li>
+<li><strong>امنیت و ایزولاسیون:</strong> دو کامپیوتر کنار هم روی یک سوییچ، اگر در دو VLAN متفاوت باشند بدون روتر (و مجوز ACL/فایروال) اصلاً هم را نمی‌بینند.</li>
+<li><strong>انعطاف‌پذیری فیزیکی:</strong> کارمند اگر میزش را به طبقه‌ی دیگر ببرد، فقط VLAN پورتش عوض می‌شود.</li>
+</ol>
+<blockquote>
+<p><strong>تفاوت Subnet و Segment:</strong> هر VLAN یک <strong>Broadcast Domain</strong> (لایه ۲) و معمولاً یک <strong>Subnet</strong> (لایه ۳) اختصاصی است؛ در حالی که <strong>Segment</strong> به بخشی از رسانه‌ی فیزیکی (مثلاً یک لینک یا یک حوزه‌ی برخورد) گفته می‌شود.</p>
+</blockquote>
+<hr />
+<h2 id="access-trunk-ieee-8021q">۶.۳ پورت Access در برابر پورت Trunk و تگ‌زنی IEEE 802.1Q</h2>
+<ul>
+<li><strong>Access Port:</strong> فقط متعلق به <strong>یک VLAN</strong> است (مثلاً پورت متصل به کامپیوتر کارمند یا پرینتر). فریم‌های عبوری روی این پورت بدون تگ (Untagged) هستند.</li>
+<li><strong>Trunk Port:</strong> لینک بین دو سوییچ (یا سوییچ و روتر) که ترافیک <strong>چندین VLAN</strong> را هم‌زمان عبور می‌دهد. برای اینکه سوییچ مقابل بفهمد هر فریم متعلق به کدام VLAN است، یک برچسب (<strong>Tag</strong>) به فریم اضافه می‌شود.</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    PC1[&quot;PC-IT&lt;br/&gt;VLAN 10&quot;] ---|&quot;Access (Untagged)&quot;| SW1[&quot;Switch الطبقه ۱&quot;]
+    PC2[&quot;PC-Eng&lt;br/&gt;VLAN 20&quot;] ---|&quot;Access (Untagged)&quot;| SW1
+    SW1 ===|&quot;Trunk 802.1Q (Tagged: 10, 20)&quot;| SW2[&quot;Core Switch&quot;]
+    SW2 ---|&quot;Access&quot;| SRV1[&quot;Server-IT&lt;br/&gt;VLAN 10&quot;]
+</code></pre>
+<h3 id="8021q-dot1q-isl">مقایسه‌ی 802.1Q (dot1q) و ISL</h3>
+<ul>
+<li><strong>ISL (Inter-Switch Link):</strong> اختصاصی سیسکو، <strong>منسوخ‌شده</strong>؛ کل فریم را با هدر ۲۶ بایتی + CRC 4 بایتی (جمعاً ۳۰ بایت سربار) کپسوله می‌کرد.</li>
+<li><strong>IEEE 802.1Q (dot1q — استاندارد جهانی امروز):</strong> یک تگ <strong>۴ بایتی</strong> داخل هدر اترنت (بین Source MAC و Type) درج می‌کند شامل:</li>
+<li><code>TPID</code> (16 بیت — مقدار <code>0x8100</code>)</li>
+<li><code>PCP / Priority</code> (3 بیت — اولویت QoS مثل صدای VoIP)</li>
+<li><code>DEI / CFI</code> (1 بیت)</li>
+<li><code>VID (VLAN ID)</code> (12 بیت — امکان تعریف تا $2^{12} = 4096$ شناسه؛ بازه‌ی مجاز <code>1–4094</code>)</li>
+<li><strong>Native VLAN:</strong> در 802.1Q، ترافیک یک VLAN خاص (پیش‌فرض <code>VLAN 1</code>) بدون تگ از روی Trunk عبور می‌کند. <strong>قاعده‌ی امنیتی:</strong> در هر دو سر Trunk باید Native VLAN یکسان و به یک VLAN بلااستفاده تغییر داده شود (جلوگیری از حمله‌ی VLAN Hopping).</li>
+</ul>
+<h3 id="cisco-ios-novatech">پیکربندی عملی روی Cisco IOS (از جزوه و سناریوی NovaTech)</h3>
+<pre><code class="language-ios">enable
+configure terminal
+hostname SW-F1
+
+! 1. تعریف VLAN ها
+vlan 10
+ name IT_DevOps
+vlan 20
+ name Engineering
+vlan 30
+ name Finance_HR
+vlan 99
+ name Management
+exit
+
+! 2. اختصاص پورت‌های Access به دپارتمان‌ها
+interface range fastEthernet 0/1 - 12
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+exit
+
+! 3. پیکربندی پورت Trunk به سمت Core Switch (پورت گیگابیت gi0/1)
+interface gigabitEthernet 0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,60,99
+ no shutdown
+end
+write memory
+</code></pre>
+<p>دستورات بررسی (تأیید و عیب‌یابی):</p>
+<pre><code class="language-ios">show vlan brief
+show interfaces trunk
+show mac address-table
+</code></pre>
+<blockquote>
+<p><strong>دو اصلاح فنی از جزوه (بخش 09):</strong>
+1. در دستورات IOS نام اینترفیس گیگابیت <code>GigabitEthernet0/1</code> (یا مخفف <code>g0/1</code> با عدد صفر، نه حرف <code>o</code> در <code>go/1</code>) است.
+2. در پروتکل DTP سیسکو، حالت <code>auto</code> در مقابل <code>auto</code> هرگز Trunk نمی‌سازد! بهترین روش حرفه‌ای، تنظیم صریح <code>switchport mode trunk</code> و غیرفعال‌سازی مذاکره‌ی خودکار (<code>switchport nonegotiate</code>) است.</p>
+</blockquote>
+<hr />
+<h2 id="stp-rstp-n10-009">۶.۴ جلوگیری از حلقه‌ی سوییچینگ با STP / RSTP (تکمیلی N10-009)</h2>
+<p>وقتی برای <strong>افزونگی (Redundancy)</strong> دو سوییچ را با دو کابل (یا سه سوییچ را مثلثی) به هم وصل می‌کنیم، یک <strong>حلقه‌ی لایه‌ی ۲ (Switching Loop)</strong> ایجاد می‌شود. چون فریم لایه‌ی ۲ فیلد <code>TTL</code> ندارد، یک فریم Broadcast تا ابد می‌چرخد و در چند ثانیه کل شبکه را نابود می‌کند (<strong>Broadcast Storm</strong>).</p>
+<p><strong>راه‌حل: Spanning Tree Protocol (STP — IEEE 802.1D) و نسخه‌ی سریع آن RSTP (IEEE 802.1w):</strong>
+1. سوییچ‌ها پیام <strong>BPDU</strong> تبادل کرده و سوییچ با کمترین <strong>Bridge ID</strong> (ترکیب Priority + MAC) را به عنوان <strong>Root Bridge</strong> انتخاب می‌کنند.
+2. کوتاه‌ترین مسیر به Root Bridge باز (<strong>Forwarding</strong>) می‌ماند و مسیرهای اضافی در حالت <strong>Blocking / Discarding</strong> قرار می‌گیرند.
+3. اگر لینک اصلی قطع شود، RSTP ظرف چند ثانیه پورت مسدودشده را باز می‌کند!
+- <strong>PortFast:</strong> روی پورت‌های Access (متصل به PC) فعال می‌شود تا بلافاصله Forwarding شوند (بدون ۳۰ ثانیه انتظار).
+- <strong>BPDU Guard:</strong> اگر کسی اشتباهاً یک سوییچ به پورت Access وصل کرد، پورت را فوری خاموش (<code>err-disabled</code>) می‌کند.</p>
+<hr />
+<h2 id="link-aggregation-lacp-ieee-8023ad">۶.۵ تجمیع لینک‌ها: Link Aggregation / LACP (IEEE 802.3ad)</h2>
+<p>اگر بین <code>SW-F2</code> و <code>HQ-Core</code> دو کابل 1G بکشیم، STP یکی را مسدود می‌کند و فقط 1G پهنای باند داریم. با <strong>Link Aggregation (EtherChannel / Port-Channel)</strong> دو یا چند لینک فیزیکی را به <strong>یک لینک منطقی واحد</strong> (مثلاً 2G یا 20G) تبدیل می‌کنیم:
+- هم <strong>پهنای باند تجمیعی</strong> می‌دهد، هم <strong>تحمل خطا</strong> (اگر یک کابل قطع شود، بقیه بدون قطعی ادامه می‌دهند) و هم STP آن را به عنوان یک لینک می‌بیند.
+- پروتکل استاندارد و باز آن <strong>LACP (802.3ad / 802.1AX)</strong> است (حالت‌های <code>Active</code> و <code>Passive</code>).</p>
+<hr />
+<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<p>در ساختمان ۳ طبقه‌ی <strong>NovaTech</strong>:
+1. تمام سوییچ‌های طبقات (<code>SW-F1</code>، <code>SW-F2</code>، <code>SW-F3</code>) با <strong>دو لینک فیبر 10G تجمیع‌شده با LACP (20 Gbps)</strong> به <code>HQ-Core</code> متصل می‌شوند.
+2. <code>HQ-Core</code> به عنوان <strong>Root Bridge</strong> در <strong>RSTP</strong> (با <code>priority 4096</code>) تنظیم می‌شود تا انتخاب مسیر بهینه باشد.
+3. روی تمام پورت‌های میز کارمندان <code>PortFast</code> و <code>BPDU Guard</code> فعال است، و تمام VLANها (<code>10, 20, 30, 40, 50, 60, 99</code>) روی Trunkها مجاز و کنترل شده‌اند.</p>
+<hr />
+<h2 id="_1">📝 تمرین‌های فصل ۶</h2>
+<p><strong>تمرین ۱:</strong> دو کامپیوتر در <code>VLAN 20</code> روی دو سوییچ مختلف (<code>SW-F1</code> و <code>SW-F2</code>) نمی‌توانند هم را <code>ping</code> کنند، ولی کامپیوترهای <code>VLAN 10</code> روی همان دو سوییچ بدون مشکل ارتباط دارند. محتمل‌ترین علت چیست؟</p>
+<p><strong>تمرین ۲:</strong> چرا نباید روی یک پورت <strong>Trunk</strong> بین دو سوییچ، قابلیت <code>PortFast</code> را فعال کرد؟</p>
+<p><strong>تمرین ۳:</strong> بین دو سوییچ ۲ لینک فیبر 10G کشیده‌ایم و می‌خواهیم هر دو هم‌زمان فعال باشند و 20G پهنای باند بدهند. کدام فناوری را پیکربندی می‌کنیم؟</p>
+<details>
+<summary>نمایش پاسخ تمرین‌ها</summary>
+
+1. در تنظیمات پورت **Trunk** بین دو سوییچ (با دستور `switchport trunk allowed vlan ...`)، شناسه‌ی **VLAN 20** مجاز نشده (یا روی یکی از سوییچ‌ها اصلاً VLAN 20 تعریف نشده است). با `show interfaces trunk` و `show vlan brief` بلافاصله مشخص می‌شود.
+2. چون `PortFast` مرحله‌ی گوش‌دادن به BPDU را رد می‌کند و بلافاصله پورت را Forwarding می‌گذارد که روی لینک بین سوییچ‌ها می‌تواند باعث **Switching Loop** موقت و Broadcast Storm شود.
+3. **Link Aggregation (EtherChannel)** با پروتکل استاندارد **LACP (IEEE 802.3ad)**.
+
+</details>
+      </article>
+      <nav class="pager"><a href="../../courses/network-plus/05-ipv6-addressing.html"><small>← درس قبلی</small>فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a><a class="next" href="../../courses/network-plus/07-routing-fundamentals.html"><small>درس بعدی →</small>فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></nav>
+    </main>
+  </div>
+
+  <footer>
+    ساخته‌شده با علاقه در مسیر مهندسی زیرساخت و DevOps • دامنه‌ی <strong>naeim-tech.ir</strong> •
+    <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">مخزن متن‌باز در GitHub</a>
+  </footer>
+  <script src="../../assets/app.js"></script>
+  <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';const dark = document.documentElement.getAttribute('data-theme') === 'dark';mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'default' });</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
+</body>
+</html>

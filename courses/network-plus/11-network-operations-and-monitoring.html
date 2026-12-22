@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="پوشش کامل دامنه‌ی سوم N10-009: افزونگی و FHRP (HSRP/VRRP)، Load Balancing، شاخص‌های SLA/RPO/RTO/MTTR/MTBF، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، Syslog، NetFlow و Baseline.">
+  <title>فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ | نعیم تک | Naeim Tech</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-logo">NT</span>
+        <span>نعیم تک | Naeim Tech</span>
+      </a>
+      <nav class="top-links">
+        <button id="menuToggle" class="menu-btn" type="button">☰ فهرست</button>
+        <a href="../../index.html">خانه</a>
+        <a class="active" href="../../courses/network-plus/00-roadmap-and-scenario.html">دوره‌ی Network+</a>
+        <a href="../../courses/labs/novatech-capstone-lab.html">لابراتوار NovaTech</a>
+        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <button id="themeToggle" class="theme-btn" type="button">🌙 تیره</button>
+      </nav>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <h3>فهرست دوره</h3>
+      <input id="navSearch" type="search" placeholder="جستجو در فصل‌ها…" autocomplete="off">
+      <ul><div class="sidebar-sep">📘 دوره‌ی CompTIA Network+</div><li><a href="../../courses/network-plus/00-roadmap-and-scenario.html">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="../../courses/network-plus/01-network-fundamentals.html">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="../../courses/network-plus/02-osi-tcpip-and-ports.html">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="../../courses/network-plus/03-physical-media-and-cabling.html">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="../../courses/network-plus/04-ipv4-subnetting-and-vlsm.html">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="../../courses/network-plus/05-ipv6-addressing.html">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="../../courses/network-plus/06-switching-and-vlans.html">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="../../courses/network-plus/07-routing-fundamentals.html">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="../../courses/network-plus/08-core-network-services.html">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="../../courses/network-plus/09-wireless-and-modern-networks.html">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="../../courses/network-plus/10-network-security-and-vpn.html">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a class="active" href="../../courses/network-plus/11-network-operations-and-monitoring.html">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="../../courses/network-plus/12-network-troubleshooting.html">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><div class="sidebar-sep">🧪 لابراتوار یکپارچه</div><li><a href="../../courses/labs/novatech-capstone-lab.html">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+    </aside>
+    <main class="article-wrap">
+      <div class="article-meta"><span class="pill">Domain 3 • Network Operations</span><span>⏱ حدود 7 دقیقه مطالعه</span><span>📓 تکمیل بخش Load Balancing و Fault Tolerance از جزوه‌ی 01 + پوشش کامل Domain 3 از N10-009</span></div>
+      <article class="article">
+        <h1 id="ha">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</h1>
+<p>ساختن شبکه فقط نیمی از کار است؛ <strong>نگهداری پایدار، پیشگیری از قطعی و دیدن مشکلات قبل از اینکه کاربران تماس بگیرند</strong> همان چیزی است که یک مهندس حرفه‌ای شبکه و DevOps را متمایز می‌کند. این فصل مستقیماً <strong>۱۹٪ آزمون CompTIA N10-009 (Domain 3)</strong> را پوشش می‌دهد.</p>
+<hr />
+<h2 id="high-availability">۱۱.۱ دسترس‌پذیری بالا (High Availability) و تداوم کسب‌وکار</h2>
+<p>در فصل ۱ با دو مفهوم <strong>Load Balancing</strong> و <strong>Fault Tolerance</strong> آشنا شدیم. حالا ابزارهای واقعی آن‌ها را در لایه‌های مختلف شبکه ببینیم:</p>
+<table>
+<thead>
+<tr>
+<th>لایه / سطح</th>
+<th>نقطه‌ی شکست واحد (SPOF)</th>
+<th>راه‌حل دسترس‌پذیری بالا (HA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>لینک و پورت</strong></td>
+<td>قطع شدن یک کابل یا کارت شبکه</td>
+<td><strong>LACP (802.3ad)</strong> روی سوییچ و <strong>NIC Teaming / Bonding</strong> روی سرور</td>
+</tr>
+<tr>
+<td><strong>Default Gateway</strong></td>
+<td>از کار افتادن روتر/Core Switch اصلی</td>
+<td><strong>FHRP (First Hop Redundancy Protocol):</strong> پروتکل استاندارد <strong>VRRP</strong> یا سیسکو <strong>HSRP</strong> — دو روتر یک <strong>Virtual IP (VIP)</strong> مشترک می‌سازند؛ اگر اصلی افتاد، پشتیبان در چند ثانیه VIP را می‌گیرد!</td>
+</tr>
+<tr>
+<td><strong>سرورها و سرویس‌ها</strong></td>
+<td>خاموش شدن یک وب‌سرور</td>
+<td><strong>Load Balancer</strong> (مثل HAProxy یا Nginx) در حالت <strong>Active-Active</strong> (توزیع بار هم‌زمان) یا <strong>Active-Passive</strong> (آماده‌باش)</td>
+</tr>
+<tr>
+<td><strong>اینترنت (WAN)</strong></td>
+<td>قطع شدن خط ISP</td>
+<td><strong>Dual-ISP (Multi-homing)</strong> با Failover خودکار (و خط پشتیبان 5G/LTE)</td>
+</tr>
+<tr>
+<td><strong>برق</strong></td>
+<td>قطعی برق ساختمان</td>
+<td>منبع تغذیه‌ی دوگانه روی سرور/سوییچ + <strong>UPS</strong> + ژنراتور</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sla-disaster-recovery">شاخص‌های حیاتی SLA و بازیابی بحران (Disaster Recovery)</h3>
+<table>
+<thead>
+<tr>
+<th>مخفف</th>
+<th>نام کامل</th>
+<th>معنی عملی به زبان ساده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SLA</strong></td>
+<td>Service Level Agreement</td>
+<td>تعهد رسمی سطح سرویس (مثلاً <code>99.9%</code> Uptime یعنی حداکثر ~۸.۷ ساعت قطعی مجاز در سال؛ <code>99.99%</code> یعنی فقط ۵۲ دقیقه در سال!)</td>
+</tr>
+<tr>
+<td><strong>RTO</strong></td>
+<td>Recovery Time Objective</td>
+<td><strong>حداکثر زمان مجاز قطعی</strong> تا سرویس دوباره بالا بیاید (مثلاً حداکثر ۱ ساعت)</td>
+</tr>
+<tr>
+<td><strong>RPO</strong></td>
+<td>Recovery Point Objective</td>
+<td><strong>حداکثر حجم داده‌ای که حاضریم از دست بدهیم</strong> (مثلاً بکاپ ساعتی ⟹ RPO = ۱ ساعت)</td>
+</tr>
+<tr>
+<td><strong>MTBF</strong></td>
+<td>Mean Time Between Failures</td>
+<td>میانگین زمان کارکرد سالم یک تجهیز بین دو خرابی (هر چه بیشتر، بهتر)</td>
+</tr>
+<tr>
+<td><strong>MTTR</strong></td>
+<td>Mean Time To Repair</td>
+<td>میانگین زمان لازم برای تعمیر و بازگرداندن سرویس پس از خرابی (هر چه کمتر، بهتر)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dr-sites">انواع سایت‌های بازیابی بحران (DR Sites)</h3>
+<ul>
+<li><strong>Cold Site:</strong> فقط یک اتاق خالی با برق و کولر (ارزان‌ترین؛ RTO چند روز تا چند هفته).</li>
+<li><strong>Warm Site:</strong> تجهیزات و رک‌ها نصب‌اند اما داده‌ها با آخرین بکاپ به‌روز می‌شوند (RTO چند ساعت).</li>
+<li><strong>Hot Site:</strong> کپی زنده و هم‌زمان دیتاسنتر اصلی (گران‌ترین؛ RTO نزدیک به صفر).</li>
+</ul>
+<hr />
+<h2 id="lifecycle">۱۱.۲ مستندسازی، مدیریت تغییرات و چرخه‌ی عمر (Lifecycle)</h2>
+<p>یک شبکه‌ی بدون مستندات، بمب ساعتی است! اسناد ضروری هر سازمان:
+1. <strong>دیاگرام منطقی (Logical Diagram):</strong> شامل VLANها، سابنت‌ها، IPها، پروتکل‌های مسیریابی و قوانین فایروال.
+2. <strong>دیاگرام فیزیکی و نقشه رک (Physical &amp; Rack Diagram):</strong> کدام کابل از کدام پورت Patch Panel به کدام پورت سوییچ رفته، محل MDF/IDF و چیدمان <code>U</code>های رک.
+3. <strong>IPAM (IP Address Management):</strong> پایگاه‌داده‌ی متمرکز IPها و VLANها (مثل <strong>NetBox</strong> — بسیار محبوب در DevOps!) به جای فایل اکسل قدیمی.
+4. <strong>SOP (Standard Operating Procedure):</strong> دستورالعمل گام‌به‌گام کارهای تکراری (مثلاً مراحل ساخت کاربر جدید یا بکاپ‌گیری کانفیگ).
+5. <strong>مدیریت تغییر (Change Management):</strong> هر تغییر مهم (آپدیت فریمور فایروال یا تغییر مسیر) باید پیشاپیش در یک پنجره‌ی نگهداری (<strong>Maintenance Window</strong>) با <strong>برنامه‌ی بازگشت (Rollback Plan)</strong>، تست در محیط آزمایشی و تأیید تیم انجام شود.
+6. <strong>مدیریت چرخه‌ی عمر (Lifecycle):</strong> پیگیری تاریخ <strong>EoL (End of Life)</strong> و <strong>EoS (End of Support)</strong> تجهیزات تا روتر بدون آپدیت امنیتی در شبکه باقی نماند.</p>
+<hr />
+<h2 id="baseline">۱۱.۳ مانیتورینگ، لاگینگ و Baseline</h2>
+<p>برای تشخیص اینکه «الان شبکه غیرعادی است»، اول باید بدانید حالت عادی آن چیست! به اندازه‌گیری وضعیت سالم شبکه در ساعات معمولی <strong>Baseline</strong> می‌گویند (مثلاً مصرف عادی CPU روتر ۱۵٪، پهنای باند ۲۰٪، تأخیر داخلی زیر ۲ms).</p>
+<h3 id="observability">چهار ابزار اصلی مشاهده‌پذیری (Observability)</h3>
+<table>
+<thead>
+<tr>
+<th>ابزار / پروتکل</th>
+<th>پورت</th>
+<th>وظیفه و کاربرد</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SNMP (v3)</strong></td>
+<td>UDP <code>161</code> (Polling) / <code>162</code> (Trap)</td>
+<td>جمع‌آوری متریک‌های سخت‌افزار (CPU، RAM، مصرف پهنای باند هر پورت، دما) با کمک <strong>MIB</strong> و <strong>OID</strong>. <em>(حتماً از <strong>SNMPv3</strong> استفاده کنید چون برخلاف v1/v2c احراز هویت و رمزنگاری دارد!)</em></td>
+</tr>
+<tr>
+<td><strong>Syslog</strong></td>
+<td>UDP <code>514</code> / TLS <code>6514</code></td>
+<td>ارسال مرکزی تمام رخدادها و خطاهای روترها، سوییچ‌ها و سرورها به یک <strong>Syslog Server / SIEM</strong></td>
+</tr>
+<tr>
+<td><strong>NetFlow / sFlow / IPFIX</strong></td>
+<td>UDP <code>2055</code> / <code>6343</code></td>
+<td>تحلیل جریان ترافیک (چه کسی، با چه IP و پورتی، چه حجمی داده مبادله کرده — بدون ضبط محتوای بسته)</td>
+</tr>
+<tr>
+<td><strong>Packet Capture (SPAN / TAP)</strong></td>
+<td>—</td>
+<td>کپی کردن کل بسته‌های یک پورت سوییچ با <strong>Port Mirroring (SPAN)</strong> یا سخت‌افزار <strong>Network TAP</strong> برای تحلیل عمیق در Wireshark</td>
+</tr>
+</tbody>
+</table>
+<h3 id="syslog-n10-009">۸ سطح شدت لاگ در Syslog (ضروری برای N10-009)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">عدد</th>
+<th>سطح (Severity)</th>
+<th>توضیح</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>0</strong></td>
+<td>Emergency</td>
+<td>سیستم کاملاً از کار افتاده</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>1</strong></td>
+<td>Alert</td>
+<td>اقدام فوری لازم است</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>2</strong></td>
+<td>Critical</td>
+<td>شرایط بحرانی (خرابی سخت‌افزار)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>3</strong></td>
+<td>Error</td>
+<td>خطای عملیاتی</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>4</strong></td>
+<td>Warning</td>
+<td>هشدار (خطر قریب‌الوقوع، مثل پر شدن ۸۵٪ دیسک)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>5</strong></td>
+<td>Notice</td>
+<td>رخداد عادی اما مهم (بالا/پایین آمدن لینک)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>6</strong></td>
+<td>Informational</td>
+<td>اطلاعات عادی عملکرد</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>7</strong></td>
+<td>Debug</td>
+<td>جزئیات بسیار ریز برای عیب‌یابی</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
+<p>در اتاق سرور <strong><code>VLAN 40</code></strong> یک سرور مانیتورینگ (<code>10.10.1.45</code>) راه‌اندازی می‌کنیم:
+1. تمام سوییچ‌ها (<code>SW-F1..3</code>, <code>HQ-Core</code>) و روترها (<code>HQ-R1</code>, <code>BR-R1</code>) لاگ‌های خود را با سطح <code>Warning (4)</code> و بالاتر به <strong>Syslog Server</strong> (<code>10.10.1.45:514</code>) ارسال می‌کنند.
+2. وضعیت پورت‌ها، پهنای باند لینک LACP و دمای رک با <strong>SNMPv3</strong> پایش می‌شود (در دوره‌ی DevOps همین‌ها را با Prometheus و Grafana مصورسازی می‌کنیم!).
+3. هر شب ساعت ۲ بامداد کانفیگ سوییچ‌ها و روترها به‌صورت خودکار بکاپ‌گیری و در Git ذخیره می‌شود.
+4. برای روتر مرزی و Core، طرح ارتقا به جفت <strong>Active/Standby با VRRP</strong> و <strong>Dual-ISP</strong> با هدف <strong>RTO زیر ۱۵ دقیقه</strong> و <strong>RPO برابر ۱ ساعت</strong> تعریف شده است.</p>
+<hr />
+<h2 id="_1">📝 تمرین‌های فصل ۱۱</h2>
+<p><strong>تمرین ۱:</strong> مدیر مالی NovaTech می‌گوید: «در صورت سوختن سرور مالی، باید حداکثر ظرف ۲ ساعت سیستم برگردد و نباید بیش از ۳۰ دقیقه از تراکنش‌های ثبت‌شده از بین برود.» مقادیر <strong>RTO</strong> و <strong>RPO</strong> را مشخص کنید.</p>
+<p><strong>تمرین ۲:</strong> چرا استفاده از <strong>SNMPv2c</strong> با رشته‌ی پیش‌فرض <code>public</code> و <code>private</code> در شبکه‌ی سازمانی یک ریسک امنیتی جدی است و جایگزین استاندارد چیست؟</p>
+<p><strong>تمرین ۳:</strong> می‌خواهید بدانید کدام کاربر در ساعت ۳ بعدازظهر کل پهنای باند ۱۰۰ مگابیتی اینترنت شرکت را اشغال کرده است (بدون نیاز به دیدن محتوای فایل‌ها). بین Syslog، NetFlow و Port Mirroring کدام ابزار کارآمدتر است؟</p>
+<details>
+<summary>نمایش پاسخ تمرین‌ها</summary>
+
+1. **RTO = 2 ساعت** (حداکثر زمان بازیابی) و **RPO = 30 دقیقه** (حداکثر از دست رفتن داده — یعنی باید هر ۳۰ دقیقه بکاپ/تکرار دیتابیس داشته باشیم).
+2. زیرا SNMPv1/v2c فقط از یک رشته‌ی متنی بدون رمزنگاری (Community String) استفاده می‌کند و در شبکه قابل شنود است (و اگر `rw` باشد، مهاجم می‌تواند کانفیگ روتر را تغییر دهد!). جایگزین استاندارد **SNMPv3** در حالت `authPriv` (احراز هویت + رمزنگاری AES) است.
+3. **NetFlow / sFlow** — چون دقیقاً آمار Top Talkers (IP مبدأ، مقصد، پورت و حجم داده) را با سربار بسیار کم گزارش می‌دهد.
+
+</details>
+      </article>
+      <nav class="pager"><a href="../../courses/network-plus/10-network-security-and-vpn.html"><small>← درس قبلی</small>فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a><a class="next" href="../../courses/network-plus/12-network-troubleshooting.html"><small>درس بعدی →</small>فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></nav>
+    </main>
+  </div>
+
+  <footer>
+    ساخته‌شده با علاقه در مسیر مهندسی زیرساخت و DevOps • دامنه‌ی <strong>naeim-tech.ir</strong> •
+    <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">مخزن متن‌باز در GitHub</a>
+  </footer>
+  <script src="../../assets/app.js"></script>
+  
+  
+</body>
+</html>

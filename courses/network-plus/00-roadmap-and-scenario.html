@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="آشنایی با ساختار دوره‌ی Network+، تطبیق کامل با ۵ دامنه‌ی رسمی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech که در تمام فصل‌ها ساخته می‌شود.">
+  <title>معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech | نعیم تک | Naeim Tech</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-logo">NT</span>
+        <span>نعیم تک | Naeim Tech</span>
+      </a>
+      <nav class="top-links">
+        <button id="menuToggle" class="menu-btn" type="button">☰ فهرست</button>
+        <a href="../../index.html">خانه</a>
+        <a class="active" href="../../courses/network-plus/00-roadmap-and-scenario.html">دوره‌ی Network+</a>
+        <a href="../../courses/labs/novatech-capstone-lab.html">لابراتوار NovaTech</a>
+        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <button id="themeToggle" class="theme-btn" type="button">🌙 تیره</button>
+      </nav>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <h3>فهرست دوره</h3>
+      <input id="navSearch" type="search" placeholder="جستجو در فصل‌ها…" autocomplete="off">
+      <ul><div class="sidebar-sep">📘 دوره‌ی CompTIA Network+</div><li><a class="active" href="../../courses/network-plus/00-roadmap-and-scenario.html">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="../../courses/network-plus/01-network-fundamentals.html">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="../../courses/network-plus/02-osi-tcpip-and-ports.html">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="../../courses/network-plus/03-physical-media-and-cabling.html">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="../../courses/network-plus/04-ipv4-subnetting-and-vlsm.html">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="../../courses/network-plus/05-ipv6-addressing.html">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="../../courses/network-plus/06-switching-and-vlans.html">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="../../courses/network-plus/07-routing-fundamentals.html">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="../../courses/network-plus/08-core-network-services.html">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="../../courses/network-plus/09-wireless-and-modern-networks.html">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="../../courses/network-plus/10-network-security-and-vpn.html">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="../../courses/network-plus/11-network-operations-and-monitoring.html">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="../../courses/network-plus/12-network-troubleshooting.html">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><div class="sidebar-sep">🧪 لابراتوار یکپارچه</div><li><a href="../../courses/labs/novatech-capstone-lab.html">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+    </aside>
+    <main class="article-wrap">
+      <div class="article-meta"><span class="pill">نقشه‌ی راه • N10-009</span><span>⏱ حدود 5 دقیقه مطالعه</span><span>📓 نقشه‌ی کل جزوات (جلسات ۱ تا ۸)</span></div>
+      <article class="article">
+        <h1 id="comptia-network-novatech">معرفی دوره‌ی CompTIA Network+ و سناریوی یکپارچه‌ی NovaTech</h1>
+<p>این دوره حاصل بازنویسی و تکمیل <strong>جزوات دست‌نویس شبکه‌ی من</strong> به همراه پوشش کامل ۵ دامنه‌ی رسمی آزمون <strong>CompTIA Network+ (N10-009)</strong> است. هدف این نیست که فقط تعاریف تئوری را حفظ کنید؛ هدف این است که در پایان دوره بتوانید شبکه‌ی یک شرکت واقعی را <strong>طراحی، پیاده‌سازی، امن‌سازی، مانیتور و عیب‌یابی</strong> کنید.</p>
+<h2 id="_1">چرا این دوره متفاوت است؟</h2>
+<ol>
+<li><strong>ریشه‌ی عملی از جزوات کلاسی:</strong> تمام نکات، مثال‌های ویندوز/لینوکس، دستورات Packet Tracer و خطاهای رایجی که در کلاس یاد گرفته شده، حفظ و اصلاح فنی شده‌اند.</li>
+<li><strong>پوشش ۱۰۰٪ استاندارد CompTIA N10-009:</strong> مباحثی که معمولاً در کلاس‌های مقدماتی جا می‌مانند (مثل VLSM، Spanning Tree، LACP، DNS Records، SDN/SD-WAN، Zero Trust، Syslog/SNMP، و متدولوژی ۶/۷ مرحله‌ای عیب‌یابی) به‌طور کامل اضافه شده‌اند.</li>
+<li><strong>یک سناریوی واقعی از فصل ۱ تا فصل ۱۲:</strong> به جای مثال‌های پراکنده، در هر فصل یک لایه از شبکه‌ی شرکت فرضی <strong>نوا تک (NovaTech Co.)</strong> را می‌سازیم.</li>
+</ol>
+<hr />
+<h2 id="comptia-network-n10-009">تطبیق دوره با ۵ دامنه‌ی رسمی CompTIA Network+ (N10-009)</h2>
+<table>
+<thead>
+<tr>
+<th>دامنه‌ی رسمی N10-009</th>
+<th style="text-align: right;">وزن در آزمون</th>
+<th>فصل‌های پوشش‌دهنده در این دوره</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Networking Concepts</strong></td>
+<td style="text-align: right;">۲۳٪</td>
+<td>فصل‌های ۱، ۲، ۳، ۴، ۵ و ۹</td>
+</tr>
+<tr>
+<td><strong>2. Network Implementation</strong></td>
+<td style="text-align: right;">۲۰٪</td>
+<td>فصل‌های ۳، ۶، ۷، ۸ و ۹</td>
+</tr>
+<tr>
+<td><strong>3. Network Operations</strong></td>
+<td style="text-align: right;">۱۹٪</td>
+<td>فصل ۱۱</td>
+</tr>
+<tr>
+<td><strong>4. Network Security</strong></td>
+<td style="text-align: right;">۱۴٪</td>
+<td>فصل ۱۰</td>
+</tr>
+<tr>
+<td><strong>5. Network Troubleshooting</strong></td>
+<td style="text-align: right;">۲۴٪</td>
+<td>فصل ۱۲ + تمرین‌های عیب‌یابی در تمام فصل‌ها</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="novatech-co">🏢 سناریوی یکپارچه: شبکه‌ی شرکت نوا تک (NovaTech Co.)</h2>
+<p>در تمام فصل‌های این دوره، شما نقش <strong>مهندس شبکه‌ی شرکت نوا تک</strong> را دارید. این شرکت نرم‌افزاری به تازگی رشد کرده و نیاز به طراحی اصولی زیرساخت شبکه دارد:</p>
+<h3 id="_2">نیازمندی‌های کسب‌وکار</h3>
+<ul>
+<li><strong>دفتر مرکزی تهران (HQ):</strong> یک ساختمان ۳ طبقه با ۱۱۰ کارمند در بخش‌های مختلف:</li>
+<li><strong>IT و DevOps:</strong> ۱۲ نفر (نیاز به دسترسی مدیریتی به تجهیزات و سرورها)</li>
+<li><strong>توسعه‌ی نرم‌افزار (Engineering):</strong> ۵۰ نفر (ترافیک بالا با Git، کانتینرها و سرورهای تست)</li>
+<li><strong>مالی و منابع انسانی (Finance &amp; HR):</strong> ۲۵ نفر (دسترسی حساس؛ باید از بقیه ایزوله باشند)</li>
+<li><strong>اتاق سرور داخلی (Servers):</strong> ۲۰ سرور (Active Directory، DNS، DHCP، فایل‌سرور، مانیتورینگ)</li>
+<li><strong>ناحیه‌ی DMZ:</strong> ۵ سرور عمومی (وب‌سایت <code>naeim-tech.ir</code> و APIها)</li>
+<li><strong>شبکه‌ی بی‌سیم مهمان (Guest Wi-Fi):</strong> تا ۶۰ دستگاه (فقط دسترسی اینترنت، بدون کوچک‌ترین دسترسی به شبکه‌ی داخلی)</li>
+<li><strong>شبکه‌ی مدیریت (Management):</strong> تا ۲۰ تجهیز شبکه (روتر، سوییچ، Access Point)</li>
+<li><strong>شعبه‌ی شیراز (Branch):</strong> یک دفتر کوچک با ۲۰ کارمند که باید از طریق تونل امن <strong>Site-to-Site VPN</strong> به سرورهای دفتر تهران متصل شود.</li>
+<li><strong>تداوم کسب‌وکار:</strong> دو خط اینترنت (اصلی و پشتیبان)، فایروال مرزی، پشتیبان‌گیری از کانفیگ‌ها و مانیتورینگ ۲۴ ساعته.</li>
+</ul>
+<h3 id="novatech">معماری کلان شبکه‌ی NovaTech</h3>
+<pre><code class="language-mermaid">flowchart TB
+    Internet((&quot;🌐 اینترنت&lt;br/&gt;ISP1 + ISP2&quot;))
+    Internet --- FW[&quot;🛡️ Border Firewall / NAT&lt;br/&gt;Edge Router (HQ-R1)&quot;]
+    Internet -.-&gt;|&quot;Site-to-Site VPN (IPsec/WireGuard)&quot;| BR[&quot;🏢 شعبه‌ی شیراز&lt;br/&gt;BR-R1 (10.20.0.0/24)&quot;]
+
+    FW --- DMZ[&quot;🌍 DMZ (VLAN 50)&lt;br/&gt;Web Server / Reverse Proxy&quot;]
+    FW --- CoreSW[&quot;⚡ Core L3 Switch (HQ-Core)&quot;]
+
+    CoreSW ---|&quot;Trunk 802.1Q&quot;| SW1[&quot;طبقه ۱ • SW-F1&lt;br/&gt;Finance (VLAN 30) + Guest AP&quot;]
+    CoreSW ---|&quot;Trunk 802.1Q&quot;| SW2[&quot;طبقه ۲ • SW-F2&lt;br/&gt;Engineering (VLAN 20)&quot;]
+    CoreSW ---|&quot;Trunk 802.1Q&quot;| SW3[&quot;طبقه ۳ • SW-F3&lt;br/&gt;IT/DevOps (VLAN 10) + Servers (VLAN 40)&quot;]
+</code></pre>
+<h3 id="novatech_1">نقشه‌ی آدرس‌دهی یکپارچه‌ی NovaTech (مرجع همه‌ی فصل‌ها)</h3>
+<p>در فصل ۴ روش محاسبه‌ی دقیق این جدول با <strong>VLSM</strong> را قدم‌به‌قدم یاد می‌گیریم:</p>
+<table>
+<thead>
+<tr>
+<th>بخش / VLAN</th>
+<th style="text-align: right;">VLAN ID</th>
+<th>شبکه‌ی IPv4 (VLSM)</th>
+<th>Gateway</th>
+<th>شبکه‌ی IPv6 (ULA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IT &amp; DevOps</td>
+<td style="text-align: right;">10</td>
+<td><code>10.10.2.0/28</code> (14 هاست)</td>
+<td><code>10.10.2.1</code></td>
+<td><code>fd00:1010:10::/64</code></td>
+</tr>
+<tr>
+<td>Engineering</td>
+<td style="text-align: right;">20</td>
+<td><code>10.10.0.0/26</code> (62 هاست)</td>
+<td><code>10.10.0.1</code></td>
+<td><code>fd00:1010:20::/64</code></td>
+</tr>
+<tr>
+<td>Finance &amp; HR</td>
+<td style="text-align: right;">30</td>
+<td><code>10.10.1.0/27</code> (30 هاست)</td>
+<td><code>10.10.1.1</code></td>
+<td><code>fd00:1010:30::/64</code></td>
+</tr>
+<tr>
+<td>Internal Servers</td>
+<td style="text-align: right;">40</td>
+<td><code>10.10.1.32/27</code> (30 هاست)</td>
+<td><code>10.10.1.33</code></td>
+<td><code>fd00:1010:40::/64</code></td>
+</tr>
+<tr>
+<td>DMZ</td>
+<td style="text-align: right;">50</td>
+<td><code>10.10.2.32/28</code> (14 هاست)</td>
+<td><code>10.10.2.33</code></td>
+<td><code>fd00:1010:50::/64</code></td>
+</tr>
+<tr>
+<td>Guest Wi-Fi</td>
+<td style="text-align: right;">60</td>
+<td><code>10.10.0.64/26</code> (62 هاست)</td>
+<td><code>10.10.0.65</code></td>
+<td><code>fd00:1010:60::/64</code></td>
+</tr>
+<tr>
+<td>Management</td>
+<td style="text-align: right;">99</td>
+<td><code>10.10.2.16/28</code> (14 هاست)</td>
+<td><code>10.10.2.17</code></td>
+<td><code>fd00:1010:99::/64</code></td>
+</tr>
+<tr>
+<td>لینک بین روتر تهران و شیراز</td>
+<td style="text-align: right;">—</td>
+<td><code>172.16.0.0/30</code> (2 هاست)</td>
+<td><code>.1</code> / <code>.2</code></td>
+<td><code>fd00:1010:ff00::/126</code></td>
+</tr>
+<tr>
+<td>شعبه‌ی شیراز</td>
+<td style="text-align: right;">110</td>
+<td><code>10.20.0.0/27</code> (30 هاست)</td>
+<td><code>10.20.0.1</code></td>
+<td><code>fd00:1020:10::/64</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>نکته‌ی کلیدی برای آینده:</strong> همین شرکت <strong>NovaTech</strong> در دوره‌ی بعدی (<strong>Linux</strong>) و دوره‌ی سوم (<strong>DevOps</strong>) ادامه پیدا می‌کند! سرورهای <code>VLAN 40</code> و <code>VLAN 50</code> همان سرورهای لینوکسی و کانتینری هستند که بعداً با Docker، Ansible و CI/CD مدیریتشان می‌کنیم.</p>
+</blockquote>
+<hr />
+<h2 id="_3">چطور این دوره را مطالعه کنید؟</h2>
+<ol>
+<li>هر فصل را به ترتیب بخوانید و حتماً دستورات بخش <strong>مثال عملی</strong> را روی سیستم خودتان (ویندوز، لینوکس یا Packet Tracer) اجرا کنید.</li>
+<li>قبل از باز کردن جواب تمرین‌ها، خودتان روی کاغذ یا در ترمینال حل کنید.</li>
+<li>در پایان، <a href="../labs/novatech-capstone-lab.html">لابراتوار نهایی NovaTech</a> را کامل پیاده‌سازی کنید.</li>
+</ol>
+<p>حالا آماده‌اید! برویم سراغ <a href="01-network-fundamentals.html">فصل ۱: مبانی شبکه، معماری‌ها و توپولوژی‌ها</a>.</p>
+      </article>
+      <nav class="pager"><div></div><a class="next" href="../../courses/network-plus/01-network-fundamentals.html"><small>درس بعدی →</small>فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></nav>
+    </main>
+  </div>
+
+  <footer>
+    ساخته‌شده با علاقه در مسیر مهندسی زیرساخت و DevOps • دامنه‌ی <strong>naeim-tech.ir</strong> •
+    <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">مخزن متن‌باز در GitHub</a>
+  </footer>
+  <script src="../../assets/app.js"></script>
+  <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';const dark = document.documentElement.getAttribute('data-theme') === 'dark';mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'default' });</script>
+  
+</body>
+</html>

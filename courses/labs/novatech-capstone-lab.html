@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.">
+  <title>لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech | نعیم تک | Naeim Tech</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-logo">NT</span>
+        <span>نعیم تک | Naeim Tech</span>
+      </a>
+      <nav class="top-links">
+        <button id="menuToggle" class="menu-btn" type="button">☰ فهرست</button>
+        <a href="../../index.html">خانه</a>
+        <a href="../../courses/network-plus/00-roadmap-and-scenario.html">دوره‌ی Network+</a>
+        <a class="active" href="../../courses/labs/novatech-capstone-lab.html">لابراتوار NovaTech</a>
+        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <button id="themeToggle" class="theme-btn" type="button">🌙 تیره</button>
+      </nav>
+    </div>
+  </header>
+  
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <h3>فهرست دوره</h3>
+      <input id="navSearch" type="search" placeholder="جستجو در فصل‌ها…" autocomplete="off">
+      <ul><div class="sidebar-sep">📘 دوره‌ی CompTIA Network+</div><li><a href="../../courses/network-plus/00-roadmap-and-scenario.html">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="../../courses/network-plus/01-network-fundamentals.html">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="../../courses/network-plus/02-osi-tcpip-and-ports.html">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="../../courses/network-plus/03-physical-media-and-cabling.html">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="../../courses/network-plus/04-ipv4-subnetting-and-vlsm.html">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="../../courses/network-plus/05-ipv6-addressing.html">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="../../courses/network-plus/06-switching-and-vlans.html">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="../../courses/network-plus/07-routing-fundamentals.html">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="../../courses/network-plus/08-core-network-services.html">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="../../courses/network-plus/09-wireless-and-modern-networks.html">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="../../courses/network-plus/10-network-security-and-vpn.html">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="../../courses/network-plus/11-network-operations-and-monitoring.html">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="../../courses/network-plus/12-network-troubleshooting.html">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><div class="sidebar-sep">🧪 لابراتوار یکپارچه</div><li><a class="active" href="../../courses/labs/novatech-capstone-lab.html">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+    </aside>
+    <main class="article-wrap">
+      <div class="article-meta"><span class="pill">Capstone Lab • Packet Tracer &amp; Linux</span><span>⏱ حدود 9 دقیقه مطالعه</span><span>📓 یکپارچه‌سازی تمام ۱۲ فصل دوره‌ی CompTIA Network+ (N10-009)</span></div>
+      <article class="article">
+        <h1 id="novatech-co">🧪 لابراتوار یکپارچه‌ی نهایی: شبکه‌ی شرکت نوا تک (NovaTech Co.)</h1>
+<p>این پروژه تمام مباحثی را که در <strong>۱۲ فصل دوره‌ی Network+</strong> یاد گرفتید (از کابل‌کشی و VLSM تا VLAN، Trunking، Inter-VLAN، OSPF، NAT، DHCP Relay، ACL و عیب‌یابی) در یک سناریوی واقعی به هم گره می‌زند. می‌توانید کل این لابراتوار را مستقیم در <strong>Cisco Packet Tracer</strong> یا <strong>GNS3 / EVE-NG</strong> پیاده‌سازی کنید.</p>
+<hr />
+<h2 id="novatech">۱. دیاگرام کامل شبکه‌ی NovaTech</h2>
+<pre><code class="language-mermaid">flowchart TB
+    ISP((&quot;🌐 اینترنت / ISP&lt;br/&gt;Public: 203.0.113.0/30&quot;))
+    ISP ---|&quot;Gi0/0: 203.0.113.2/30&quot;| HQ_R1[&quot;🔀 HQ-R1 (Edge Router + NAT + VPN)&lt;br/&gt;Gi0/1: 172.16.0.1/30&lt;br/&gt;Gi0/2: 10.10.2.33/28 (DMZ)&quot;]
+    ISP ---|&quot;203.0.113.6/30&quot;| BR_R1[&quot;🏢 BR-R1 (شعبه‌ی شیراز)&lt;br/&gt;Gi0/1: 10.20.0.1/27&quot;]
+    HQ_R1 -.-&gt;|&quot;Site-to-Site IPsec VPN&quot;| BR_R1
+
+    HQ_R1 ---|&quot;VLAN 50 (DMZ)&quot;| WebSrv[&quot;🌍 Web Server&lt;br/&gt;10.10.2.35/28&lt;br/&gt;naeim-tech.ir&quot;]
+    HQ_R1 ---|&quot;Transit: 172.16.0.0/30 (OSPF)&quot;| HQ_Core[&quot;⚡ HQ-Core (L3 Switch 3560/3650)&lt;br/&gt;Gi0/24: 172.16.0.2/30&lt;br/&gt;SVIs: VLAN 10,20,30,40,60,99&quot;]
+
+    HQ_Core ===|&quot;LACP Trunk (802.1Q)&quot;| SW_F1[&quot;SW-F1 (طبقه ۱ • 2960)&lt;br/&gt;Finance (VLAN 30) + Guest AP (VLAN 60)&quot;]
+    HQ_Core ===|&quot;LACP Trunk (802.1Q)&quot;| SW_F2[&quot;SW-F2 (طبقه ۲ • 2960)&lt;br/&gt;Engineering (VLAN 20)&quot;]
+    HQ_Core ===|&quot;LACP Trunk (802.1Q)&quot;| SW_F3[&quot;SW-F3 (طبقه ۳ • 2960)&lt;br/&gt;IT (VLAN 10) + Servers (VLAN 40)&quot;]
+
+    SW_F3 ---|&quot;Access VLAN 40&quot;| Srv1[&quot;🖥️ SRV-CORE-01&lt;br/&gt;10.10.1.40/27&lt;br/&gt;DNS + DHCP + NTP&quot;]
+    SW_F3 ---|&quot;Access VLAN 40&quot;| Srv2[&quot;📊 SRV-MON-01&lt;br/&gt;10.10.1.45/27&lt;br/&gt;Syslog + SNMPv3&quot;]
+</code></pre>
+<hr />
+<h2 id="ipam">۲. جدول مرجع آدرس‌دهی (IPAM)</h2>
+<table>
+<thead>
+<tr>
+<th>دستگاه / شبکه</th>
+<th style="text-align: right;">VLAN</th>
+<th>شبکه‌ی IPv4</th>
+<th>IP تجهیزات / Gateway</th>
+<th>رنج DHCP</th>
+<th>شبکه‌ی IPv6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IT &amp; DevOps</strong></td>
+<td style="text-align: right;">10</td>
+<td><code>10.10.2.0/28</code></td>
+<td>GW: <code>10.10.2.1</code></td>
+<td><code>.5 – .14</code></td>
+<td><code>fd00:1010:10::/64</code></td>
+</tr>
+<tr>
+<td><strong>Engineering</strong></td>
+<td style="text-align: right;">20</td>
+<td><code>10.10.0.0/26</code></td>
+<td>GW: <code>10.10.0.1</code></td>
+<td><code>.10 – .60</code></td>
+<td><code>fd00:1010:20::/64</code></td>
+</tr>
+<tr>
+<td><strong>Finance &amp; HR</strong></td>
+<td style="text-align: right;">30</td>
+<td><code>10.10.1.0/27</code></td>
+<td>GW: <code>10.10.1.1</code></td>
+<td><code>.10 – .29</code></td>
+<td><code>fd00:1010:30::/64</code></td>
+</tr>
+<tr>
+<td><strong>Internal Servers</strong></td>
+<td style="text-align: right;">40</td>
+<td><code>10.10.1.32/27</code></td>
+<td>GW: <code>.33</code> · DNS/DHCP: <code>.40</code> · Mon: <code>.45</code></td>
+<td>استاتیک</td>
+<td><code>fd00:1010:40::/64</code></td>
+</tr>
+<tr>
+<td><strong>DMZ</strong></td>
+<td style="text-align: right;">50</td>
+<td><code>10.10.2.32/28</code></td>
+<td>GW: <code>.33</code> · Web: <code>.35</code></td>
+<td>استاتیک</td>
+<td><code>fd00:1010:50::/64</code></td>
+</tr>
+<tr>
+<td><strong>Guest Wi-Fi</strong></td>
+<td style="text-align: right;">60</td>
+<td><code>10.10.0.64/26</code></td>
+<td>GW: <code>10.10.0.65</code></td>
+<td><code>.70 – .125</code></td>
+<td><code>fd00:1010:60::/64</code></td>
+</tr>
+<tr>
+<td><strong>Management</strong></td>
+<td style="text-align: right;">99</td>
+<td><code>10.10.2.16/28</code></td>
+<td>Core: <code>.17</code> · F1: <code>.18</code> · F2: <code>.19</code> · F3: <code>.20</code></td>
+<td>استاتیک</td>
+<td><code>fd00:1010:99::/64</code></td>
+</tr>
+<tr>
+<td><strong>Transit (R1 ↔ Core)</strong></td>
+<td style="text-align: right;">—</td>
+<td><code>172.16.0.0/30</code></td>
+<td>HQ-R1: <code>.1</code> · HQ-Core: <code>.2</code></td>
+<td>—</td>
+<td><code>fd00:1010:ff00::/126</code></td>
+</tr>
+<tr>
+<td><strong>شعبه‌ی شیراز</strong></td>
+<td style="text-align: right;">110</td>
+<td><code>10.20.0.0/27</code></td>
+<td>BR-R1: <code>10.20.0.1</code></td>
+<td><code>.10 – .29</code></td>
+<td><code>fd00:1020:10::/64</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="packet-tracer">۳. کانفیگ کامل تجهیزات (قابل اجرا در Packet Tracer)</h2>
+<h3 id="access-switch-sw-f1-sw-f2-sw-f3">گام ۱: پیکربندی Access Switch (نمونه‌ی <code>SW-F1</code> — برای <code>SW-F2</code> و <code>SW-F3</code> با همین الگو)</h3>
+<pre><code class="language-ios">enable
+configure terminal
+hostname SW-F1
+no ip domain-lookup
+
+! --- ساخت VLAN ها ---
+vlan 10
+ name IT_DevOps
+vlan 20
+ name Engineering
+vlan 30
+ name Finance_HR
+vlan 60
+ name Guest_WiFi
+vlan 99
+ name Management
+vlan 999
+ name BLACKHOLE_UNUSED
+exit
+
+! --- IP مدیریتی سوییچ روی VLAN 99 ---
+interface vlan 99
+ ip address 10.10.2.18 255.255.255.240
+ no shutdown
+exit
+ip default-gateway 10.10.2.17
+
+! --- پورت‌های کارمندان مالی (Access + PortFast + BPDU Guard + Port Security) ---
+interface range fastEthernet 0/1 - 12
+ description Finance_Users
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ no shutdown
+exit
+
+! --- پورت اکسس‌پوینت مهمان (VLAN 60) ---
+interface fastEthernet 0/20
+ description Guest_AP
+ switchport mode access
+ switchport access vlan 60
+ spanning-tree portfast
+ no shutdown
+exit
+
+! --- خاموش کردن پورت‌های بلااستفاده (سخت‌سازی لایه ۲) ---
+interface range fastEthernet 0/13 - 19, fastEthernet 0/21 - 24
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+
+! --- تجمیع لینک (LACP) و Trunk 802.1Q به سمت HQ-Core ---
+interface range gigabitEthernet 0/1 - 2
+ channel-group 1 mode active
+ no shutdown
+exit
+interface port-channel 1
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,60,99
+exit
+
+! --- امنیت دسترسی SSH و ارسال Syslog ---
+ip domain-name novatech.local
+username netadmin privilege 15 secret NovaTech@2026!
+crypto key generate rsa modulus 2048
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+exit
+logging host 10.10.1.45
+logging trap warnings
+end
+write memory
+</code></pre>
+<hr />
+<h3 id="core-l3-switch-hq-core">گام ۲: پیکربندی Core L3 Switch (<code>HQ-Core</code>)</h3>
+<pre><code class="language-ios">enable
+configure terminal
+hostname HQ-Core
+ip routing
+ipv6 unicast-routing
+
+! --- ریشه‌ی Spanning Tree (RSTP) ---
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,60,99 priority 4096
+
+! --- تعریف VLAN ها ---
+vlan 10
+ name IT_DevOps
+vlan 20
+ name Engineering
+vlan 30
+ name Finance_HR
+vlan 40
+ name Internal_Servers
+vlan 60
+ name Guest_WiFi
+vlan 99
+ name Management
+exit
+
+! --- ساخت SVIها (Gateways + DHCP Relay به سمت 10.10.1.40) ---
+interface vlan 10
+ ip address 10.10.2.1 255.255.255.240
+ ipv6 address fd00:1010:10::1/64
+ ip helper-address 10.10.1.40
+ no shutdown
+
+interface vlan 20
+ ip address 10.10.0.1 255.255.255.192
+ ipv6 address fd00:1010:20::1/64
+ ip helper-address 10.10.1.40
+ no shutdown
+
+interface vlan 30
+ ip address 10.10.1.1 255.255.255.224
+ ipv6 address fd00:1010:30::1/64
+ ip helper-address 10.10.1.40
+ no shutdown
+
+interface vlan 40
+ ip address 10.10.1.33 255.255.255.224
+ ipv6 address fd00:1010:40::1/64
+ no shutdown
+
+interface vlan 60
+ ip address 10.10.0.65 255.255.255.192
+ ip helper-address 10.10.1.40
+ ip access-group ISOLATE_GUEST in
+ no shutdown
+
+interface vlan 99
+ ip address 10.10.2.17 255.255.255.240
+ no shutdown
+exit
+
+! --- ACL ایزوله‌سازی کامل Guest Wi-Fi از تمام شبکه‌های داخلی ---
+ip access-list extended ISOLATE_GUEST
+ deny   ip 10.10.0.64 0.0.0.63 10.10.0.0 0.0.3.255
+ deny   ip 10.10.0.64 0.0.0.63 10.20.0.0 0.0.0.31
+ deny   ip 10.10.0.64 0.0.0.63 172.16.0.0 0.0.0.3
+ permit ip 10.10.0.64 0.0.0.63 any
+exit
+
+! --- پورت روت‌شده به سمت روتر مرزی HQ-R1 ---
+interface gigabitEthernet 0/24
+ no switchport
+ ip address 172.16.0.2 255.255.255.252
+ no shutdown
+exit
+
+! --- مسیریابی پویا با OSPF ---
+router ospf 1
+ router-id 1.1.1.2
+ passive-interface default
+ no passive-interface gigabitEthernet 0/24
+ network 10.10.0.0 0.0.3.255 area 0
+ network 172.16.0.0 0.0.0.3 area 0
+end
+write memory
+</code></pre>
+<hr />
+<h3 id="hq-r1-nat-overload-dmz-ospf-default-route">گام ۳: پیکربندی روتر مرزی (<code>HQ-R1</code> — NAT Overload، DMZ، OSPF و Default Route)</h3>
+<pre><code class="language-ios">enable
+configure terminal
+hostname HQ-R1
+
+! --- اینترفیس اینترنت (WAN) ---
+interface gigabitEthernet 0/0
+ description ISP_Uplink
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ no shutdown
+
+! --- اینترفیس به سمت HQ-Core ---
+interface gigabitEthernet 0/1
+ description To_HQ_Core
+ ip address 172.16.0.1 255.255.255.252
+ ip nat inside
+ no shutdown
+
+! --- اینترفیس ناحیه‌ی DMZ (VLAN 50) ---
+interface gigabitEthernet 0/2
+ description DMZ_Web_Servers
+ ip address 10.10.2.33 255.255.255.240
+ ip nat inside
+ no shutdown
+exit
+
+! --- Default Route به اینترنت و تزریق آن به OSPF ---
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+router ospf 1
+ router-id 1.1.1.1
+ default-information originate
+ network 172.16.0.0 0.0.0.3 area 0
+ network 10.10.2.32 0.0.0.15 area 0
+exit
+
+! --- PAT (NAT Overload) برای خروج کارمندان به اینترنت ---
+ip access-list standard NAT_LAN
+ permit 10.10.0.0 0.0.3.255
+exit
+ip nat inside source list NAT_LAN interface gigabitEthernet 0/0 overload
+
+! --- Port Forwarding برای وب‌سرور عمومی DMZ روی پورت 443 ---
+ip nat inside source static tcp 10.10.2.35 443 203.0.113.2 443
+end
+write memory
+</code></pre>
+<hr />
+<h2 id="verification">۴. چک‌لیست تست و تأیید نهایی (Verification)</h2>
+<p>پس از راه‌اندازی لابراتوار، تک‌تک تست‌های زیر را انجام دهید تا از صحت کل معماری مطمئن شوید:</p>
+<ul>
+<li>[ ] <strong>تست DHCP Relay:</strong> لپ‌تاپ در <code>VLAN 20</code> و <code>VLAN 30</code> خودکار از سرور <code>10.10.1.40</code> آدرس IP، Gateway و DNS صحیح می‌گیرد.</li>
+<li>[ ] <strong>تست LACP و Trunk:</strong> دستور <code>show etherchannel summary</code> روی <code>SW-F1</code> وضعیت <code>(SU)</code> و <code>show interfaces trunk</code> همه‌ی VLANهای مجاز را نشان می‌دهد.</li>
+<li>[ ] <strong>تست OSPF:</strong> دستور <code>show ip route</code> روی <code>HQ-Core</code> مسیر <code>O*E2 0.0.0.0/0 via 172.16.0.1</code> را نشان می‌دهد.</li>
+<li>[ ] <strong>تست ایزوله‌ی Guest:</strong> دستگاه متصل به <code>VLAN 60</code> می‌تواند به اینترنت (<code>203.0.113.1</code>) پینگ بگیرد، اما پینگ آن به <code>10.10.1.40</code> (سرور داخلی) و <code>10.10.1.10</code> (مالی) <strong>مسدود (Blocked)</strong> می‌شود.</li>
+<li>[ ] <strong>تست NAT و DMZ:</strong> با <code>show ip nat translations</code> روی <code>HQ-R1</code> ترجمه‌ی PAT کارمندان و نگاشت پورت <code>443</code> وب‌سرور DMZ دیده می‌شود.</li>
+<li>[ ] <strong>تست امنیت SSH:</strong> اتصال Telnet به <code>10.10.2.18</code> رد می‌شود، اما <code>ssh -l netadmin 10.10.2.18</code> با موفقیت وصل می‌شود.</li>
+</ul>
+<hr />
+<h2 id="novatech_1">۵. چالش‌های عیب‌یابی (شبیه‌سازی خرابی روی NovaTech)</h2>
+<p>بعد از اینکه همه‌چیز سبز شد، عمداً این ۵ خرابی را ایجاد کنید و بدون نگاه کردن به پاسخ، با متدولوژی فصل ۱۲ پیدایشان کنید:</p>
+<ol>
+<li><strong>خرابی ۱:</strong> روی <code>HQ-Core</code> در <code>interface vlan 20</code> دستور <code>no ip helper-address 10.10.1.40</code> بزنید. چه اتفاقی برای کلاینت جدید می‌افتد؟</li>
+<li><strong>خرابی ۲:</strong> روی <code>SW-F1</code> در <code>port-channel 1</code> شناسه‌ی <code>30</code> را از <code>allowed vlan</code> حذف کنید. علائم را روی سیستم‌های مالی مشاهده کنید.</li>
+<li><strong>خرابی ۳:</strong> روی <code>HQ-R1</code> دستور <code>no default-information originate</code> را در OSPF بزنید. چرا ارتباط بین VLANها سالم می‌ماند اما اینترنت قطع می‌شود؟</li>
+<li><strong>خرابی ۴:</strong> سطر <code>permit</code> و <code>deny</code> را در <code>ISOLATE_GUEST</code> جابه‌جا کنید. چه ریسک امنیتی ایجاد می‌شود؟</li>
+<li><strong>خرابی ۵:</strong> یک دستگاه سوم را به پورت <code>Fa0/1</code> (که <code>port-security maximum 2</code> دارد) وصل کنید و خروجی <code>show port-security interface fa0/1</code> را بررسی کنید.</li>
+</ol>
+<hr />
+<h2 id="naeim-techir">گام بعدی در مسیر <code>naeim-tech.ir</code></h2>
+<p>حالا زیرساخت شبکه‌ی شرکت <strong>NovaTech</strong> کامل شده است! در دوره‌ی بعدی (<strong>دوره‌ی ۲: Linux &amp; LPIC-1</strong>) وارد خود سرورهای <code>SRV-CORE-01</code>، <code>SRV-MON-01</code> و <code>Web Server DMZ</code> می‌شویم و سرویس‌های لینوکسی آن‌ها را واقعی پیاده‌سازی می‌کنیم.</p>
+      </article>
+      <nav class="pager"><a href="../../courses/network-plus/12-network-troubleshooting.html"><small>← درس قبلی</small>فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a><div></div></nav>
+    </main>
+  </div>
+
+  <footer>
+    ساخته‌شده با علاقه در مسیر مهندسی زیرساخت و DevOps • دامنه‌ی <strong>naeim-tech.ir</strong> •
+    <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">مخزن متن‌باز در GitHub</a>
+  </footer>
+  <script src="../../assets/app.js"></script>
+  <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';const dark = document.documentElement.getAttribute('data-theme') === 'dark';mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'default' });</script>
+  
+</body>
+</html>
