@@ -8,10 +8,11 @@
   <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#0b032d">
+  <meta name="theme-color" content="#8136e5">
   <link rel="canonical" href="https://naeim-tech.ir/courses/network-plus/07-routing-fundamentals/">
   <link rel="alternate" type="application/rss+xml" title="نعیم تک RSS" href="https://naeim-tech.ir/feed.xml">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -22,19 +23,17 @@
   <meta property="og:title" content="فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing | دوره‌ی CompTIA Network+ — نعیم تک">
   <meta property="og:description" content="درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/07-routing-fundamentals/">
-  <meta property="og:image" content="https://naeim-tech.ir/assets/og-banner.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://naeim-tech.ir/assets/covers/07-routing-fundamentals.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing | دوره‌ی CompTIA Network+ — نعیم تک">
   <meta name="twitter:description" content="درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.">
-  <meta name="twitter:image" content="https://naeim-tech.ir/assets/og-banner.png">
+  <meta name="twitter:image" content="https://naeim-tech.ir/assets/covers/07-routing-fundamentals.jpg">
 
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "description": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "inLanguage": "fa", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "timeRequired": "PT8M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/07-routing-fundamentals/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "description": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "inLanguage": "fa", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "timeRequired": "PT8M", "image": "https://naeim-tech.ir/assets/covers/07-routing-fundamentals.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/07-routing-fundamentals/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir", "logo": {"@type": "ImageObject", "url": "https://naeim-tech.ir/assets/logo.png"}}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "item": "https://naeim-tech.ir/courses/network-plus/07-routing-fundamentals/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "اگر `Default Gateway` روی کامپیوتر اشتباه باشد چه اتفاقی می‌افتد؟", "acceptedAnswer": {"@type": "Answer", "text": "سیستم همچنان می‌تواند با کامپیوترهای همان سابنت/VLAN خودش ارتباط بگیرد (چون نیاز به روتر نیست)، اما تمام ارتباطات بیرون از شبکه‌ی خودش (بقیه‌ی VLANها و کل اینترنت) کاملاً قطع می‌شود!"}}]}</script>
 </head>
@@ -42,7 +41,7 @@
   <header id="siteHeader" class="site-header">
     <div class="header-inner">
       <a class="brand" href="/" aria-label="نعیم تک">
-        <span class="brand-mark">NT</span>
+        <img class="brand-logo-img" src="/assets/logo.png" alt="لوگوی نعیم تک" width="44" height="44">
         <span>
           نعیم تک
           <span class="brand-sub">naeim-tech.ir</span>
@@ -76,17 +75,22 @@
     </nav>
 
     <header class="article-hero">
-      <div class="article-hero-top">
-        <span class="domain-chip">Domain 2 • Network Implementation</span>
-        <span class="badge-free">رایگان • فارسی</span>
+      <div>
+        <div class="article-hero-top">
+          <span class="domain-chip">Domain 2 • Network Implementation</span>
+          <span class="badge-free">رایگان • فارسی</span>
+        </div>
+        <h1>فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</h1>
+        <p class="article-hero-summary">درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.</p>
+        <div class="article-meta-bar">
+          <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
+          <span>⏱ زمان مطالعه: 8 دقیقه</span>
+          <span>📓 جزوه‌ی جلسات ۶، ۷ و ۸ (فایل‌های 04، 05، 06 و 08) + راهنمای حرکت بسته و Wildcard Mask</span>
+          <span>🗓 2026-12-23</span>
+        </div>
       </div>
-      <h1>فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</h1>
-      <p class="article-hero-summary">درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.</p>
-      <div class="article-meta-bar">
-        <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-        <span>⏱ زمان مطالعه: 8 دقیقه</span>
-        <span>📓 جزوه‌ی جلسات ۶، ۷ و ۸ (فایل‌های 04، 05، 06 و 08) + راهنمای حرکت بسته و Wildcard Mask</span>
-        <span>🗓 بروزرسانی: 2026-12-23</span>
+      <div class="article-hero-cover">
+        <img src="/assets/covers/07-routing-fundamentals.jpg" alt="تصویر کاور فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing" loading="eager">
       </div>
     </header>
 
@@ -290,7 +294,7 @@ show ip ospf neighbor
     <div class="footer-grid">
       <div class="footer-col">
         <a class="brand" href="/">
-          <span class="brand-mark">NT</span>
+          <img class="brand-logo-img" src="/assets/logo.png" alt="لوگوی نعیم تک" width="44" height="44">
           <span>نعیم تک</span>
         </a>
         <p>

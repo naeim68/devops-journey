@@ -8,10 +8,11 @@
   <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <meta name="theme-color" content="#0b032d">
+  <meta name="theme-color" content="#8136e5">
   <link rel="canonical" href="https://naeim-tech.ir/courses/network-plus/08-core-network-services/">
   <link rel="alternate" type="application/rss+xml" title="نعیم تک RSS" href="https://naeim-tech.ir/feed.xml">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -22,19 +23,17 @@
   <meta property="og:title" content="فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP | دوره‌ی CompTIA Network+ — نعیم تک">
   <meta property="og:description" content="درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/08-core-network-services/">
-  <meta property="og:image" content="https://naeim-tech.ir/assets/og-banner.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://naeim-tech.ir/assets/covers/08-core-network-services.jpg">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP | دوره‌ی CompTIA Network+ — نعیم تک">
   <meta name="twitter:description" content="درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.">
-  <meta name="twitter:image" content="https://naeim-tech.ir/assets/og-banner.png">
+  <meta name="twitter:image" content="https://naeim-tech.ir/assets/covers/08-core-network-services.jpg">
 
   <link rel="stylesheet" href="/assets/style.css">
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "description": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "inLanguage": "fa", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "timeRequired": "PT9M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/08-core-network-services/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "description": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "inLanguage": "fa", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "timeRequired": "PT9M", "image": "https://naeim-tech.ir/assets/covers/08-core-network-services.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/08-core-network-services/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir", "logo": {"@type": "ImageObject", "url": "https://naeim-tech.ir/assets/logo.png"}}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "item": "https://naeim-tech.ir/courses/network-plus/08-core-network-services/"}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "اگر فایل `hosts` سیستم را تغییر دهم، اولویت با `hosts` است یا سرور DNS؟", "acceptedAnswer": {"@type": "Answer", "text": "تقریباً در همه‌ی سیستم‌عامل‌ها اولویت با فایل hosts محلی است؛ به همین دلیل هم توسعه‌دهندگان برای تست دامنه‌ها روی سیستم خودشان از آن استفاده می‌کنند و هم بدافزارها گاهی با دستکاری آن کاربر را به سایت جعلی هدایت می‌کنند!"}}]}</script>
 </head>
@@ -42,7 +41,7 @@
   <header id="siteHeader" class="site-header">
     <div class="header-inner">
       <a class="brand" href="/" aria-label="نعیم تک">
-        <span class="brand-mark">NT</span>
+        <img class="brand-logo-img" src="/assets/logo.png" alt="لوگوی نعیم تک" width="44" height="44">
         <span>
           نعیم تک
           <span class="brand-sub">naeim-tech.ir</span>
@@ -76,17 +75,22 @@
     </nav>
 
     <header class="article-hero">
-      <div class="article-hero-top">
-        <span class="domain-chip">Domain 2 • Network Implementation</span>
-        <span class="badge-free">رایگان • فارسی</span>
+      <div>
+        <div class="article-hero-top">
+          <span class="domain-chip">Domain 2 • Network Implementation</span>
+          <span class="badge-free">رایگان • فارسی</span>
+        </div>
+        <h1>فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</h1>
+        <p class="article-hero-summary">درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.</p>
+        <div class="article-meta-bar">
+          <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
+          <span>⏱ زمان مطالعه: 9 دقیقه</span>
+          <span>📓 جزوه‌ی جلسات ۳، ۴ و ۵ (فایل‌های 01، 02، 03 و 07) + راهنمای عملی DNS/DHCP</span>
+          <span>🗓 2026-12-23</span>
+        </div>
       </div>
-      <h1>فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</h1>
-      <p class="article-hero-summary">درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.</p>
-      <div class="article-meta-bar">
-        <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-        <span>⏱ زمان مطالعه: 9 دقیقه</span>
-        <span>📓 جزوه‌ی جلسات ۳، ۴ و ۵ (فایل‌های 01، 02، 03 و 07) + راهنمای عملی DNS/DHCP</span>
-        <span>🗓 بروزرسانی: 2026-12-23</span>
+      <div class="article-hero-cover">
+        <img src="/assets/covers/08-core-network-services.jpg" alt="تصویر کاور فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP" loading="eager">
       </div>
     </header>
 
@@ -295,7 +299,7 @@ arp -d *
     <div class="footer-grid">
       <div class="footer-col">
         <a class="brand" href="/">
-          <span class="brand-mark">NT</span>
+          <img class="brand-logo-img" src="/assets/logo.png" alt="لوگوی نعیم تک" width="44" height="44">
           <span>نعیم تک</span>
         </a>
         <p>

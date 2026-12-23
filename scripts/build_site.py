@@ -1,11 +1,12 @@
 """Static blog & course platform generator for naeim-tech.ir.
 
-Sokan-inspired modern Persian RTL educational design (warm gold #fcbf17 +
-deep midnight indigo #0b032d on crisp white with ambient glows, sticky glass
-header, filterable lesson cards, sticky live TOC, dark Atom One code blocks,
-Mermaid diagrams, KaTeX math, instant search modal, dark mode toggle) AND
-full technical SEO (canonical URLs, Open Graph, Twitter Cards, JSON-LD
-WebSite/Course/TechArticle/BreadcrumbList, sitemap.xml, robots.txt).
+Brand identity derived directly from assets/logo.png:
+  - Electric Violet (#8136e5) + Cyber Cyan (#02d2fb) + Deep Cosmic Navy (#130829)
+  - Crisp white surfaces with subtle violet/cyan ambient glows + full Dark Mode
+  - Unique 16:9 cover artwork per chapter & lab (hosted locally in /assets/covers/)
+  - Full technical SEO: clean extensionless URLs, canonicals, per-page og:image,
+    JSON-LD (WebSite, Course, TechArticle, BreadcrumbList, FAQPage), sitemap.xml,
+    feed.xml (RSS 2.0), robots.txt.
 
 Usage:
     python scripts/build_site.py            # build static site into repo root
@@ -23,8 +24,6 @@ import math
 import re
 import shutil
 import socketserver
-import struct
-import zlib
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 LABS = ROOT / "labs"
 ASSETS_OUT = ROOT / "assets"
+COVERS_DIR = ASSETS_OUT / "covers"
 COURSES_OUT = ROOT / "courses"
 
 SITE_NAME = "نعیم تک"
@@ -51,13 +51,14 @@ COURSES = [
         "dir": DOCS / "01-network-plus",
         "title": "دوره‌ی جامع CompTIA Network+ (N10-009)",
         "short": "Network+ (N10-009)",
-        "level": "مقدماتی تا پیشرفته",
+        "level": "از صفر تا پیشرفته",
         "format": "مقاله‌ای + لابراتوار عملی",
         "price_label": "رایگان",
         "status": "active",
-        "accent": "#fcbf17",
-        "icon": "NET",
-        "desc": "یادگیری عمیق و اصولی شبکه بر پایه‌ی ۵ دامنه‌ی رسمی CompTIA N10-009؛ از سابنتینگ و VLSM تا VLAN، OSPF، IPv6، امنیت، مانیتورینگ و سناریوی واقعی شرکت NovaTech.",
+        "accent": "#8136e5",
+        "icon": "NET+",
+        "cover": "/assets/covers/00-roadmap-and-scenario.jpg",
+        "desc": "یادگیری عمیق و اصولی شبکه از صفرِ مطلق بر پایه‌ی ۵ دامنه‌ی رسمی CompTIA N10-009؛ از مبنای ۲ و سابنتینگ تا VLAN، OSPF، IPv6، امنیت، مانیتورینگ و پروژه‌ی واقعی NovaTech.",
     },
     {
         "slug": "linux",
@@ -68,8 +69,9 @@ COURSES = [
         "format": "مقاله‌ای + تمرین خط فرمان",
         "price_label": "به‌زودی",
         "status": "soon",
-        "accent": "#24099a",
+        "accent": "#02d2fb",
         "icon": "LNX",
+        "cover": "",
         "desc": "راه‌اندازی سرورهای لینوکسی شرکت NovaTech، مدیریت سیستم‌فایل و کاربران، systemd، فایروال UFW/nftables، اسکریپت‌نویسی Bash و امن‌سازی.",
     },
     {
@@ -81,125 +83,87 @@ COURSES = [
         "format": "پروژه‌محور واقعی",
         "price_label": "به‌زودی",
         "status": "soon",
-        "accent": "#25b577",
+        "accent": "#6c24cf",
         "icon": "OPS",
+        "cover": "",
         "desc": "کانتینرسازی با Docker، خودکارسازی با Ansible و Terraform، پایپ‌لاین CI/CD و مانیتورینگ کامل زیرساخت NovaTech با Prometheus و Grafana.",
     },
 ]
 
-# ---------------------------------------------------------------------------
-# Minimal PNG generator for assets/og-banner.png (1200x630 crisp brand card)
-# ---------------------------------------------------------------------------
-def ensure_og_banner_png(path: Path) -> None:
-    """Create a lightweight, valid 1200x630 PNG OG banner with brand gradient & accents."""
-    w, h = 1200, 630
-    rows = bytearray()
-    for y in range(h):
-        rows.append(0)  # PNG filter type 0 (None)
-        t = y / h
-        # Deep midnight indigo gradient (#0b032d -> #180b4f) with golden top/bottom accent bars
-        if y < 14 or y >= h - 14:
-            r, g, b = 252, 191, 23  # #fcbf17
-            rows.extend(bytes([r, g, b]) * w)
-        else:
-            r = int(11 + 14 * t)
-            g = int(3 + 12 * t)
-            b = int(45 + 42 * t)
-            row = bytearray([r, g, b] * w)
-            # Subtle golden geometric accent block on the right (RTL start)
-            if 110 <= y <= 520:
-                for x in range(1060, 1076):
-                    i = x * 3
-                    row[i : i + 3] = b"\xfc\xbf\x17"
-            # Subtle card frame outline
-            if y in (60, 61, 568, 569):
-                for x in range(70, 1130):
-                    i = x * 3
-                    row[i : i + 3] = b"\x36\x27\x6b"
-            elif 60 < y < 569:
-                for x in (70, 71, 1128, 1129):
-                    i = x * 3
-                    row[i : i + 3] = b"\x36\x27\x6b"
-            rows.extend(row)
-
-    def chunk(tag: bytes, data: bytes) -> bytes:
-        return (
-            struct.pack(">I", len(data))
-            + tag
-            + data
-            + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
-        )
-
-    ihdr = struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)
-    compressed = zlib.compress(bytes(rows), level=6)
-    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", compressed) + chunk(b"IEND", b"")
-    path.write_bytes(png)
-
-
 CSS_CONTENT = r"""/* ==========================================================================
    Naeim Tech (naeim-tech.ir) — Modern Persian Academy & Technical Blog
-   Design System: Warm Gold (#fcbf17) + Deep Midnight Indigo (#0b032d) on Crisp White
+   Brand Palette extracted from logo.png:
+     - Electric Violet: #8136e5  |  Cyber Cyan: #02d2fb  |  Cosmic Ink: #130829
    ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
   --bg: #ffffff;
   --surface: #ffffff;
-  --surface-soft: #f5f6fa;
-  --surface-tint: #fef2d1;
-  --fg: #0b032d;
-  --fg-secondary: rgba(11, 3, 45, 0.74);
-  --fg-muted: #6c757d;
-  --primary: #fcbf17;
-  --primary-hover: #dfa81a;
-  --primary-active: #cc991b;
-  --primary-border: #fee5a2;
-  --secondary: #0b032d;
-  --secondary-hover: #1c114d;
-  --link: #24099a;
-  --success: #25b577;
-  --success-soft: #e6f7ef;
-  --pink-soft: #fde8ef;
-  --pink-fg: #c2185b;
-  --border: #eceef4;
-  --border-strong: #e2e4ec;
-  --code-bg: #282c34;
-  --code-fg: #abb2bf;
-  --inline-code-bg: #f6f3fb;
-  --inline-code-fg: #c72566;
-  --shadow-card: 0 18px 42px rgba(11, 3, 45, 0.055);
-  --shadow-hover: 0 24px 54px rgba(11, 3, 45, 0.095);
-  --shadow-sm: 0 4px 16px rgba(11, 3, 45, 0.04);
-  --radius-xl: 28px;
+  --surface-soft: #f7f5fc;
+  --surface-tint: #f3ecff;
+  --surface-cyan: #e8fbff;
+  --fg: #130829;
+  --fg-secondary: rgba(19, 8, 41, 0.76);
+  --fg-muted: #675e7d;
+  --primary: #8136e5;
+  --primary-hover: #6c24cf;
+  --primary-active: #5718ad;
+  --primary-border: #dac6fc;
+  --cyan: #02d2fb;
+  --cyan-deep: #0095b8;
+  --cyan-border: #a6ecfc;
+  --brand-gradient: linear-gradient(135deg, #8136e5 0%, #02d2fb 100%);
+  --secondary: #130829;
+  --secondary-hover: #24124d;
+  --link: #6c24cf;
+  --success: #16a36b;
+  --badge-bg: #e8fbff;
+  --badge-fg: #0082a3;
+  --border: #eeeaf7;
+  --border-strong: #dfd8ef;
+  --code-bg: #160e2e;
+  --code-fg: #e8e4f5;
+  --inline-code-bg: #f3ecff;
+  --inline-code-fg: #6c24cf;
+  --shadow-card: 0 18px 42px rgba(19, 8, 41, 0.06);
+  --shadow-hover: 0 24px 56px rgba(129, 54, 229, 0.14);
+  --shadow-sm: 0 4px 16px rgba(19, 8, 41, 0.045);
+  --radius-xl: 26px;
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-sm: 10px;
 }
 
 [data-theme="dark"] {
-  --bg: #08041c;
-  --surface: #110b2e;
-  --surface-soft: #18113d;
-  --surface-tint: rgba(252, 191, 23, 0.13);
-  --fg: #f8f9fc;
-  --fg-secondary: rgba(248, 249, 252, 0.78);
-  --fg-muted: #a1a6c2;
-  --secondary: #fcbf17;
-  --secondary-hover: #dfa81a;
-  --link: #9d8cff;
-  --success-soft: rgba(37, 181, 119, 0.16);
-  --pink-soft: rgba(243, 65, 88, 0.16);
-  --pink-fg: #ff7597;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --primary-border: rgba(252, 191, 23, 0.35);
-  --code-bg: #0c091a;
-  --code-fg: #e2e8f0;
-  --inline-code-bg: #1f1747;
-  --inline-code-fg: #fcbf17;
-  --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.35);
-  --shadow-hover: 0 24px 54px rgba(0, 0, 0, 0.5);
-  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --bg: #0b0618;
+  --surface: #130b29;
+  --surface-soft: #1b1138;
+  --surface-tint: rgba(129, 54, 229, 0.18);
+  --surface-cyan: rgba(2, 210, 251, 0.12);
+  --fg: #f6f4fc;
+  --fg-secondary: rgba(246, 244, 252, 0.8);
+  --fg-muted: #a49bc0;
+  --primary: #9b5cff;
+  --primary-hover: #ad77ff;
+  --primary-active: #8136e5;
+  --primary-border: rgba(155, 92, 255, 0.35);
+  --cyan-deep: #38e0ff;
+  --cyan-border: rgba(2, 210, 251, 0.32);
+  --secondary: #02d2fb;
+  --secondary-hover: #38e0ff;
+  --link: #38e0ff;
+  --badge-bg: rgba(2, 210, 251, 0.15);
+  --badge-fg: #5ce7ff;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --code-bg: #070312;
+  --code-fg: #e8e4f5;
+  --inline-code-bg: rgba(129, 54, 229, 0.24);
+  --inline-code-fg: #5ce7ff;
+  --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.42);
+  --shadow-hover: 0 24px 56px rgba(129, 54, 229, 0.28);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 * { box-sizing: border-box; }
@@ -215,7 +179,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Ambient Soft Glows (signature airy academy feel) */
+/* Ambient Soft Glows matching logo Violet + Cyan */
 .ambient-wrap {
   position: relative;
   overflow-x: clip;
@@ -225,33 +189,33 @@ body {
   content: "";
   position: absolute;
   border-radius: 50%;
-  filter: blur(110px);
+  filter: blur(120px);
   pointer-events: none;
   z-index: 0;
 }
 .ambient-wrap::before {
-  width: 520px;
-  height: 520px;
-  top: -120px;
-  right: -120px;
-  background: rgba(252, 191, 23, 0.22);
+  width: 540px;
+  height: 540px;
+  top: -140px;
+  right: -130px;
+  background: rgba(129, 54, 229, 0.16);
 }
 .ambient-wrap::after {
   width: 480px;
   height: 480px;
-  top: 140px;
+  top: 120px;
   left: -140px;
-  background: rgba(36, 9, 154, 0.10);
+  background: rgba(2, 210, 251, 0.15);
 }
-[data-theme="dark"] .ambient-wrap::before { background: rgba(252, 191, 23, 0.09); }
-[data-theme="dark"] .ambient-wrap::after { background: rgba(102, 74, 246, 0.16); }
+[data-theme="dark"] .ambient-wrap::before { background: rgba(129, 54, 229, 0.2); }
+[data-theme="dark"] .ambient-wrap::after { background: rgba(2, 210, 251, 0.13); }
 
-/* ================= Sticky Glass Header (77px) ================= */
+/* ================= Sticky Glass Header ================= */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 90;
-  height: 77px;
+  height: 78px;
   display: flex;
   align-items: center;
   background: transparent;
@@ -259,7 +223,7 @@ body {
   transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .site-header.is-sticky {
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--border-strong);
@@ -285,28 +249,18 @@ body {
   font-size: 1.15rem;
   letter-spacing: -0.01em;
 }
-.brand-mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: #0b032d;
-  color: #fcbf17;
-  display: grid;
-  place-items: center;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: .95rem;
-  font-weight: 700;
-  box-shadow: 0 6px 16px rgba(11, 3, 45, 0.18);
-}
-[data-theme="dark"] .brand-mark {
-  background: #fcbf17;
-  color: #0b032d;
+.brand-logo-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(129, 54, 229, 0.22));
 }
 .brand-sub {
   display: block;
-  font-size: .7rem;
+  font-size: .72rem;
   font-weight: 600;
-  color: var(--fg-muted);
+  color: var(--cyan-deep);
   line-height: 1.1;
   font-family: 'JetBrains Mono', monospace;
 }
@@ -326,7 +280,7 @@ body {
   transition: color .15s, background .15s;
 }
 .main-nav a:hover, .main-nav a.active {
-  color: var(--link);
+  color: var(--primary);
   background: var(--surface-tint);
 }
 
@@ -358,7 +312,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: .5rem;
-  padding: .62rem 1.35rem;
+  padding: .64rem 1.38rem;
   border-radius: 12px;
   font-family: inherit;
   font-weight: 700;
@@ -369,27 +323,28 @@ body {
   transition: background .15s, border-color .15s, transform .15s, box-shadow .15s;
 }
 .btn-primary {
-  background: var(--primary);
-  color: #0b032d;
-  box-shadow: 0 8px 20px rgba(252, 191, 23, 0.28);
+  background: var(--brand-gradient);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(129, 54, 229, 0.28);
 }
 .btn-primary:hover {
-  background: var(--primary-hover);
+  filter: brightness(1.06);
   transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(129, 54, 229, 0.36);
 }
 .btn-dark {
-  background: #0b032d;
+  background: #130829;
   color: #ffffff;
 }
 .btn-dark:hover {
-  background: #1c114d;
+  background: #8136e5;
   transform: translateY(-1px);
 }
 [data-theme="dark"] .btn-dark {
-  background: #fcbf17;
-  color: #0b032d;
+  background: var(--primary);
+  color: #ffffff;
 }
-[data-theme="dark"] .btn-dark:hover { background: #dfa81a; }
+[data-theme="dark"] .btn-dark:hover { background: var(--primary-hover); }
 
 .btn-outline {
   background: var(--surface);
@@ -397,8 +352,9 @@ body {
   border-color: var(--border-strong);
 }
 .btn-outline:hover {
-  border-color: var(--fg);
-  background: var(--surface-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--surface-tint);
 }
 .mobile-toggle { display: none; }
 
@@ -413,10 +369,10 @@ body {
 
 .hero-split {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
+  grid-template-columns: 1.1fr 0.9fr;
   gap: 2.5rem;
   align-items: center;
-  padding: 2rem 0 3.2rem;
+  padding: 1.8rem 0 3.2rem;
 }
 .hero-pill {
   display: inline-flex;
@@ -424,8 +380,8 @@ body {
   gap: .45rem;
   background: var(--surface-tint);
   border: 1px solid var(--primary-border);
-  color: var(--fg);
-  padding: .32rem .9rem;
+  color: var(--primary);
+  padding: .32rem .95rem;
   border-radius: 999px;
   font-size: .84rem;
   font-weight: 700;
@@ -433,19 +389,21 @@ body {
 }
 .hero-title {
   margin: 0 0 1.1rem;
-  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  font-size: clamp(1.9rem, 3.6vw, 2.68rem);
   font-weight: 900;
   line-height: 1.55;
   letter-spacing: -0.02em;
 }
 .hero-title mark {
-  background: linear-gradient(180deg, transparent 58%, rgba(252, 191, 23, 0.55) 58%);
-  color: inherit;
-  padding: 0 .2rem;
+  background: linear-gradient(120deg, #8136e5 0%, #02d2fb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0;
 }
 .hero-desc {
   margin: 0 0 1.7rem;
-  font-size: 1.04rem;
+  font-size: 1.03rem;
   color: var(--fg-secondary);
   line-height: 2.1;
   max-width: 600px;
@@ -459,7 +417,7 @@ body {
 .hero-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 1.4rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--border);
 }
@@ -469,11 +427,11 @@ body {
   gap: .6rem;
 }
 .stat-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--surface-tint);
+  border: 1px solid var(--primary-border);
   display: grid;
   place-items: center;
   font-size: 1.05rem;
@@ -482,20 +440,40 @@ body {
 .stat-item span { font-size: .8rem; color: var(--fg-muted); }
 
 .hero-visual {
-  background: var(--surface);
-  border: 2px solid var(--border-strong);
+  position: relative;
+  background: #130829;
+  border: 2px solid var(--primary-border);
   border-radius: 26px;
-  padding: 1.25rem;
-  box-shadow: var(--shadow-card);
+  padding: .65rem;
+  box-shadow: 0 24px 56px rgba(129, 54, 229, 0.22);
+  overflow: hidden;
 }
-.hero-visual svg {
+.hero-visual img {
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   display: block;
-  border-radius: 18px;
+  border-radius: 20px;
+}
+.hero-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .75rem .85rem .35rem;
+  color: #e8e4f5;
+  font-size: .82rem;
+}
+.hero-caption span.dot {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: #02d2fb;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
 }
 
-/* ================= Section Headings (Sokan centered style) ================= */
+/* ================= Section Headings ================= */
 .section-head {
   display: flex;
   align-items: center;
@@ -511,10 +489,10 @@ body {
 }
 .section-head-center::before {
   content: "";
-  width: 34px;
+  width: 36px;
   height: 5px;
   border-radius: 999px;
-  background: var(--primary);
+  background: var(--brand-gradient);
   flex-shrink: 0;
 }
 .section-head h2 {
@@ -524,7 +502,7 @@ body {
   line-height: 1.5;
 }
 
-/* ================= Course Cards (Sokan 3-col Elevated Cards) ================= */
+/* ================= Course Cards (3-col Elevated Cards) ================= */
 .course-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -547,11 +525,17 @@ body {
 }
 .course-banner {
   position: relative;
-  height: 175px;
-  background: var(--surface-soft);
+  height: 185px;
+  background: linear-gradient(135deg, #130829 0%, #241052 100%);
   display: grid;
   place-items: center;
   overflow: hidden;
+}
+.course-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .course-banner::before {
   content: "";
@@ -559,15 +543,8 @@ body {
   width: 220px;
   height: 220px;
   border-radius: 50%;
-  border: 1.5px dashed var(--border-strong);
-}
-.course-banner::after {
-  content: "";
-  position: absolute;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--card-accent, #fcbf17) 24%, transparent), transparent 70%);
+  border: 1.5px dashed rgba(2, 210, 251, 0.25);
+  pointer-events: none;
 }
 .course-emblem {
   position: relative;
@@ -575,15 +552,15 @@ body {
   width: 72px;
   height: 72px;
   border-radius: 20px;
-  background: var(--surface);
-  border: 2px solid var(--border-strong);
-  box-shadow: var(--shadow-sm);
+  background: rgba(19, 8, 41, 0.85);
+  border: 2px solid var(--card-accent, #8136e5);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   display: grid;
   place-items: center;
   font-family: 'JetBrains Mono', monospace;
   font-weight: 800;
-  font-size: 1.2rem;
-  color: var(--fg);
+  font-size: 1.15rem;
+  color: #02d2fb;
 }
 .course-body {
   position: relative;
@@ -610,9 +587,10 @@ body {
 }
 .badge-free {
   flex-shrink: 0;
-  background: var(--pink-soft);
-  color: var(--pink-fg);
-  padding: .18rem .7rem;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  border: 1px solid var(--cyan-border);
+  padding: .18rem .72rem;
   border-radius: 999px;
   font-size: .78rem;
   font-weight: 700;
@@ -621,7 +599,8 @@ body {
   flex-shrink: 0;
   background: var(--surface-soft);
   color: var(--fg-muted);
-  padding: .18rem .7rem;
+  border: 1px solid var(--border-strong);
+  padding: .18rem .72rem;
   border-radius: 999px;
   font-size: .78rem;
   font-weight: 700;
@@ -649,10 +628,10 @@ body {
   border-radius: 14px;
 }
 
-/* ================= Featured Capstone Card (Career Path Horizontal Style) ================= */
+/* ================= Featured Capstone Card ================= */
 .capstone-card {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 2rem;
   align-items: center;
   background: var(--surface);
@@ -664,14 +643,14 @@ body {
 }
 .capstone-card h3 {
   margin: .5rem 0 .7rem;
-  font-size: 1.45rem;
+  font-size: 1.42rem;
   font-weight: 900;
   line-height: 1.55;
 }
 .capstone-card p {
   margin: 0 0 1.2rem;
   color: var(--fg-secondary);
-  font-size: .96rem;
+  font-size: .95rem;
 }
 .chip-list {
   display: flex;
@@ -680,39 +659,39 @@ body {
   margin-bottom: 1.4rem;
 }
 .chip {
-  background: var(--surface-soft);
-  border: 1px solid var(--border-strong);
-  color: var(--fg);
+  background: var(--surface-tint);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
   padding: .22rem .75rem;
   border-radius: 999px;
   font-size: .8rem;
-  font-weight: 600;
+  font-weight: 700;
   font-family: 'JetBrains Mono', 'Vazirmatn', sans-serif;
 }
 .capstone-panel {
-  background: #0b032d;
-  color: #f8f9fc;
+  background: #130829;
+  color: #f6f4fc;
   border-radius: 20px;
-  padding: 1.4rem;
+  padding: 1.35rem;
   font-family: 'JetBrains Mono', monospace;
   direction: ltr;
   text-align: left;
   font-size: .82rem;
   line-height: 1.75;
-  border: 2px solid rgba(252, 191, 23, 0.35);
+  border: 2px solid rgba(2, 210, 251, 0.35);
 }
-.capstone-panel .k { color: #fcbf17; font-weight: 700; }
-.capstone-panel .g { color: #34d399; }
+.capstone-panel .k { color: #02d2fb; font-weight: 700; }
+.capstone-panel .g { color: #a78bfa; font-weight: 700; }
 
-/* ================= Domain Filter Pills & Article List (Blog Split Cards) ================= */
+/* ================= Domain Filter Pills & Lesson Cards with Covers ================= */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: .55rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.6rem;
 }
 .filter-btn {
-  padding: .42rem 1rem;
+  padding: .44rem 1.05rem;
   border-radius: 999px;
   border: 1.5px solid var(--border-strong);
   background: var(--surface);
@@ -723,67 +702,85 @@ body {
   cursor: pointer;
   transition: all .15s ease;
 }
-.filter-btn:hover { border-color: var(--primary); color: var(--fg); }
+.filter-btn:hover { border-color: var(--primary); color: var(--primary); }
 .filter-btn.active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #0b032d;
+  background: var(--brand-gradient);
+  border-color: transparent;
+  color: #ffffff;
 }
 
 .lesson-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
 }
 .lesson-card {
   display: flex;
-  gap: 1.1rem;
-  align-items: flex-start;
+  flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 1.25rem 1.35rem;
+  overflow: hidden;
   text-decoration: none;
   color: inherit;
   box-shadow: var(--shadow-sm);
-  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .lesson-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--primary);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-hover);
 }
-.lesson-num {
-  flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  border-radius: 15px;
-  background: var(--surface-tint);
-  border: 1px solid var(--primary-border);
-  color: var(--fg);
-  display: grid;
-  place-items: center;
-  font-weight: 900;
-  font-size: 1.05rem;
+.lesson-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #130829;
+  overflow: hidden;
+}
+.lesson-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease;
+}
+.lesson-card:hover .lesson-thumb img { transform: scale(1.04); }
+.lesson-num-badge {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  background: rgba(19, 8, 41, 0.82);
+  backdrop-filter: blur(8px);
+  color: #02d2fb;
+  border: 1px solid rgba(2, 210, 251, 0.45);
+  padding: .16rem .62rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 800;
   font-family: 'JetBrains Mono', 'Vazirmatn', sans-serif;
 }
-.lesson-info { min-width: 0; flex: 1; }
+.lesson-info {
+  padding: 1.15rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
 .lesson-domain {
   display: inline-block;
   font-size: .75rem;
   font-weight: 700;
-  color: var(--link);
-  margin-bottom: .25rem;
+  color: var(--primary);
+  margin-bottom: .3rem;
 }
 .lesson-info h3 {
-  margin: 0 0 .35rem;
-  font-size: 1rem;
+  margin: 0 0 .4rem;
+  font-size: .98rem;
   font-weight: 800;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 .lesson-info p {
-  margin: 0 0 .65rem;
-  font-size: .87rem;
+  margin: 0 0 .85rem;
+  font-size: .85rem;
   color: var(--fg-muted);
   line-height: 1.85;
   display: -webkit-box;
@@ -792,6 +789,9 @@ body {
   overflow: hidden;
 }
 .lesson-foot {
+  margin-top: auto;
+  padding-top: .65rem;
+  border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -800,7 +800,7 @@ body {
   font-weight: 600;
 }
 
-/* ================= Article / Course Detail Two-Column Layout ================= */
+/* ================= Article / Course Detail Layout ================= */
 .article-shell {
   position: relative;
   z-index: 1;
@@ -818,53 +818,70 @@ body {
   margin-bottom: 1.4rem;
 }
 .breadcrumbs a { color: var(--fg-muted); text-decoration: none; font-weight: 500; }
-.breadcrumbs a:hover { color: var(--link); }
+.breadcrumbs a:hover { color: var(--primary); }
 .breadcrumbs span[aria-current="page"] { color: var(--fg); font-weight: 700; }
 
+/* Split Article Hero with Cover Image (Sokan blog style) */
 .article-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  align-items: center;
   background: var(--surface);
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-xl);
-  padding: 2rem 2.2rem;
+  padding: 1.85rem 2.1rem;
   box-shadow: var(--shadow-card);
   margin-bottom: 2rem;
+}
+.article-hero-cover {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid var(--primary-border);
+  background: #130829;
+  box-shadow: 0 14px 34px rgba(129, 54, 229, 0.16);
+}
+.article-hero-cover img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
 }
 .article-hero-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .65rem;
-  margin-bottom: .9rem;
+  margin-bottom: .85rem;
 }
 .domain-chip {
   background: var(--surface-tint);
   border: 1px solid var(--primary-border);
-  color: var(--fg);
-  padding: .22rem .8rem;
+  color: var(--primary);
+  padding: .22rem .82rem;
   border-radius: 999px;
   font-size: .8rem;
   font-weight: 700;
 }
 .article-hero h1 {
-  margin: 0 0 .85rem;
-  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  margin: 0 0 .8rem;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
   font-weight: 900;
   line-height: 1.55;
 }
 .article-hero-summary {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.2rem;
   color: var(--fg-secondary);
-  font-size: 1rem;
-  max-width: 820px;
+  font-size: .96rem;
 }
 .article-meta-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.25rem;
+  gap: .85rem 1.25rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
-  font-size: .86rem;
+  font-size: .84rem;
   color: var(--fg-muted);
   font-weight: 500;
 }
@@ -879,8 +896,8 @@ body {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #0b032d;
-  color: #fcbf17;
+  background: var(--brand-gradient);
+  color: #ffffff;
   display: grid;
   place-items: center;
   font-size: .78rem;
@@ -894,7 +911,6 @@ body {
   align-items: start;
 }
 
-/* Main Reading Area (Sokan generous line-height & crisp spacing) */
 .article-main {
   background: var(--surface);
   border: 1px solid var(--border-strong);
@@ -909,31 +925,30 @@ body {
   font-size: 1.02rem;
   line-height: 2.25;
 }
-.article > h1:first-child { display: none; } /* Rendered in .article-hero */
+.article > h1:first-child { display: none; }
 .article h2 {
   margin: 2.6rem 0 1rem;
   padding-bottom: .5rem;
   border-bottom: 2px solid var(--border);
-  font-size: 1.48rem;
+  font-size: 1.46rem;
   font-weight: 900;
   line-height: 1.55;
   scroll-margin-top: 96px;
 }
 .article h3 {
   margin: 1.8rem 0 .7rem;
-  font-size: 1.16rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  color: var(--link);
+  color: var(--primary);
   scroll-margin-top: 96px;
 }
 .article p { margin: 0 0 1.45rem; }
 .article ul, .article ol { padding-right: 1.5rem; margin: 0 0 1.45rem; }
 .article li { margin: .45rem 0; }
 .article a { color: var(--link); text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
-.article a:hover { color: var(--primary-active); }
+.article a:hover { color: var(--cyan-deep); }
 .article hr { border: 0; border-top: 1.5px solid var(--border); margin: 2.2rem 0; }
 
-/* Code & Tables */
 .article code {
   font-family: 'JetBrains Mono', Consolas, monospace;
   direction: ltr;
@@ -956,7 +971,7 @@ body {
   overflow-x: auto;
   line-height: 1.75;
   margin: 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(129, 54, 229, 0.25);
 }
 .article pre code {
   background: transparent;
@@ -979,7 +994,7 @@ body {
   font-weight: 600;
   cursor: pointer;
 }
-.copy-btn:hover { background: var(--primary); color: #0b032d; border-color: var(--primary); }
+.copy-btn:hover { background: var(--cyan); color: #130829; border-color: var(--cyan); }
 
 .mermaid {
   direction: ltr;
@@ -995,9 +1010,9 @@ body {
 .table-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: 14px; border: 1px solid var(--border-strong); }
 .article table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.8; }
 .article th, .article td { border-bottom: 1px solid var(--border); padding: .7rem .95rem; text-align: right; }
-.article th { background: var(--surface-soft); font-weight: 800; color: var(--fg); }
+.article th { background: var(--surface-tint); font-weight: 800; color: var(--fg); }
 .article tr:last-child td { border-bottom: 0; }
-.article tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-soft) 45%, transparent); }
+.article tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-soft) 55%, transparent); }
 
 .article blockquote {
   margin: 1.6rem 0;
@@ -1021,7 +1036,7 @@ body {
 .article summary {
   cursor: pointer;
   font-weight: 800;
-  color: var(--link);
+  color: var(--primary);
   list-style: none;
   display: flex;
   align-items: center;
@@ -1038,7 +1053,7 @@ body {
 .article summary::after { content: "▾"; font-size: 1rem; color: var(--fg-muted); }
 .article details[open] summary::after { content: "▴"; }
 
-/* ================= Sticky Left Sidebar (Sokan Stacked Cards) ================= */
+/* ================= Sticky Left Sidebar ================= */
 .article-aside {
   position: sticky;
   top: 94px;
@@ -1054,7 +1069,7 @@ body {
   box-shadow: var(--shadow-sm);
 }
 .side-card.tinted {
-  background: var(--surface-tint);
+  background: linear-gradient(145deg, var(--surface-tint), var(--surface-cyan));
   border-color: var(--primary-border);
 }
 .side-card h3 {
@@ -1084,9 +1099,9 @@ body {
   margin-right: -2px;
 }
 .toc-list li a:hover, .toc-list li a.active {
-  color: var(--fg);
+  color: var(--primary);
   font-weight: 700;
-  border-right-color: var(--primary);
+  border-right-color: var(--cyan);
 }
 .syllabus-list {
   list-style: none;
@@ -1110,7 +1125,7 @@ body {
 .syllabus-list li a:hover { background: var(--surface-soft); color: var(--fg); }
 .syllabus-list li a.active {
   background: var(--surface-tint);
-  color: var(--fg);
+  color: var(--primary);
   font-weight: 800;
   border: 1px solid var(--primary-border);
 }
@@ -1141,7 +1156,7 @@ body {
   font-weight: 700;
   cursor: pointer;
 }
-.share-row button:hover { border-color: var(--primary); background: var(--surface-tint); }
+.share-row button:hover { border-color: var(--primary); background: var(--surface-tint); color: var(--primary); }
 
 /* Pager */
 .pager {
@@ -1173,7 +1188,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(11, 3, 45, 0.55);
+  background: rgba(19, 8, 41, 0.58);
   backdrop-filter: blur(6px);
   display: none;
   place-items: start center;
@@ -1184,7 +1199,7 @@ body {
   width: 100%;
   max-width: 620px;
   background: var(--surface);
-  border: 1.5px solid var(--border-strong);
+  border: 1.5px solid var(--primary-border);
   border-radius: 22px;
   padding: 1.25rem;
   box-shadow: var(--shadow-hover);
@@ -1218,16 +1233,25 @@ body {
 .search-results strong { display: block; font-size: .95rem; }
 .search-results small { color: var(--fg-muted); font-size: .82rem; }
 
-/* ================= Footer (Sokan gradient + 10px #0b032d bottom bar) ================= */
+/* ================= Footer with Violet-Cyan Signature Bar ================= */
 .site-footer {
-  background: linear-gradient(180deg, rgba(230,230,230,0.14), rgba(230,230,230,0.72) 52%, rgba(230,230,230,0.16));
+  position: relative;
+  background: linear-gradient(180deg, rgba(243,236,255,0.22), rgba(243,236,255,0.68) 55%, rgba(232,251,255,0.3));
   border-top: 1px solid var(--border-strong);
   padding: 4rem 1.5rem 2.2rem;
-  border-bottom: 10px solid #0b032d;
+}
+.site-footer::after {
+  content: "";
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: var(--brand-gradient);
 }
 [data-theme="dark"] .site-footer {
-  background: linear-gradient(180deg, rgba(24,17,61,0.3), rgba(24,17,61,0.8) 52%, rgba(17,11,46,0.5));
-  border-bottom-color: #fcbf17;
+  background: linear-gradient(180deg, rgba(27,17,56,0.35), rgba(27,17,56,0.85) 55%, rgba(19,11,41,0.7));
 }
 .footer-grid {
   max-width: 1240px;
@@ -1251,7 +1275,7 @@ body {
 .footer-col ul { list-style: none; margin: 0; padding: 0; }
 .footer-col li { margin: .45rem 0; }
 .footer-col a { color: var(--fg-secondary); text-decoration: none; font-size: .9rem; font-weight: 500; }
-.footer-col a:hover { color: var(--link); }
+.footer-col a:hover { color: var(--primary); }
 .footer-bottom {
   max-width: 1240px;
   margin: 0 auto;
@@ -1268,26 +1292,26 @@ body {
 .social-pill {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
-  background: #0b032d;
+  gap: .4rem;
+  background: #130829;
   padding: .35rem .7rem;
   border-radius: 999px;
+  border: 1px solid rgba(129, 54, 229, 0.4);
 }
-[data-theme="dark"] .social-pill { background: var(--surface-soft); border: 1px solid var(--border-strong); }
 .social-pill a {
   color: #ffffff;
   text-decoration: none;
   font-size: .8rem;
   font-weight: 700;
-  padding: .2rem .55rem;
+  padding: .2rem .6rem;
   border-radius: 999px;
 }
-.social-pill a:hover { background: #fcbf17; color: #0b032d; }
+.social-pill a:hover { background: var(--brand-gradient); color: #ffffff; }
 
 /* ================= Responsive ================= */
-@media (max-width: 1024px) {
-  .hero-split, .capstone-card, .article-grid { grid-template-columns: 1fr; }
-  .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1080px) {
+  .hero-split, .capstone-card, .article-grid, .article-hero { grid-template-columns: 1fr; }
+  .course-grid, .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .article-aside { position: static; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -1295,7 +1319,7 @@ body {
   .main-nav {
     display: none;
     position: absolute;
-    top: 77px;
+    top: 78px;
     right: 0;
     left: 0;
     background: var(--surface);
@@ -1309,7 +1333,7 @@ body {
   .mobile-toggle { display: grid; }
   .header-cta { display: none; }
   .course-grid, .lesson-grid, .footer-grid, .pager { grid-template-columns: 1fr; }
-  .article-main, .article-hero { padding: 1.4rem 1.2rem; }
+  .article-main, .article-hero { padding: 1.35rem 1.15rem; }
 }
 """
 
@@ -1378,7 +1402,7 @@ JS_CONTENT = r"""(() => {
     });
   }
 
-  // Auto-generate Live Table of Contents (In this article)
+  // Auto-generate Live Table of Contents
   const tocList = document.getElementById('tocList');
   const articleEl = document.querySelector('.article');
   if (tocList && articleEl) {
@@ -1502,64 +1526,6 @@ JS_CONTENT = r"""(() => {
 """
 
 
-HERO_SVG = """<svg viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="دیاگرام معماری شبکه‌ی شرکت NovaTech">
-  <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b032d"/>
-      <stop offset="100%" stop-color="#1d1157"/>
-    </linearGradient>
-    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#fcbf17"/>
-      <stop offset="100%" stop-color="#ffd966"/>
-    </linearGradient>
-  </defs>
-  <rect width="560" height="360" rx="18" fill="url(#bgGrad)"/>
-  <circle cx="480" cy="60" r="110" fill="#fcbf17" fill-opacity="0.09"/>
-  <circle cx="70" cy="310" r="100" fill="#25b577" fill-opacity="0.10"/>
-
-  <!-- Connection lines -->
-  <line x1="280" y1="74" x2="280" y2="142" stroke="#fcbf17" stroke-width="2.5"/>
-  <line x1="280" y1="74" x2="455" y2="142" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5"/>
-  <line x1="280" y1="74" x2="105" y2="142" stroke="#25b577" stroke-width="2"/>
-  <line x1="280" y1="194" x2="110" y2="262" stroke="#a5b4fc" stroke-width="2"/>
-  <line x1="280" y1="194" x2="280" y2="262" stroke="#a5b4fc" stroke-width="2"/>
-  <line x1="280" y1="194" x2="450" y2="262" stroke="#a5b4fc" stroke-width="2"/>
-
-  <!-- Top: Border Firewall / HQ-R1 -->
-  <rect x="175" y="28" width="210" height="48" rx="12" fill="url(#goldGrad)"/>
-  <text x="280" y="50" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="900" font-size="13" fill="#0b032d">HQ-R1 • Firewall + NAT</text>
-  <text x="280" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#0b032d">203.0.113.2/30 • OSPF</text>
-
-  <!-- Middle Left: DMZ -->
-  <rect x="28" y="142" width="154" height="52" rx="12" fill="#181048" stroke="#25b577" stroke-width="1.6"/>
-  <text x="105" y="164" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="12" fill="#ffffff">DMZ • VLAN 50</text>
-  <text x="105" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#34d399">10.10.2.35 :443</text>
-
-  <!-- Middle Center: Core L3 Switch -->
-  <rect x="198" y="142" width="164" height="52" rx="12" fill="#24099a" stroke="#fcbf17" stroke-width="2"/>
-  <text x="280" y="164" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="12.5" fill="#ffffff">HQ-Core (L3 Switch)</text>
-  <text x="280" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#fcbf17">LACP + RSTP + SVIs</text>
-
-  <!-- Middle Right: Shiraz Branch VPN -->
-  <rect x="378" y="142" width="154" height="52" rx="12" fill="#181048" stroke="#38bdf8" stroke-width="1.6"/>
-  <text x="455" y="164" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="12" fill="#ffffff">شعبه‌ی شیراز (VPN)</text>
-  <text x="455" y="182" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#7dd3fc">10.20.0.0/27 IPsec</text>
-
-  <!-- Bottom 3 Floors -->
-  <rect x="28" y="262" width="158" height="62" rx="12" fill="#140d3a" stroke="#6366f1" stroke-width="1.4"/>
-  <text x="107" y="286" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="11.5" fill="#ffffff">طبقه ۱ • SW-F1</text>
-  <text x="107" y="307" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#c7d2fe">VLAN 30 Finance • 60 Guest</text>
-
-  <rect x="201" y="262" width="158" height="62" rx="12" fill="#140d3a" stroke="#6366f1" stroke-width="1.4"/>
-  <text x="280" y="286" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="11.5" fill="#ffffff">طبقه ۲ • SW-F2</text>
-  <text x="280" y="307" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#c7d2fe">VLAN 20 Engineering /26</text>
-
-  <rect x="374" y="262" width="158" height="62" rx="12" fill="#140d3a" stroke="#fcbf17" stroke-width="1.4"/>
-  <text x="453" y="286" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-weight="800" font-size="11.5" fill="#ffffff">طبقه ۳ • SW-F3</text>
-  <text x="453" y="307" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#fde68a">VLAN 10 IT • VLAN 40 Srv</text>
-</svg>"""
-
-
 def parse_frontmatter(raw: str) -> tuple[dict[str, str], str]:
     if not raw.startswith("---\n") and not raw.startswith("---\r\n"):
         return {}, raw
@@ -1586,17 +1552,14 @@ def reading_minutes(text: str) -> int:
 
 def chapter_badge_num(slug: str) -> str:
     m = re.match(r"^(\d+)-", slug)
-    return m.group(1) if m else "LAB"
+    return f"فصل {m.group(1)}" if m else "لابراتوار"
 
 
 def extract_faq_pairs(body: str) -> list[tuple[str, str]]:
-    """Extract Q&A pairs from '## ❓ پرسش‌های متداول...' sections for FAQPage JSON-LD."""
     m = re.search(r"^##\s+.*پرسش‌های متداول[^\n]*\n([\s\S]*)$", body, re.M)
     if not m:
         return []
-    sec = m.group(1)
-    # Stop at next h2 or horizontal rule if any
-    sec = re.split(r"\n(?:##\s+|---)\s*", sec)[0]
+    sec = re.split(r"\n(?:##\s+|---)\s*", m.group(1))[0]
     pairs: list[tuple[str, str]] = []
     for qm in re.finditer(r"\*\*([^*]+؟)\*\*\s*\n([^\n]+(?:\n(?!\*\*)[^\n]+)*)", sec):
         q = qm.group(1).strip()
@@ -1609,7 +1572,6 @@ def extract_faq_pairs(body: str) -> list[tuple[str, str]]:
 
 
 def convert_markdown(body: str, src_path: Path, src_to_href: dict[Path, str]) -> str:
-    # Ensure Markdown inside <details> blocks (e.g. exercise answers) is parsed to HTML
     body = re.sub(r"<details(\s*>)", r'<details markdown="1"\1', body)
     md = markdown.Markdown(
         extensions=["fenced_code", "tables", "toc", "attr_list", "md_in_html", "sane_lists"],
@@ -1633,6 +1595,13 @@ def convert_markdown(body: str, src_path: Path, src_to_href: dict[Path, str]) ->
     return rendered
 
 
+def find_cover_path(slug: str) -> str:
+    for ext in ("jpg", "jpeg", "png", "webp"):
+        if (COVERS_DIR / f"{slug}.{ext}").exists():
+            return f"/assets/covers/{slug}.{ext}"
+    return "/assets/covers/novatech-capstone-lab.jpg"
+
+
 def collect_pages(folder: Path, url_prefix: str) -> list[dict[str, Any]]:
     if not folder.exists():
         return []
@@ -1653,6 +1622,7 @@ def collect_pages(folder: Path, url_prefix: str) -> list[dict[str, Any]]:
                 "out_rel": f"{url_prefix}/{p.stem}/index.html",
                 "href": clean_path,
                 "canonical": f"{SITE_URL}{clean_path}",
+                "cover": find_cover_path(p.stem),
                 "title": title,
                 "domain": meta.get("domain", "CompTIA Network+"),
                 "summary": meta.get("summary", SITE_TAGLINE),
@@ -1672,9 +1642,9 @@ def render_shell(
     description: str,
     canonical_url: str,
     body_html: str,
-    root_prefix: str,
     search_json: str,
     json_ld_objects: list[dict[str, Any]],
+    og_image_path: str = "/assets/covers/novatech-capstone-lab.jpg",
     active_nav: str = "",
     og_type: str = "website",
     keywords: str = "CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech",
@@ -1702,7 +1672,7 @@ def render_shell(
         )
 
     robots_val = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"
-    og_image = f"{SITE_URL}/assets/og-banner.png"
+    og_image = f"{SITE_URL}{og_image_path}"
     ld_scripts = "\n  ".join(
         f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
         for obj in json_ld_objects
@@ -1721,10 +1691,11 @@ def render_shell(
   <meta name="keywords" content="{html.escape(keywords)}">
   <meta name="author" content="{AUTHOR_NAME}">
   <meta name="robots" content="{robots_val}">
-  <meta name="theme-color" content="#0b032d">
+  <meta name="theme-color" content="#8136e5">
   <link rel="canonical" href="{html.escape(canonical_url)}">
   <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} RSS" href="{SITE_URL}/feed.xml">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -1736,8 +1707,6 @@ def render_shell(
   <meta property="og:description" content="{html.escape(description)}">
   <meta property="og:url" content="{html.escape(canonical_url)}">
   <meta property="og:image" content="{og_image}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -1753,7 +1722,7 @@ def render_shell(
   <header id="siteHeader" class="site-header">
     <div class="header-inner">
       <a class="brand" href="/" aria-label="{SITE_NAME}">
-        <span class="brand-mark">NT</span>
+        <img class="brand-logo-img" src="/assets/logo.png" alt="لوگوی {SITE_NAME}" width="44" height="44">
         <span>
           {SITE_NAME}
           <span class="brand-sub">{SITE_DOMAIN}</span>
@@ -1783,7 +1752,7 @@ def render_shell(
     <div class="footer-grid">
       <div class="footer-col">
         <a class="brand" href="/">
-          <span class="brand-mark">NT</span>
+          <img class="brand-logo-img" src="/assets/logo.png" alt="لوگوی {SITE_NAME}" width="44" height="44">
           <span>{SITE_NAME}</span>
         </a>
         <p>
@@ -1840,7 +1809,6 @@ def render_shell(
 
 
 def write_seo_files(urls: list[tuple[str, str, str]], pages: list[dict[str, Any]]) -> None:
-    """Write sitemap.xml, robots.txt, and feed.xml (RSS 2.0) at repository root."""
     entries = []
     for loc, changefreq, priority in urls:
         entries.append(
@@ -1897,7 +1865,6 @@ def build_site() -> int:
     ASSETS_OUT.mkdir(parents=True, exist_ok=True)
     (ASSETS_OUT / "style.css").write_text(CSS_CONTENT, encoding="utf-8")
     (ASSETS_OUT / "app.js").write_text(JS_CONTENT, encoding="utf-8")
-    ensure_og_banner_png(ASSETS_OUT / "og-banner.png")
 
     if COURSES_OUT.exists():
         shutil.rmtree(COURSES_OUT)
@@ -1925,15 +1892,12 @@ def build_site() -> int:
 
     built = 0
 
-    # Render Course & Lab Articles as clean directory URLs (.../<slug>/index.html)
     for idx, page in enumerate(all_pages):
         is_lab = page in lab_pages
         out_path = ROOT / page["out_rel"]
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        root_prefix = "/"
         sitemap_urls.append((page["canonical"], "monthly", "0.9" if is_lab or idx == 0 else "0.85"))
 
-        # Sidebar syllabus links
         syl_items = []
         for item in all_pages:
             cls = ' class="active"' if item is page else ""
@@ -1974,17 +1938,22 @@ def build_site() -> int:
     </nav>
 
     <header class="article-hero">
-      <div class="article-hero-top">
-        <span class="domain-chip">{html.escape(page["domain"])}</span>
-        <span class="badge-free">رایگان • فارسی</span>
+      <div>
+        <div class="article-hero-top">
+          <span class="domain-chip">{html.escape(page["domain"])}</span>
+          <span class="badge-free">رایگان • فارسی</span>
+        </div>
+        <h1>{html.escape(page["title"])}</h1>
+        <p class="article-hero-summary">{html.escape(page["summary"])}</p>
+        <div class="article-meta-bar">
+          <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: {AUTHOR_NAME}</span>
+          <span>⏱ زمان مطالعه: {page["minutes"]} دقیقه</span>
+          {notes_meta}
+          <span>🗓 {TODAY_ISO}</span>
+        </div>
       </div>
-      <h1>{html.escape(page["title"])}</h1>
-      <p class="article-hero-summary">{html.escape(page["summary"])}</p>
-      <div class="article-meta-bar">
-        <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: {AUTHOR_NAME}</span>
-        <span>⏱ زمان مطالعه: {page["minutes"]} دقیقه</span>
-        {notes_meta}
-        <span>🗓 بروزرسانی: {TODAY_ISO}</span>
+      <div class="article-hero-cover">
+        <img src="{page["cover"]}" alt="تصویر کاور {html.escape(page["title"])}" loading="eager">
       </div>
     </header>
 
@@ -2027,7 +1996,6 @@ def build_site() -> int:
   </div>
 """
 
-        # Structured Data (TechArticle + BreadcrumbList + optional FAQPage)
         json_ld: list[dict[str, Any]] = [
             {
                 "@context": "https://schema.org",
@@ -2038,10 +2006,15 @@ def build_site() -> int:
                 "datePublished": TODAY_ISO,
                 "dateModified": TODAY_ISO,
                 "timeRequired": f"PT{page['minutes']}M",
-                "image": f"{SITE_URL}/assets/og-banner.png",
+                "image": f"{SITE_URL}{page['cover']}",
                 "mainEntityOfPage": {"@type": "WebPage", "@id": page["canonical"]},
                 "author": {"@type": "Person", "name": AUTHOR_NAME, "url": SITE_URL},
-                "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": SITE_NAME,
+                    "url": SITE_URL,
+                    "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/logo.png"},
+                },
                 "isPartOf": {
                     "@type": "Course",
                     "name": "دوره‌ی جامع CompTIA Network+ (N10-009)",
@@ -2086,9 +2059,9 @@ def build_site() -> int:
             description=page["summary"],
             canonical_url=page["canonical"],
             body_html=body_html,
-            root_prefix=root_prefix,
             search_json=search_payload(),
             json_ld_objects=json_ld,
+            og_image_path=page["cover"],
             active_nav="labs" if is_lab else "network-plus",
             og_type="article",
             include_mermaid=page["has_mermaid"],
@@ -2097,7 +2070,7 @@ def build_site() -> int:
         out_path.write_text(full_html, encoding="utf-8")
         built += 1
 
-    # Render Homepage (index.html)
+    # Homepage
     course_cards = []
     for c in COURSES:
         is_active = c["status"] == "active" and bool(net_pages)
@@ -2105,12 +2078,17 @@ def build_site() -> int:
         cta = (
             f'<a class="btn btn-dark course-cta" href="{net_pages[0]["href"]}">مشاهده و شروع دوره ←</a>'
             if is_active
-            else '<span class="btn btn-outline course-cta" style="opacity:.6;cursor:default">در حال تدوین</span>'
+            else '<span class="btn btn-outline course-cta" style="opacity:.65;cursor:default">در حال تدوین</span>'
         )
         meta_count = f"{len(net_pages)} فصل + لابراتوار" if is_active else "به‌زودی"
+        banner_inner = (
+            f'<img src="{c["cover"]}" alt="{html.escape(c["title"])}" loading="lazy">'
+            if c.get("cover")
+            else f'<div class="course-emblem">{c["icon"]}</div>'
+        )
         course_cards.append(
             f'<article class="course-card" style="--card-accent:{c["accent"]}">'
-            f'  <div class="course-banner"><div class="course-emblem">{c["icon"]}</div></div>'
+            f'  <div class="course-banner">{banner_inner}</div>'
             f'  <div class="course-body">'
             f'    <div class="course-title-row"><h3>{html.escape(c["title"])}</h3>{badge}</div>'
             f'    <p class="course-desc">{html.escape(c["desc"])}</p>'
@@ -2128,28 +2106,31 @@ def build_site() -> int:
     for p in all_pages:
         lesson_cards.append(
             f'<a class="lesson-card" href="{p["href"]}" data-domain="{html.escape(p["domain"])}">'
-            f'  <div class="lesson-num">{html.escape(p["num"])}</div>'
+            f'  <div class="lesson-thumb">'
+            f'    <img src="{p["cover"]}" alt="تصویر {html.escape(p["title"])}" loading="lazy">'
+            f'    <span class="lesson-num-badge">{html.escape(p["num"])}</span>'
+            f'  </div>'
             f'  <div class="lesson-info">'
             f'    <span class="lesson-domain">{html.escape(p["domain"])}</span>'
             f'    <h3>{html.escape(p["title"])}</h3>'
             f'    <p>{html.escape(p["summary"])}</p>'
             f'    <div class="lesson-foot">'
             f'      <span>⏱ حدود {p["minutes"]} دقیقه</span>'
-            f'      <span style="color:var(--link)">مطالعه‌ی فصل ←</span>'
+            f'      <span style="color:var(--primary)">مطالعه‌ی فصل ←</span>'
             f'    </div>'
             f'  </div>'
             f'</a>'
         )
 
-    first_href = net_pages[0]["href"] if net_pages else "#"
+    first_href = net_pages[0]["href"] if net_pages else "/"
     lab_href = lab_pages[0]["href"] if lab_pages else first_href
 
     home_body = f"""
   <main class="container">
     <section class="hero-split">
       <div>
-        <span class="hero-pill">✨ آکادمی شخصی مهندسی زیرساخت • {SITE_DOMAIN}</span>
-        <h1 class="hero-title">یادگیری <mark>شبکه، لینوکس و DevOps</mark> از جزوه‌ی واقعی تا پروژه‌ی سازمانی</h1>
+        <span class="hero-pill">🛡️ آکادمی شخصی مهندسی زیرساخت • {SITE_DOMAIN}</span>
+        <h1 class="hero-title">یادگیری <mark>شبکه، لینوکس و DevOps</mark> از صفرِ مطلق تا پروژه‌ی سازمانی</h1>
         <p class="hero-desc">
           به‌جای مقالات پراکنده و تئوری خشک، اینجا تمام جزوات دست‌نویس من بر پایه‌ی استاندارد جهانی
           <strong>CompTIA Network+ (N10-009)</strong> تکمیل شده و با مثال، تمرین و لابراتوار در قالب
@@ -2162,11 +2143,11 @@ def build_site() -> int:
         <div class="hero-stats">
           <div class="stat-item">
             <div class="stat-icon">📘</div>
-            <div><strong>{len(net_pages)} فصل منظم + لابراتوار</strong><span>پوشش ۱۰۰٪ دامنه‌های N10-009</span></div>
+            <div><strong>{len(net_pages)} فصل کامل + لابراتوار</strong><span>پوشش ۱۰۰٪ دامنه‌های N10-009</span></div>
           </div>
           <div class="stat-item">
             <div class="stat-icon">⏱</div>
-            <div><strong>~{total_minutes} دقیقه مطالعه‌ی خالص</strong><span>همراه با مثال، کد و تمرین حل‌شده</span></div>
+            <div><strong>~{total_minutes} دقیقه آموزش جامع</strong><span>همراه با تمرین، Wireshark و Packet Tracer</span></div>
           </div>
           <div class="stat-item">
             <div class="stat-icon">🎯</div>
@@ -2176,7 +2157,11 @@ def build_site() -> int:
       </div>
 
       <div class="hero-visual">
-        {HERO_SVG}
+        <img src="/assets/covers/novatech-capstone-lab.jpg" alt="معماری شبکه‌ی سازمانی شرکت NovaTech در نعیم تک" loading="eager">
+        <div class="hero-caption">
+          <span>سناریوی یکپارچه‌ی کل دوره: <strong>شرکت NovaTech (تهران + شیراز)</strong></span>
+          <span class="dot">● 7 VLANs · OSPF · VPN</span>
+        </div>
       </div>
     </section>
 
@@ -2195,7 +2180,7 @@ def build_site() -> int:
       <div class="capstone-card">
         <div>
           <span class="domain-chip">🧪 پروژه‌ی محورِ تمام دوره‌ها</span>
-          <h3>یک شبکه‌ی شرکتی ۳ طبقه + شعبه‌ی شیراز؛ ساخته شده فصل‌به‌فصل!</h3>
+          <h3>یک شبکه‌ی شرکتی ۳ طبقه + شعبه‌ی شیراز؛ ساخته‌شده فصل‌به‌فصل!</h3>
           <p>
             از فصل اول تا فصل دوازدهم، هر مفهومی که می‌خوانید مستقیم روی شبکه‌ی شرکت NovaTech پیاده‌سازی می‌شود:
             از سابنتینگ VLSM و کابل‌کشی MDF/IDF گرفته تا LACP، RSTP، Inter-VLAN، OSPF، NAT Overload،
@@ -2254,9 +2239,16 @@ def build_site() -> int:
         },
         {
             "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": SITE_NAME,
+            "url": SITE_URL,
+            "logo": f"{SITE_URL}/assets/logo.png",
+        },
+        {
+            "@context": "https://schema.org",
             "@type": "Course",
             "name": "دوره‌ی جامع CompTIA Network+ (N10-009) به زبان فارسی",
-            "description": "آموزش رایگان، منظم و پروژه‌محور شبکه‌های کامپیوتری مطابق با ۵ دامنه‌ی رسمی CompTIA Network+ N10-009 همراه با مثال، تمرین و لابراتوار یکپارچه‌ی شرکت NovaTech.",
+            "description": "آموزش رایگان، منظم و پروژه‌محور شبکه‌های کامپیوتری از صفر تا پیشرفته مطابق با ۵ دامنه‌ی رسمی CompTIA Network+ N10-009 همراه با مثال، تمرین و لابراتوار یکپارچه‌ی شرکت NovaTech.",
             "inLanguage": "fa",
             "isAccessibleForFree": True,
             "provider": {"@type": "Organization", "name": SITE_NAME, "sameAs": SITE_URL},
@@ -2275,9 +2267,9 @@ def build_site() -> int:
             description=SITE_TAGLINE,
             canonical_url=f"{SITE_URL}/",
             body_html=home_body,
-            root_prefix="/",
             search_json=search_payload(),
             json_ld_objects=home_ld,
+            og_image_path="/assets/covers/novatech-capstone-lab.jpg",
             active_nav="home",
             og_type="website",
         ),
@@ -2301,7 +2293,6 @@ def build_site() -> int:
             description="صفحه‌ی مورد نظر در نعیم تک پیدا نشد.",
             canonical_url=f"{SITE_URL}/404.html",
             body_html=not_found_body,
-            root_prefix="/",
             search_json=search_payload(),
             json_ld_objects=[],
             noindex=True,
@@ -2311,7 +2302,7 @@ def build_site() -> int:
     built += 1
 
     write_seo_files(sitemap_urls, all_pages)
-    print(f"Built {built} HTML page(s) + sitemap.xml ({len(sitemap_urls)} URLs) + feed.xml + robots.txt + og-banner.png")
+    print(f"Built {built} HTML page(s) + sitemap.xml ({len(sitemap_urls)} URLs) + feed.xml + robots.txt")
     return built
 
 

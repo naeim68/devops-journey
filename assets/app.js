@@ -63,7 +63,7 @@
     });
   }
 
-  // Auto-generate Live Table of Contents (In this article)
+  // Auto-generate Live Table of Contents
   const tocList = document.getElementById('tocList');
   const articleEl = document.querySelector('.article');
   if (tocList && articleEl) {
