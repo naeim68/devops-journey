@@ -3,11 +3,15 @@
   const saved = localStorage.getItem('nt-theme');
   if (saved) root.setAttribute('data-theme', saved);
 
-  // Sticky glass header
+  // Sticky glass header + Reading Progress Bar
   const header = document.getElementById('siteHeader');
+  const progress = document.getElementById('readProgress');
   const onScrollHeader = () => {
-    if (!header) return;
-    header.classList.toggle('is-sticky', window.scrollY > 12);
+    if (header) header.classList.toggle('is-sticky', window.scrollY > 12);
+    if (progress) {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '0%';
+    }
   };
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
