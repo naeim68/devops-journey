@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی | دوره‌ی CompTIA Network+ — نعیم تک</title>
-  <meta name="description" content="مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.">
+  <meta name="description" content="آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.">
   <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0b032d">
   <link rel="canonical" href="https://naeim-tech.ir/courses/network-plus/10-network-security-and-vpn/">
+  <link rel="alternate" type="application/rss+xml" title="نعیم تک RSS" href="https://naeim-tech.ir/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
   <meta property="og:title" content="فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta property="og:description" content="مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.">
+  <meta property="og:description" content="آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/10-network-security-and-vpn/">
   <meta property="og:image" content="https://naeim-tech.ir/assets/og-banner.png">
   <meta property="og:image:width" content="1200">
@@ -28,13 +29,14 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta name="twitter:description" content="مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.">
+  <meta name="twitter:description" content="آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/og-banner.png">
 
   <link rel="stylesheet" href="/assets/style.css">
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "description": "مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.", "inLanguage": "fa", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "timeRequired": "PT8M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/10-network-security-and-vpn/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "description": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "inLanguage": "fa", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "timeRequired": "PT10M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/10-network-security-and-vpn/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "item": "https://naeim-tech.ir/courses/network-plus/10-network-security-and-vpn/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "آیا داشتن قفل سبز HTTPS روی یک سایت یعنی آن سایت ۱۰۰٪ مطمئن و بدون کلاهبرداری است؟", "acceptedAnswer": {"@type": "Answer", "text": "خیر! HTTPS فقط تضمین می‌کند ارتباط بین مرورگر شما و آن دامنه رمزنگاری‌شده و بدون شنود در مسیر است؛ یک سایت فیشینگ هم می‌تواند گواهی رایگان بگیرد! پس همیشه خود آدرس دامنه را هم دقیق چک کنید."}}]}</script>
 </head>
 <body>
   <header id="siteHeader" class="site-header">
@@ -79,12 +81,12 @@
         <span class="badge-free">رایگان • فارسی</span>
       </div>
       <h1>فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</h1>
-      <p class="article-hero-summary">مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.</p>
+      <p class="article-hero-summary">آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.</p>
       <div class="article-meta-bar">
         <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-        <span>⏱ زمان مطالعه: 8 دقیقه</span>
+        <span>⏱ زمان مطالعه: 10 دقیقه</span>
         <span>📓 جزوه‌ی جلسات ۴، ۵ و ۶ (فایل‌های 02، 03، 04 و 07) + پوشش کامل Domain 4 از N10-009</span>
-        <span>🗓 بروزرسانی: 2026-12-22</span>
+        <span>🗓 بروزرسانی: 2026-12-23</span>
       </div>
     </header>
 
@@ -92,78 +94,81 @@
       <main class="article-main">
         <article class="article">
           <h1 id="فصل-۱۰-امنیت-شبکه-رمزنگاری-pkitls-فایروال-vpn-و-سختسازی">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</h1>
-<p>امنیت در شبکه یک «محصول واحد» نیست که بخرید و تمام شود؛ یک <strong>دفاع چندلایه (Defense in Depth)</strong> از قفل فیزیکی اتاق سرور تا رمزنگاری TLS است.</p>
+<p>امنیت در شبکه یک «جعبه جادویی» نیست که بخرید و خیالتان راحت شود؛ امنیت یعنی <strong>دفاع در عمق (Defense in Depth)</strong>: چند لایه‌ی حفاظتی پشت هم (قفل اتاق سرور ← سخت‌سازی سوییچ ← VLAN ← فایروال ← رمزنگاری TLS ← MFA) طوری که اگر یک لایه شکست خورد، لایه‌ی بعدی جلوی مهاجم را بگیرد.</p>
 <hr />
-<h2 id="۱۰۱-اصول-بنیادین-مثلث-cia-و-aaa">۱۰.۱ اصول بنیادین: مثلث CIA و AAA</h2>
-<h3 id="مثلث-cia-اهداف-اصلی-امنیت">مثلث CIA (اهداف اصلی امنیت)</h3>
+<h2 id="۱۰۱-مثلث-cia-و-مدل-aaa">۱۰.۱ مثلث CIA و مدل AAA</h2>
+<h3 id="مثلث-cia-سه-ستون-امنیت">مثلث CIA (سه ستون امنیت)</h3>
 <ol>
-<li><strong>محرمانگی (Confidentiality):</strong> داده فقط برای افراد مجاز قابل خواندن باشد (ابزارها: <strong>رمزنگاری</strong>، کنترل دسترسی، VLAN).</li>
-<li><strong>یکپارچگی (Integrity):</strong> داده در مسیر دستکاری نشده باشد (ابزارها: <strong>Hash / SHA-256</strong>، امضای دیجیتال، HMAC).</li>
-<li><strong>دسترس‌پذیری (Availability):</strong> سرویس در زمان نیاز در دسترس باشد (ابزارها: افزونگی، UPS، ضد-DDoS، بکاپ).</li>
+<li><strong>محرمانگی (Confidentiality):</strong> هیچ فرد غیرمجازی نتواند داده را بخواند ← ابزارها: <strong>رمزنگاری (Encryption)</strong>، VLAN، کنترل دسترسی.</li>
+<li><strong>یکپارچگی (Integrity):</strong> داده در مسیر دستکاری نشده باشد ← ابزارها: <strong>Hash (SHA-256)</strong>، امضای دیجیتال.</li>
+<li><strong>دسترس‌پذیری (Availability):</strong> سرویس همیشه برای کاربران مجاز در دسترس باشد ← ابزارها: افزونگی (HA)، UPS، ضد-DDoS، بکاپ.</li>
 </ol>
-<h3 id="مدل-aaa-مدیریت-هویت-و-دسترسی">مدل AAA (مدیریت هویت و دسترسی)</h3>
+<h3 id="مدل-aaa">مدل AAA</h3>
 <ul>
-<li><strong>Authentication (احراز هویت):</strong> «تو کی هستی؟» (رمز عبور، کلید SSH، توکن MFA، گواهی دیجیتال).</li>
-<li><strong>Authorization (مجوزدهی):</strong> «اجازه‌ی چه کاری را داری؟» (RBAC، اصل حداقل دسترسی <strong>Least Privilege</strong>).</li>
-<li><strong>Accounting (حسابرسی و ثبت لاگ):</strong> «چه کاری و چه زمانی انجام دادی؟» (لاگ RADIUS/TACACS+ و Syslog).</li>
-<li><em>(نکته: <strong>RADIUS</strong> روی UDP 1812/1813 برای دسترسی کاربران و Wi-Fi 802.1X؛ <strong>TACACS+</strong> روی TCP 49 برای مدیریت تجهیزات شبکه سیسکو با کنترل تک‌تک دستورات CLI.)</em></li>
+<li><strong>Authentication (احراز هویت):</strong> «تو کی هستی؟» (رمز عبور + کد دو مرحله‌ای <strong>MFA</strong>، کلید SSH، گواهی).</li>
+<li><strong>Authorization (مجوزدهی):</strong> «اجازه‌ی چه کاری داری؟» (اصل حداقل دسترسی <strong>Least Privilege</strong> و نقش‌محور <strong>RBAC</strong>).</li>
+<li><strong>Accounting (حسابرسی):</strong> «کی، چه ساعتی و چه کاری انجام داد؟» (ثبت لاگ در RADIUS/TACACS+ و Syslog).</li>
+<li><em>(مقایسه‌ی کلیدی: <strong>RADIUS</strong> روی UDP 1812/1813 برای دسترسی کاربران و Wi-Fi 802.1X؛ <strong>TACACS+</strong> روی TCP 49 مخصوص مدیریت تجهیزات سیسکو با کنترل و ثبت تک‌تک دستورات CLI.)</em></li>
 </ul>
 <hr />
-<h2 id="۱۰۲-رمزنگاری-pki-و-سازوکار-https-تکمیل-و-اصلاح-جزوه">۱۰.۲ رمزنگاری، PKI و سازوکار HTTPS (تکمیل و اصلاح جزوه)</h2>
+<h2 id="۱۰۲-رمزنگاری-و-سازوکار-httpstls-به-زبان-خیلی-ساده">۱۰.۲ رمزنگاری و سازوکار HTTPS/TLS به زبان خیلی ساده</h2>
 <table>
 <thead>
 <tr>
 <th>نوع رمزنگاری</th>
-<th>کلیدها</th>
+<th>تشبیه روزمره</th>
 <th>سرعت</th>
-<th>کاربرد</th>
-<th>الگوریتم‌های رایج</th>
+<th>الگوریتم‌های استاندارد</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>متقارن (Symmetric)</strong></td>
-<td>یک کلید مشترک برای رمز کردن و باز کردن</td>
-<td>بسیار سریع</td>
-<td>رمزنگاری حجم بالای ترافیک</td>
+<td>یک <strong>کلید مشترک</strong> هم در را قفل می‌کند هم باز می‌کند</td>
+<td>بسیار سریع (مناسب گیگابایت داده)</td>
 <td><strong>AES-256</strong>، ChaCha20</td>
 </tr>
 <tr>
 <td><strong>نامتقارن (Asymmetric)</strong></td>
-<td>جفت کلید <strong>عمومی (Public Key)</strong> و <strong>خصوصی (Private Key)</strong></td>
+<td><strong>قفل باز (Public Key)</strong> را به همه می‌دهی تا نامه را برایت قفل کنند؛ فقط خودت <strong>کلید خصوصی (Private Key)</strong> باز کردنش را داری!</td>
 <td>کندتر</td>
-<td>تبادل کلید، احراز هویت و امضای دیجیتال</td>
 <td><strong>RSA</strong>، <strong>ECDSA / Ed25519</strong></td>
 </tr>
 </tbody>
 </table>
-<h3 id="https-و-گواهی-دیجیتال-ca-csr-crt-چطور-کار-میکنند">HTTPS و گواهی دیجیتال (CA / CSR / CRT) چطور کار می‌کنند؟</h3>
+<h3 id="چطور-https-هر-دو-را-هوشمندانه-ترکیب-میکند-گواهی-دیجیتال-و-tls">چطور HTTPS هر دو را هوشمندانه ترکیب می‌کند؟ (گواهی دیجیتال و TLS)</h3>
 <ol>
-<li>وب‌سرور (مثلاً <code>naeim-tech.ir</code>) یک جفت کلید عمومی/خصوصی تولید می‌کند.</li>
-<li>سرور یک <strong>CSR (Certificate Signing Request)</strong> — حاوی <strong>کلید عمومی + نام دامنه و مشخصات مالک</strong> — می‌سازد و برای یک مرجع معتبر (<strong>CA — Certificate Authority</strong> مثل Let's Encrypt یا DigiCert) می‌فرستد. <em>(اصلاح جزوه‌ی 02، ص ۲۰: کلید خصوصی هرگز داخل CSR قرار نمی‌گیرد و هیچ‌گاه از سرور خارج نمی‌شود!)</em></li>
-<li>مرجع CA مالکیت دامنه را تأیید و با کلید خصوصی خودش گواهی (<strong>Certificate / <code>.crt</code></strong>) را <strong>امضا</strong> می‌کند.</li>
-<li>هنگام اتصال مرورگر شما با <strong>TLS 1.3</strong>: مرورگر امضای CA را چک می‌کند (احراز هویت سرور)، دو طرف به‌صورت امن یک <strong>کلید متقارن نشست (Session Key)</strong> می‌سازند (با Diffie-Hellman / ECDHE)، و کل ادامه‌ی ارتباط با رمزنگاری سریع متقارن انجام می‌شود!</li>
+<li>مدیر سایت <code>naeim-tech.ir</code> روی سرور یک جفت کلید عمومی/خصوصی می‌سازد و یک فایل درخواست به نام <strong>CSR (Certificate Signing Request)</strong> — شامل <strong>فقط کلید عمومی و نام دامنه</strong> — برای مرجع صدور گواهی (<strong>CA</strong> مثل Let's Encrypt) می‌فرستد. <em>(اصلاح مهم جزوه‌ی 02: کلید خصوصی <strong>هرگز</strong> داخل CSR نیست و هرگز از سرور خارج نمی‌شود!)</em></li>
+<li>مرجع CA مالکیت دامنه را بررسی کرده و گواهی (<code>.crt</code>) را با کلید خصوصی خودش امضا می‌کند.</li>
+<li>وقتی مرورگر شما <code>https://naeim-tech.ir</code> را باز می‌کند (<strong>TLS Handshake</strong>):</li>
 </ol>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant B as مرورگر شما
+    participant S as وب‌سرور (naeim-tech.ir)
+    B-&gt;&gt;S: 1. ClientHello (نسخه‌ی TLS و الگوریتم‌های پشتیبانی‌شده)
+    S-&gt;&gt;B: 2. ServerHello + گواهی دیجیتال (.crt امضاشده توسط CA)
+    Note over B: مرورگر امضای CA را چک می‌کند (احراز هویت واقعی سرور ✓)
+    B-&gt;&gt;S: 3. توافق امن روی کلید متقارن نشست (ECDHE Key Exchange)
+    Note over B,S: 4. از اینجا به بعد کل داده‌ها با رمزنگاری سریع AES-256 ردوبدل می‌شود! 🔒
+</code></pre>
 <hr />
-<h2 id="۱۰۳-تونلهای-vpn-و-دسترسی-از-راه-دور-امن">۱۰.۳ تونل‌های VPN و دسترسی از راه دور امن</h2>
-<p><strong>VPN (Virtual Private Network)</strong> یک تونل رمزنگاری‌شده روی شبکه‌ی عمومی (اینترنت) می‌سازد:
-- <strong>Site-to-Site VPN:</strong> اتصال دائمی دو دفتر (مثلاً دفتر مرکزی تهران و شعبه‌ی شیراز NovaTech).
-- <strong>Remote Access (Client-to-Site) VPN:</strong> اتصال لپ‌تاپ کارمند دورکار به شبکه‌ی شرکت.</p>
+<h2 id="۱۰۳-تونلهای-vpn-و-دسترسی-مدیریتی-امن">۱۰.۳ تونل‌های VPN و دسترسی مدیریتی امن</h2>
+<p><strong>VPN (Virtual Private Network)</strong> یک تونل رمزنگاری‌شده از دل اینترنت عمومی می‌سازد:
+- <strong>Site-to-Site VPN:</strong> اتصال دائمی دو شبکه (دفتر تهران NovaTech به شعبه‌ی شیراز) بین دو روتر/فایروال.
+- <strong>Remote Access VPN:</strong> اتصال لپ‌تاپ کارمند دورکار از خانه به شبکه‌ی شرکت.</p>
 <h3 id="مقایسهی-پروتکلهای-vpn">مقایسه‌ی پروتکل‌های VPN</h3>
 <ul>
-<li><strong>IPsec (IKEv2 / ESP / AH):</strong> استاندارد طلایی اتصال <strong>Site-to-Site</strong> بین روترها و فایروال‌ها؛ دو حالت <strong>Tunnel Mode</strong> (رمز کل بسته) و <strong>Transport Mode</strong> (فقط Payload).</li>
-<li><strong>WireGuard:</strong> بسیار سریع، مدرن، سبک (روی UDP 51820) و فوق‌العاده محبوب در لینوکس و DevOps.</li>
-<li><strong>OpenVPN:</strong> متن‌باز و انعطاف‌پذیر بر پایه‌ی SSL/TLS (روی UDP/TCP، حتی قابل اجرا روی پورت 443).</li>
-<li><strong>SSTP:</strong> مبتنی بر SSL/TLS (مخصوص ویندوز).</li>
-<li>❌ <strong>PPTP و L2TP بدون IPsec:</strong> منسوخ و ناامن؛ استفاده نکنید.</li>
+<li><strong>IPsec (IKEv2 + ESP):</strong> استاندارد اصلی <strong>Site-to-Site</strong> بین روترها و فایروال‌ها؛ در حالت <strong>Tunnel Mode</strong> کل بسته‌ی IP اصلی را رمز و داخل هدر جدید می‌گذارد.</li>
+<li><strong>WireGuard:</strong> نسل جدید، فوق‌العاده سریع و سبک (UDP <code>51820</code>) — بسیار محبوب در لینوکس و DevOps.</li>
+<li><strong>OpenVPN:</strong> متن‌باز و انعطاف‌پذیر بر پایه‌ی TLS (قابل اجرا روی UDP یا TCP 443 برای عبور از فایروال‌های سخت‌گیر).</li>
+<li><strong>SSTP:</strong> مبتنی بر TLS روی پورت 443 (مخصوص ویندوز).</li>
+<li>❌ <strong>PPTP و L2TP بدون IPsec:</strong> قدیمی و ناامن — استفاده نکنید.</li>
 </ul>
-<h3 id="دسترسی-مدیریتی-امن">دسترسی مدیریتی امن</h3>
-<ul>
-<li>همیشه به جای <code>Telnet (23)</code> از <strong><code>SSH (22)</code></strong> با احراز هویت کلید عمومی (<code>Ed25519</code>) استفاده کنید.</li>
-<li>هرگز <strong><code>RDP (3389)</code></strong> را مستقیم روی اینترنت باز نکنید؛ دسترسی RDP باید فقط از داخل VPN یا <strong>Jump Host (Bastion Server)</strong> باشد.</li>
-</ul>
+<blockquote>
+<p><strong>قانون آهنین دسترسی مدیریتی:</strong> هرگز از <code>Telnet (23)</code> استفاده نکنید (همه‌چیز متن ساده است)؛ همیشه از <strong><code>SSH (22)</code></strong> با کلید <code>Ed25519</code> استفاده کنید، و هرگز پورت <strong><code>RDP (3389)</code></strong> را مستقیم روی اینترنت باز نگذارید (فقط از داخل VPN یا <strong>Jump Host / Bastion</strong>).</p>
+</blockquote>
 <hr />
-<h2 id="۱۰۴-فایروالها-zoneها-و-acl">۱۰.۴ فایروال‌ها، Zoneها و ACL</h2>
+<h2 id="۱۰۴-فایروالها-ناحیهی-dmz-و-قواعد-طلایی-acl">۱۰.۴ فایروال‌ها، ناحیه‌ی DMZ و قواعد طلایی ACL</h2>
 <table>
 <thead>
 <tr>
@@ -173,36 +178,36 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Stateless (Packet Filter / ACL)</strong></td>
-<td>هر بسته را مستقل فقط بر اساس IP/Port مبدأ و مقصد چک می‌کند؛ ترتیب قوانین مهم است و در انتها یک <strong>Implicit Deny All</strong> دارد</td>
+<td><strong>Stateless (ACL)</strong></td>
+<td>هر بسته را مستقل فقط با IP/Port مبدأ و مقصد چک می‌کند؛ از بالا به پایین می‌خواند (First Match) و در انتها یک <strong>Implicit Deny All</strong> نامرئی دارد!</td>
 </tr>
 <tr>
 <td><strong>Stateful Firewall</strong></td>
-<td>وضعیت نشست‌ها (State Table) را نگه می‌دارد؛ اگر کاربر داخلی درخواستی فرستاد، پاسخ برگشتی را خودکار مجاز می‌کند</td>
+<td>وضعیت اتصال را یادش می‌ماند (State Table)؛ پاسخ برگشتی به درخواست کاربران داخلی را خودکار اجازه می‌دهد</td>
 </tr>
 <tr>
-<td><strong>NGFW (Next-Generation Firewall)</strong></td>
-<td>بازرسی عمیق بسته (DPI) تا لایه‌ی ۷، تشخیص برنامه (App-ID)، فیلتر وب و <strong>IPS</strong> داخلی</td>
+<td><strong>NGFW</strong></td>
+<td>بازرسی عمیق تا لایه ۷ (تشخیص اپلیکیشن، فیلتر وب و <strong>IPS</strong> داخلی)</td>
 </tr>
 <tr>
-<td><strong>WAF (Web Application Firewall)</strong></td>
-<td>محافظت اختصاصی لایه ۷ برای وب‌سایت‌ها در برابر SQL Injection و XSS</td>
+<td><strong>WAF</strong></td>
+<td>سپر اختصاصی وب‌سایت در برابر حملات وب مثل SQL Injection و XSS</td>
 </tr>
 </tbody>
 </table>
+<h3 id="دو-قانون-مهم-جایگذاری-acl-در-سیسکو-برای-آزمون-و-عمل">دو قانون مهم جایگذاری ACL در سیسکو (برای آزمون و عمل)</h3>
 <ul>
-<li><strong>ناحیه‌بندی امنیتی (Segmentation / Screened Subnet — DMZ):</strong> سرورهای عمومی مثل وب‌سایت باید در ناحیه‌ی <strong>DMZ (<code>VLAN 50</code>)</strong> باشند تا اگر هک شدند، مهاجم نتواند به سرورهای داخلی (<code>VLAN 40</code>) و سیستم‌های مالی (<code>VLAN 30</code>) برسد.</li>
+<li><strong>Standard ACL (شماره <code>1–99</code>):</strong> فقط <strong>Source IP</strong> را چک می‌کند ← پس باید <strong>نزدیک به مقصد</strong> قرار گیرد تا ترافیک‌های دیگر را اشتباهاً نبندد.</li>
+<li><strong>Extended ACL (شماره <code>100–199</code> یا Named):</strong> مبدأ، مقصد، پروتکل و پورت را دقیق چک می‌کند ← پس باید <strong>نزدیک به مبدأ</strong> قرار گیرد تا بسته‌ی غیرمجاز همان ابتدا (قبل از اشغال پهنای باند شبکه) حذف شود!</li>
 </ul>
-<h3 id="مثال-عملی-فایروال-در-لینوکس-ufw-firewalld-و-acl-در-cisco">مثال عملی: فایروال در لینوکس (UFW / Firewalld) و ACL در Cisco</h3>
-<pre><code class="language-bash"># اوبونتو / دبیان با UFW (بسیار ساده و تمیز)
+<pre><code class="language-bash"># مثال عملی لینوکس (فایروال UFW روی سرور وب DMZ)
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
-sudo ufw allow from 10.10.2.0/28 to any port 22 proto tcp   # فقط VLAN 10 (IT) اجازه‌ی SSH دارد
+sudo ufw allow from 10.10.2.0/28 to any port 22 proto tcp   # فقط تیم IT اجازه‌ی SSH دارد
 sudo ufw allow 443/tcp
 sudo ufw enable
-sudo ufw status verbose
 </code></pre>
-<pre><code class="language-ios">! نمونه‌ی Extended ACL روی Cisco IOS: مسدود کردن دسترسی Guest (VLAN 60) به شبکه‌ی داخلی
+<pre><code class="language-ios">! مثال عملی سیسکو (Extended ACL روی VLAN 60 — ایزوله‌سازی Guest Wi-Fi)
 ip access-list extended BLOCK_GUEST_TO_LAN
  deny   ip 10.10.0.64 0.0.0.63 10.10.0.0 0.0.3.255
  deny   ip 10.10.0.64 0.0.0.63 10.20.0.0 0.0.0.31
@@ -212,83 +217,94 @@ interface vlan 60
  ip access-group BLOCK_GUEST_TO_LAN in
 </code></pre>
 <hr />
-<h2 id="۱۰۵-حملات-رایج-شبکه-و-روشهای-سختسازی-hardening">۱۰.۵ حملات رایج شبکه و روش‌های سخت‌سازی (Hardening)</h2>
+<h2 id="۱۰۵-حملات-رایج-شبکه-و-روشهای-دفاع-hardening">۱۰.۵ حملات رایج شبکه و روش‌های دفاع (Hardening)</h2>
 <table>
 <thead>
 <tr>
 <th>حمله</th>
-<th>سازوکار حمله</th>
-<th>راهکار دفاعی (Mitigation)</th>
+<th>مهاجم دقیقاً چه می‌کند؟</th>
+<th>راهکار دفاعی استاندارد</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>DoS / DDoS</strong></td>
-<td>اشباع پهنای باند یا منابع سرور با میلیون‌ها درخواست (مثلاً SYN Flood)</td>
-<td>Rate Limiting، CDN/Anycast (مثل Cloudflare)، IPS</td>
+<td>غرق کردن سرور یا لینک با میلیون‌ها درخواست (مثل SYN Flood)</td>
+<td>CDN/Anycast (Cloudflare)، Rate Limiting، IPS</td>
 </tr>
 <tr>
-<td><strong>ARP Spoofing / Poisoning</strong></td>
-<td>ارسال ARP Reply جعلی برای قرار گرفتن در وسط مسیر (<strong>On-Path / MITM</strong>)</td>
+<td><strong>ARP Spoofing / On-Path (MITM)</strong></td>
+<td>ارسال ARP Reply جعلی تا ترافیک کل طبقه اول از لپ‌تاپ مهاجم رد شود</td>
 <td><strong>Dynamic ARP Inspection (DAI)</strong> روی سوییچ + رمزنگاری TLS</td>
 </tr>
 <tr>
 <td><strong>Rogue DHCP Server</strong></td>
-<td>راه‌اندازی DHCP جعلی و دادن Gateway/DNS مهاجم به کاربران</td>
-<td><strong>DHCP Snooping</strong> (تعیین پورت‌های Trusted فقط به سمت سرور واقعی)</td>
+<td>وصل کردن مودم/سرور DHCP جعلی و دادن Gateway مهاجم به کاربران</td>
+<td><strong>DHCP Snooping</strong> (فقط پورت سرور واقعی Trusted است)</td>
 </tr>
 <tr>
 <td><strong>MAC Flooding</strong></td>
-<td>پر کردن جدول MAC سوییچ تا شبیه Hub شود و ترافیک را Flood کند</td>
-<td><strong>Port Security</strong> (محدودیت تعداد MAC روی هر پورت Access)</td>
+<td>ارسال هزاران MAC جعلی تا جدول سوییچ پر شده و شبیه Hub عمل کند</td>
+<td><strong>Port Security</strong> (حداکثر ۲ MAC مجاز روی هر پورت Access)</td>
 </tr>
 <tr>
 <td><strong>VLAN Hopping</strong></td>
 <td>سوءاستفاده از DTP یا Double Tagging برای پرش به VLAN دیگر</td>
-<td>غیرفعال‌سازی DTP (<code>nonegotiate</code>)، تغییر <strong>Native VLAN</strong> از 1، خاموش کردن پورت‌های بلااستفاده</td>
+<td>غیرفعال‌سازی DTP (<code>nonegotiate</code>)، تغییر Native VLAN، خاموش کردن پورت‌های بلااستفاده</td>
 </tr>
 <tr>
 <td><strong>Rogue AP / Evil Twin</strong></td>
-<td>ساخت Wi-Fi جعلی هم‌نام شرکت برای سرقت رمز کاربران</td>
-<td>WIPS/WIDS، استفاده از <strong>802.1X</strong> با اعتبارسنجی گواهی سرور</td>
+<td>ساخت وای‌فای جعلی هم‌نام شرکت برای سرقت رمز</td>
+<td>WIPS، استفاده از <strong>802.1X</strong> با اعتبارسنجی گواهی</td>
 </tr>
 <tr>
 <td><strong>Brute Force / Dictionary</strong></td>
-<td>حدس زدن رمز عبور با همه‌ی ترکیب‌ها (Brute Force) یا لیست رمزهای رایج (Dictionary)</td>
-<td>MFA، قفل شدن حساب (Account Lockout)، Fail2ban، کلید SSH</td>
+<td>امتحان همه‌ی ترکیب‌ها (Brute Force) یا لیست رمزهای لو رفته (Dictionary)</td>
+<td><strong>MFA</strong>، Account Lockout، Fail2ban، کلید SSH</td>
 </tr>
 <tr>
-<td><strong>Social Engineering / Phishing</strong></td>
-<td>فریب کاربر با ایمیل یا تماس جعلی برای افشای رمز</td>
-<td>آموزش مستمر کارکنان، <strong>MFA</strong>، رکوردهای SPF/DKIM/DMARC</td>
+<td><strong>Phishing / Social Engineering</strong></td>
+<td>فریب دادن انسان (نه سیستم!) با ایمیل/تماس جعلی</td>
+<td>آموزش کارکنان، <strong>MFA</strong>، رکوردهای SPF/DKIM/DMARC</td>
 </tr>
 </tbody>
 </table>
-<h3 id="امنیت-فیزیکی-physical-security">امنیت فیزیکی (Physical Security)</h3>
-<p>اتاق سرور (MDF) باید قفل الکترونیکی با کارت/بیومتریک، دوربین مداربسته، <strong>Access Control Vestibule (Mantrap)</strong> در دیتاسنترهای حساس، قفل رک و سنسور دما/آب/دود داشته باشد.</p>
+<ul>
+<li><strong>امنیت فیزیکی (Physical Security):</strong> قفل کارتی/بیومتریک روی اتاق سرور (MDF)، قفل رک‌ها، دوربین مداربسته، <strong>Access Control Vestibule (Mantrap)</strong> در دیتاسنترها، و سنسور دما/رطوبت/نشت آب.</li>
+</ul>
 <hr />
 <h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
-<p>چک‌لیست سخت‌سازی شبکه‌ی <strong>NovaTech</strong>:
-1. <strong>ارتباط تهران–شیراز:</strong> تونل <strong>Site-to-Site IPsec (IKEv2 + AES-256)</strong> بین <code>HQ-R1</code> و <code>BR-R1</code>.
-2. <strong>کارمندان دورکار:</strong> اتصال از طریق <strong>WireGuard VPN</strong> با احراز هویت دو مرحله‌ای.
-3. <strong>سوییچ‌های طبقات:</strong> فعال‌سازی <strong>Port Security</strong> (حداکثر ۲ MAC روی هر پورت)، <strong>DHCP Snooping</strong>، <strong>DAI</strong>، خاموش کردن تمام پورت‌های بدون استفاده (<code>shutdown</code>) و انتقال آن‌ها به یک VLAN سیاه‌چاله.
-4. <strong>فایروال و ACL:</strong> جداسازی کامل <strong>DMZ (<code>VLAN 50</code>)</strong>، مسدود کردن کامل دسترسی <strong>Guest (<code>VLAN 60</code>)</strong> به شبکه‌های داخلی، و محدود کردن <strong>Management (<code>VLAN 99</code>)</strong> فقط به تیم IT (<code>VLAN 10</code>).</p>
+<ol>
+<li><strong>تونل تهران–شیراز:</strong> <strong>Site-to-Site IPsec (IKEv2 + AES-256)</strong> بین <code>HQ-R1</code> و <code>BR-R1</code>.</li>
+<li><strong>کارمندان دورکار:</strong> اتصال با <strong>WireGuard VPN</strong> + MFA.</li>
+<li><strong>سخت‌سازی لایه ۲ روی <code>SW-F1..3</code>:</strong> فعال‌سازی <code>Port Security (max 2)</code>، <code>DHCP Snooping</code>، <code>DAI</code>، خاموش کردن همه‌ی پورت‌های خالی در <code>VLAN 999 (BLACKHOLE)</code>.</li>
+<li><strong>جداسازی نواحی:</strong> وب‌سرور عمومی فقط در <strong>DMZ (<code>VLAN 50</code>)</strong> است؛ Guest (<code>VLAN 60</code>) به هیچ سابنت داخلی راه ندارد؛ و دسترسی مدیریتی (<code>VLAN 99</code>) فقط برای <code>VLAN 10</code> باز است.</li>
+</ol>
 <hr />
 <h2 id="تمرینهای-فصل-۱۰">📝 تمرین‌های فصل ۱۰</h2>
-<p><strong>تمرین ۱:</strong> یکی از کارمندان اشتباهاً یک مودم خانگی را به پریز دیوار طبقه‌ی ۲ وصل کرده و حالا نیمی از کاربران آن طبقه IP با رنج <code>192.168.1.x</code> می‌گیرند و اینترنتشان قطع شده! این چه نوع مشکلی است و کدام قابلیت سوییچ جلوی آن را می‌گرفت؟</p>
-<p><strong>تمرین ۲:</strong> در یک ACL سیسکو، دو سطر زیر نوشته شده است. آیا سیستم <code>10.10.2.5</code> می‌تواند به <code>10.10.1.40</code> روی پورت <code>22</code> وصل شود؟</p>
+<p><strong>تمرین ۱:</strong> یکی از کارمندان اشتباهاً مودم خانگی خودش را به پریز طبقه‌ی ۲ وصل کرده و حالا نیمی از کاربران IP <code>192.168.1.x</code> می‌گیرند و شبکه‌شان قطع شده! این چه حمله‌ای/مشکلی است و کدام قابلیت سوییچ جلویش را می‌گرفت؟</p>
+<p><strong>تمرین ۲:</strong> در یک ACL سیسکو این دو سطر پشت هم نوشته شده؛ آیا سیستم <code>10.10.2.5</code> می‌تواند به <code>10.10.1.40</code> روی پورت <code>22</code> وصل شود؟</p>
 <pre><code class="language-ios">deny tcp 10.10.2.0 0.0.0.15 any eq 22
 permit ip any any
 </code></pre>
 <p><strong>تمرین ۳:</strong> تفاوت کلیدی <strong>IDS</strong> و <strong>IPS</strong> چیست؟</p>
+<p><strong>تمرین ۴:</strong> چرا در HTTPS پس از احراز هویت با رمزنگاری نامتقارن (RSA/ECDSA)، ادامه‌ی ارتباط به رمزنگاری متقارن (AES) سوئیچ می‌شود؟</p>
+<p><strong>تمرین ۵:</strong> اگر در یک ACL جدید فقط یک سطر <code>deny ip 10.10.0.64 0.0.0.63 10.10.1.0 0.0.0.31</code> بنویسید و سطر <code>permit</code> نگذارید و روی اینترفیس اعمال کنید، چه فاجعه‌ای رخ می‌دهد؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
 <ol>
-<li>این یک نمونه‌ی کلاسیک از <strong>Rogue DHCP Server</strong> است (مودم خانگی DHCP داخلی روشن دارد). قابلیت <strong>DHCP Snooping</strong> روی سوییچ Access جلوی ارسال پیام‌های <code>DHCP Offer/ACK</code> را روی تمام پورت‌های Untrusted می‌گیرد.</li>
-<li><strong>خیر!</strong> چون ACL از <strong>بالا به پایین</strong> اجرا می‌شود و با اولین تطابق (First Match) متوقف می‌گردد. آدرس <code>10.10.2.5</code> با سطر اول (<code>deny tcp ... eq 22</code>) تطابق دارد و بسته مسدود می‌شود؛ اصلاً به سطر <code>permit ip any any</code> نمی‌رسد.</li>
-<li><strong>IDS (Intrusion Detection System)</strong> فقط ترافیک را کپی/بررسی می‌کند و در صورت تشخیص حمله <strong>هشدار (Alert)</strong> می‌دهد (منفعل/Out-of-Band). اما <strong>IPS (Intrusion Prevention System)</strong> مستقیماً در مسیر ترافیک (<strong>Inline</strong>) قرار می‌گیرد و می‌تواند حملات را <strong>به‌صورت خودکار مسدود (Drop/Block)</strong> کند.</li>
+<li><strong>Rogue DHCP Server</strong> (سرور DHCP غیرمجاز). قابلیت <strong>DHCP Snooping</strong> روی سوییچ، پیام‌های <code>DHCP Offer/ACK</code> را روی همه‌ی پورت‌های Untrusted مسدود می‌کند.</li>
+<li><strong>خیر!</strong> چون ACL از بالا به پایین با قانون First Match اجرا می‌شود؛ <code>10.10.2.5</code> در سطر اول (<code>deny ... eq 22</code>) گیر می‌افتد و اصلاً به سطر دوم نمی‌رسد.</li>
+<li><strong>IDS</strong> منفعل است (ترافیک کپی را بررسی کرده و فقط <strong>هشدار</strong> می‌دهد)؛ اما <strong>IPS</strong> در مسیر مستقیم ترافیک (<strong>Inline</strong>) قرار دارد و حملات را <strong>خودکار مسدود</strong> می‌کند.</li>
+<li>چون رمزنگاری نامتقارن از نظر CPU بسیار سنگین و کند است؛ از آن فقط در شروع برای احراز هویت امن و ساخت کلید نشست استفاده می‌شود و سپس کل داده‌ی سنگین وب با رمزنگاری سریع متقارن (<strong>AES</strong>) منتقل می‌گردد.</li>
+<li>تمام ترافیک آن اینترفیس <strong>کاملاً قطع می‌شود!</strong> چون در انتهای هر ACL یک سطر نامرئی <strong><code>deny ip any any</code> (Implicit Deny)</strong> وجود دارد؛ همیشه باید حداقل یک سطر <code>permit</code> صریح داشته باشید.</li>
 </ol>
 </details>
+<hr />
+<h2 id="پرسشهای-متداول-فصل-۱۰">❓ پرسش‌های متداول فصل ۱۰</h2>
+<p><strong>آیا داشتن قفل سبز HTTPS روی یک سایت یعنی آن سایت ۱۰۰٪ مطمئن و بدون کلاهبرداری است؟</strong>
+خیر! HTTPS فقط تضمین می‌کند ارتباط بین مرورگر شما و آن دامنه <strong>رمزنگاری‌شده و بدون شنود در مسیر</strong> است؛ یک سایت فیشینگ هم می‌تواند گواهی رایگان بگیرد! پس همیشه خود آدرس دامنه را هم دقیق چک کنید.</p>
+<p>در فصل بعدی یاد می‌گیریم چطور این شبکه‌ی امن را ۲۴ ساعته زنده، مستند و تحت نظر نگه داریم: <strong><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></strong>!</p>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/09-wireless-and-modern-networks/"><small>← فصل قبلی</small>فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a><a class="next" href="/courses/network-plus/11-network-operations-and-monitoring/"><small>فصل بعدی →</small>فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></nav>
       </main>
@@ -310,7 +326,7 @@ permit ip any any
         <div class="side-card">
           <h3>📚 سرفصل‌های دوره‌ی +Network</h3>
           <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر فصل‌ها…" autocomplete="off">
-          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a class="active" href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a class="active" href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
         </div>
 
         <div class="side-card">
@@ -362,6 +378,7 @@ permit ip any any
       <span>© ۲۰۲۵–۲۰۲۶ نعیم تک (naeim-tech.ir) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
       <div class="social-pill">
         <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -375,9 +392,9 @@ permit ip any any
     </div>
   </div>
 
-  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech", "summary": "آشنایی با ساختار دوره‌ی Network+، تطبیق کامل با ۵ دامنه‌ی رسمی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech که در تمام فصل‌ها ساخته می‌شود.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT", "summary": "مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "ساختار ۱۲۸ بیتی IPv6، دو قانون خلاصه‌سازی، انواع آدرس (Global Unicast، Link-Local، ULA، Multicast، Anycast)، SLAAC، روش‌های گذار (Dual-Stack/Tunneling) و تنظیم در ویندوز و لینوکس.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "تفاوت هاب و سوییچ (MAC Table و حوزه‌های Collision/Broadcast)، مفهوم و پیاده‌سازی VLAN، پورت Access و Trunk، تگ‌زنی 802.1Q در برابر ISL، جلوگیری از حلقه با STP/RSTP و تجمیع لینک با LACP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "استانداردهای IEEE 802.11 (Wi-Fi 4 تا 7)، باندهای 2.4/5/6 GHz و کانال‌های غیرهم‌پوشان، حالت‌های Ad-Hoc/Infrastructure، امنیت WPA2/WPA3 و 802.1X، مدل‌های کلود، SDN/SD-WAN، VXLAN و معماری Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "پوشش کامل دامنه‌ی سوم N10-009: افزونگی و FHRP (HSRP/VRRP)، Load Balancing، شاخص‌های SLA/RPO/RTO/MTTR/MTBF، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، Syslog، NetFlow و Baseline.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
   <script src="/assets/app.js"></script>
-  
+  <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';const dark = document.documentElement.getAttribute('data-theme') === 'dark';mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'default' });</script>
   
 </body>
 </html>

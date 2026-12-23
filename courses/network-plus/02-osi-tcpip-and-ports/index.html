@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی | دوره‌ی CompTIA Network+ — نعیم تک</title>
-  <meta name="description" content="تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.">
+  <meta name="description" content="درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.">
   <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0b032d">
   <link rel="canonical" href="https://naeim-tech.ir/courses/network-plus/02-osi-tcpip-and-ports/">
+  <link rel="alternate" type="application/rss+xml" title="نعیم تک RSS" href="https://naeim-tech.ir/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
   <meta property="og:title" content="فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta property="og:description" content="تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.">
+  <meta property="og:description" content="درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/02-osi-tcpip-and-ports/">
   <meta property="og:image" content="https://naeim-tech.ir/assets/og-banner.png">
   <meta property="og:image:width" content="1200">
@@ -28,13 +29,14 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta name="twitter:description" content="تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.">
+  <meta name="twitter:description" content="درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/og-banner.png">
 
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "description": "تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.", "inLanguage": "fa", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "timeRequired": "PT9M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/02-osi-tcpip-and-ports/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "description": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "inLanguage": "fa", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "timeRequired": "PT13M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/02-osi-tcpip-and-ports/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "item": "https://naeim-tech.ir/courses/network-plus/02-osi-tcpip-and-ports/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "تفاوت مدل OSI و TCP/IP چیست و کدام واقعی‌تر است؟", "acceptedAnswer": {"@type": "Answer", "text": "اینترنت واقعی روی TCP/IP (۴ لایه) ساخته شده، اما تمام مهندسان شبکه هنگام عیب‌یابی از شماره‌گذاری ۷ لایه‌ی OSI استفاده می‌کنند چون دقیق‌تر است (مثلاً می‌گویند «مشکل لایه ۲ است» یعنی سوییچ/MAC/VLAN، یا «مشکل لایه ۳ است» یعنی IP/Router)."}}, {"@type": "Question", "name": "چرا DNS هم UDP 53 دارد و هم TCP 53؟", "acceptedAnswer": {"@type": "Answer", "text": "پرس‌وجوی معمولی DNS خیلی کوچک و سریع است و روی UDP 53 می‌رود؛ اما وقتی پاسخ بزرگ باشد (مثلاً با DNSSEC) یا دو سرور DNS کل فایل Zone را همگام کنند (Zone Transfer)، از TCP 53 استفاده می‌شود."}}]}</script>
 </head>
 <body>
   <header id="siteHeader" class="site-header">
@@ -79,12 +81,12 @@
         <span class="badge-free">رایگان • فارسی</span>
       </div>
       <h1>فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</h1>
-      <p class="article-hero-summary">تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.</p>
+      <p class="article-hero-summary">درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.</p>
       <div class="article-meta-bar">
         <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-        <span>⏱ زمان مطالعه: 9 دقیقه</span>
-        <span>📓 جزوه‌ی جلسات ۴ و ۵ (فایل‌های 02، 03 و 07)</span>
-        <span>🗓 بروزرسانی: 2026-12-22</span>
+        <span>⏱ زمان مطالعه: 13 دقیقه</span>
+        <span>📓 جزوه‌ی جلسات ۴ و ۵ (فایل‌های 02، 03 و 07) + راهنمای عملی Wireshark برای مبتدی‌ها</span>
+        <span>🗓 بروزرسانی: 2026-12-23</span>
       </div>
     </header>
 
@@ -92,11 +94,11 @@
       <main class="article-main">
         <article class="article">
           <h1 id="فصل-۲-مدلهای-osi-و-tcpip-پروتکلها-و-پورتهای-کلیدی">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</h1>
-<h2 id="۲۱-چرا-به-پروتکل-و-مدل-لایهبندی-نیاز-داریم">۲.۱ چرا به پروتکل و مدل لایه‌بندی نیاز داریم؟</h2>
-<p>در گذشته هر شرکت زبان ارتباطی اختصاصی خودش را داشت: IBM از <strong>DLC</strong>، اپل از <strong>AppleTalk</strong>، مایکروسافت از <strong>NetBEUI</strong> و Novell از <strong>IPX/SPX</strong> استفاده می‌کرد. برای ارتباط دو سیستم متفاوت نیاز به مترجم (Protocol Translator) بود. با پذیرش جهانی مجموعه‌پروتکل <strong>TCP/IP (Protocol Suite)</strong>، تمام سیستم‌عامل‌ها و دستگاه‌ها یک زبان مشترک پیدا کردند.</p>
-<p>برای درک، طراحی و به‌ویژه <strong>عیب‌یابی (Troubleshooting)</strong> شبکه، ارتباطات را به لایه‌های مستقل تقسیم می‌کنیم.</p>
-<hr />
-<h2 id="۲۲-مدل-۷-لایهی-osi-در-برابر-مدل-۴-لایهی-tcpip">۲.۲ مدل ۷ لایه‌ی OSI در برابر مدل ۴ لایه‌ی TCP/IP</h2>
+<h2 id="۲۱-پروتکل-چیست-و-چرا-مدل-لایهبندی-ساخته-شد">۲.۱ پروتکل چیست و چرا مدل لایه‌بندی ساخته شد؟</h2>
+<p><strong>پروتکل (Protocol)</strong> یعنی «مجموعه‌ای از قوانین مشترک برای گفتگو». درست مثل وقتی دو نفر توافق می‌کنند به زبان فارسی صحبت کنند و هنگام صحبت یکی، دیگری گوش دهد. در دهه‌ی ۱۹۸۰ هر شرکت پروتکل اختصاصی خودش را داشت (IBM از <strong>DLC</strong>، اپل از <strong>AppleTalk</strong>، مایکروسافت از <strong>NetBEUI</strong> و Novell از <strong>IPX/SPX</strong> استفاده می‌کرد) و دستگاه‌های برندهای مختلف زبان هم را نمی‌فهمیدند!</p>
+<p>با فراگیر شدن مجموعه‌پروتکل <strong>TCP/IP</strong> همه‌ی دنیا به یک زبان استاندارد رسیدند. برای اینکه مهندسان شبکه بتوانند ارتباطات پیچیده را طراحی و <strong>سریع عیب‌یابی</strong> کنند، کل فرآیند انتقال داده را به لایه‌های مستقل تقسیم کردند:
+- <strong>مدل مرجع OSI (۷ لایه):</strong> بهترین نقشه برای یادگیری و عیب‌یابی («مشکل در لایه‌ی ۱ است یا لایه‌ی ۳؟»).
+- <strong>مدل عملی TCP/IP (۴ لایه):</strong> همان مدلی که اینترنت امروز واقعاً روی آن کار می‌کند.</p>
 <pre><code class="language-mermaid">flowchart LR
     subgraph OSI[&quot;مدل مرجع OSI (۷ لایه)&quot;]
         direction TB
@@ -123,14 +125,20 @@
     L2 --- T1
     L1 --- T1
 </code></pre>
-<h3 id="شرح-دقیق-هر-لایه-pdu-و-تجهیزات-مربوطه">شرح دقیق هر لایه، PDU و تجهیزات مربوطه</h3>
+<blockquote>
+<p><strong>رمز حفظ کردن ترتیب ۷ لایه‌ی OSI (از پایین به بالا ۱ تا ۷):</strong>
+<strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way
+(<code>Physical → Data Link → Network → Transport → Session → Presentation → Application</code>)</p>
+</blockquote>
+<hr />
+<h2 id="۲۲-شرح-دقیق-۷-لایهی-osi-واحد-داده-pdu-و-تجهیزات">۲.۲ شرح دقیق ۷ لایه‌ی OSI، واحد داده (PDU) و تجهیزات</h2>
 <table>
 <thead>
 <tr>
 <th style="text-align: right;">لایه</th>
 <th>نام (OSI)</th>
-<th>PDU (واحد داده)</th>
-<th>وظایف کلیدی</th>
+<th>واحد داده (PDU)</th>
+<th>وظیفه‌ی اصلی به زبان ساده</th>
 <th>پروتکل‌ها و تجهیزات</th>
 </tr>
 </thead>
@@ -139,148 +147,141 @@
 <td style="text-align: right;"><strong>۷</strong></td>
 <td><strong>Application</strong></td>
 <td>Data</td>
-<td>رابط بین نرم‌افزار کاربر و شبکه</td>
+<td>رابط برنامه‌ی کاربر با شبکه (نه خود مرورگر، بلکه پروتکلش!)</td>
 <td>HTTP/S، DNS، DHCP، SSH، SMTP، SNMP</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>۶</strong></td>
 <td><strong>Presentation</strong></td>
 <td>Data</td>
-<td>قالب‌بندی و کدگذاری (ASCII/UTF-8)، فشرده‌سازی (gzip)، رمزنگاری (TLS)</td>
-<td>TLS/SSL، JPEG، UTF-8</td>
+<td>ترجمه‌ی قالب داده (ASCII/UTF-8)، فشرده‌سازی (gzip)، رمزنگاری (TLS)</td>
+<td>TLS/SSL، UTF-8، JPEG، MP4</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>۵</strong></td>
 <td><strong>Session</strong></td>
 <td>Data</td>
-<td>ایجاد، مدیریت، همگام‌سازی و خاتمه‌ی نشست ارتباطی؛ مدیریت حالت‌های Simplex/Half/Full-Duplex در سطح نشست</td>
-<td>RPC، NetBIOS، SIP/H.323 (در VoIP)</td>
+<td>ایجاد، نگهداشت، همگام‌سازی و بستن نشست گفتگو (و مدیریت Simplex/Half/Full-Duplex در سطح نشست)</td>
+<td>RPC، SIP (تماس VoIP)، NetBIOS</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>۴</strong></td>
 <td><strong>Transport</strong></td>
-<td>Segment (TCP) / Datagram (UDP)</td>
-<td>شماره‌ی پورت (Port)، قطعه‌بندی (Segmentation &amp; Reassembly)، کنترل جریان (Flow Control)، اطمینان از تحویل</td>
-<td>TCP، UDP</td>
+<td><strong>Segment</strong> (TCP) / <strong>Datagram</strong> (UDP)</td>
+<td>شماره‌ی پورت (تشخیص برنامه)، تکه‌تکه کردن داده (<strong>Segmentation</strong>)، کنترل سرعت (<strong>Flow Control</strong>) و تضمین تحویل</td>
+<td><strong>TCP</strong>، <strong>UDP</strong></td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>۳</strong></td>
 <td><strong>Network</strong></td>
-<td>Packet</td>
-<td>آدرس‌دهی منطقی (IP)، مسیریابی (Routing) و انتخاب بهترین مسیر</td>
+<td><strong>Packet</strong></td>
+<td>آدرس‌دهی منطقی (<strong>IP</strong>) و پیدا کردن مسیر بین شبکه‌ها (<strong>Routing</strong>)</td>
 <td>IPv4، IPv6، ICMP، IPsec، <strong>Router</strong>، <strong>L3 Switch</strong></td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>۲</strong></td>
 <td><strong>Data Link</strong></td>
-<td>Frame</td>
-<td>آدرس‌دهی فیزیکی (MAC)، تشخیص خطا (FCS/CRC)، کنترل دسترسی به رسانه (CSMA/CD)، VLAN</td>
+<td><strong>Frame</strong></td>
+<td>آدرس‌دهی فیزیکی (<strong>MAC</strong>)، تحویل در شبکه‌ی محلی، تشخیص خطا (<strong>FCS/CRC</strong>)، VLAN</td>
 <td>Ethernet (802.3)، Wi-Fi (802.11)، ARP، <strong>L2 Switch</strong>، NIC</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>۱</strong></td>
 <td><strong>Physical</strong></td>
-<td>Bit</td>
-<td>تبدیل بیت‌ها به سیگنال الکتریکی، نوری یا رادیویی</td>
-<td>کابل، فیبر، Hub، Repeater، Transceiver</td>
+<td><strong>Bit</strong></td>
+<td>تبدیل صفر و یک به ولتاژ برق، پالس نور یا موج رادیویی</td>
+<td>کابل مسی، فیبر، Hub، Repeater، Transceiver</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>دو اصلاح فنی مهم از جزوه‌ی کلاسی:</strong>
-1. <strong>ASCII در برابر Unicode/UTF-8:</strong> استاندارد پایه‌ی ASCII فقط <strong>۷ بیتی</strong> است ($2^7 = 128$ کاراکتر) و نسخه‌ی Extended آن ۸ بیتی (۲۵۶ کاراکتر). همچنین <strong>UTF-8</strong> یک کدگذاری با طول متغیر (۱ تا ۴ بایت) برای Unicode است، نه ثابت ۱۶ بیتی (آن UTF-16 است).
-2. <strong>MTU در کدام لایه است؟</strong> حداکثر اندازه‌ی محموله (<strong>MTU — Maximum Transmission Unit</strong>، در اترنت استاندارد <code>1500 byte</code>) ویژگی <strong>لایه‌ی ۲/۳</strong> است؛ اما در لایه‌ی ۴ (TCP) بر اساس MTU، مقدار <strong>MSS (Maximum Segment Size)</strong> محاسبه می‌شود (معمولاً <code>1460 byte</code> در IPv4).</p>
+<p><strong>دو نکته‌ی دقیق برای اصلاح تصورات رایج (و جزوه‌ی کلاسی):</strong>
+1. <strong>ASCII و UTF-8:</strong> جدول استاندارد <strong>ASCII</strong> فقط ۷ بیتی است ($2^7 = 128$ کاراکتر انگلیسی) و نسخه‌ی Extended آن ۸ بیتی (۲۵۶ کاراکتر). استاندارد <strong>UTF-8</strong> برای Unicode طول متغیر (۱ تا ۴ بایت) دارد و فارسی را با ۲ بایت ذخیره می‌کند (نه ثابت ۱۶ بیتی؛ آن UTF-16 است).
+2. <strong>MTU کجاست؟</strong> حداکثر اندازه‌ی محموله‌ی یک فریم (<strong>MTU — Maximum Transmission Unit</strong>، در اترنت برابر <code>1500 byte</code>) در <strong>لایه‌ی ۲/۳</strong> تعیین می‌شود. سپس لایه‌ی ۴ (TCP) بر اساس آن، حداکثر اندازه‌ی داده‌ی هر سگمنت (<strong>MSS</strong>) را حساب می‌کند (معمولاً <code>1500 - 20(IP) - 20(TCP) = 1460 byte</code>).</p>
 </blockquote>
 <hr />
-<h2 id="۲۳-کپسولهسازی-encapsulation-و-هدرها">۲.۳ کپسوله‌سازی (Encapsulation) و هدرها</h2>
-<p>هنگام ارسال یک صفحه وب از سرور به مرورگر شما، هر لایه هنگام عبور داده به سمت پایین، یک <strong>Header</strong> (و در لایه‌ی ۲ یک <strong>Trailer / FCS</strong>) به آن اضافه می‌کند؛ به این کار <strong>Encapsulation</strong> می‌گویند. در سمت گیرنده دقیقاً برعکس (<strong>Decapsulation</strong>) انجام می‌شود:</p>
-<pre><code>[Data]
-  └─ L4: [TCP Header (Src/Dst Port) | Data]                        = Segment
-       └─ L3: [IP Header (Src/Dst IP, TTL) | Segment]              = Packet
-            └─ L2: [Eth Header (Src/Dst MAC) | Packet | FCS]       = Frame
-                 └─ L1: 010110010101...                            = Bits
+<h2 id="۲۳-داستان-واقعی-وقتی-آدرس-httpsnaeim-techir-را-باز-میکنید-چه-اتفاقی-میافتد-encapsulation">۲.۳ داستان واقعی: وقتی آدرس <code>https://naeim-tech.ir</code> را باز می‌کنید چه اتفاقی می‌افتد؟ (Encapsulation)</h2>
+<p>تصور کنید در مرورگر کروم <code>https://naeim-tech.ir</code> را می‌زنید. داده مثل یک نامه که داخل چند پاکت تو در تو گذاشته می‌شود (<strong>Encapsulation</strong>)، از لایه‌ی ۷ به ۱ پایین می‌آید:</p>
+<ol>
+<li><strong>لایه‌ی ۷ (Application):</strong> مرورگر یک درخواست <code>GET / HTTP/1.1</code> می‌سازد (قبلش با DNS آی‌پی سرور را پیدا کرده).</li>
+<li><strong>لایه‌ی ۶ (Presentation):</strong> چون آدرس <code>https</code> است، متن درخواست با <strong>TLS</strong> رمزنگاری می‌شود تا کسی وسط راه نتواند بخواند.</li>
+<li><strong>لایه‌ی ۵ (Session):</strong> نشست ارتباطی مرورگر با سرور مدیریت می‌شود.</li>
+<li><strong>لایه‌ی ۴ (Transport):</strong> هدر <strong>TCP</strong> اضافه می‌شود: <code>Source Port: 52340</code> (پورت تصادفی تب مرورگر شما) و <code>Dest Port: 443</code> (پورت وب امن). حالا اسمش می‌شود <strong>Segment</strong>.</li>
+<li><strong>لایه‌ی ۳ (Network):</strong> هدر <strong>IP</strong> اضافه می‌شود: <code>Source IP: 10.10.0.10</code> (شما) و <code>Dest IP: 185.199.108.153</code> (سرور <code>naeim-tech.ir</code>) + <code>TTL</code>. حالا اسمش می‌شود <strong>Packet</strong>.</li>
+<li><strong>لایه‌ی ۲ (Data Link):</strong> هدر <strong>Ethernet</strong> اضافه می‌شود: <code>Source MAC</code> کارت شبکه‌ی شما و <code>Dest MAC</code> گیت‌وی (روتر) + در انتها یک کد بررسی خطا (<strong>FCS</strong>). حالا اسمش می‌شود <strong>Frame</strong>.</li>
+<li><strong>لایه‌ی ۱ (Physical):</strong> کل این فریم تبدیل به رشته‌ای از <code>0</code> و <code>1</code> شده و روی کابل شبکه یا Wi-Fi ارسال می‌شود!</li>
+</ol>
+<pre><code class="language-text">[Data]
+  └─ L4: [TCP Header (Src:52340, Dst:443) | Data]                        = Segment
+       └─ L3: [IP Header (Src:10.10.0.10, Dst:185.199.108.153) | Seg]    = Packet
+            └─ L2: [Eth Header (Src/Dst MAC) | Packet | FCS]             = Frame
+                 └─ L1: 0101100101010011...                              = Bits
 </code></pre>
+<p>در سمت سرور دقیقاً برعکس این کار (<strong>Decapsulation</strong>) انجام می‌شود: هر لایه پاکت مربوط به خودش را باز می‌کند، چک می‌کند و محتوای داخلش را به لایه‌ی بالاتر تحویل می‌دهد!</p>
 <hr />
-<h2 id="۲۴-مقایسهی-tcp-در-برابر-udp">۲.۴ مقایسه‌ی TCP در برابر UDP</h2>
+<h2 id="۲۴-مقایسهی-عمیق-tcp-و-udp-به-زبان-ساده">۲.۴ مقایسه‌ی عمیق TCP و UDP (به زبان ساده)</h2>
 <table>
 <thead>
 <tr>
 <th>ویژگی</th>
-<th>TCP (Transmission Control Protocol)</th>
-<th>UDP (User Datagram Protocol)</th>
+<th><strong>TCP</strong> (پست پیشتاز با رسید امضادار)</th>
+<th><strong>UDP</strong> (پست عادی بدون رسید، فوق‌العاده سریع)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>نوع ارتباط</td>
-<td><strong>Connection-Oriented</strong> (ابتدا Handshake سه مرحله‌ای)</td>
-<td><strong>Connectionless</strong> (بدون برقراری اتصال قبلی)</td>
+<td>نوع اتصال</td>
+<td><strong>Connection-Oriented</strong> (ابتدا دست می‌دهد!)</td>
+<td><strong>Connectionless</strong> (مستقیم می‌فرستد)</td>
 </tr>
 <tr>
-<td>اطمینان تحویل</td>
-<td>دارد (ACK، ارسال مجدد بسته‌ی گمشده، ترتیب صحیح)</td>
-<td>ندارد (Best-effort)</td>
+<td>تضمین رسیدن بسته</td>
+<td>دارد؛ اگر تکه‌ای گم شود دوباره می‌فرستد و ترتیب را درست می‌کند</td>
+<td>ندارد؛ اگر بسته‌ای افتاد بی‌خیال می‌شود</td>
 </tr>
 <tr>
-<td>کنترل جریان و ازدحام</td>
-<td>دارد (Windowing / Flow Control)</td>
+<td>کنترل جریان (Flow Control)</td>
+<td>دارد (<strong>Sliding Window</strong> — اگر گیرنده شلوغ بود، فرستنده سرعت را کم می‌کند)</td>
 <td>ندارد</td>
 </tr>
 <tr>
 <td>سربار هدر</td>
-<td>۲۰ بایت (حداقل)</td>
+<td>۲۰ بایت (سنگین‌تر)</td>
 <td>۸ بایت (بسیار سبک)</td>
 </tr>
 <tr>
-<td>کاربرد</td>
-<td>وب (HTTP/S)، SSH، ایمیل، انتقال فایل (FTP)</td>
-<td>استریم ویدیو/صوت (VoIP)، بازی آنلاین، DNS، DHCP، SNMP</td>
+<td>کاربرد واقعی</td>
+<td>وب (HTTP/S)، دانلود فایل، SSH، ایمیل، دیتابیس</td>
+<td>تماس صوتی/تصویری (VoIP)، بازی آنلاین، استریم زنده، DNS، DHCP</td>
 </tr>
 </tbody>
 </table>
-<h3 id="three-way-handshake-در-tcp">Three-Way Handshake در TCP</h3>
-<ol>
-<li>کلاینت ← سرور: <code>SYN</code> (درخواست شروع اتصال با شماره‌ی ترتیب اولیه)</li>
-<li>سرور ← کلاینت: <code>SYN-ACK</code> (تأیید و ارسال شماره‌ی ترتیب سرور)</li>
-<li>کلاینت ← سرور: <code>ACK</code> (اتصال برقرار شد؛ تبادل داده شروع می‌شود)</li>
-</ol>
+<h3 id="دستدادن-سهمرحلهای-tcp-three-way-handshake">دست‌دادن سه‌مرحله‌ای TCP (Three-Way Handshake)</h3>
+<p>قبل از اینکه حتی یک حرف داده در TCP ردوبدل شود، این ۳ پیام رد می‌شود:</p>
+<pre><code class="language-mermaid">sequenceDiagram
+    participant C as کلاینت (مرورگر شما)
+    participant S as سرور وب (پورت 443)
+    C-&gt;&gt;S: 1. SYN (سلام، می‌خواهم وصل شوم! Seq=100)
+    S-&gt;&gt;C: 2. SYN-ACK (سلام، قبول است! Seq=300, Ack=101)
+    C-&gt;&gt;S: 3. ACK (عالی، شروع کنیم! Ack=301)
+    Note over C,S: اتصال TCP برقرار شد — تبادل داده‌ی TLS/HTTP شروع می‌شود
+</code></pre>
 <hr />
-<h2 id="۲۵-مفهوم-port-و-دستهبندی-iana">۲.۵ مفهوم Port و دسته‌بندی IANA</h2>
-<p>یک سرور می‌تواند هم‌زمان وب‌سایت، SSH و DNS ارائه دهد. سیستم‌عامل از طریق <strong>شماره‌ی پورت (۱۶ بیتی: 0 تا 65535)</strong> می‌فهمد هر بسته برای کدام برنامه است. ترکیب <code>Protocol + IP + Port</code> یک <strong>Socket</strong> می‌سازد (مثلاً <code>TCP 10.10.2.35:443</code>).</p>
-<table>
-<thead>
-<tr>
-<th>محدوده</th>
-<th>نام دسته</th>
-<th>کاربرد</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>0 – 1023</code></td>
-<td><strong>Well-Known Ports</strong></td>
-<td>سرویس‌های استاندارد سیستم (HTTP, SSH, DNS...)</td>
-</tr>
-<tr>
-<td><code>1024 – 49151</code></td>
-<td><strong>Registered Ports</strong></td>
-<td>نرم‌افزارها و دیتابیس‌های ثبت‌شده (RDP 3389، MySQL 3306، PostgreSQL 5432)</td>
-</tr>
-<tr>
-<td><code>49152 – 65535</code></td>
-<td><strong>Dynamic / Ephemeral (Client) Ports</strong></td>
-<td>پورت موقت که سیستم‌عامل برای مبدأ درخواست کلاینت انتخاب می‌کند</td>
-</tr>
-</tbody>
-</table>
-<h3 id="جدول-جامع-پورتهای-ضروری-آزمون-comptia-network-n10-009">جدول جامع پورت‌های ضروری آزمون CompTIA Network+ (N10-009)</h3>
+<h2 id="۲۵-مفهوم-port-سوکت-و-جدول-جامع-پورتهای-comptia-n10-009">۲.۵ مفهوم Port، سوکت و جدول جامع پورت‌های CompTIA N10-009</h2>
+<p>یک سرور فقط <strong>یک IP</strong> دارد، اما شاید هم‌زمان وب‌سایت، SSH و DNS رویش اجرا باشد. <strong>شماره‌ی پورت (یک عدد ۱۶ بیتی از <code>0</code> تا <code>65535</code>)</strong> مثل <strong>شماره‌ی واحد آپارتمان</strong> است: IP شما را به ساختمان می‌رساند و Port بسته را دقیقاً به برنامه‌ی درست تحویل می‌دهد!</p>
+<ul>
+<li><strong><code>0 – 1023</code> (Well-Known Ports):</strong> پورت‌های استاندارد جهانی (وب، SSH، DNS، ایمیل...).</li>
+<li><strong><code>1024 – 49151</code> (Registered Ports):</strong> نرم‌افزارهای ثبت‌شده (RDP 3389، MySQL 3306، PostgreSQL 5432).</li>
+<li><strong><code>49152 – 65535</code> (Ephemeral / Dynamic Ports):</strong> پورت‌های موقتی که سیستم‌عامل برای مبدأ درخواست کلاینت انتخاب می‌کند تا بتواند هم‌زمان ۱۰ تب مرورگر باز کند.</li>
+</ul>
+<h3 id="جدول-ضروری-پورتهای-آزمون-n10-009-این-جدول-را-خوب-یاد-بگیرید">جدول ضروری پورت‌های آزمون N10-009 (این جدول را خوب یاد بگیرید!)</h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: right;">پورت</th>
-<th>پروتکل لایه ۴</th>
+<th>پروتکل</th>
 <th>سرویس</th>
-<th>توضیح کوتاه</th>
+<th>توضیح کوتاه و کاربرد</th>
 </tr>
 </thead>
 <tbody>
@@ -288,85 +289,85 @@
 <td style="text-align: right;"><strong>20 / 21</strong></td>
 <td>TCP</td>
 <td>FTP</td>
-<td>انتقال فایل (21 کنترل، 20 داده) — بدون رمزنگاری</td>
+<td>انتقال فایل (21 کنترل، 20 داده) — بدون رمزنگاری (ناامن)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>22</strong></td>
 <td>TCP</td>
-<td>SSH / SFTP / SCP</td>
-<td>دسترسی و انتقال فایل امن رمزنگاری‌شده</td>
+<td><strong>SSH / SFTP / SCP</strong></td>
+<td>مدیریت خط فرمان و انتقال فایل امن رمزنگاری‌شده</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>23</strong></td>
 <td>TCP</td>
 <td>Telnet</td>
-<td>دسترسی خط فرمان متنی (ناامن؛ منسوخ)</td>
+<td>مدیریت خط فرمان متنی (بدون رمز؛ منسوخ و خطرناک)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>25</strong></td>
 <td>TCP</td>
 <td>SMTP</td>
-<td>ارسال ایمیل بین سرورها</td>
+<td>ارسال ایمیل بین سرورهای ایمیل</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>53</strong></td>
-<td>UDP / TCP</td>
-<td>DNS</td>
-<td>ترجمه‌ی نام دامنه به IP (UDP برای کوئری، TCP برای Zone Transfer و پاسخ بزرگ)</td>
+<td><strong>UDP / TCP</strong></td>
+<td><strong>DNS</strong></td>
+<td>ترجمه‌ی نام دامنه به IP (UDP برای پرس‌وجوی عادی، TCP برای Zone Transfer)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>67 / 68</strong></td>
 <td>UDP</td>
-<td>DHCP</td>
-<td>اختصاص خودکار IP (67 سرور، 68 کلاینت)</td>
+<td><strong>DHCP</strong></td>
+<td>دریافت خودکار IP (67 سرور، 68 کلاینت)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>69</strong></td>
 <td>UDP</td>
 <td>TFTP</td>
-<td>انتقال فایل بسیار ساده بدون احراز هویت (برای بوت شبکه/کانفیگ روتر)</td>
+<td>انتقال فایل سبک بدون رمز و احراز هویت (برای بوت شبکه/فریمور روتر)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>80</strong></td>
 <td>TCP</td>
 <td>HTTP</td>
-<td>وب غیررمزنگاری‌شده</td>
+<td>وب بدون رمزنگاری</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>110</strong></td>
+<td style="text-align: right;"><strong>110 / 995</strong></td>
 <td>TCP</td>
-<td>POP3</td>
-<td>دریافت ایمیل (نسخه‌ی امن: <strong>995</strong>)</td>
+<td>POP3 / POP3S</td>
+<td>دریافت ایمیل (995 نسخه‌ی امن با TLS)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>123</strong></td>
 <td>UDP</td>
-<td>NTP</td>
+<td><strong>NTP</strong></td>
 <td>همگام‌سازی ساعت شبکه</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>143</strong></td>
+<td style="text-align: right;"><strong>143 / 993</strong></td>
 <td>TCP</td>
-<td>IMAP</td>
-<td>دریافت و همگام‌سازی ایمیل روی سرور (نسخه‌ی امن: <strong>993</strong>)</td>
+<td>IMAP / IMAPS</td>
+<td>همگام‌سازی ایمیل روی سرور (993 نسخه‌ی امن)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>161 / 162</strong></td>
 <td>UDP</td>
-<td>SNMP</td>
-<td>مانیتورینگ شبکه (161 پرس‌وجو، 162 Trap)</td>
+<td><strong>SNMP</strong></td>
+<td>مانیتورینگ تجهیزات (161 پرس‌وجو، 162 هشدار/Trap)</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>389</strong></td>
+<td style="text-align: right;"><strong>389 / 636</strong></td>
 <td>TCP/UDP</td>
-<td>LDAP</td>
-<td>دسترسی به دایرکتوری مثل Active Directory (نسخه‌ی امن LDAPS: <strong>636</strong>)</td>
+<td>LDAP / LDAPS</td>
+<td>دایرکتوری کاربران مثل Active Directory (636 نسخه‌ی امن)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>443</strong></td>
 <td>TCP (و UDP/QUIC)</td>
-<td>HTTPS</td>
-<td>وب امن با TLS (و HTTP/3 روی UDP 443)</td>
+<td><strong>HTTPS</strong></td>
+<td>وب رمزنگاری‌شده با TLS (و HTTP/3 روی UDP)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>445</strong></td>
@@ -375,74 +376,86 @@
 <td>اشتراک فایل و پرینتر در ویندوز</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>514</strong></td>
-<td>UDP</td>
-<td>Syslog</td>
-<td>ارسال لاگ مرکزی (نسخه‌ی امن TLS: <strong>6514</strong>)</td>
+<td style="text-align: right;"><strong>514 / 6514</strong></td>
+<td>UDP / TCP</td>
+<td><strong>Syslog</strong></td>
+<td>ارسال متمرکز لاگ‌ها (6514 امن با TLS)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>587</strong></td>
 <td>TCP</td>
 <td>SMTP Submission</td>
-<td>ارسال ایمیل کلاینت با STARTTLS</td>
+<td>ارسال ایمیل از کلاینت با رمزنگاری STARTTLS</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>1433 / 3306 / 5432</strong></td>
 <td>TCP</td>
-<td>SQL Server / MySQL / PostgreSQL</td>
-<td>پورت‌های پیش‌فرض دیتابیس‌های رایج</td>
+<td>MSSQL / MySQL / PostgreSQL</td>
+<td>پورت‌های پیش‌فرض دیتابیس‌های معروف</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>3389</strong></td>
 <td>TCP/UDP</td>
-<td>RDP</td>
+<td><strong>RDP</strong></td>
 <td>دسکتاپ از راه دور ویندوز</td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>5060 / 5061</strong></td>
 <td>UDP/TCP</td>
 <td>SIP</td>
-<td>سیگنالینگ تماس‌های VoIP (5061 رمزنگاری‌شده)</td>
+<td>سیگنالینگ تماس صوتی/تصویری VoIP (5061 امن)</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>نکته‌ی ICMP:</strong> پروتکل <code>ICMP</code> (که <code>ping</code> و <code>tracert</code> از آن استفاده می‌کنند) در <strong>لایه‌ی ۳</strong> است و <strong>شماره‌ی پورت ندارد</strong>! (به جای پورت از Type و Code استفاده می‌کند). همچنین <strong>ARP</strong> بین لایه‌ی ۲ و ۳ است و پورت ندارد و <strong>Non-routable</strong> است (از روتر عبور نمی‌کند).</p>
+<p><strong>نکته‌ی امتحانی مهم:</strong> دو پروتکل <strong>ICMP</strong> (<code>ping</code>، <code>tracert</code>) و <strong>ARP</strong> اصلاً <strong>شماره‌ی پورت ندارند</strong>! چون در لایه‌های پایین‌تر از لایه‌ی ۴ (Transport) کار می‌کنند.</p>
 </blockquote>
 <hr />
-<h2 id="۲۶-مثال-عملی-مشاهدهی-پورتهای-باز-و-اتصالات-فعال">۲.۶ مثال عملی: مشاهده‌ی پورت‌های باز و اتصالات فعال</h2>
-<pre><code class="language-bash"># لینوکس (ابزار مدرن ss جایگزین netstat)
-ss -tulnp        # نمایش پورت‌های در حال گوش‌دادن (TCP/UDP) + نام پروسه
-cat /etc/services | grep -E '^(http|ssh|dns|https)\b'
-</code></pre>
-<pre><code class="language-powershell"># ویندوز (PowerShell / CMD)
+<h2 id="۲۶-لابراتوار-۵-دقیقهای-دیدن-واقعی-پورتها-و-tcp-handshake-با-wireshark">۲.۶ لابراتوار ۵ دقیقه‌ای: دیدن واقعی پورت‌ها و TCP Handshake با Wireshark</h2>
+<h3 id="بخش-۱-دیدن-پورتهای-باز-سیستم-خودتان">بخش ۱: دیدن پورت‌های باز سیستم خودتان</h3>
+<pre><code class="language-powershell"># ویندوز (CMD / PowerShell)
 netstat -ano | findstr LISTENING
-Get-NetTCPConnection -State Listen | Select-Object LocalAddress, LocalPort, OwningProcess
 </code></pre>
-<h3 id="چطور-دو-کلاینت-همزمان-به-یک-وبسرور-وصل-میشوند">چطور دو کلاینت هم‌زمان به یک وب‌سرور وصل می‌شوند؟</h3>
-<p>فرض کنید دو توسعه‌دهنده در شبکه‌ی <strong>NovaTech</strong> به وب‌سرور <code>10.10.2.35:443</code> وصل می‌شوند:
-- کلاینت A (<code>10.10.0.10</code>): سوکت مبدأ <code>10.10.0.10:51420</code> ⟶ مقصد <code>10.10.2.35:443</code>
-- کلاینت B (<code>10.10.0.11</code>): سوکت مبدأ <code>10.10.0.11:51420</code> ⟶ مقصد <code>10.10.2.35:443</code></p>
-<p>چون <strong>جفت (Src IP, Src Port, Dst IP, Dst Port, Protocol)</strong> — یعنی 5-Tuple — برای هر نشست یکتاست، سرور پاسخ هر کلاینت را دقیقاً به خودش برمی‌گرداند.</p>
+<pre><code class="language-bash"># لینوکس
+ss -tulnp
+</code></pre>
+<h3 id="بخش-۲-دیدن-tcp-3-way-handshake-در-wireshark">بخش ۲: دیدن TCP 3-Way Handshake در Wireshark</h3>
+<ol>
+<li><strong>Wireshark</strong> را باز کنید و روی کارت شبکه‌ی فعالتان (<code>Wi-Fi</code> یا <code>Ethernet</code>) دوبار کلیک کنید.</li>
+<li>در نوار فیلتر بالا بنویسید: <code>tcp.port == 443</code> و Enter بزنید.</li>
+<li>مرورگر را باز کنید و وارد <code>https://naeim-tech.ir</code> شوید.</li>
+<li>روی دکمه‌ی قرمز Stop بزنید؛ همان ۳ بسته‌ی اول دقیقاً <code>[SYN]</code>، <code>[SYN, ACK]</code> و <code>[ACK]</code> هستند! روی یکی کلیک کنید تا در پنجره‌ی وسط، تمام لایه‌های <strong>Ethernet (L2)</strong>، <strong>IPv4 (L3)</strong> و <strong>TCP (L4)</strong> را به چشم خودتان ببینید!</li>
+</ol>
 <hr />
 <h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
-<p>در فایروال مرزی <strong>NovaTech</strong> قوانین پورت زیر را تعریف می‌کنیم:
-- از اینترنت به <strong>DMZ (<code>10.10.2.35</code>)</strong>: فقط <code>TCP 80</code> (ریدایرکت به HTTPS) و <code>TCP/UDP 443</code> مجاز است.
-- پورت‌های مدیریتی <strong><code>SSH 22</code></strong> و <strong><code>RDP 3389</code></strong> به هیچ عنوان از اینترنت باز نیستند؛ فقط از شبکه‌ی <strong>IT/DevOps (<code>VLAN 10</code>)</strong> مجازند.
-- سرورهای داخلی (<code>VLAN 40</code>) فقط روی پورت‌های ضروری (<code>DNS 53</code>، <code>DHCP 67</code>، <code>NTP 123</code>، <code>Syslog 514</code>، <code>SNMP 161</code>) به شبکه‌ی داخلی سرویس می‌دهند.</p>
+<p>در فایروال مرزی <strong>NovaTech</strong> قوانین لایه‌ی ۴ این‌گونه بسته می‌شوند:
+- از اینترنت به وب‌سرور <strong>DMZ (<code>10.10.2.35</code>)</strong>: فقط <code>TCP 80</code> و <code>TCP/UDP 443</code> باز است.
+- پورت‌های <strong><code>SSH (22)</code></strong> و <strong><code>RDP (3389)</code></strong> روی اینترنت کاملاً بسته هستند و فقط از تیم IT (<code>VLAN 10</code>) یا از داخل VPN قابل دسترسی‌اند.
+- سرورهای داخلی (<code>VLAN 40</code>) فقط پورت‌های ضروری (<code>DNS 53</code>، <code>DHCP 67</code>، <code>NTP 123</code>، <code>Syslog 514</code>، <code>SNMP 161</code>) را به شبکه‌ی داخلی ارائه می‌دهند.</p>
 <hr />
 <h2 id="تمرینهای-فصل-۲">📝 تمرین‌های فصل ۲</h2>
 <p><strong>تمرین ۱:</strong> کاربری در NovaTech می‌گوید «سایت شرکت باز نمی‌شود، ولی <code>ping 10.10.2.35</code> جواب می‌دهد». با مدل OSI بگویید تا کدام لایه سالم است و مشکل احتمالاً در کدام لایه‌هاست؟</p>
-<p><strong>تمرین ۲:</strong> چرا برای تماس صوتی (VoIP) معمولاً از <strong>UDP</strong> به جای <strong>TCP</strong> استفاده می‌شود؟</p>
+<p><strong>تمرین ۲:</strong> چرا برای مکالمه‌ی صوتی زنده (VoIP) معمولاً از <strong>UDP</strong> به جای <strong>TCP</strong> استفاده می‌شود؟</p>
 <p><strong>تمرین ۳:</strong> دستور مناسب در لینوکس و ویندوز برای پیدا کردن اینکه کدام برنامه روی پورت <code>443</code> گوش می‌دهد چیست؟</p>
+<p><strong>تمرین ۴:</strong> دو کارمند با دو لپ‌تاپ مختلف هم‌زمان به وب‌سرور <code>10.10.2.35:443</code> وصل می‌شوند. اگر اتفاقاً هر دو لپ‌تاپ پورت مبدأ <code>51000</code> انتخاب کرده باشند، آیا پاسخ‌ها قاطی می‌شود؟ چرا؟</p>
+<p><strong>تمرین ۵:</strong> یک بسته‌ی داده در لایه‌ی ۴، لایه‌ی ۳ و لایه‌ی ۲ به ترتیب چه نام (PDU) دارد؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
 <ol>
 <li>چون <code>ping</code> (ICMP) جواب می‌دهد، لایه‌های <strong>۱ (Physical)</strong>، <strong>۲ (Data Link)</strong> و <strong>۳ (Network)</strong> تا سرور سالم هستند. مشکل در لایه‌ی <strong>۴ (پورت 80/443 بسته در فایروال)</strong>، لایه‌ی <strong>۶ (خطای گواهی TLS)</strong> یا لایه‌ی <strong>۷ (خاموش بودن Nginx/Apache یا خطای DNS)</strong> است.</li>
 <li>در مکالمه‌ی زنده، تأخیر و ارسال مجدد بسته‌ی چند ثانیه قبل (رفتار TCP) باعث قطع‌ووصل آزاردهنده می‌شود؛ در UDP از دست رفتن چند میلی‌ثانیه صدا قابل‌تحمل‌تر از مکث و تأخیر است.</li>
 <li>لینوکس: <code>sudo ss -tulnp | grep :443</code> — ویندوز: <code>netstat -ano | findstr :443</code> و سپس پیدا کردن نام پروسه با <code>tasklist /FI "PID eq &lt;PID&gt;"</code>.</li>
+<li><strong>خیر، قاطی نمی‌شود!</strong> زیرا سرور هر اتصال را با <strong>5-Tuple</strong> (<code>Protocol, Src IP, Src Port, Dst IP, Dst Port</code>) تشخیص می‌دهد. چون <strong>Source IP</strong> دو لپ‌تاپ متفاوت است، دو نشست کاملاً مستقل‌اند.</li>
+<li>لایه‌ی ۴: <strong>Segment</strong> (در TCP) یا <strong>Datagram</strong> (در UDP) | لایه‌ی ۳: <strong>Packet</strong> | لایه‌ی ۲: <strong>Frame</strong>.</li>
 </ol>
 </details>
+<hr />
+<h2 id="پرسشهای-متداول-فصل-۲">❓ پرسش‌های متداول فصل ۲</h2>
+<p><strong>تفاوت مدل OSI و TCP/IP چیست و کدام واقعی‌تر است؟</strong>
+اینترنت واقعی روی <strong>TCP/IP</strong> (۴ لایه) ساخته شده، اما تمام مهندسان شبکه هنگام عیب‌یابی از شماره‌گذاری <strong>۷ لایه‌ی OSI</strong> استفاده می‌کنند چون دقیق‌تر است (مثلاً می‌گویند «مشکل لایه ۲ است» یعنی سوییچ/MAC/VLAN، یا «مشکل لایه ۳ است» یعنی IP/Router).</p>
+<p><strong>چرا DNS هم UDP 53 دارد و هم TCP 53؟</strong>
+پرس‌وجوی معمولی DNS خیلی کوچک و سریع است و روی <strong>UDP 53</strong> می‌رود؛ اما وقتی پاسخ بزرگ باشد (مثلاً با DNSSEC) یا دو سرور DNS کل فایل Zone را همگام کنند (<strong>Zone Transfer</strong>)، از <strong>TCP 53</strong> استفاده می‌شود.</p>
+<p>حالا که ساختار منطقی لایه‌ها را شناختیم، برویم سراغ سخت‌افزار واقعی در لایه‌ی ۱: <strong><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری و اتاق سرور</a></strong>!</p>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/01-network-fundamentals/"><small>← فصل قبلی</small>فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a><a class="next" href="/courses/network-plus/03-physical-media-and-cabling/"><small>فصل بعدی →</small>فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></nav>
       </main>
@@ -464,7 +477,7 @@ Get-NetTCPConnection -State Listen | Select-Object LocalAddress, LocalPort, Owni
         <div class="side-card">
           <h3>📚 سرفصل‌های دوره‌ی +Network</h3>
           <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر فصل‌ها…" autocomplete="off">
-          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a class="active" href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a class="active" href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
         </div>
 
         <div class="side-card">
@@ -516,6 +529,7 @@ Get-NetTCPConnection -State Listen | Select-Object LocalAddress, LocalPort, Owni
       <span>© ۲۰۲۵–۲۰۲۶ نعیم تک (naeim-tech.ir) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
       <div class="social-pill">
         <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -529,7 +543,7 @@ Get-NetTCPConnection -State Listen | Select-Object LocalAddress, LocalPort, Owni
     </div>
   </div>
 
-  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech", "summary": "آشنایی با ساختار دوره‌ی Network+، تطبیق کامل با ۵ دامنه‌ی رسمی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech که در تمام فصل‌ها ساخته می‌شود.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT", "summary": "مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "ساختار ۱۲۸ بیتی IPv6، دو قانون خلاصه‌سازی، انواع آدرس (Global Unicast، Link-Local، ULA، Multicast، Anycast)، SLAAC، روش‌های گذار (Dual-Stack/Tunneling) و تنظیم در ویندوز و لینوکس.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "تفاوت هاب و سوییچ (MAC Table و حوزه‌های Collision/Broadcast)، مفهوم و پیاده‌سازی VLAN، پورت Access و Trunk، تگ‌زنی 802.1Q در برابر ISL، جلوگیری از حلقه با STP/RSTP و تجمیع لینک با LACP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "استانداردهای IEEE 802.11 (Wi-Fi 4 تا 7)، باندهای 2.4/5/6 GHz و کانال‌های غیرهم‌پوشان، حالت‌های Ad-Hoc/Infrastructure، امنیت WPA2/WPA3 و 802.1X، مدل‌های کلود، SDN/SD-WAN، VXLAN و معماری Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "پوشش کامل دامنه‌ی سوم N10-009: افزونگی و FHRP (HSRP/VRRP)، Load Balancing، شاخص‌های SLA/RPO/RTO/MTTR/MTBF، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، Syslog، NetFlow و Baseline.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
   <script src="/assets/app.js"></script>
   <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';const dark = document.documentElement.getAttribute('data-theme') === 'dark';mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'default' });</script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>

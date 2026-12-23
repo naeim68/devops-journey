@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT | دوره‌ی CompTIA Network+ — نعیم تک</title>
-  <meta name="description" content="مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.">
+  <title>فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر | دوره‌ی CompTIA Network+ — نعیم تک</title>
+  <meta name="description" content="جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.">
   <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0b032d">
   <link rel="canonical" href="https://naeim-tech.ir/courses/network-plus/04-ipv4-subnetting-and-vlsm/">
+  <link rel="alternate" type="application/rss+xml" title="نعیم تک RSS" href="https://naeim-tech.ir/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,8 +19,8 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
-  <meta property="og:title" content="فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta property="og:description" content="مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.">
+  <meta property="og:title" content="فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر | دوره‌ی CompTIA Network+ — نعیم تک">
+  <meta property="og:description" content="جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/04-ipv4-subnetting-and-vlsm/">
   <meta property="og:image" content="https://naeim-tech.ir/assets/og-banner.png">
   <meta property="og:image:width" content="1200">
@@ -27,14 +28,15 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta name="twitter:description" content="مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.">
+  <meta name="twitter:title" content="فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر | دوره‌ی CompTIA Network+ — نعیم تک">
+  <meta name="twitter:description" content="جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/og-banner.png">
 
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT", "description": "مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.", "inLanguage": "fa", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "timeRequired": "PT10M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT", "item": "https://naeim-tech.ir/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "description": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "inLanguage": "fa", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "timeRequired": "PT15M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "item": "https://naeim-tech.ir/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "چرا همیشه ۲ آدرس از ظرفیت هر سابنت کم می‌شود ($2^h - 2$)؟", "acceptedAnswer": {"@type": "Answer", "text": "چون اولین آدرس (وقتی همه‌ی بیت‌های Host صفرند) به عنوان نام/شناسه‌ی شبکه (Network Number) و آخرین آدرس (وقتی همه‌ی بیت‌های Host یک‌اند) برای ارسال همگانی (Broadcast) رزرو شده و به کامپیوتر اختصاص داده نمی‌شود."}}, {"@type": "Question", "name": "چطور روی سابنتینگ واقعاً مسلط شوم؟", "acceptedAnswer": {"@type": "Answer", "text": "فقط با تمرین مداوم! روزی ۱۰ دقیقه وارد سایت رایگان subnetipv4.com شوید و با تکنیک Block Size ده سؤال حل کنید؛ بعد از ۵ روز، چشمی جواب می‌دهید!"}}]}</script>
 </head>
 <body>
   <header id="siteHeader" class="site-header">
@@ -70,7 +72,7 @@
       <span>/</span>
       <a href="/courses/network-plus/00-roadmap-and-scenario/">دوره‌ی CompTIA Network+</a>
       <span>/</span>
-      <span aria-current="page">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</span>
+      <span aria-current="page">فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</span>
     </nav>
 
     <header class="article-hero">
@@ -78,129 +80,213 @@
         <span class="domain-chip">Domain 1 • Networking Concepts</span>
         <span class="badge-free">رایگان • فارسی</span>
       </div>
-      <h1>فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</h1>
-      <p class="article-hero-summary">مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.</p>
+      <h1>فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</h1>
+      <p class="article-hero-summary">جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.</p>
       <div class="article-meta-bar">
         <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-        <span>⏱ زمان مطالعه: 10 دقیقه</span>
-        <span>📓 جزوه‌ی جلسات ۱، ۲ و ۳ (فایل‌های 01 و 02)</span>
-        <span>🗓 بروزرسانی: 2026-12-22</span>
+        <span>⏱ زمان مطالعه: 15 دقیقه</span>
+        <span>📓 جزوه‌ی جلسات ۱، ۲ و ۳ (فایل‌های 01 و 02) + آموزش گام‌به‌گام سابنتینگ برای مبتدی‌ها</span>
+        <span>🗓 بروزرسانی: 2026-12-23</span>
       </div>
     </header>
 
     <div class="article-grid">
       <main class="article-main">
         <article class="article">
-          <h1 id="فصل-۴-آدرسدهی-ipv4-سابنتینگ-cidr-vlsm-و-nat">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</h1>
-<p>این فصل مهم‌ترین مهارت محاسباتی شبکه‌ی <strong>Network+</strong> است. اگر سابنتینگ را عمیق بفهمید، مسیریابی، VLAN و فایروال برایتان مثل آب خوردن می‌شود.</p>
+          <h1 id="فصل-۴-آدرسدهی-ipv4-مبنای-دودویی-سابنتینگ-vlsm-و-nat-از-صفر-صفر">فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، VLSM و NAT از صفرِ صفر</h1>
+<p>اگر شنیده‌اید «سابنتینگ سخت‌ترین بخش شبکه است»، خیالتان راحت باشد — این فصل طوری نوشته شده که با یک جدول ۸ ستونی ساده، <strong>در کمتر از ۱۵ ثانیه هر سؤال سابنتینگی را بدون استرس حل کنید</strong>!</p>
 <hr />
-<h2 id="۴۱-ساختار-ipv4-و-مبنای-دودویی">۴.۱ ساختار IPv4 و مبنای دودویی</h2>
-<p>یک آدرس IPv4 دقیقاً <strong>۳۲ بیت</strong> است که به ۴ بخش ۸ بیتی (<strong>Octet</strong>) تقسیم می‌شود و به صورت دسیمال با نقطه جدا می‌گردد (<code>W.X.Y.Z</code>):
-- مقدار هر Octet بین <code>0</code> تا <code>255</code> است ($2^8 = 256$ حالت).
-- کل فضای IPv4 برابر است با: $2^{32} = 4,294,967,296$ آدرس.</p>
-<blockquote>
-<p><strong>اصلاح تاریخی از جزوه:</strong> در جزوه سال اتمام IPv4 حدود ۲۰۰۵ یادداشت شده بود؛ در واقع ذخیره‌ی مرکزی <strong>IANA</strong> در فوریه‌ی <strong>۲۰۱۱</strong> به پایان رسید و دفاتر منطقه‌ای (مثل RIPE NCC در اروپا و خاورمیانه) در سال‌های بعد به کمبود رسیدند. دو راه‌حل اصلی برای ادامه حیات اینترنت، <strong>NAT</strong> (کوتاه‌مدت) و <strong>IPv6</strong> (بلندمدت) بودند.</p>
-</blockquote>
-<h3 id="ارزش-مکانی-۸-بیت-یک-octet-جدول-طلایی">ارزش مکانی ۸ بیت یک Octet (جدول طلایی)</h3>
+<h2 id="۴۱-درس-پایهی-صفر-صفر-مبنای-دودویی-binary-و-تبدیل-اعداد">۴.۱ درس پایه‌ی صفرِ صفر: مبنای دودویی (Binary) و تبدیل اعداد</h2>
+<p>کامپیوترها فقط دو حالت را می‌فهمند: <strong><code>0</code></strong> (خاموش) و <strong><code>1</code></strong> (روشن). به هر خانه یک <strong>بیت (Bit)</strong> می‌گویند و به هر ۸ بیت یک <strong>بایت (Byte / Octet)</strong>.</p>
+<h3 id="جدول-جادویی-۸-بیت-این-۸-عدد-را-همیشه-جلوی-چشم-داشته-باشید">جدول جادویی ۸ بیت (این ۸ عدد را همیشه جلوی چشم داشته باشید!)</h3>
+<p>هر بیت از راست به چپ، دو برابر بیت قبلی ارزش دارد ($2^0$ تا $2^7$):</p>
 <table>
 <thead>
 <tr>
-<th>بیت</th>
-<th style="text-align: right;">128</th>
-<th style="text-align: right;">64</th>
-<th style="text-align: right;">32</th>
-<th style="text-align: right;">16</th>
-<th style="text-align: right;">8</th>
-<th style="text-align: right;">4</th>
-<th style="text-align: right;">2</th>
-<th style="text-align: right;">1</th>
+<th>شماره بیت</th>
+<th style="text-align: right;">بیت ۸</th>
+<th style="text-align: right;">بیت ۷</th>
+<th style="text-align: right;">بیت ۶</th>
+<th style="text-align: right;">بیت ۵</th>
+<th style="text-align: right;">بیت ۴</th>
+<th style="text-align: right;">بیت ۳</th>
+<th style="text-align: right;">بیت ۲</th>
+<th style="text-align: right;">بیت ۱</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>مثال: <code>192</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td>مثال: <code>224</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td>مثال: <code>240</code></td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
+<td><strong>ارزش مکانی</strong></td>
+<td style="text-align: right;"><strong>128</strong></td>
+<td style="text-align: right;"><strong>64</strong></td>
+<td style="text-align: right;"><strong>32</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>8</strong></td>
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;"><strong>1</strong></td>
 </tr>
 </tbody>
 </table>
+<p><em>(اگر هر ۸ بیت <code>1</code> باشند: $128+64+32+16+8+4+2+1 = \mathbf{255}$. اگر هر ۸ بیت <code>0</code> باشند: $\mathbf{0}$. دقیقاً به همین دلیل هر عدد در IPv4 بین <code>0</code> تا <code>255</code> است!)</em></p>
+<h3 id="روش-تبدیل-دسیمال-مبنای-۱۰-به-دودویی-مبنای-۲">روش تبدیل دسیمال (مبنای ۱۰) به دودویی (مبنای ۲)</h3>
+<p><strong>قانون ساده:</strong> از چپ به راست (از <code>128</code> به <code>1</code>) بپرسید «آیا این عدد داخل عدد من جا می‌شود؟» اگر بله، زیرش <strong><code>1</code></strong> بگذارید و از عددتان کم کنید؛ اگر نه، <strong><code>0</code></strong> بگذارید!</p>
+<p><strong>مثال ۱: تبدیل عدد <code>192</code> به دودویی</strong>
+- آیا <code>128</code> در <code>192</code> جا می‌شود؟ بله ← بیت اول <strong><code>1</code></strong> (باقی‌مانده: $192 - 128 = 64$)
+- آیا <code>64</code> در <code>64</code> جا می‌شود؟ بله ← بیت دوم <strong><code>1</code></strong> (باقی‌مانده: $64 - 64 = 0$)
+- چون باقی‌مانده صفر شد، بقیه‌ی بیت‌ها <strong><code>0</code></strong> هستند!
+- نتیجه: <code>192</code> = <strong><code>11000000</code></strong></p>
+<p><strong>مثال ۲: تبدیل عدد <code>231</code> به دودویی</strong>
+- <code>128</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>103</code>
+- <code>64</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>39</code>
+- <code>32</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>7</code>
+- <code>16</code>؟ نه (<code>0</code>) · <code>8</code>؟ نه (<code>0</code>)
+- <code>4</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>3</code> · <code>2</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>1</code> · <code>1</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>0</code>
+- نتیجه: <code>231</code> = <strong><code>11100111</code></strong></p>
+<h3 id="روش-برعکس-تبدیل-دودویی-به-دسیمال">روش برعکس: تبدیل دودویی به دسیمال</h3>
+<p>فقط ارزش مکانی خانه‌هایی را که <strong><code>1</code></strong> هستند با هم جمع کنید!
+- مثال: <code>11110000</code> ⟶ $128 + 64 + 32 + 16 = \mathbf{240}$
+- مثال: <code>00001010</code> ⟶ $8 + 2 = \mathbf{10}$</p>
 <hr />
-<h2 id="۴۲-netid-hostid-و-subnet-mask">۴.۲ NetID، HostID و Subnet Mask</h2>
-<p>هر آدرس IP مثل آدرس پستی از دو بخش تشکیل شده است:
-- <strong>NetID (بخش شبکه):</strong> مثل نام خیابان — تمام سیستم‌های یک LAN باید NetID یکسان داشته باشند.
-- <strong>HostID (بخش میزبان):</strong> مثل پلاک خانه — درون یک شبکه باید برای هر سیستم یکتا باشد.</p>
-<p>ابزاری که مرز بین NetID و HostID را مشخص می‌کند <strong>Subnet Mask</strong> است و به دو شکل نوشته می‌شود:
+<h2 id="۴۲-ساختار-ipv4-netid-hostid-و-subnet-mask">۴.۲ ساختار IPv4، NetID، HostID و Subnet Mask</h2>
+<p>یک آدرس <strong>IPv4</strong> دقیقاً <strong>۳۲ بیت</strong> است (۴ بخش ۸ بیتی به نام <strong>Octet</strong> که با نقطه جدا می‌شوند، مثل <code>192.168.100.1</code>). کل فضای ممکن آن برابر است با:
+$$2^{32} = 4,294,967,296 \text{ آدرس}$$</p>
+<p><em>(اصلاح تاریخی از جزوه: ذخیره‌ی مرکزی IANA در فوریه‌ی <strong>۲۰۱۱</strong> به پایان رسید؛ راه‌حل کوتاه‌مدت <strong>NAT</strong> و راه‌حل بلندمدت <strong>IPv6</strong> شد.)</em></p>
+<p>هر آدرس IP مثل آدرس پستی دو قسمت دارد:
+- <strong>NetID (بخش شبکه):</strong> مثل <strong>نام خیابان</strong> — تمام کامپیوترهای یک LAN باید NetID یکسان داشته باشند.
+- <strong>HostID (بخش میزبان):</strong> مثل <strong>پلاک خانه</strong> — درون یک شبکه باید برای هر دستگاه یکتا باشد.</p>
+<h3 id="subnet-mask-چیست-و-چه-کاری-میکند">Subnet Mask چیست و چه کاری می‌کند؟</h3>
+<p>به‌تنهایی از روی عدد <code>192.168.100.1</code> نمی‌توان فهمید کدام بخش «نام خیابان» و کدام بخش «پلاک خانه» است! <strong>Subnet Mask</strong> این مرز را مشخص می‌کند و به دو شکل نوشته می‌شود:
 1. <strong>Slash Notation (CIDR):</strong> مثلاً <code>/24</code> یعنی ۲۴ بیت سمت چپ NetID و $32 - 24 = 8$ بیت سمت راست HostID است.
-2. <strong>Dotted Decimal:</strong> به تعداد بیت‌های NetID عدد <code>1</code> و برای HostID عدد <code>0</code> می‌گذاریم:
-   - <code>/24</code> ⟶ <code>11111111.11111111.11111111.00000000</code> ⟶ <code>255.255.255.0</code>
-   - <code>/28</code> ⟶ <code>11111111.11111111.11111111.11110000</code> ⟶ <code>255.255.255.240</code>
-   - <code>/21</code> ⟶ <code>11111111.11111111.11111000.00000000</code> ⟶ <code>255.255.248.0</code></p>
-<h3 id="عملیات-منطقی-and-چگونه-سیستم-تشخیص-میدهد-مقصد-در-شبکهی-خودش-است">عملیات منطقی AND (چگونه سیستم تشخیص می‌دهد مقصد در شبکه‌ی خودش است؟)</h3>
-<p>وقتی سیستم شما با IP مبدأ می‌خواهد بسته‌ای بفرستد، <strong>IP مقصد را با Subnet Mask خودش AND بیتی</strong> می‌کند:
-- اگر NetID حاصل برابر NetID خودش شد ← مقصد در همان LAN است (مستقیم با ARP می‌فرستد).
-- اگر برابر نبود ← مقصد بیرون شبکه است؛ بسته را به <strong>Default Gateway (روتر)</strong> تحویل می‌دهد.</p>
-<hr />
-<h2 id="۴۳-محاسبهی-۵-مقدار-حیاتی-هر-سابنت">۴.۳ محاسبه‌ی ۵ مقدار حیاتی هر سابنت</h2>
-<p>اگر تعداد بیت‌های Host را $h$ بنامیم ($h = 32 - \text{prefix}$):
-1. <strong>Network Number (NN):</strong> همه‌ی بیت‌های HostID برابر <strong>صفر</strong> (قابل اختصاص به سیستم نیست).
-2. <strong>Broadcast Address (BC):</strong> همه‌ی بیت‌های HostID برابر <strong>یک</strong> (پیام به همه‌ی هاست‌های همان شبکه؛ قابل اختصاص نیست).
-3. <strong>First Valid IP:</strong> یک عدد بعد از NN.
-4. <strong>Last Valid IP:</strong> یک عدد قبل از BC.
-5. <strong>Maximum Valid Hosts:</strong> برابر $2^h - 2$ (دو آدرس کم‌شده همان NN و BC هستند).</p>
-<h3 id="مثال-حلشده-از-جزوه-2002002311419">مثال حل‌شده (از جزوه): <code>200.200.231.14/19</code></h3>
+2. <strong>Dotted Decimal:</strong> به تعداد بیت‌های NetID عدد <strong><code>1</code></strong> و برای HostID عدد <strong><code>0</code></strong> می‌گذاریم و هر ۸ بیت را دسیمال می‌خوانیم:
+   - <code>/24</code> ⟶ <code>11111111.11111111.11111111.00000000</code> ⟶ <strong><code>255.255.255.0</code></strong>
+   - <code>/26</code> ⟶ <code>11111111.11111111.11111111.11000000</code> ⟶ <strong><code>255.255.255.192</code></strong>
+   - <code>/28</code> ⟶ <code>11111111.11111111.11111111.11110000</code> ⟶ <strong><code>255.255.255.240</code></strong></p>
+<h3 id="عملیات-and-چطور-کامپیوتر-میفهمد-مقصد-داخل-شبکهی-خودش-است-یا-بیرون">عملیات AND (چطور کامپیوتر می‌فهمد مقصد داخل شبکه‌ی خودش است یا بیرون؟)</h3>
+<p>در منطق دودویی، عمل <strong>AND</strong> فقط وقتی خروجی <strong><code>1</code></strong> می‌دهد که <strong>هر دو بیت <code>1</code> باشند</strong> (<code>1 AND 1 = 1</code>، بقیه‌ی حالت‌ها <code>0</code>). کامپیوتر IP را با Mask خودش AND می‌کند تا <strong>Network Number (NN)</strong> را به دست آورد:</p>
+<pre><code class="language-text">IP Address:   192.168.100. 20   →  ... . 00010100
+Subnet Mask:  255.255.255.  0   →  ... . 00000000
+-------------------------------------------------- (AND)
+Network ID:   192.168.100.  0   →  ... . 00000000
+</code></pre>
 <ul>
-<li>پیشوند <code>/19</code> یعنی دو Octet اول کامل (16 بیت) + ۳ بیت از Octet سوم جزو NetID است.</li>
-<li>Octet سوم (<code>231</code>) در دودویی: <code>11100111</code></li>
-<li>۳ بیت اول را نگه می‌داریم و بقیه را صفر می‌کنیم: <code>11100000</code> = <code>224</code></li>
-<li><strong>Subnet Mask:</strong> <code>255.255.224.0</code></li>
-<li><strong>Network Number (NN):</strong> <code>200.200.224.0/19</code></li>
-<li><strong>تعداد هاست مجاز:</strong> $h = 32 - 19 = 13 \implies 2^{13} - 2 = 8,190$</li>
-<li><strong>First IP:</strong> <code>200.200.224.1</code></li>
-<li><strong>Last IP:</strong> <code>200.200.255.254</code></li>
-<li><strong>Broadcast (BC):</strong> <code>200.200.255.255</code> (چون ۵ بیت آخر Octet سوم یک می‌شود: <code>11111111 = 255</code>)</li>
+<li>اگر NetID مقصد برابر NetID خودش بود ← مستقیم در همان LAN (با ARP) می‌فرستد.</li>
+<li>اگر متفاوت بود ← بسته را تحویل <strong>Default Gateway (روتر)</strong> می‌دهد!</li>
 </ul>
-<blockquote>
-<p><strong>روش سریع Block Size (تکنیک طلایی آزمون):</strong>
-مقدار آخرین Octet غیرصفر Mask را از <code>256</code> کم کنید!
-در مثال <code>/19</code> (ماسک <code>255.255.224.0</code>): Block Size برابر $256 - 224 = 32$ است. پس شبکه‌ها در Octet سوم مضرب ۳۲ هستند: <code>0, 32, 64, 96, 128, 160, 192, 224</code>. عدد <code>231</code> بین <code>224</code> و <code>256</code> است ← پس NN برابر <code>224.0</code> و BC برابر <code>255.255</code> است!</p>
-</blockquote>
 <hr />
-<h2 id="۴۴-کلاسهای-ipv4-classful-در-برابر-classless-و-آدرسهای-ویژه">۴.۴ کلاس‌های IPv4، Classful در برابر Classless و آدرس‌های ویژه</h2>
+<h2 id="۴۳-جدول-جادویی-سابنتینگ-و-تکنیک-۱۵-ثانیهای-block-size">۴.۳ جدول جادویی سابنتینگ و تکنیک ۱۵ ثانیه‌ای (Block Size)</h2>
+<p>برای هر سابنت ۵ عدد حیاتی باید حساب شود (اگر $h = 32 - \text{prefix}$ تعداد بیت‌های Host باشد):
+1. <strong>Network Number (NN):</strong> اولین آدرس (همه‌ی بیت‌های Host صفر) — قابل دادن به کامپیوتر <strong>نیست</strong>.
+2. <strong>Broadcast Address (BC):</strong> آخرین آدرس (همه‌ی بیت‌های Host یک) — ارسال به همه‌ی سیستم‌های همان شبکه؛ قابل دادن به کامپیوتر <strong>نیست</strong>.
+3. <strong>First Valid IP:</strong> یک عدد بعد از NN (<code>NN + 1</code>).
+4. <strong>Last Valid IP:</strong> یک عدد قبل از BC (<code>BC - 1</code>).
+5. <strong>تعداد هاست معتبر (Usable Hosts):</strong> برابر $2^h - 2$ (چون NN و BC رزرو هستند).</p>
+<h3 id="جدول-طلایی-سابنتینگ-24-تا-30-۹۰-کار-روزمرهی-شما">جدول طلایی سابنتینگ (<code>/24</code> تا <code>/30</code> — ۹۰٪ کار روزمره‌ی شما!)</h3>
+<table>
+<thead>
+<tr>
+<th>پیشوند CIDR</th>
+<th>Subnet Mask</th>
+<th style="text-align: right;">بیت Host ($h$)</th>
+<th style="text-align: right;">کل آدرس‌ها (<strong>Block Size</strong>)</th>
+<th style="text-align: right;"><strong>هاست‌های قابل استفاده ($2^h - 2$)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>/24</code></strong></td>
+<td><code>255.255.255.0</code></td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><strong>256</strong></td>
+<td style="text-align: right;"><strong>254</strong></td>
+</tr>
+<tr>
+<td><strong><code>/25</code></strong></td>
+<td><code>255.255.255.128</code></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;"><strong>128</strong></td>
+<td style="text-align: right;"><strong>126</strong></td>
+</tr>
+<tr>
+<td><strong><code>/26</code></strong></td>
+<td><code>255.255.255.192</code></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><strong>64</strong></td>
+<td style="text-align: right;"><strong>62</strong></td>
+</tr>
+<tr>
+<td><strong><code>/27</code></strong></td>
+<td><code>255.255.255.224</code></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><strong>32</strong></td>
+<td style="text-align: right;"><strong>30</strong></td>
+</tr>
+<tr>
+<td><strong><code>/28</code></strong></td>
+<td><code>255.255.255.240</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;"><strong>14</strong></td>
+</tr>
+<tr>
+<td><strong><code>/29</code></strong></td>
+<td><code>255.255.255.248</code></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><strong>8</strong></td>
+<td style="text-align: right;"><strong>6</strong></td>
+</tr>
+<tr>
+<td><strong><code>/30</code></strong></td>
+<td><code>255.255.255.252</code></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><strong>4</strong></td>
+<td style="text-align: right;"><strong>2</strong> (لینک بین دو روتر)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>فرمول سریع Block Size (بهترین تکنیک دنیا!):</strong>
+آخرین عدد غیرصفر در Subnet Mask را از <strong><code>256</code></strong> کم کنید!
+مثلاً برای <code>/27</code> (ماسک <code>255.255.255.224</code>):
+$$\text{Block Size} = 256 - 224 = \mathbf{32}$$
+یعنی سابنت‌های شما دقیقاً ۳۲ تا ۳۲ تا جلو می‌روند: <code>0</code>، <code>32</code>، <code>64</code>، <code>96</code>، <code>128</code>، <code>160</code>، <code>192</code>، <code>224</code>!</p>
+</blockquote>
+<h3 id="سه-مثال-حلشده-از-ساده-تا-پیشرفته">سه مثال حل‌شده از ساده تا پیشرفته</h3>
+<h4 id="مثال-a-سطح-ساده-192168107526">مثال A (سطح ساده): <code>192.168.10.75/26</code></h4>
+<ol>
+<li>پیشوند <code>/26</code> ⟹ ماسک <code>255.255.255.192</code> (در Octet چهارم) ⟹ <strong>Block Size</strong> = $256 - 192 = \mathbf{64}$.</li>
+<li>مضرب‌های ۶۴ عبارتند از: <code>0</code>، <strong><code>64</code></strong>، <strong><code>128</code></strong>، <code>192</code>. عدد <code>75</code> بین <code>64</code> و <code>128</code> افتاده است!</li>
+<li>پس:
+   - <strong>NN:</strong> <code>192.168.10.64/26</code>
+   - <strong>Broadcast (BC):</strong> یک عدد قبل از شروع سابنت بعدی (<code>128 - 1</code>) ⟹ <code>192.168.10.127</code>
+   - <strong>First IP:</strong> <code>192.168.10.65</code> | <strong>Last IP:</strong> <code>192.168.10.126</code> | <strong>هاست مجاز:</strong> $64 - 2 = \mathbf{62}$</li>
+</ol>
+<h4 id="مثال-b-سطح-متوسط-از-جزوه-2002002311419">مثال B (سطح متوسط — از جزوه): <code>200.200.231.14/19</code></h4>
+<ol>
+<li><code>/19</code> یعنی ۱۶ بیت + ۳ بیت در Octet سوم ⟹ ماسک <code>255.255.224.0</code>.</li>
+<li><strong>Block Size</strong> در Octet سوم: $256 - 224 = \mathbf{32}$.</li>
+<li>مضرب‌های ۳۲: <code>0, 32, 64, 96, 128, 160, 192, 224, 256</code>. عدد <code>231</code> بین <strong><code>224</code></strong> و <strong><code>256</code></strong> است!</li>
+<li>پس:
+   - <strong>NN:</strong> <code>200.200.224.0/19</code>
+   - <strong>BC:</strong> یک عدد قبل از <code>256.0</code> ⟹ <code>200.200.255.255</code>
+   - <strong>First IP:</strong> <code>200.200.224.1</code> | <strong>Last IP:</strong> <code>200.200.255.254</code>
+   - <strong>هاست مجاز:</strong> $h = 32 - 19 = 13 \implies 2^{13} - 2 = \mathbf{8,190}$</li>
+</ol>
+<h4 id="مثال-c-سطح-حرفهای-172164520022">مثال C (سطح حرفه‌ای): <code>172.16.45.200/22</code></h4>
+<ol>
+<li><code>/22</code> ⟹ ماسک <code>255.255.252.0</code> ⟹ Block Size در Octet سوم: $256 - 252 = \mathbf{4}$.</li>
+<li>مضرب ۴ نزدیک <code>45</code>: <strong><code>44</code></strong> تا <strong><code>48</code></strong>.</li>
+<li><strong>NN:</strong> <code>172.16.44.0/22</code> | <strong>BC:</strong> <code>172.16.47.255</code> | <strong>رنج معتبر:</strong> <code>172.16.44.1</code> تا <code>172.16.47.254</code> | <strong>هاست‌ها:</strong> $2^{10} - 2 = \mathbf{1,022}$.</li>
+</ol>
+<hr />
+<h2 id="۴۴-کلاسهای-ipv4-آدرسهای-خصوصی-private-و-انواع-ارسال-cast">۴.۴ کلاس‌های IPv4، آدرس‌های خصوصی (Private) و انواع ارسال (Cast)</h2>
+<p>در گذشته آدرس‌ها به شکل ثابت (<strong>Classful</strong>) تقسیم می‌شدند؛ امروز در اینترنت و شرکت‌ها فقط از روش انعطاف‌پذیر <strong>Classless (CIDR)</strong> استفاده می‌شود:</p>
 <table>
 <thead>
 <tr>
 <th>کلاس</th>
 <th>رنج Octet اول</th>
-<th>ماسک پیش‌فرض (Classful)</th>
-<th style="text-align: right;">تعداد هاست هر شبکه</th>
+<th>ماسک پیش‌فرض (تاریخی)</th>
 <th>کاربرد</th>
 </tr>
 </thead>
@@ -208,249 +294,244 @@
 <tr>
 <td><strong>A</strong></td>
 <td><code>1 – 126</code></td>
-<td><strong>/8</strong> (<code>255.0.0.0</code>)</td>
-<td style="text-align: right;">16,777,214</td>
-<td>سازمان‌های بسیار بزرگ</td>
+<td><strong><code>/8</code></strong> (<code>255.0.0.0</code>) <em>(اصلاح جزوه: نه <code>/18</code>)</em></td>
+<td>شبکه‌های بسیار بزرگ (16.7 میلیون هاست)</td>
 </tr>
 <tr>
 <td><strong>B</strong></td>
 <td><code>128 – 191</code></td>
-<td><strong>/16</strong> (<code>255.255.0.0</code>)</td>
-<td style="text-align: right;">65,534</td>
-<td>سازمان‌های متوسط</td>
+<td><code>/16</code> (<code>255.255.0.0</code>)</td>
+<td>شبکه‌های متوسط (65,534 هاست)</td>
 </tr>
 <tr>
 <td><strong>C</strong></td>
 <td><code>192 – 223</code></td>
-<td><strong>/24</strong> (<code>255.255.255.0</code>)</td>
-<td style="text-align: right;">254</td>
-<td>شبکه‌های کوچک</td>
+<td><code>/24</code> (<code>255.255.255.0</code>)</td>
+<td>شبکه‌های کوچک (254 هاست)</td>
 </tr>
 <tr>
 <td><strong>D</strong></td>
 <td><code>224 – 239</code></td>
 <td>—</td>
-<td style="text-align: right;">—</td>
-<td><strong>Multicast</strong> (ارسال به گروه)</td>
+<td><strong>Multicast</strong> (ارسال به یک گروه خاص)</td>
 </tr>
 <tr>
 <td><strong>E</strong></td>
 <td><code>240 – 255</code></td>
 <td>—</td>
-<td style="text-align: right;">—</td>
-<td>رزرو/آزمایشی (Experimental)</td>
+<td>رزرو آزمایشی <em>(اصلاح جزوه: تا 255 نه 254)</em></td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>دو اصلاح مهم از جزوه:</strong>
-1. ماسک پیش‌فرض کلاس A برابر <strong><code>/8</code></strong> است (در جدول صفحه‌ی ۱۴ جزوه اشتباهاً <code>/18</code> نوشته شده بود).
-2. رنج کلاس E تا <strong><code>255</code></strong> است (<code>240.0.0.0/4</code>)، نه <code>254</code>.</p>
-</blockquote>
-<h3 id="آدرسهای-خصوصی-rfc-1918-و-ویژه">آدرس‌های خصوصی (RFC 1918) و ویژه</h3>
+<h3 id="آدرسهای-خصوصی-rfc-1918-و-ویژه-باید-حفظ-باشید">آدرس‌های خصوصی (RFC 1918) و ویژه (باید حفظ باشید!)</h3>
 <table>
 <thead>
 <tr>
 <th>نام</th>
 <th>رنج آدرس</th>
 <th>CIDR</th>
-<th>توضیح</th>
+<th>کاربرد</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Private Class A</strong></td>
+<td><strong>Private A</strong></td>
 <td><code>10.0.0.0 – 10.255.255.255</code></td>
 <td><code>10.0.0.0/8</code></td>
-<td>رایگان برای شبکه‌های داخلی؛ در اینترنت مسیریابی نمی‌شود</td>
+<td>شبکه‌های سازمانی بزرگ (مثل <strong>NovaTech</strong>)</td>
 </tr>
 <tr>
-<td><strong>Private Class B</strong></td>
+<td><strong>Private B</strong></td>
 <td><code>172.16.0.0 – 172.31.255.255</code></td>
 <td><code>172.16.0.0/12</code></td>
-<td>۱۶ شبکه‌ی <code>/16</code> متوالی</td>
+<td>شبکه‌های متوسط و لینک‌های داخلی</td>
 </tr>
 <tr>
-<td><strong>Private Class C</strong></td>
+<td><strong>Private C</strong></td>
 <td><code>192.168.0.0 – 192.168.255.255</code></td>
 <td><code>192.168.0.0/16</code></td>
-<td>رایج در مودم‌های خانگی و دفاتر کوچک</td>
+<td>مودم خانگی و دفاتر کوچک</td>
 </tr>
 <tr>
 <td><strong>Loopback</strong></td>
 <td><code>127.0.0.0 – 127.255.255.255</code></td>
 <td><code>127.0.0.0/8</code></td>
-<td>تست پشته‌ی TCP/IP خود سیستم (<code>127.0.0.1</code> / <code>localhost</code>)</td>
+<td>تست خود سیستم (<code>127.0.0.1</code> / <code>localhost</code>)</td>
 </tr>
 <tr>
-<td><strong>APIPA (Link-Local)</strong></td>
+<td><strong>APIPA</strong></td>
 <td><code>169.254.0.0 – 169.254.255.255</code></td>
 <td><code>169.254.0.0/16</code></td>
-<td>آدرس خودکار سیستم وقتی DHCP در دسترس نباشد (جزو RFC 1918 نیست)</td>
+<td>آدرس اضطراری Link-Local هنگام نبود DHCP (جزو RFC 1918 نیست)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="سلسلهمراتب-توزیع-ip-عمومی-public">سلسله‌مراتب توزیع IP عمومی (Public)</h3>
-<p>IPهای عمومی در اینترنت یکتا و پولی هستند: <strong>IANA</strong> بلوک‌ها را به ۵ دفتر منطقه‌ای (<strong>RIR</strong>، مثل <strong>RIPE NCC</strong> برای اروپا و ایران) می‌دهد ← RIRها به <strong>ISP</strong>ها ← ISPها به سازمان‌ها و کاربران.</p>
-<hr />
-<h2 id="۴۵-انواع-ارسال-ترافیک-cast-types">۴.۵ انواع ارسال ترافیک (Cast Types)</h2>
+<p><em>(سلسله‌مراتب توزیع IP عمومی: <strong>IANA</strong> ← ۵ دفتر منطقه‌ای <strong>RIR</strong> مثل <strong>RIPE NCC</strong> ← <strong>ISP</strong>ها ← مشتریان.)</em></p>
+<h3 id="انواع-ارسال-بسته-cast-types">انواع ارسال بسته (Cast Types)</h3>
 <ul>
-<li><strong>Unicast:</strong> یک‌به‌یک (یک فرستنده به یک گیرنده‌ی مشخص).</li>
-<li><strong>Broadcast:</strong> یک‌به‌همه در همان سابنت (مقصد: آدرس BC سابنت یا <code>255.255.255.255</code>). روتر Broadcast را عبور نمی‌دهد.</li>
-<li><strong>Multicast:</strong> یک‌به‌گروه مشخص (<code>224.0.0.0/4</code>)، مثل استریم IPTV یا آپدیت پروتکل‌های مسیریابی (<code>224.0.0.5</code> برای OSPF).</li>
-<li><strong>Anycast:</strong> یک آدرس روی چند سرور جغرافیایی؛ شبکه بسته را به <strong>نزدیک‌ترین</strong> سرور می‌رساند (مثل DNS <code>1.1.1.1</code> و <code>8.8.8.8</code>).</li>
+<li><strong>Unicast:</strong> یک به یک | <strong>Broadcast:</strong> یک به همه در همان سابنت | <strong>Multicast:</strong> یک به گروه مشخص (<code>224.0.0.0/4</code>) | <strong>Anycast:</strong> یک IP روی چند سرور دنیا؛ بسته به نزدیک‌ترین سرور می‌رسد (مثل <code>1.1.1.1</code>).</li>
 </ul>
 <hr />
-<h2 id="۴۶-طراحی-سابنتینگ-با-vlsm-variable-length-subnet-masking">۴.۶ طراحی سابنتینگ با VLSM (Variable Length Subnet Masking)</h2>
-<p>در سیستم قدیمی <strong>Classful</strong> اگر ۴۰۰ IP می‌خواستید، مجبور بودید یک کلاس B (با ۶۵٬۵۳۴ آدرس!) بگیرید و ۶۵ هزار IP هدر می‌رفت. با <strong>CIDR و VLSM</strong> دقیقاً به اندازه‌ی نیاز هر بخش، ماسک متناسب انتخاب می‌کنیم (مثلاً برای ۴۰۰ IP یک <code>/23</code> می‌گیریم که $2^9 - 2 = 510$ آدرس می‌دهد).</p>
-<h3 id="قاعدهی-طلایی-vlsm-گامبهگام">قاعده‌ی طلایی VLSM (گام‌به‌گام)</h3>
+<h2 id="۴۵-طراحی-حرفهای-با-vlsm-قدمبهقدم-روی-شرکت-novatech">۴.۵ طراحی حرفه‌ای با VLSM (قدم‌به‌قدم روی شرکت NovaTech)</h2>
+<p><strong>VLSM (Variable Length Subnet Masking)</strong> یعنی به جای اینکه به یک تیم ۱۲ نفره ۲۵۴ تا IP بدهیم و ۲۴۲ آدرس هدر برود، <strong>دقیقاً به اندازه‌ی نیاز هر تیم</strong> سابنت ببریم!</p>
+<h3 id="قانون-طلایی-۳-مرحلهای-vlsm">قانون طلایی ۳ مرحله‌ای VLSM:</h3>
 <ol>
-<li>نیاز بخش‌ها را از <strong>بزرگ‌ترین به کوچک‌ترین</strong> مرتب کنید.</li>
-<li>برای هر بخش کوچک‌ترین توان ۲ را بیابید که $2^h - 2 \ge \text{تعداد نیاز}$.</li>
-<li>از ابتدای بلوک، بدون هم‌پوشانی (Overlap)، به ترتیب اختصاص دهید.</li>
+<li>دپارتمان‌ها را از <strong>بزرگ‌ترین نیاز به کوچک‌ترین</strong> مرتب کنید (هرگز برعکس نروید وگرنه سابنت‌ها هم‌پوشانی پیدا می‌کنند!).</li>
+<li>برای هر بخش از جدول طلایی، کوچک‌ترین پیشوندی را بردارید که هاست‌هایش ≥ نیاز باشد.</li>
+<li>هر سابنت جدید دقیقاً از <strong><code>Broadcast قبلی + 1</code></strong> شروع می‌شود!</li>
 </ol>
-<hr />
-<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
-<p>بلوک اختصاصی دفتر تهران شرکت <strong>NovaTech</strong> برابر <code>10.10.0.0/22</code> است. بیایید ۷ شبکه‌ی دفتر تهران را با <strong>VLSM</strong> بدون هدررفت طراحی کنیم:</p>
+<h3 id="اجرای-گامبهگام-روی-بلوک-10100022-شرکت-novatech">🏢 اجرای گام‌به‌گام روی بلوک <code>10.10.0.0/22</code> شرکت NovaTech</h3>
 <table>
 <thead>
 <tr>
-<th style="text-align: right;">اولویت (بزرگ به کوچک)</th>
+<th style="text-align: right;">گام</th>
 <th>بخش / VLAN</th>
-<th style="text-align: right;">نیاز واقعی</th>
-<th>کوچک‌ترین سابنت</th>
-<th style="text-align: right;">ظرفیت</th>
-<th>شبکه‌ی اختصاص‌یافته</th>
-<th>رنج هاست معتبر</th>
-<th>Broadcast</th>
+<th style="text-align: right;">نیاز</th>
+<th>سابنت انتخابی (Block)</th>
+<th>شروع (NN)</th>
+<th>رنج معتبر</th>
+<th>پایان (BC)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">1</td>
+<td style="text-align: right;">۱</td>
 <td>Engineering (VLAN 20)</td>
 <td style="text-align: right;">50</td>
-<td><code>/26</code></td>
-<td style="text-align: right;">62</td>
+<td><strong><code>/26</code></strong> (Block=64, 62 هاست)</td>
 <td><code>10.10.0.0/26</code></td>
 <td><code>.0.1 – .0.62</code></td>
 <td><code>10.10.0.63</code></td>
 </tr>
 <tr>
-<td style="text-align: right;">2</td>
+<td style="text-align: right;">۲</td>
 <td>Guest Wi-Fi (VLAN 60)</td>
 <td style="text-align: right;">60</td>
-<td><code>/26</code></td>
-<td style="text-align: right;">62</td>
+<td><strong><code>/26</code></strong> (Block=64, 62 هاست)</td>
 <td><code>10.10.0.64/26</code></td>
 <td><code>.0.65 – .0.126</code></td>
 <td><code>10.10.0.127</code></td>
 </tr>
 <tr>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">۳</td>
 <td>Finance &amp; HR (VLAN 30)</td>
 <td style="text-align: right;">25</td>
-<td><code>/27</code></td>
-<td style="text-align: right;">30</td>
+<td><strong><code>/27</code></strong> (Block=32, 30 هاست)</td>
 <td><code>10.10.1.0/27</code></td>
 <td><code>.1.1 – .1.30</code></td>
 <td><code>10.10.1.31</code></td>
 </tr>
 <tr>
-<td style="text-align: right;">4</td>
+<td style="text-align: right;">۴</td>
 <td>Internal Servers (VLAN 40)</td>
 <td style="text-align: right;">20</td>
-<td><code>/27</code></td>
-<td style="text-align: right;">30</td>
+<td><strong><code>/27</code></strong> (Block=32, 30 هاست)</td>
 <td><code>10.10.1.32/27</code></td>
 <td><code>.1.33 – .1.62</code></td>
 <td><code>10.10.1.63</code></td>
 </tr>
 <tr>
-<td style="text-align: right;">5</td>
+<td style="text-align: right;">۵</td>
 <td>IT &amp; DevOps (VLAN 10)</td>
 <td style="text-align: right;">12</td>
-<td><code>/28</code></td>
-<td style="text-align: right;">14</td>
+<td><strong><code>/28</code></strong> (Block=16, 14 هاست)</td>
 <td><code>10.10.2.0/28</code></td>
 <td><code>.2.1 – .2.14</code></td>
 <td><code>10.10.2.15</code></td>
 </tr>
 <tr>
-<td style="text-align: right;">6</td>
+<td style="text-align: right;">۶</td>
 <td>Management (VLAN 99)</td>
 <td style="text-align: right;">12</td>
-<td><code>/28</code></td>
-<td style="text-align: right;">14</td>
+<td><strong><code>/28</code></strong> (Block=16, 14 هاست)</td>
 <td><code>10.10.2.16/28</code></td>
 <td><code>.2.17 – .2.30</code></td>
 <td><code>10.10.2.31</code></td>
 </tr>
 <tr>
-<td style="text-align: right;">7</td>
+<td style="text-align: right;">۷</td>
 <td>DMZ (VLAN 50)</td>
 <td style="text-align: right;">5</td>
-<td><code>/28</code></td>
-<td style="text-align: right;">14</td>
+<td><strong><code>/28</code></strong> (Block=16, 14 هاست)</td>
 <td><code>10.10.2.32/28</code></td>
 <td><code>.2.33 – .2.46</code></td>
 <td><code>10.10.2.47</code></td>
 </tr>
 </tbody>
 </table>
-<p><em>(دقت کنید رنج‌های <code>10.10.0.128/25</code> و <code>10.10.1.64/26</code> برای رشد آینده‌ی تیم‌ها رزرو باقی مانده‌اند — یک عادت حرفه‌ای در طراحی واقعی!)</em></p>
+<p><em>(توجه کنید در مثال بالا عمداً بخش‌های <code>/27</code> را در <code>10.10.1.x</code> و <code>/28</code>ها را در <code>10.10.2.x</code> چیدیم تا رنج‌های خالی <code>10.10.0.128/25</code> و <code>10.10.1.64/26</code> برای رشد آینده و خوانایی فوق‌العاده باقی بمانند!)</em></p>
 <hr />
-<h2 id="۴۷-nat-و-pat-عبور-از-شبکهی-private-به-اینترنت">۴.۷ NAT و PAT (عبور از شبکه‌ی Private به اینترنت)</h2>
-<p>چون روترهای اینترنت بسته‌های دارای IP مبدأ Private را دور می‌ریزند، روتر مرزی (یا فایروال) از <strong>NAT (Network Address Translation)</strong> استفاده می‌کند:</p>
+<h2 id="۴۶-nat-و-pat-چگونه-۱۱۰-سیستم-خصوصی-با-یک-ip-عمومی-به-اینترنت-میروند">۴.۶ NAT و PAT (چگونه ۱۱۰ سیستم خصوصی با یک IP عمومی به اینترنت می‌روند؟)</h2>
+<p>روترهای اینترنت بسته‌های دارای IP مبدأ Private (<code>10.x</code>، <code>192.168.x</code>) را دور می‌ریزند. روتر مرزی (<code>HQ-R1</code>) با <strong>NAT</strong> آدرس مبدأ را در مرز شبکه ترجمه می‌کند:</p>
+<pre><code class="language-text">[PC1: 10.10.0.10:51200] ──► [HQ-R1 با PAT] ──► [اینترنت: 203.0.113.2:40001]
+[PC2: 10.10.0.11:51200] ──► [  NAT Table ] ──► [اینترنت: 203.0.113.2:40002]
+</code></pre>
 <table>
 <thead>
 <tr>
 <th>نوع NAT</th>
 <th>عملکرد</th>
-<th>کاربرد در NovaTech</th>
+<th>مثال در NovaTech</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Static NAT (1:1)</strong></td>
-<td>یک IP داخلی دقیقاً به یک IP عمومی نگاشت می‌شود</td>
-<td>وب‌سرور DMZ (<code>10.10.2.35</code> ↔ IP عمومی سایت)</td>
+<td>یک IP داخلی همیشه به یک IP عمومی مشخص نگاشت می‌شود</td>
+<td>سرور عمومی خاص</td>
 </tr>
 <tr>
 <td><strong>Dynamic NAT (Pool)</strong></td>
-<td>IPهای داخلی از یک استخر چندتایی IP عمومی قرض می‌گیرند</td>
-<td>سازمان‌هایی با چند IP عمومی ثابت</td>
+<td>اختصاص موقت از یک استخر چندتایی IP عمومی</td>
+<td>سازمان با چند IP عمومی</td>
 </tr>
 <tr>
 <td><strong>PAT / NAT Overload (Many:1)</strong></td>
-<td>صدها سیستم داخلی با <strong>یک IP عمومی</strong> و <strong>پورت‌های مبدأ متفاوت</strong> به اینترنت وصل می‌شوند</td>
-<td>دسترسی همه‌ی کارمندان NovaTech به اینترنت</td>
+<td>صدها سیستم داخلی با <strong>یک IP عمومی</strong> و <strong>پورت‌های مبدأ متفاوت</strong> (جدول بالا!)</td>
+<td>اینترنت همه‌ی کارمندان و مودم خانگی شما</td>
 </tr>
 <tr>
 <td><strong>Port Forwarding (DNAT)</strong></td>
-<td>یک پورت خاص روی IP عمومی به یک سرور داخلی هدایت می‌شود</td>
-<td>ارسال پورت <code>443</code> به Reverse Proxy در DMZ</td>
+<td>ارسال درخواست بیرونی روی یک پورت خاص (مثل <code>443</code>) به یک سرور داخلی</td>
+<td>وب‌سرور DMZ (<code>203.0.113.2:443 → 10.10.2.35:443</code>)</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="تمرینهای-فصل-۴">📝 تمرین‌های فصل ۴</h2>
-<p><strong>تمرین ۱:</strong> برای آدرس <code>172.16.45.200/22</code> مقادیر Subnet Mask، Network Number، First IP، Last IP، Broadcast و تعداد هاست معتبر را محاسبه کنید.</p>
-<p><strong>تمرین ۲:</strong> یک لینک نقطه‌به‌نقطه بین دو روتر داریم (مثل لینک تهران–شیراز). بهترین پیشوند CIDR که کمترین IP را هدر دهد کدام است و چند هاست می‌دهد؟</p>
-<p><strong>تمرین ۳:</strong> آیا سیستم <code>10.10.1.25/27</code> و سیستم <code>10.10.1.35/27</code> بدون روتر می‌توانند با هم ارتباط بگیرند؟ با روش AND یا Block Size اثبات کنید.</p>
+<h2 id="تمرینهای-فصل-۴-از-صفر-تا-پیشرفته-حتما-روی-کاغذ-حل-کنید">📝 تمرین‌های فصل ۴ (از صفر تا پیشرفته — حتماً روی کاغذ حل کنید!)</h2>
+<p><strong>تمرین ۱ (مبنای ۲):</strong> عدد دسیمال <code>172</code> را به دودویی ۸ بیتی و عدد دودویی <code>11111000</code> را به دسیمال تبدیل کنید.</p>
+<p><strong>تمرین ۲ (Mask):</strong> Subnet Mask دسیمال پیشوندهای <code>/25</code>، <code>/28</code> و <code>/21</code> چیست؟</p>
+<p><strong>تمرین ۳ (سابنت ساده):</strong> برای آدرس <code>192.168.50.100/27</code> مقادیر NN، First IP، Last IP، Broadcast و تعداد هاست معتبر را بیابید.</p>
+<p><strong>تمرین ۴ (سابنت متوسط):</strong> برای آدرس <code>172.16.45.200/22</code> مقادیر NN، First IP، Last IP، Broadcast و تعداد هاست را حساب کنید.</p>
+<p><strong>تمرین ۵ (تشخیص هم‌شبکه بودن):</strong> آیا دو سیستم <code>10.10.1.25/27</code> و <code>10.10.1.35/27</code> بدون روتر مستقیم با هم ارتباط می‌گیرند؟ چرا؟</p>
+<p><strong>تمرین ۶ (انتخاب سابنت):</strong> یک بخش جدید در شرکت ۴۰۰ کامپیوتر دارد. کوچک‌ترین پیشوند CIDR مناسب چیست و چند هاست می‌دهد؟</p>
+<p><strong>تمرین ۷ (لینک روتر به روتر):</strong> برای لینک بین دو روتر تهران و شیراز بهترین پیشوند CIDR کدام است؟</p>
+<p><strong>تمرین ۸ (VLSM):</strong> از شبکه‌ی <code>192.168.1.0/24</code>، با روش VLSM سه سابنت بدون هم‌پوشانی برای تیم A (۱۰۰ نفر)، تیم B (۴۵ نفر) و تیم C (۱۰ نفر) بسازید.</p>
 <details>
-<summary>نمایش پاسخ تمرین‌ها</summary>
+<summary>نمایش پاسخ گام‌به‌گام تمرین‌ها</summary>
 <ol>
-<li><code>/22</code> یعنی <code>255.255.252.0</code> ← Block Size در Octet سوم: $256 - 252 = 4$. مضرب‌های ۴ نزدیک ۴۵ عبارتند از <code>44</code> و <code>48</code>.
-   - <strong>NN:</strong> <code>172.16.44.0/22</code>
-   - <strong>First IP:</strong> <code>172.16.44.1</code>
-   - <strong>Last IP:</strong> <code>172.16.47.254</code>
-   - <strong>BC:</strong> <code>172.16.47.255</code>
-   - <strong>تعداد هاست:</strong> $2^{10} - 2 = 1,022$</li>
-<li>پیشوند <strong><code>/30</code></strong> (<code>255.255.255.252</code>) که دقیقاً $2^2 - 2 = 2$ هاست معتبر می‌دهد (در شبکه‌های مدرن نقطه‌به‌نقطه مطابق RFC 3021 از <code>/31</code> هم استفاده می‌شود).</li>
-<li><strong>خیر!</strong> در <code>/27</code> (ماسک <code>255.255.255.224</code>)، Block Size برابر <code>32</code> است. سابنت اول <code>10.10.1.0 – 10.10.1.31</code> (شامل <code>.25</code>) و سابنت دوم <code>10.10.1.32 – 10.10.1.63</code> (شامل <code>.35</code>) است؛ پس در دو شبکه‌ی متفاوتند و به روتر نیاز دارند.</li>
+<li><code>172</code> = $128 + 32 + 8 + 4$ ⟹ <strong><code>10101100</code></strong>. عدد <code>11111000</code> = $128+64+32+16+8$ = <strong><code>248</code></strong>.</li>
+<li><code>/25</code> = <code>255.255.255.128</code> | <code>/28</code> = <code>255.255.255.240</code> | <code>/21</code> = <code>255.255.248.0</code>.</li>
+<li><code>/27</code> ⟹ ماسک <code>.224</code> ⟹ Block Size = 32. مضرب‌ها: <code>0, 32, 64, 96, 128</code>. عدد <code>100</code> بین <code>96</code> و <code>128</code> است:
+   - <strong>NN:</strong> <code>192.168.50.96/27</code> | <strong>First:</strong> <code>.97</code> | <strong>Last:</strong> <code>.126</code> | <strong>BC:</strong> <code>.127</code> | <strong>هاست:</strong> <code>30</code>.</li>
+<li><code>/22</code> ⟹ ماسک <code>255.255.252.0</code> ⟹ Block Size = 4 در Octet سوم. مضرب نزدیک ۴۵: <code>44</code> تا <code>48</code>:
+   - <strong>NN:</strong> <code>172.16.44.0/22</code> | <strong>First:</strong> <code>172.16.44.1</code> | <strong>Last:</strong> <code>172.16.47.254</code> | <strong>BC:</strong> <code>172.16.47.255</code> | <strong>هاست:</strong> $2^{10}-2 = 1,022$.</li>
+<li><strong>خیر!</strong> در <code>/27</code> (Block=32)، سابنت اول <code>10.10.1.0 – .31</code> (شامل <code>.25</code>) و سابنت دوم <code>10.10.1.32 – .63</code> (شامل <code>.35</code>) است؛ پس در دو شبکه‌ی مختلفند و نیاز به روتر دارند.</li>
+<li>کوچک‌ترین توان ۲ بزرگ‌تر از ۴۰۰ عدد ۵۱۲ ($2^9 = 512$) است ⟹ $h = 9$ ⟹ پیشوند $32 - 9 = \mathbf{/23}$ (ماسک <code>255.255.254.0</code>) با $512 - 2 = \mathbf{510}$ هاست معتبر.</li>
+<li>پیشوند <strong><code>/30</code></strong> (<code>255.255.255.252</code>) با دقیقاً ۲ هاست معتبر (یا در لینک‌های مدرن طبق RFC 3021 پیشوند <code>/31</code>).</li>
+<li>مرتب از بزرگ به کوچک:
+   - <strong>تیم A (100 نفر):</strong> <code>/25</code> (126 هاست) ⟹ <code>192.168.1.0/25</code> (رنج <code>.1</code> تا <code>.126</code>، BC: <code>.127</code>)
+   - <strong>تیم B (45 نفر):</strong> <code>/26</code> (62 هاست) ⟹ <code>192.168.1.128/26</code> (رنج <code>.129</code> تا <code>.190</code>، BC: <code>.191</code>)
+   - <strong>تیم C (10 نفر):</strong> <code>/28</code> (14 هاست) ⟹ <code>192.168.1.192/28</code> (رنج <code>.193</code> تا <code>.206</code>، BC: <code>.207</code>)</li>
 </ol>
 </details>
+<hr />
+<h2 id="پرسشهای-متداول-فصل-۴">❓ پرسش‌های متداول فصل ۴</h2>
+<p><strong>چرا همیشه ۲ آدرس از ظرفیت هر سابنت کم می‌شود ($2^h - 2$)؟</strong>
+چون اولین آدرس (وقتی همه‌ی بیت‌های Host صفرند) به عنوان نام/شناسه‌ی شبکه (<strong>Network Number</strong>) و آخرین آدرس (وقتی همه‌ی بیت‌های Host یک‌اند) برای ارسال همگانی (<strong>Broadcast</strong>) رزرو شده و به کامپیوتر اختصاص داده نمی‌شود.</p>
+<p><strong>چطور روی سابنتینگ واقعاً مسلط شوم؟</strong>
+فقط با تمرین مداوم! روزی ۱۰ دقیقه وارد سایت رایگان <code>subnetipv4.com</code> شوید و با تکنیک <strong>Block Size</strong> ده سؤال حل کنید؛ بعد از ۵ روز، چشمی جواب می‌دهید!</p>
+<p>حالا که IPv4 را کامل قورت دادید، برویم سراغ نسل جدید اینترنت: <strong><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></strong>!</p>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/03-physical-media-and-cabling/"><small>← فصل قبلی</small>فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a><a class="next" href="/courses/network-plus/05-ipv6-addressing/"><small>فصل بعدی →</small>فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></nav>
       </main>
@@ -472,7 +553,7 @@
         <div class="side-card">
           <h3>📚 سرفصل‌های دوره‌ی +Network</h3>
           <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر فصل‌ها…" autocomplete="off">
-          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a class="active" href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a class="active" href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
         </div>
 
         <div class="side-card">
@@ -524,6 +605,7 @@
       <span>© ۲۰۲۵–۲۰۲۶ نعیم تک (naeim-tech.ir) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
       <div class="social-pill">
         <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -537,7 +619,7 @@
     </div>
   </div>
 
-  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech", "summary": "آشنایی با ساختار دوره‌ی Network+، تطبیق کامل با ۵ دامنه‌ی رسمی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech که در تمام فصل‌ها ساخته می‌شود.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT", "summary": "مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "ساختار ۱۲۸ بیتی IPv6، دو قانون خلاصه‌سازی، انواع آدرس (Global Unicast، Link-Local، ULA، Multicast، Anycast)، SLAAC، روش‌های گذار (Dual-Stack/Tunneling) و تنظیم در ویندوز و لینوکس.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "تفاوت هاب و سوییچ (MAC Table و حوزه‌های Collision/Broadcast)، مفهوم و پیاده‌سازی VLAN، پورت Access و Trunk، تگ‌زنی 802.1Q در برابر ISL، جلوگیری از حلقه با STP/RSTP و تجمیع لینک با LACP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "استانداردهای IEEE 802.11 (Wi-Fi 4 تا 7)، باندهای 2.4/5/6 GHz و کانال‌های غیرهم‌پوشان، حالت‌های Ad-Hoc/Infrastructure، امنیت WPA2/WPA3 و 802.1X، مدل‌های کلود، SDN/SD-WAN، VXLAN و معماری Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "پوشش کامل دامنه‌ی سوم N10-009: افزونگی و FHRP (HSRP/VRRP)، Load Balancing، شاخص‌های SLA/RPO/RTO/MTTR/MTBF، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، Syslog، NetFlow و Baseline.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
   <script src="/assets/app.js"></script>
   
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>

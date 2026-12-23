@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی | دوره‌ی CompTIA Network+ — نعیم تک</title>
-  <meta name="description" content="تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.">
+  <meta name="description" content="شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.">
   <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0b032d">
   <link rel="canonical" href="https://naeim-tech.ir/courses/network-plus/01-network-fundamentals/">
+  <link rel="alternate" type="application/rss+xml" title="نعیم تک RSS" href="https://naeim-tech.ir/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
   <meta property="og:title" content="فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta property="og:description" content="تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.">
+  <meta property="og:description" content="شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/01-network-fundamentals/">
   <meta property="og:image" content="https://naeim-tech.ir/assets/og-banner.png">
   <meta property="og:image:width" content="1200">
@@ -28,13 +29,14 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta name="twitter:description" content="تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.">
+  <meta name="twitter:description" content="شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/og-banner.png">
 
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "description": "تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.", "inLanguage": "fa", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "timeRequired": "PT9M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/01-network-fundamentals/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "description": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "inLanguage": "fa", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "timeRequired": "PT12M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/01-network-fundamentals/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "item": "https://naeim-tech.ir/courses/network-plus/01-network-fundamentals/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "آیا آدرس MAC را می‌توان تغییر داد؟", "acceptedAnswer": {"@type": "Answer", "text": "روی خود چیپ کارت شبکه به‌صورت کارخانه‌ای حک شده (Burned-in Address)، اما سیستم‌عامل‌ها می‌توانند در سطح نرم‌افزار یک MAC موقت جایگزین ارسال کنند (MAC Spoofing — حتی گوشی‌های جدید برای حفظ حریم خصوصی در Wi-Fi عمومی از Random MAC استفاده می‌کنند)."}}, {"@type": "Question", "name": "آیا اینترنت یک LAN است یا WAN؟", "acceptedAnswer": {"@type": "Answer", "text": "اینترنت بزرگ‌ترین WAN (و Internetwork) دنیاست که از اتصال میلیون‌ها LAN سازمانی و خانگی از طریق روترها به وجود آمده است."}}]}</script>
 </head>
 <body>
   <header id="siteHeader" class="site-header">
@@ -79,12 +81,12 @@
         <span class="badge-free">رایگان • فارسی</span>
       </div>
       <h1>فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</h1>
-      <p class="article-hero-summary">تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.</p>
+      <p class="article-hero-summary">شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.</p>
       <div class="article-meta-bar">
         <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-        <span>⏱ زمان مطالعه: 9 دقیقه</span>
-        <span>📓 جزوه‌ی جلسات ۱، ۵ و ۸ (فایل‌های 01 و 06)</span>
-        <span>🗓 بروزرسانی: 2026-12-22</span>
+        <span>⏱ زمان مطالعه: 12 دقیقه</span>
+        <span>📓 جزوه‌ی جلسات ۱، ۵ و ۸ (فایل‌های 01 و 06) + تکمیل برای مبتدی‌ها</span>
+        <span>🗓 بروزرسانی: 2026-12-23</span>
       </div>
     </header>
 
@@ -92,143 +94,179 @@
       <main class="article-main">
         <article class="article">
           <h1 id="فصل-۱-مبانی-شبکه-معماریها-توپولوژیها-و-مدلهای-مدیریتی">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</h1>
-<h2 id="۱۱-تعریف-شبکه-و-اجزای-پایهی-آن">۱.۱ تعریف شبکه و اجزای پایه‌ی آن</h2>
-<p><strong>شبکه‌ی کامپیوتری (Computer Network)</strong> مجموعه‌ای از دو یا چند دستگاه است که از طریق یک <strong>رسانه‌ی ارتباطی (Media)</strong> به یکدیگر متصل می‌شوند تا <strong>منابع (Resources)</strong> را به اشتراک بگذارند و داده مبادله کنند.</p>
-<p>در این تعریف دو رکن کلیدی داریم:</p>
-<h3 id="الف-رسانهی-ارتباطی-transmission-media">الف) رسانه‌ی ارتباطی (Transmission Media)</h3>
+<h2 id="۱۱-شبکه-به-زبان-ساده-یعنی-چه">۱.۱ شبکه به زبان ساده یعنی چه؟</h2>
+<p>تصور کنید در یک دفتر کار ۱۰ نفره هستید و فقط یک پرینتر و یک پوشه‌ی مشترک از فایل‌های پروژه دارید. اگر شبکه نباشد، هر کارمند برای چاپ کردن یک برگه باید فلش‌مموری بزند، بلند شود و فایل را روی کامپیوتر متصل به پرینتر کپی کند!</p>
+<p><strong>شبکه‌ی کامپیوتری (Computer Network)</strong> یعنی وصل کردن دو یا چند دستگاه به هم از طریق یک <strong>رسانه‌ی ارتباطی (Media)</strong> تا بتوانند <strong>منابع (Resources)</strong> را به اشتراک بگذارند و مستقیم با هم داده مبادله کنند.</p>
+<p>در این تعریف دو رکن اصلی داریم:</p>
+<h3 id="الف-رسانهی-ارتباطی-transmission-media-جادهای-که-داده-رویش-حرکت-میکند">الف) رسانه‌ی ارتباطی (Transmission Media) — «جاده‌ای که داده رویش حرکت می‌کند»</h3>
 <ul>
 <li><strong>باسیم (Wired / Guided):</strong></li>
-<li>کابل هم‌محور (<strong>Coaxial</strong>) — عمدتاً قدیمی یا در اینترنت کابلی (DOCSIS)</li>
-<li>کابل زوج‌به‌هم‌تابیده (<strong>Twisted Pair</strong>) — رایج‌ترین کابل شبکه‌های محلی (UTP/STP)</li>
-<li>فیبر نوری (<strong>Fiber Optic</strong>) — سرعت و مسافت بالا با پالس نور</li>
+<li>کابل هم‌محور (<strong>Coaxial</strong>): شبیه کابل آنتن تلویزیون؛ در شبکه‌های قدیمی LAN و امروز در اینترنت کابلی.</li>
+<li>کابل زوج‌به‌هم‌تابیده (<strong>Twisted Pair</strong>): همان کابل شبکه‌ی آبی/خاکستری رایج دفاتر (در <a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳</a> کامل بررسی می‌شود).</li>
+<li>فیبر نوری (<strong>Fiber Optic</strong>): انتقال داده با پالس نور داخل تار شیشه‌ای؛ سرعت و مسافت فوق‌العاده بالا.</li>
 <li><strong>بی‌سیم (Wireless / Unguided):</strong></li>
-<li>امواج رادیویی (Wi-Fi، Bluetooth، شبکه‌ی سلولی 4G/5G، ماهواره)</li>
+<li>امواج رادیویی مثل Wi-Fi، بلوتوث، اینترنت موبایل (4G/5G) و ماهواره.</li>
 </ul>
-<h3 id="ب-اشتراک-منابع-resource-sharing-و-انواع-سرور">ب) اشتراک منابع (Resource Sharing) و انواع سرور</h3>
-<p>منابعی که در شبکه به اشتراک گذاشته می‌شوند سه دسته‌اند:
-1. <strong>سخت‌افزار (Hardware):</strong> مثل پرینتر شبکه. ماشینی که صف چاپ را مدیریت می‌کند <strong>Print Server</strong> نام دارد (امروزه بسیاری از پرینترها خودشان NIC داخلی دارند).
-2. <strong>داده (Data):</strong> اشتراک پوشه و فایل با پروتکل‌هایی مثل SMB یا NFS؛ سرور ارائه‌دهنده <strong>File Server</strong> است.
-3. <strong>برنامه و سرویس (Application):</strong> مثل <strong>Web Server</strong> (در ویندوز <code>IIS</code> و در لینوکس <code>Nginx</code> یا <code>Apache</code>) و <strong>Database Server</strong> (PostgreSQL، MySQL، SQL Server).</p>
+<h3 id="ب-اشتراک-منابع-resource-sharing-و-نقش-سرورها">ب) اشتراک منابع (Resource Sharing) و نقش سرورها</h3>
+<p>سه نوع منبع در شبکه به اشتراک گذاشته می‌شود:
+1. <strong>سخت‌افزار (Hardware):</strong> مثل پرینتر شبکه. ماشینی که صف چاپ کاربران را مدیریت می‌کند <strong>Print Server</strong> نام دارد (امروزه بیشتر پرینترهای اداری خودشان کارت شبکه دارند و مستقیم به سوییچ وصل می‌شوند).
+2. <strong>داده و فایل (Data):</strong> اشتراک پوشه برای کل تیم؛ سرور ارائه‌دهنده‌ی آن <strong>File Server</strong> است (با پروتکل SMB در ویندوز یا NFS در لینوکس).
+3. <strong>نرم‌افزار و سرویس (Application):</strong> مثل <strong>Web Server</strong> (در ویندوز <code>IIS</code> و در لینوکس <code>Nginx</code> یا <code>Apache</code>) و <strong>Database Server</strong> (<code>PostgreSQL</code>، <code>MySQL</code>، <code>SQL Server</code>).</p>
 <blockquote>
-<p><strong>نکته‌ی معماری از جزوه:</strong> از نظر فنی یک سرور می‌تواند هم‌زمان چند نقش داشته باشد (مثلاً هم File Server و هم Print Server)، اما در شبکه‌های واقعی این کار به دو دلیل خطرناک است:
-- <strong>توزیع بار (Load Balancing):</strong> بالا رفتن بار روی یک سرور باعث افت کارایی (Performance) می‌شود؛ بنابراین ترافیک را بین چند سرور تقسیم می‌کنیم.
-- <strong>تحمل خطا (Fault Tolerance / High Availability):</strong> اگر فقط یک سرور داشته باشید و از کار بیفتد (Single Point of Failure)، کل سرویس قطع می‌شود. وقتی چند سرور فعال دارید، با افتادن <code>File Server 1</code>، سرورهای <code>2</code> و <code>3</code> سرویس را زنده نگه می‌دارند.</p>
+<p><strong>نکته‌ی طلایی مهندسی (Load Balancing و Fault Tolerance):</strong>
+شاید بپرسید «چرا همه‌ی سرویس‌ها (فایل، پرینت، وب، دیتابیس) را روی یک سرور قوی نیندازیم؟» به دو دلیل حیاتی:
+1. <strong>توزیع بار (Load Balancing):</strong> اگر همه‌ی درخواست‌ها روی یک سرور بریزد، CPU و دیسک اشباع شده و کارایی (Performance) سقوط می‌کند. ترافیک را بین چند سرور تقسیم می‌کنیم.
+2. <strong>تحمل خطا (Fault Tolerance):</strong> اگر فقط یک سرور داشته باشید، با خراب شدن یک پاور یا هارد کل شرکت می‌خوابد (<strong>Single Point of Failure</strong>). وقتی ۳ سرور فعال دارید، با افتادن <code>File Server 1</code>، سرورهای <code>2</code> و <code>3</code> بدون قطعی کار را ادامه می‌دهند.</p>
 </blockquote>
 <hr />
-<h2 id="۱۲-تفاوت-دقیق-device-node-و-host">۱.۲ تفاوت دقیق Device، Node و Host</h2>
-<p>این سه واژه در متون شبکه زیاد تکرار می‌شوند و تفاوت ظریفی دارند:</p>
+<h2 id="۱۲-تفاوت-دقیق-device-node-و-host-با-تشبیه-روزمره">۱.۲ تفاوت دقیق Device، Node و Host (با تشبیه روزمره)</h2>
+<p>مبتدی‌ها اغلب این سه واژه را به جای هم به کار می‌برند، اما هر کدام معنی دقیقی دارد:</p>
 <table>
 <thead>
 <tr>
-<th>مفهوم</th>
+<th>واژه</th>
 <th>تعریف دقیق</th>
-<th>مثال</th>
+<th>تشبیه ملموس</th>
+<th>مثال شبکه‌ای</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Device</strong></td>
-<td>هر قطعه‌ی سخت‌افزاری، حتی قبل از اتصال به شبکه</td>
+<td>هر قطعه‌ی سخت‌افزاری، حتی اگر به شبکه وصل نباشد</td>
+<td>یک گوشی خاموش توی جعبه</td>
 <td>پرینتر خاموش، لپ‌تاپ آفلاین</td>
 </tr>
 <tr>
 <td><strong>Node</strong></td>
-<td>هر دستگاهی که به شبکه متصل است و می‌تواند داده ارسال، دریافت یا هدایت کند</td>
-<td>سوییچ، روتر، اکسس‌پوینت، سرور، کلاینت</td>
+<td>هر دستگاهی که به شبکه <strong>وصل است</strong> و داده ارسال، دریافت یا هدایت می‌کند</td>
+<td>هر ایستگاه یا چهارراه در سیستم پستی</td>
+<td>سوییچ، روتر، اکسس‌پوینت، سرور، کامپیوتر</td>
 </tr>
 <tr>
 <td><strong>Host</strong></td>
-<td>یک <strong>Node</strong> که <strong>آدرس IP</strong> دارد و مقصد یا مبدأ ارتباط است</td>
-<td>کامپیوتر کاربر، سرور وب، گوشی موبایل</td>
+<td>یک Node که <strong>آدرس IP</strong> دارد و مقصد یا مبدأ نهایی ارتباط است</td>
+<td>خانه‌ای که پلاک پستی دارد و نامه می‌گیرد</td>
+<td>لپ‌تاپ کارمند، سرور وب، موبایل متصل به Wi-Fi</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>سوییچ لایه‌ی ۲ یک <strong>Node</strong> است، ولی تا زمانی که IP مدیریتی به آن ندهید یک <strong>Host</strong> محسوب نمی‌شود.</p>
+<p><strong>نکته‌ی آزمونی:</strong> یک سوییچ لایه‌ی ۲ معمولی که به شبکه وصل است ولی هیچ IP مدیریتی ندارد، یک <strong>Node</strong> هست، اما <strong>Host</strong> نیست!</p>
 </blockquote>
 <hr />
-<h2 id="۱۳-کارت-شبکه-nic-و-شناسههای-یکتا-در-شبکه">۱.۳ کارت شبکه (NIC) و شناسه‌های یکتا در شبکه</h2>
-<p>هر دستگاه برای ورود به شبکه نیاز به <strong>کارت شبکه (NIC — Network Interface Card)</strong> دارد:
-- کارت‌های سیمی مدرن پورت <strong>RJ-45</strong> (8 پین) دارند — شبیه پورت تلفن (<strong>RJ-11</strong>، 2 تا 6 پین) اما پهن‌تر.
-- کارت‌های قدیمی‌تر پورت <strong>BNC</strong> (کابل کواکسیال) یا <strong>AUI</strong> داشتند.
-- کارت‌های بی‌سیم (WLAN NIC) آنتن داخلی یا خارجی دارند و کارت‌های USB/موبایل هم رایج‌اند.</p>
-<p>هر ماشین در شبکه با <strong>۳ شناسه‌ی کلیدی</strong> شناخته می‌شود:
-1. <strong>MAC Address (آدرس فیزیکی):</strong> ۴۸ بیتی (۱۲ رقم هگزادسیمال، مثل <code>00:1A:2B:3C:4D:5E</code>)؛ ۲۴ بیت اول شناسه‌ی سازنده (<strong>OUI</strong>) و ۲۴ بیت دوم شماره‌ی اختصاصی کارت (<strong>Device ID</strong> — تا $2^{24} = 16,777,216$ کارت برای هر OUI) است.
-2. <strong>IP Address (آدرس منطقی):</strong> آدرس شبکه‌ای برای مسیریابی (IPv4 به‌صورت دسیمال و IPv6 به‌صورت هگزادسیمال).
-3. <strong>Hostname / Computer Name:</strong> نام خوانا برای انسان (مثل <code>hq-web-01</code>).</p>
-<h3 id="مثال-عملی-مشاهدهی-شناسهها-در-ویندوز-و-لینوکس">مثال عملی: مشاهده‌ی شناسه‌ها در ویندوز و لینوکس</h3>
-<pre><code class="language-powershell"># ویندوز (CMD / PowerShell)
-ipconfig /all
-hostname
-# باز کردن سریع پنجره‌ی کارت‌های شبکه در ویندوز:
-ncpa.cpl
-</code></pre>
-<pre><code class="language-bash"># لینوکس (روش مدرن و استاندارد)
-ip addr show
-hostnamectl
-
-# روش قدیمی (بسته‌ی net-tools)
-ifconfig
-hostname
-</code></pre>
-<hr />
-<h2 id="۱۴-دستهبندی-شبکهها-از-نظر-وسعت-جغرافیایی">۱.۴ دسته‌بندی شبکه‌ها از نظر وسعت جغرافیایی</h2>
+<h2 id="۱۳-کارت-شبکه-nic-و-۳-شناسهی-هر-کامپیوتر-در-شبکه">۱.۳ کارت شبکه (NIC) و ۳ شناسه‌ی هر کامپیوتر در شبکه</h2>
+<p>برای اینکه هر کامپیوتر بتواند وارد شبکه شود، نیاز به قطعه‌ای به نام <strong>کارت شبکه (NIC — Network Interface Card)</strong> دارد:
+- پورت شبکه‌ی سیمی استاندارد <strong>RJ-45</strong> (8 پین) است؛ شبیه پورت تلفن (<strong>RJ-11</strong>، کوچکتر و ۲ تا ۶ پین) ولی پهن‌تر.
+- کارت شبکه‌های خیلی قدیمی پورت <strong>BNC</strong> یا <strong>AUI</strong> داشتند.
+- کارت شبکه‌های بی‌سیم (Wi-Fi) آنتن دارند و مدل‌های اکسترنال با <strong>USB</strong> وصل می‌شوند.</p>
+<p>هر دستگاه در شبکه با <strong>۳ شناسه‌ی متفاوت</strong> شناخته می‌شود (این تشبیه را همیشه یادتان بماند!):</p>
 <table>
 <thead>
 <tr>
-<th>نوع شبکه</th>
+<th>شناسه</th>
+<th>تشبیه روزمره</th>
+<th>ساختار و ویژگی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MAC Address</strong> (آدرس فیزیکی)</td>
+<td><strong>کد ملی</strong> (ثابت روی سخت‌افزار)</td>
+<td>۴۸ بیتی (۱۲ رقم هگزادسیمال، مثل <code>3C-52-82-1A-4F-90</code>)؛ ۲۴ بیت اول شناسه‌ی کارخانه‌ی سازنده (<strong>OUI</strong>) و ۲۴ بیت دوم شماره‌ی اختصاصی کارت (<strong>Device ID</strong> — تا $2^{24} = 16,777,216$ کارت برای هر OUI)</td>
+</tr>
+<tr>
+<td><strong>IP Address</strong> (آدرس منطقی)</td>
+<td><strong>آدرس پستی خانه</strong> (اگر جابه‌جا شوید عوض می‌شود!)</td>
+<td>در IPv4 به شکل عددی (مثل <code>192.168.1.20</code>) و در IPv6 به شکل هگزادسیمال (توضیح کامل در <a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴</a> و <a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵</a>)</td>
+</tr>
+<tr>
+<td><strong>Hostname</strong> (نام سیستم)</td>
+<td><strong>نام روی زنگ در</strong> (خوانا برای انسان)</td>
+<td>مثل <code>DESKTOP-NAEIM</code> یا <code>hq-web-01</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="۱۴-اولین-آزمایش-عملی-شما-همین-الان-روی-سیستم-خودتان-اجرا-کنید">۱.۴ اولین آزمایش عملی شما (همین الان روی سیستم خودتان اجرا کنید!)</h2>
+<p>پنجره‌ی ترمینال ویندوز (<code>CMD</code> یا <code>PowerShell</code>) یا ترمینال لینوکس را باز کنید و دستور زیر را بزنید:</p>
+<pre><code class="language-powershell"># در ویندوز:
+ipconfig /all
+hostname
+</code></pre>
+<pre><code class="language-bash"># در لینوکس:
+ip addr show
+hostnamectl
+</code></pre>
+<h3 id="چطور-خروجی-ipconfig-all-را-بخوانیم-راهنمای-خطبهخط-برای-مبتدیها">چطور خروجی <code>ipconfig /all</code> را بخوانیم؟ (راهنمای خط‌به‌خط برای مبتدی‌ها)</h3>
+<p>وقتی <code>ipconfig /all</code> را می‌زنید، برای کارت شبکه‌ی فعالتان (مثلاً <code>Ethernet</code> یا <code>Wi-Fi</code>) چنین خط‌هایی می‌بینید:</p>
+<pre><code class="language-text">Host Name . . . . . . . . . . . . : NAEIM-PC            ← نام سیستم (Hostname)
+Physical Address. . . . . . . . . : 3C-52-82-1A-4F-90   ← آدرس فیزیکی کارت شبکه (MAC Address)
+DHCP Enabled. . . . . . . . . . . : Yes                 ← آیا IP خودکار از مودم/سرور گرفته؟
+IPv4 Address. . . . . . . . . . . : 192.168.1.105       ← آدرس منطقی شما در شبکه‌ی محلی
+Subnet Mask . . . . . . . . . . . : 255.255.255.0       ← مرز شبکه‌ی شما (فصل ۴)
+Default Gateway . . . . . . . . . : 192.168.1.1         ← آدرس روتر/مودم برای خروج به اینترنت
+DNS Servers . . . . . . . . . . . : 1.1.1.1             ← مترجم نام سایت به IP (فصل ۸)
+</code></pre>
+<p><em>(میان‌بر کاربردی در ویندوز: کلیدهای <code>Win + R</code> را بزنید و تایپ کنید <code>ncpa.cpl</code> تا مستقیم پنجره‌ی کارت‌های شبکه باز شود.)</em></p>
+<hr />
+<h2 id="۱۵-دستهبندی-شبکهها-از-نظر-وسعت-جغرافیایی">۱.۵ دسته‌بندی شبکه‌ها از نظر وسعت جغرافیایی</h2>
+<table>
+<thead>
+<tr>
+<th>نوع</th>
 <th>نام کامل</th>
-<th>محدوده و کاربرد</th>
+<th>محدوده و مثال ملموس</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>PAN</strong></td>
 <td>Personal Area Network</td>
-<td>چند متر اطراف یک فرد (Bluetooth، ایرپاد، هات‌اسپات موبایل، NFC)</td>
+<td>چند متر اطراف یک نفر: اتصال ایرپاد به موبایل با بلوتوث یا هات‌اسپات گوشی</td>
 </tr>
 <tr>
 <td><strong>LAN</strong></td>
 <td>Local Area Network</td>
-<td>یک اتاق، طبقه یا ساختمان؛ تحت مالکیت و مدیریت یک سازمان</td>
+<td>یک اتاق، طبقه یا ساختمان تحت مالکیت یک سازمان (مثل دفتر مرکزی NovaTech)</td>
 </tr>
 <tr>
 <td><strong>CAN</strong></td>
 <td>Campus Area Network</td>
-<td>چند ساختمان نزدیک در یک محوطه (دانشگاه، شهرک صنعتی)</td>
+<td>چند ساختمان مجاور در یک محوطه (مثل دانشکده‌های یک دانشگاه)</td>
 </tr>
 <tr>
 <td><strong>MAN</strong></td>
 <td>Metropolitan Area Network</td>
-<td>سطح یک شهر (اتصال شعب یک بانک در سطح تهران با فیبر شهری)</td>
+<td>سطح یک شهر (اتصال شعب یک بانک در تهران با فیبر شهری)</td>
 </tr>
 <tr>
 <td><strong>WAN</strong></td>
 <td>Wide Area Network</td>
-<td>بین شهرها و کشورها؛ بزرگ‌ترین نمونه‌اش <strong>اینترنت</strong> (Internetwork)</td>
+<td>بین شهرها و کشورها؛ مجموعه‌ای از LANها که با روتر به هم وصل شده‌اند (<strong>Internetwork</strong>). بزرگ‌ترین WAN دنیا <strong>اینترنت</strong> است</td>
 </tr>
 <tr>
 <td><strong>SAN</strong></td>
 <td>Storage Area Network</td>
-<td>شبکه‌ی پرسرعت اختصاصی برای اتصال سرورها به آرایه‌های ذخیره‌سازی (Fibre Channel / iSCSI)</td>
+<td>شبکه‌ی پرسرعت اختصاصی پشت صحنه برای وصل کردن سرورها به هاردهای عظیم ذخیره‌سازی (iSCSI / Fibre Channel)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="اصطلاح-wan-link">اصطلاح WAN Link</h3>
-<p>وقتی دو LAN (هر کدام پشت یک روتر) از طریق زیرساخت مخابراتی به هم وصل شوند، به لینک بین دو روتر <strong>WAN Link</strong> می‌گویند. نمونه‌ها: خطوط اجاره‌ای (<strong>Leased Line</strong> مثل E1/T1 قدیمی)، فیبر تاریک/MPLS، اینترنت پهن‌باند (FTTH/DSL)، لینک بی‌سیم نقطه‌به‌نقطه و ماهواره.</p>
+<h3 id="wan-link-چیست">WAN Link چیست؟</h3>
+<p>وقتی دفتر تهران و شعبه‌ی شیراز هر کدام یک LAN و یک روتر دارند، خط ارتباطی بین دو روتر را <strong>WAN Link</strong> می‌گویند (مثل فیبر مخابراتی، خطوط اجاره‌ای <code>Leased Line</code>، MPLS، اینترنت FTTH یا لینک ماهواره‌ای).</p>
 <hr />
-<h2 id="۱۵-توپولوژیهای-شبکه-فیزیکی-در-برابر-منطقی">۱.۵ توپولوژی‌های شبکه (فیزیکی در برابر منطقی)</h2>
+<h2 id="۱۶-توپولوژی-شبکه-فیزیکی-در-برابر-منطقی">۱.۶ توپولوژی شبکه: فیزیکی در برابر منطقی</h2>
 <ul>
-<li><strong>توپولوژی فیزیکی (Physical Topology):</strong> شکل واقعی چیدمان کابل‌ها و دستگاه‌ها.</li>
-<li><strong>توپولوژی منطقی (Logical Topology):</strong> مسیری که سیگنال و داده واقعاً در شبکه طی می‌کند (مثلاً یک شبکه‌ی ظاهراً ستاره‌ای با هاب، از نظر منطقی مثل Bus عمل می‌کند چون همه در یک حوزه‌ی برخورد هستند).</li>
+<li><strong>توپولوژی فیزیکی (Physical):</strong> نقشه‌ای که واقعاً با چشم می‌بینید کابل‌ها چطور کشیده شده‌اند.</li>
+<li><strong>توپولوژی منطقی (Logical):</strong> مسیری که داده‌ها واقعاً داخل شبکه طی می‌کنند.</li>
 </ul>
 <pre><code class="language-mermaid">flowchart LR
-    subgraph Star[&quot;ستاره‌ای (Star)&quot;]
+    subgraph Star[&quot;ستاره‌ای (Star — استاندارد دفاتر)&quot;]
         S[Switch] --- PC1[PC 1]
         S --- PC2[PC 2]
         S --- PC3[PC 3]
     end
-    subgraph Mesh[&quot;مش کامل (Full Mesh)&quot;]
+    subgraph Mesh[&quot;مش کامل (Full Mesh — حداکثر پایداری)&quot;]
         R1((R1)) --- R2((R2))
         R1 --- R3((R3))
         R2 --- R3
@@ -238,109 +276,115 @@ hostname
 <thead>
 <tr>
 <th>توپولوژی</th>
-<th>ویژگی اصلی</th>
-<th>مزیت</th>
-<th>عیب</th>
+<th>ساختار</th>
+<th>مزیت اصلی</th>
+<th>عیب اصلی</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Bus</strong></td>
-<td>یک کابل مشترک (کواکسیال) + T-Connector + Terminator در دو سر</td>
-<td>ارزان و ساده (تاریخی)</td>
-<td>قطع شدن یک نقطه کل شبکه را می‌اندازد؛ برخورد بالا (Collision)</td>
+<td>یک کابل کواکسیال مشترک با <code>T-Connector</code> و دو <code>Terminator</code> در ابتدا و انتها برای جلوگیری از برگشت سیگنال (<strong>Signal Bouncing</strong>)</td>
+<td>ساده و ارزان (تاریخی)</td>
+<td>قطع شدن یک نقطه کل شبکه را می‌اندازد؛ برخورد بالا (<strong>Collision</strong>)</td>
 </tr>
 <tr>
 <td><strong>Ring</strong></td>
-<td>اتصال حلقه‌ای با <strong>Token Passing</strong></td>
-<td>نبود برخورد در Token Ring</td>
-<td>قطع شدن یک لینک کل حلقه را مختل می‌کند (مگر حلقه‌ی دوگانه مثل FDDI)</td>
+<td>حلقه‌ی بسته؛ ارسال نوبتی با <strong>Token Passing</strong></td>
+<td>بدون برخورد در شبکه</td>
+<td>خرابی یک نود کل حلقه را قطع می‌کند (مگر حلقه‌ی دوگانه)</td>
 </tr>
 <tr>
 <td><strong>Star</strong></td>
-<td>همه به یک سوییچ مرکزی وصل‌اند (استاندارد LAN امروزی)</td>
-<td>عیب‌یابی آسان؛ خرابی یک کابل بقیه را قطع نمی‌کند</td>
-<td>خرابی سوییچ مرکزی کل بخش را قطع می‌کند</td>
+<td>همه‌ی سیستم‌ها مستقل به یک سوییچ مرکزی وصل‌اند</td>
+<td>خرابی یک کابل فقط همان یک سیستم را قطع می‌کند؛ عیب‌یابی بسیار ساده</td>
+<td>خرابی سوییچ مرکزی کل بخش را از کار می‌اندازد</td>
 </tr>
 <tr>
 <td><strong>Mesh</strong></td>
 <td>اتصال مستقیم بین گره‌ها (کامل یا جزئی)</td>
-<td>بیشترین افزونگی و تحمل خطا (برای روترهای Core/WAN)</td>
-<td>هزینه‌ی بالا و پیچیدگی کابل‌کشی؛ تعداد لینک در Full Mesh برابر $\frac{n(n-1)}{2}$</td>
+<td>بالاترین تحمل خطا؛ برای روترهای اصلی و WAN</td>
+<td>پرهزینه؛ تعداد لینک در Full Mesh برابر $\frac{n(n-1)}{2}$ است</td>
 </tr>
 <tr>
-<td><strong>Hybrid / Tree</strong></td>
-<td>ترکیب چند توپولوژی (مثلاً Star-Star در ساختمان چندطبقه)</td>
-<td>مقیاس‌پذیر برای سازمان‌های واقعی</td>
-<td>نیاز به طراحی دقیق برای جلوگیری از Loop</td>
+<td><strong>Hybrid</strong></td>
+<td>ترکیب چند توپولوژی (مثل Star در هر طبقه + اتصال به Core)</td>
+<td>منعطف و واقعی برای ساختمان‌های بزرگ</td>
+<td>نیازمند طراحی دقیق برای جلوگیری از حلقه (<a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶</a>)</td>
 </tr>
 </tbody>
 </table>
+<h3 id="معماری-دیتاسنتر-تکمیلی-n10-009">معماری دیتاسنتر (تکمیلی N10-009)</h3>
+<ul>
+<li><strong>Three-Tier (سه‌لایه):</strong> Core ← Distribution ← Access (عالی برای ساختمان‌های اداری با ترافیک کاربر به اینترنت — <strong>North-South</strong>).</li>
+<li><strong>Spine-Leaf (دولایه):</strong> هر سوییچ Leaf به همه‌ی سوییچ‌های Spine وصل است تا هر دو سرور حداکثر ۲ گام فاصله داشته باشند (استاندارد دیتاسنترها و کلود با ترافیک سنگین بین سرورها — <strong>East-West</strong>).</li>
+</ul>
 <hr />
-<h2 id="۱۶-مدلهای-شبکه-از-نظر-مدیریت-peer-to-peer-در-برابر-clientserver">۱.۶ مدل‌های شبکه از نظر مدیریت (Peer-to-Peer در برابر Client/Server)</h2>
+<h2 id="۱۷-مدلهای-مدیریت-شبکه-workgroup-در-برابر-domain">۱.۷ مدل‌های مدیریت شبکه: Workgroup در برابر Domain</h2>
 <table>
 <thead>
 <tr>
-<th>ویژگی</th>
-<th>Peer-to-Peer (Workgroup)</th>
-<th>Client/Server (Domain)</th>
+<th>معیار</th>
+<th><strong>Peer-to-Peer (Workgroup)</strong></th>
+<th><strong>Client/Server (Domain)</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>مدیریت کاربران</td>
-<td>محلی روی تک‌تک سیستم‌ها</td>
-<td>متمرکز (مثلاً Active Directory یا FreeIPA)</td>
+<td>کنترل کاربران و رمزها</td>
+<td>هر کامپیوتر مستقل (باید روی تک‌تک سیستم‌ها اکانت بسازید)</td>
+<td>متمرکز روی سرور (مثل <strong>Active Directory</strong> در ویندوز یا <strong>FreeIPA</strong> در لینوکس)</td>
 </tr>
 <tr>
-<td>مقیاس‌پذیری</td>
-<td>مناسب زیر ۱۰ سیستم</td>
-<td>مناسب سازمان‌های متوسط و بزرگ (هزاران سیستم)</td>
+<td>تعداد سیستم مناسب</td>
+<td>زیر ۱۰ کامپیوتر (خانه یا مغازه)</td>
+<td>از ۱۵ تا صدهزار کامپیوتر (شرکت‌ها و سازمان‌ها)</td>
 </tr>
 <tr>
-<td>امنیت و سیاست‌ها</td>
-<td>ضعیف و پراکنده</td>
-<td>اعمال یکپارچه با Group Policy (<code>gpmc.msc</code>، <code>gpupdate /force</code>)</td>
+<td>اعمال قوانین امنیتی</td>
+<td>دستی و دشوار</td>
+<td>یکجا روی همه با <strong>Group Policy</strong> (<code>gpmc.msc</code> و <code>gpupdate /force</code>)</td>
 </tr>
 <tr>
-<td>هزینه</td>
-<td>پایین (بدون سرور اختصاصی)</td>
-<td>بالاتر (نیاز به سرور، لایسنس و ادمین)</td>
-</tr>
-<tr>
-<td>مثال</td>
-<td>شبکه‌ی خانگی یا دفتر ۳ نفره</td>
-<td>شبکه‌ی شرکت NovaTech با ۱۱۰ کارمند</td>
+<td>پشتیبان‌گیری و امنیت</td>
+<td>پراکنده و آسیب‌پذیر</td>
+<td>متمرکز، استاندارد و قابل حسابرسی</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>نکته‌ی تکمیلی N10-009 (معماری دیتاسنتر):</strong> در سازمان‌های بزرگ دو معماری اصلی سوییچینگ داریم:
-- <strong>Three-Tier (سه‌لایه):</strong> Core ← Distribution/Aggregation ← Access (مناسب ترافیک North-South، یعنی کاربر به اینترنت).
-- <strong>Spine-Leaf (دولایه):</strong> هر سوییچ Leaf به همه‌ی سوییچ‌های Spine وصل است (تاخیر یکسان و مناسب ترافیک East-West در دیتاسنترها و کلود).</p>
-</blockquote>
 <hr />
 <h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
-<p>در گام اول، معماری کلان <strong>NovaTech</strong> را این‌گونه انتخاب می‌کنیم:
-1. <strong>مدل مدیریتی:</strong> چون بیش از ۱۱۰ کارمند در تهران و ۲۰ کارمند در شیراز داریم، مدل <strong>Client/Server (Domain)</strong> انتخاب می‌شود.
-2. <strong>توپولوژی فیزیکی دفتر تهران:</strong> <strong>Hybrid (Star-Star / Three-Tier ساده‌شده)</strong> — در هر طبقه یک Access Switch با توپولوژی ستاره‌ای برای میزها، و اتصال همه‌ی طبقات به Core Switch اتاق سرور.
-3. <strong>اتصال شعبه‌ی شیراز:</strong> یک <strong>WAN Link</strong> از طریق اینترنت + تونل رمزنگاری‌شده (در فصل ۱۰).
-4. <strong>دسترس‌پذیری:</strong> برای جلوگیری از Single Point of Failure، دو سرور DNS/AD و دو خط اینترنت در طراحی لحاظ می‌شوند.</p>
+<p>بیایید اولین تصمیم‌های معماری شبکه‌ی <strong>شرکت نوا تک</strong> را بگیریم:
+1. <strong>مدل مدیریتی:</strong> چون ۱۱۰ کارمند در تهران و ۲۰ کارمند در شیراز داریم، حتماً <strong>Client/Server (Domain)</strong> انتخاب می‌کنیم تا با رفتن یک کارمند، تنها با یک کلیک دسترسی‌اش از کل شرکت قطع شود.
+2. <strong>توپولوژی فیزیکی دفتر تهران:</strong> <strong>Hybrid (Star-Star)</strong> — در هر طبقه یک Access Switch با توپولوژی ستاره‌ای، و اتصال همه‌ی طبقات به Core Switch اتاق سرور.
+3. <strong>اتصال شعبه‌ی شیراز:</strong> از طریق یک <strong>WAN Link</strong> اینترنتی و تونل امن (که در <a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰</a> می‌سازیم).
+4. <strong>جلوگیری از قطعی:</strong> هیچ سرویس حیاتی (DNS، DHCP، اینترنت) تک‌سروره نخواهد بود.</p>
 <hr />
 <h2 id="تمرینهای-فصل-۱">📝 تمرین‌های فصل ۱</h2>
-<p><strong>تمرین ۱:</strong> اگر ۵ روتر را با توپولوژی <strong>Full Mesh</strong> به هم وصل کنیم، به چند لینک ارتباطی نیاز داریم؟</p>
-<p><strong>تمرین ۲:</strong> یک سوییچ لایه‌ی ۲ (بدون IP مدیریتی)، یک سرور لینوکس با IP ثابت و یک پرینتر خاموش بیرون از جعبه داریم. هر کدام را به عنوان <code>Device</code>، <code>Node</code> یا <code>Host</code> دسته‌بندی کنید.</p>
-<p><strong>تمرین ۳:</strong> در شرکت NovaTech چرا مدل Peer-to-Peer (Workgroup) انتخاب اشتباهی است؟ دست‌کم ۳ دلیل عملی بیاورید.</p>
+<p><strong>تمرین ۱:</strong> اگر ۶ روتر در ستون فقرات یک شرکت با توپولوژی <strong>Full Mesh</strong> به هم وصل شوند، دقیقاً چند کابل/لینک ارتباطی نیاز داریم؟</p>
+<p><strong>تمرین ۲:</strong> یک پرینتر خاموش توی انبار، یک سوییچ لایه‌ی ۲ بدون IP که ۱۰ کامپیوتر به آن وصل است، و یک سرور لینوکس با IP <code>10.10.1.40</code> داریم. هر کدام <code>Device</code>، <code>Node</code> یا <code>Host</code> هستند؟</p>
+<p><strong>تمرین ۳ (عملی روی سیستم خودتان):</strong> دستور <code>ipconfig /all</code> (یا <code>ip addr</code>) را اجرا کنید و برای کارت شبکه‌ی فعالتان مشخص کنید: آدرس MAC شما چند رقم هگزادسیمال است؟ IPv4 و Default Gateway شما چیست؟</p>
+<p><strong>تمرین ۴:</strong> چرا در توپولوژی قدیمی Bus وجود قطعه‌ای به نام <strong>Terminator</strong> در دو انتهای کابل اجباری بود؟</p>
+<p><strong>تمرین ۵:</strong> استارتاپی با ۶۰ کارمند هنوز از مدل <strong>Workgroup</strong> استفاده می‌کند. ۳ مشکل واقعی که همین فردا برایشان پیش می‌آید چیست؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
 <ol>
-<li>با فرمول $\frac{n(n-1)}{2} = \frac{5 \times 4}{2} = 10$ لینک نیاز داریم.</li>
-<li>پرینتر خاموش: فقط <strong>Device</strong> | سوییچ لایه‌ی ۲ متصل به شبکه بدون IP: <strong>Node</strong> (و Device) | سرور لینوکس با IP: <strong>Host</strong> (و همزمان Node و Device).</li>
-<li>در Workgroup برای تغییر رمز یا قطع دسترسی یک کارمند اخراج‌شده باید روی ۱۱۰ سیستم جداگانه اقدام کرد؛ اعمال سیاست امنیتی یکپارچه ممکن نیست؛ پشتیبان‌گیری و مدیریت فایل‌ها پراکنده و ناامن می‌شود.</li>
+<li>با فرمول $\frac{n(n-1)}{2} = \frac{6 \times 5}{2} = 15$ لینک ارتباطی نیاز داریم.</li>
+<li>پرینتر خاموش: فقط <strong>Device</strong> | سوییچ لایه ۲ بدون IP: <strong>Node</strong> (و Device) | سرور لینوکس با IP: <strong>Host</strong> (و همزمان Node و Device).</li>
+<li>آدرس MAC همیشه <strong>۱۲ رقم هگزادسیمال</strong> (۴۸ بیت — مثل <code>3C-52-82-1A-4F-90</code>) است؛ IPv4 معمولاً در خانه چیزی شبیه <code>192.168.1.x</code> و Default Gateway آدرس مودم شما (<code>192.168.1.1</code>) است.</li>
+<li>برای جذب سیگنال الکتریکی در انتهای کابل و جلوگیری از <strong>برگشت سیگنال (Signal Bouncing)</strong> که باعث اختلال و برخورد مداوم در کل کابل می‌شد.</li>
+<li>(۱) هنگام استخدام یا خروج کارمند باید روی ده‌ها سیستم جداگانه اکانت ساخت یا پاک کرد؛ (۲) نمی‌توان سیاست امنیتی یکسان (مثل قفل خودکار صفحه یا پیچیدگی رمز) اعمال کرد؛ (۳) فایل‌های شرکت روی سیستم‌های شخصی پخش شده و بکاپ‌گیری متمرکز غیرممکن می‌شود.</li>
 </ol>
 </details>
+<hr />
+<h2 id="پرسشهای-متداول-فصل-۱">❓ پرسش‌های متداول فصل ۱</h2>
+<p><strong>آیا آدرس MAC را می‌توان تغییر داد؟</strong>
+روی خود چیپ کارت شبکه به‌صورت کارخانه‌ای حک شده (Burned-in Address)، اما سیستم‌عامل‌ها می‌توانند در سطح نرم‌افزار یک MAC موقت جایگزین ارسال کنند (<strong>MAC Spoofing</strong> — حتی گوشی‌های جدید برای حفظ حریم خصوصی در Wi-Fi عمومی از Random MAC استفاده می‌کنند).</p>
+<p><strong>آیا اینترنت یک LAN است یا WAN؟</strong>
+اینترنت بزرگ‌ترین <strong>WAN (و Internetwork)</strong> دنیاست که از اتصال میلیون‌ها LAN سازمانی و خانگی از طریق روترها به وجود آمده است.</p>
+<p>در فصل بعدی یاد می‌گیریم داده‌ها دقیقاً از چه لایه‌هایی عبور می‌کنند تا یک وب‌سایت روی مانیتور شما باز شود: برویم سراغ <strong><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></strong>!</p>
         </article>
-        <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/00-roadmap-and-scenario/"><small>← فصل قبلی</small>معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a><a class="next" href="/courses/network-plus/02-osi-tcpip-and-ports/"><small>فصل بعدی →</small>فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></nav>
+        <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/00-roadmap-and-scenario/"><small>← فصل قبلی</small>معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech</a><a class="next" href="/courses/network-plus/02-osi-tcpip-and-ports/"><small>فصل بعدی →</small>فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></nav>
       </main>
 
       <aside class="article-aside" aria-label="فهرست و دسترسی سریع">
@@ -360,7 +404,7 @@ hostname
         <div class="side-card">
           <h3>📚 سرفصل‌های دوره‌ی +Network</h3>
           <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر فصل‌ها…" autocomplete="off">
-          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a class="active" href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech</a></li><li><a class="active" href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
         </div>
 
         <div class="side-card">
@@ -412,6 +456,7 @@ hostname
       <span>© ۲۰۲۵–۲۰۲۶ نعیم تک (naeim-tech.ir) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
       <div class="social-pill">
         <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -425,7 +470,7 @@ hostname
     </div>
   </div>
 
-  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech", "summary": "آشنایی با ساختار دوره‌ی Network+، تطبیق کامل با ۵ دامنه‌ی رسمی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech که در تمام فصل‌ها ساخته می‌شود.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT", "summary": "مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "ساختار ۱۲۸ بیتی IPv6، دو قانون خلاصه‌سازی، انواع آدرس (Global Unicast، Link-Local، ULA، Multicast، Anycast)، SLAAC، روش‌های گذار (Dual-Stack/Tunneling) و تنظیم در ویندوز و لینوکس.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "تفاوت هاب و سوییچ (MAC Table و حوزه‌های Collision/Broadcast)، مفهوم و پیاده‌سازی VLAN، پورت Access و Trunk، تگ‌زنی 802.1Q در برابر ISL، جلوگیری از حلقه با STP/RSTP و تجمیع لینک با LACP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "استانداردهای IEEE 802.11 (Wi-Fi 4 تا 7)، باندهای 2.4/5/6 GHz و کانال‌های غیرهم‌پوشان، حالت‌های Ad-Hoc/Infrastructure، امنیت WPA2/WPA3 و 802.1X، مدل‌های کلود، SDN/SD-WAN، VXLAN و معماری Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "پوشش کامل دامنه‌ی سوم N10-009: افزونگی و FHRP (HSRP/VRRP)، Load Balancing، شاخص‌های SLA/RPO/RTO/MTTR/MTBF، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، Syslog، NetFlow و Baseline.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
   <script src="/assets/app.js"></script>
   <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';const dark = document.documentElement.getAttribute('data-theme') === 'dark';mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'default' });</script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>

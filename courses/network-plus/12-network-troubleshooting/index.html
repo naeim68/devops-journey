@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا | دوره‌ی CompTIA Network+ — نعیم تک</title>
-  <meta name="description" content="پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.">
+  <meta name="description" content="پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.">
   <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0b032d">
   <link rel="canonical" href="https://naeim-tech.ir/courses/network-plus/12-network-troubleshooting/">
+  <link rel="alternate" type="application/rss+xml" title="نعیم تک RSS" href="https://naeim-tech.ir/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
   <meta property="og:title" content="فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta property="og:description" content="پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.">
+  <meta property="og:description" content="پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/12-network-troubleshooting/">
   <meta property="og:image" content="https://naeim-tech.ir/assets/og-banner.png">
   <meta property="og:image:width" content="1200">
@@ -28,13 +29,14 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta name="twitter:description" content="پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.">
+  <meta name="twitter:description" content="پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/og-banner.png">
 
   <link rel="stylesheet" href="/assets/style.css">
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "description": "پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.", "inLanguage": "fa", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "timeRequired": "PT9M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/12-network-troubleshooting/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "description": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "inLanguage": "fa", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "timeRequired": "PT10M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/12-network-troubleshooting/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "item": "https://naeim-tech.ir/courses/network-plus/12-network-troubleshooting/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "در متدولوژی عیب‌یابی CompTIA، بلافاصله بعد از اینکه علت را پیدا و مشکل را رفع کردیم کار تمام است؟", "acceptedAnswer": {"@type": "Answer", "text": "خیر! دو گام مهم باقی می‌ماند که هم در آزمون و هم در کار واقعی بسیار مهم‌اند: گام ۶ (تأیید کامل عملکرد کل سیستم و اقدامات پیشگیرانه) و گام ۷ (مستندسازی علت و راه‌حل)."}}]}</script>
 </head>
 <body>
   <header id="siteHeader" class="site-header">
@@ -79,12 +81,12 @@
         <span class="badge-free">رایگان • فارسی</span>
       </div>
       <h1>فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</h1>
-      <p class="article-hero-summary">پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.</p>
+      <p class="article-hero-summary">پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.</p>
       <div class="article-meta-bar">
         <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-        <span>⏱ زمان مطالعه: 9 دقیقه</span>
-        <span>📓 ترکیب دستورات ping، tracert، nslookup، arp، netstat از جزوات 01–03 + پوشش کامل Domain 5 از N10-009</span>
-        <span>🗓 بروزرسانی: 2026-12-22</span>
+        <span>⏱ زمان مطالعه: 10 دقیقه</span>
+        <span>📓 ترکیب دستورات عیب‌یابی جزوات 01–03 + پوشش کامل Domain 5 از N10-009</span>
+        <span>🗓 بروزرسانی: 2026-12-23</span>
       </div>
     </header>
 
@@ -92,7 +94,7 @@
       <main class="article-main">
         <article class="article">
           <h1 id="فصل-۱۲-متدولوژی-عیبیابی-comptia-ابزارها-و-دفترچهی-رفع-خطا">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</h1>
-<p>عیب‌یابی (<strong>Troubleshooting</strong>) با <strong>۲۴٪ وزن</strong>، بزرگ‌ترین بخش آزمون CompTIA Network+ و ارزشمندترین مهارت یک مهندس شبکه در کار روزمره است. تفاوت مبتدی و حرفه‌ای در این است که حرفه‌ای حدس تصادفی نمی‌زند؛ با یک <strong>روش علمی و مرحله‌به‌مرحله</strong> جلو می‌رود.</p>
+<p>عیب‌یابی (<strong>Troubleshooting</strong>) با <strong>۲۴٪ وزن</strong>، بزرگ‌ترین بخش آزمون <strong>CompTIA Network+ (N10-009)</strong> و ارزشمندترین مهارتی است که در مصاحبه‌ی شغلی و کار روزمره شما را از بقیه متمایز می‌کند. مهندس حرفه‌ای حدس تصادفی نمی‌زند و هم‌زمان ۵ تنظیم را عوض نمی‌کند؛ طبق یک <strong>روش علمی مرحله‌به‌مرحله</strong> علت ریشه‌ای را پیدا می‌کند.</p>
 <hr />
 <h2 id="۱۲۱-متدولوژی-رسمی-عیبیابی-comptia-۷-گام-استاندارد">۱۲.۱ متدولوژی رسمی عیب‌یابی CompTIA (۷ گام استاندارد)</h2>
 <pre><code class="language-mermaid">flowchart TD
@@ -105,133 +107,114 @@
     S6 --&gt; S7[&quot;7️⃣ مستندسازی یافته‌ها (Document findings)&quot;]
 </code></pre>
 <ol>
-<li><strong>شناسایی مشکل:</strong> جمع‌آوری اطلاعات، پرسیدن از کاربر («چه تغییری اخیراً انجام شده؟ آیا فقط یک نفر است یا کل طبقه؟»)، بررسی لاگ‌ها و شبیه‌سازی خطا؛ در صورت وجود چند مشکل، هر کدام را جداگانه بررسی کنید.</li>
-<li><strong>طرح فرضیه:</strong> با رویکرد <strong>Bottom-Up</strong> (از لایه‌ی ۱ فیزیکی به بالا — بهترین برای قطعی کامل)، <strong>Top-Down</strong> (از لایه‌ی ۷ به پایین — بهترین وقتی فقط یک برنامه خطا می‌دهد) یا <strong>Divide-and-Conquer</strong> (شروع از لایه‌ی ۳ با <code>ping</code>)؛ ابتدا ساده‌ترین علت‌ها را در نظر بگیرید!</li>
-<li><strong>آزمایش فرضیه:</strong> اگر فرضیه تأیید شد ← بروید مرحله‌ی ۴. اگر رد شد ← فرضیه‌ی جدید بسازید یا به سطح بالاتر ارجاع (<strong>Escalate</strong>) دهید.</li>
-<li><strong>تدوین برنامه‌ی اقدام:</strong> بررسی تأثیر تغییر بر کاربران دیگر (و در صورت نیاز هماهنگی پنجره‌ی نگهداری).</li>
-<li><strong>اجرای راه‌حل:</strong> اعمال تغییر (ترجیحاً هر بار فقط یک تغییر).</li>
-<li><strong>تأیید کامل و پیشگیری:</strong> نه فقط بررسی رفع مشکل، بلکه اطمینان از اینکه سرویس دیگری خراب نشده + اعمال اقدام پیشگیرانه.</li>
-<li><strong>مستندسازی:</strong> ثبت علت، راه‌حل و درس‌آموخته در پایگاه دانش (Knowledge Base) برای مراجعه‌ی بعدی تیم.</li>
+<li><strong>شناسایی مشکل:</strong> اول خوب بپرسید و اطلاعات جمع کنید! «آیا فقط سیستم شماست یا کل طبقه؟ آخرین تغییری که قبل از مشکل انجام شده چه بوده؟» خطا را بازتولید کنید و اگر چند مشکل هست، یکی‌یکی بررسی کنید.</li>
+<li><strong>طرح فرضیه (همیشه اول از ساده‌ترین علت‌ها شروع کنید!):</strong>
+   - روش <strong>Bottom-Up</strong> (از لایه‌ی ۱ کابل و چراغ لینک به بالا — بهترین برای قطعی کامل یک سیستم).
+   - روش <strong>Top-Down</strong> (از لایه‌ی ۷ نرم‌افزار به پایین — بهترین وقتی فقط یک برنامه خطا می‌دهد).
+   - روش <strong>Divide-and-Conquer</strong> (شروع از وسط، یعنی لایه‌ی ۳ با <code>ping</code> — سریع‌ترین روش مهندسی!).</li>
+<li><strong>آزمایش فرضیه:</strong> فرضیه را با یک تست مشخص بررسی کنید. اگر تأیید شد ← گام ۴. اگر رد شد ← برگردید گام ۲ (یا به تیم تخصصی‌تر <strong>Escalate</strong> کنید).</li>
+<li><strong>تدوین برنامه‌ی اقدام:</strong> بسنجید این تغییر روی بقیه‌ی کاربران اثر منفی دارد یا نه (مثلاً وسط ساعت کاری سوییچ Core را ریستارت نکنید!).</li>
+<li><strong>اجرای راه‌حل:</strong> هر بار <strong>فقط یک تغییر</strong> بدهید تا بدانید دقیقاً کدام کار مشکل را حل کرد.</li>
+<li><strong>تأیید کامل و پیشگیری:</strong> علاوه بر تست رفع مشکل، مطمئن شوید چیز دیگری خراب نشده و یک اقدام پیشگیرانه برای تکرار نشدن خطا بگذارید.</li>
+<li><strong>مستندسازی:</strong> علت و راه‌حل را در پایگاه دانش تیم ثبت کنید تا دفعه‌ی بعد در ۲ دقیقه حل شود.</li>
 </ol>
 <hr />
-<h2 id="۱۲۲-ابزارهای-سختافزاری-عیبیابی-لایهی-۱">۱۲.۲ ابزارهای سخت‌افزاری عیب‌یابی (لایه‌ی ۱)</h2>
+<h2 id="۱۲۲-ابزارهای-سختافزاری-لایهی-۱-و-خط-فرمان-جعبه-ابزار-روزمره">۱۲.۲ ابزارهای سخت‌افزاری (لایه‌ی ۱) و خط فرمان (جعبه ابزار روزمره)</h2>
+<h3 id="ابزارهای-سختافزاری">ابزارهای سخت‌افزاری</h3>
+<ul>
+<li><strong>Cable Tester:</strong> تشخیص قطعی (<strong>Open</strong>)، اتصال کوتاه (<strong>Short</strong>)، جابه‌جایی سیم (<strong>Reversed</strong>) و <strong>Split Pair</strong>.</li>
+<li><strong>Toner &amp; Probe:</strong> پیدا کردن سر دیگر یک کابل بدون برچسب میان ده‌ها کابل داخل رک.</li>
+<li><strong>Loopback Plug:</strong> تست سالم بودن فیزیکی پورت کارت شبکه یا سوییچ.</li>
+<li><strong>OTDR (Optical Time-Domain Reflectometer):</strong> تست فیبر نوری؛ دقیقاً می‌گوید فیبر در <strong>چند متری</strong> شکسته یا خم شده است!</li>
+<li><strong>Wi-Fi / Spectrum Analyzer:</strong> کشف تداخل فرکانسی، کانال‌های شلوغ و نقاط کور سیگنال.</li>
+</ul>
+<h3 id="تقلبنامهی-دستورات-خط-فرمان-ویندوز-و-لینوکس">تقلب‌نامه‌ی دستورات خط فرمان (ویندوز و لینوکس)</h3>
 <table>
 <thead>
 <tr>
-<th>ابزار</th>
-<th>کاربرد دقیق</th>
+<th>دستور (ویندوز / لینوکس)</th>
+<th>لایه</th>
+<th>چه چیزی را بررسی می‌کند؟</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Cable Tester (تستر کابل)</strong></td>
-<td>بررسی پیوستگی (Continuity)، قطعی (Open)، اتصال کوتاه (Short)، جابه‌جایی سیم (Reversed/Crossed) و <strong>Split Pair</strong></td>
-</tr>
-<tr>
-<td><strong>Toner &amp; Probe (فاکس و هوند)</strong></td>
-<td>پیدا کردن سر دیگر یک کابل بدون برچسب در میان ده‌ها کابل داخل رک یا دیوار</td>
-</tr>
-<tr>
-<td><strong>Crimper &amp; Punch-Down Tool</strong></td>
-<td>سوکت‌زنی RJ-45 و پانچ سیم روی Patch Panel / Keystone</td>
-</tr>
-<tr>
-<td><strong>Loopback Plug</strong></td>
-<td>شاخه‌ی تست برای بررسی سالم بودن فیزیکی پورت NIC یا سوییچ</td>
-</tr>
-<tr>
-<td><strong>Optical Power Meter / OTDR</strong></td>
-<td>تست کابل فیبر نوری: <strong>OTDR</strong> دقیقاً فاصله‌ی محل شکستگی یا خم‌شدگی فیبر را تا چند متر مشخص می‌کند</td>
-</tr>
-<tr>
-<td><strong>Wi-Fi / Spectrum Analyzer</strong></td>
-<td>تشخیص تداخل فرکانسی، کانال‌های شلوغ و نقاط کور سیگنال بی‌سیم</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="۱۲۳-ابزارهای-نرمافزاری-و-خط-فرمان-جعبه-ابزار-روزمرهی-مهندس">۱۲.۳ ابزارهای نرم‌افزاری و خط فرمان (جعبه ابزار روزمره‌ی مهندس)</h2>
-<table>
-<thead>
-<tr>
-<th>ابزار (ویندوز / لینوکس)</th>
-<th>لایه‌ی هدف</th>
-<th>چه چیزی را نشان می‌دهد؟</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ping</code></td>
-<td>لایه ۳ (ICMP)</td>
-<td>دسترس‌پذیری، زمان رفت‌وبرگشت (Latency)، افت بسته (Packet Loss) و TTL</td>
+<td><code>ping &lt;IP&gt;</code></td>
+<td>لایه ۳</td>
+<td>دسترس‌پذیری، Latency، افت بسته (Packet Loss) و TTL</td>
 </tr>
 <tr>
 <td><code>tracert</code> / <code>traceroute</code> / <code>mtr</code></td>
 <td>لایه ۳</td>
-<td>مسیر گام‌به‌گام روترها تا مقصد و نقطه‌ی دقیق قطعی یا تأخیر (با افزایش تدریجی TTL از ۱)</td>
+<td>مسیر گام‌به‌گام روترها تا مقصد و نقطه‌ی دقیق قطعی (با افزایش TTL از ۱)</td>
 </tr>
 <tr>
 <td><code>ipconfig /all</code> / <code>ip addr</code></td>
 <td>لایه ۲ و ۳</td>
-<td>IP، Mask، Gateway، DNS، MAC و Lease Time</td>
+<td>IP، Subnet Mask، Gateway، DNS، MAC و DHCP Lease</td>
 </tr>
 <tr>
 <td><code>arp -a</code> / <code>ip neigh</code></td>
 <td>لایه ۲</td>
-<td>تطابق IP به MAC در LAN (تشخیص ARP Spoofing یا خطای لایه ۲)</td>
+<td>جدول تطابق IP به MAC در شبکه‌ی محلی</td>
 </tr>
 <tr>
 <td><code>route print</code> / <code>ip route</code></td>
 <td>لایه ۳</td>
-<td>جدول مسیریابی محلی و بررسی وجود Default Gateway</td>
+<td>جدول مسیریابی محلی و بررسی Default Gateway</td>
 </tr>
 <tr>
 <td><code>nslookup</code> / <code>dig</code> / <code>host</code></td>
-<td>لایه ۷ (DNS)</td>
-<td>بررسی پاسخ‌دهی DNS و صحت رکوردهای A، AAAA، MX، TXT</td>
+<td>لایه ۷</td>
+<td>تست سلامت DNS و خواندن رکوردهای A، AAAA، MX، TXT</td>
 </tr>
 <tr>
 <td><code>netstat -ano</code> / <code>ss -tulnp</code></td>
 <td>لایه ۴</td>
-<td>پورت‌های باز، نشست‌های برقرار و پروسه‌ی مالک هر پورت</td>
+<td>پورت‌های باز، اتصالات فعال و نام پروسه‌ی مالک هر پورت</td>
 </tr>
 <tr>
-<td><code>curl -Iv</code> / <code>Test-NetConnection -Port</code></td>
-<td>لایه ۴ تا ۷</td>
-<td>تست مستقیم باز بودن پورت TCP، گواهی TLS و پاسخ HTTP</td>
+<td><code>Test-NetConnection -Port</code> / <code>nc -zv</code></td>
+<td>لایه ۴</td>
+<td>تست مستقیم باز بودن یک پورت TCP (فوق‌العاده برای تست فایروال!)</td>
 </tr>
 <tr>
 <td><code>tcpdump</code> / <strong>Wireshark</strong></td>
 <td>لایه ۲ تا ۷</td>
-<td>تحلیل عمیق تک‌تک بسته‌ها (Packet Capture / <code>.pcap</code>)</td>
+<td>ضبط و تحلیل عمیق تک‌تک بسته‌ها</td>
 </tr>
 <tr>
 <td><code>iperf3</code></td>
 <td>لایه ۴</td>
-<td>اندازه‌گیری دقیق پهنای باند واقعی (Throughput) بین دو سرور</td>
+<td>اندازه‌گیری دقیق پهنای باند واقعی (Throughput) بین دو سیستم</td>
 </tr>
 <tr>
 <td><code>nmap</code></td>
 <td>لایه ۳ و ۴</td>
-<td>کشف هاست‌های زنده و اسکن پورت‌های باز (فقط در شبکه‌ی مجاز!)</td>
+<td>کشف دستگاه‌های روشن و اسکن پورت‌های باز (فقط در شبکه‌ی مجاز!)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="زنجیرهی-طلایی-۵-تست-سریع-در-کمتر-از-۶۰-ثانیه">زنجیره‌ی طلایی ۵ تست سریع (در کمتر از ۶۰ ثانیه)</h3>
-<p>وقتی کاربری گفت «اینترنت/سایت قطع است»، دقیقاً این ۵ دستور را به ترتیب بزنید:</p>
+<h3 id="۸-فیلتر-طلایی-wireshark-برای-مبتدیها">۸ فیلتر طلایی Wireshark برای مبتدی‌ها</h3>
+<p>وقتی Wireshark را باز می‌کنید هزاران بسته رد می‌شود؛ یکی از این فیلترها را بالا تایپ کنید تا فقط همان چیز مهم را ببینید:
+- <code>icmp</code> (دیدن بسته‌های <code>ping</code>) · <code>arp</code> (درخواست و پاسخ ARP) · <code>dns</code> (پرس‌وجوهای DNS) · <code>dhcp</code> (فرآیند DORA)
+- <code>ip.addr == 10.10.1.40</code> (فقط ترافیک یک IP خاص) · <code>tcp.port == 443</code> (فقط HTTPS)
+- <code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code> (فقط شروع اتصالات جدید) · <code>tcp.analysis.retransmission</code> (پیدا کردن افت بسته و کندی شبکه!)</p>
+<hr />
+<h2 id="۱۲۳-زنجیرهی-۶۰-ثانیهای-تست-قطعی-از-این-ترتیب-تخطی-نکنید">۱۲.۳ زنجیره‌ی ۶۰ ثانیه‌ای تست قطعی (از این ترتیب تخطی نکنید!)</h2>
 <pre><code class="language-bash"># 1. آیا پشته‌ی TCP/IP خود سیستم سالم است؟
 ping -c 2 127.0.0.1
 
-# 2. آیا IP معتبر (نه 169.254) و Gateway دارم؟
+# 2. آیا IP معتبر (نه APIPA 169.254) و Default Gateway دارم؟
 ip addr &amp;&amp; ip route
 
-# 3. آیا تا Gateway (روتر محلی) ارتباط دارم؟ (تست لایه ۱ و ۲)
+# 3. آیا تا Gateway (روتر محلی) می‌رسم؟ (تست لایه ۱ و ۲ و VLAN)
 ping -c 2 10.10.0.1
 
-# 4. آیا تا اینترنت با IP ارتباط دارم؟ (تست مسیریابی و NAT)
+# 4. آیا تا اینترنت با IP مستقیم می‌رسم؟ (تست Routing و NAT)
 ping -c 2 1.1.1.1
 
-# 5. آیا DNS کار می‌کند؟ (اگر ۴ جواب داد ولی ۵ نه ⟹ مشکل صددرصد DNS است!)
+# 5. آیا DNS کار می‌کند؟ (اگر ۴ جواب داد ولی ۵ نه ⟹ مشکل ۱۰۰٪ DNS است!)
 dig naeim-tech.ir +short
 </code></pre>
 <hr />
@@ -247,67 +230,79 @@ dig naeim-tech.ir +short
 <tbody>
 <tr>
 <td>سیستم IP <code>169.254.x.x</code> گرفته</td>
-<td>قطعی سرویس DHCP، پر شدن Scope، نبود <code>ip helper-address</code> یا VLAN غلط</td>
-<td>چک کردن وضعیت DHCP و لاگ؛ اجرای <code>ipconfig /renew</code>؛ بررسی <code>show running-config interface</code></td>
+<td>قطعی DHCP، پر شدن Pool، نبود <code>ip helper-address</code> یا VLAN اشتباه</td>
+<td>بررسی سرویس DHCP، <code>ipconfig /renew</code>، چک <code>show running-config interface</code></td>
 </tr>
 <tr>
-<td><code>ping 8.8.8.8</code> کار می‌کند اما مرورگر سایت باز نمی‌کند</td>
-<td>خرابی DNS Server، تنظیم اشتباه DNS یا فایروال پورت 53</td>
-<td>تست با <code>dig @1.1.1.1 google.com</code>؛ اصلاح DNS در DHCP Scope</td>
+<td><code>ping 1.1.1.1</code> کار می‌کند اما هیچ سایتی باز نمی‌شود</td>
+<td>خرابی سرور DNS، DNS غلط یا بسته‌بودن پورت 53</td>
+<td>تست <code>nslookup naeim-tech.ir 1.1.1.1</code> و اصلاح DNS در Scope</td>
 </tr>
 <tr>
-<td>سرعت شبکه روی یک سیستم شدیداً پایین است + خطاهای CRC/Late Collisions</td>
-<td><strong>Duplex Mismatch</strong> (یک طرف Half، طرف دیگر Full) یا کابل آسیب‌دیده/طول بیش از ۱۰۰متر</td>
-<td>اجرای <code>show interfaces</code> روی سوییچ؛ قرار دادن هر دو طرف روی <code>Auto-Negotiate</code>؛ تست کابل</td>
+<td>سرعت روی یک میز افتضاح است + خطای CRC / Late Collisions</td>
+<td><strong>Duplex Mismatch</strong> یا کابل خراب/بلندتر از ۱۰۰ متر</td>
+<td><code>show interfaces</code> روی سوییچ؛ هر دو طرف <code>Auto-Negotiate</code>؛ تست کابل</td>
 </tr>
 <tr>
-<td>فقط یک سایت/VPN یا فایل بزرگ گیر می‌کند ولی <code>ping</code> کوچک سالم است</td>
-<td>مشکل <strong>MTU / Fragmentation</strong> (بسته‌های بزرگ روی تونل VPN دراپ می‌شوند)</td>
-<td>تست با <code>ping -f -l 1472 &lt;IP&gt;</code> (ویندوز) یا <code>ping -M do -s 1472 &lt;IP&gt;</code> (لینوکس) و کاهش MTU/MSS روی تونل</td>
+<td><code>ping</code> کوچک کار می‌کند اما سایت/فایل بزرگ روی VPN قفل می‌شود</td>
+<td>مشکل <strong>MTU / Fragmentation</strong></td>
+<td>تست <code>ping -f -l 1472 &lt;IP&gt;</code> (ویندوز) یا <code>ping -M do -s 1472 &lt;IP&gt;</code> (لینوکس) و کاهش MTU/MSS</td>
 </tr>
 <tr>
-<td>سیستم فقط در LAN خودش ارتباط دارد اما به بقیه‌ی VLANها و اینترنت نمی‌رسد</td>
-<td>نبود یا اشتباه بودن <strong>Default Gateway</strong> یا نبود Route برگشت</td>
-<td>چک کردن <code>ip route</code> و تست <code>ping</code> به Gateway</td>
+<td>سیستم همکاران هم‌طبقه را می‌بیند ولی به بقیه‌ی VLANها و اینترنت نمی‌رسد</td>
+<td>نبود یا غلط بودن <strong>Default Gateway</strong> یا نبود مسیر برگشت</td>
+<td>بررسی <code>ip route</code> / <code>ipconfig</code> و تست پینگ گیت‌وی</td>
 </tr>
 <tr>
-<td>یک VLAN روی سوییچ دوم ارتباط ندارد</td>
-<td>مجاز نبودن VLAN روی <strong>Trunk</strong> یا ساخته نشدن آن VLAN در سوییچ دوم</td>
-<td><code>show vlan brief</code> و <code>show interfaces trunk</code></td>
-</tr>
-<tr>
-<td>کل یک طبقه ناگهان کند و از کار افتاده، چراغ‌های سوییچ ممتد چشمک می‌زنند</td>
-<td><strong>Switching Loop / Broadcast Storm</strong> (مثلاً دو سر یک کابل به سوییچ وصل شده!)</td>
-<td>بررسی <code>show spanning-tree</code>؛ فعال‌سازی <strong>RSTP + BPDU Guard</strong> و جدا کردن پورت خطاکار</td>
+<td>کل یک طبقه ناگهان قفل شده و چراغ‌های سوییچ ممتد چشمک می‌زنند</td>
+<td><strong>Switching Loop / Broadcast Storm</strong></td>
+<td><code>show spanning-tree</code>؛ جدا کردن کابل حلقه‌ساز و فعال‌سازی <strong>RSTP + BPDU Guard</strong></td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="سناریوی-عیبیابی-واقعی-در-شرکت-novatech">🏢 سناریوی عیب‌یابی واقعی در شرکت NovaTech</h2>
-<p><strong>تیکت اضطراری #402:</strong> <em>«صبح دوشنبه یکی از توسعه‌دهندگان جدید در طبقه‌ی ۲ (<code>VLAN 20</code>) گزارش می‌دهد که می‌تواند همکارانش را در همان طبقه <code>ping</code> کند، اما نه به سرور داخلی در <code>VLAN 40</code> (<code>10.10.1.40</code>) می‌رسد و نه به اینترنت!»</em></p>
-<p><strong>روند عیب‌یابی مهندسی:</strong>
-1. <strong>شناسایی:</strong> فقط یک سیستم درگیر است یا کل <code>VLAN 20</code>؟ ← فقط همین لپ‌تاپ! (پس <code>HQ-Core</code> و لینک Trunk سالم‌اند).
-2. <strong>فرضیه و تست:</strong> چون سیستم‌های هم‌سابنت را می‌بیند، لایه‌ی ۱ و ۲ سالم است. <code>ipconfig /all</code> را روی لپ‌تاپ چک می‌کنیم:
-   - IP: <code>10.10.0.45</code> (صحیح)
-   - Subnet Mask: <code>255.255.255.192</code> (صحیح)
-   - Default Gateway: <strong><code>10.10.1.1</code></strong> ← ❌ <strong>علت پیدا شد!</strong> گیت‌وی به اشتباه دستی روی گیت‌وی مالی (<code>VLAN 30</code>) تنظیم شده بود!
-3. <strong>اجرا و تأیید:</strong> تغییر کارت شبکه به DHCP (دریافت خودکار Gateway صحیح <code>10.10.0.1</code>) ← تست <code>ping 10.10.1.40</code> و <code>curl -I https://naeim-tech.ir</code> ← موفق!
-4. <strong>مستندسازی:</strong> بستن تیکت و یادآوری به تیم IT که تمام لپ‌تاپ‌های کارمندان روی DHCP باشند.</p>
+<h2 id="سه-پروندهی-واقعی-عیبیابی-در-شرکت-novatech">🏢 سه پرونده‌ی واقعی عیب‌یابی در شرکت NovaTech</h2>
+<h3 id="پرونده-402-توسعهدهندهی-جدید-اینترنت-ندارد">پرونده #402: توسعه‌دهنده‌ی جدید اینترنت ندارد!</h3>
+<ul>
+<li><strong>گزارش:</strong> کارمند طبقه‌ی ۲ (<code>VLAN 20</code>) می‌تواند همکاران هم‌طبقه را <code>ping</code> کند، اما به سرور <code>10.10.1.40</code> و اینترنت نمی‌رسد.</li>
+<li><strong>عیب‌یابی:</strong> فقط یک سیستم درگیر است ← اجرای <code>ipconfig /all</code> نشان می‌دهد <code>Default Gateway</code> دستی روی <strong><code>10.10.1.1</code></strong> (گیت‌وی مالی <code>VLAN 30</code>) ثبت شده به جای <code>10.10.0.1</code>!</li>
+<li><strong>راه‌حل:</strong> تغییر تنظیم به DHCP (دریافت خودکار Gateway صحیح <code>10.10.0.1</code>) ← تست موفق ✓.</li>
+</ul>
+<h3 id="پرونده-408-هیچکس-در-طبقهی-۱-نمیتواند-به-وبسایت-داخلی-وصل-شود">پرونده #408: هیچ‌کس در طبقه‌ی ۱ نمی‌تواند به وب‌سایت داخلی وصل شود!</h3>
+<ul>
+<li><strong>گزارش:</strong> کل تیم مالی (<code>VLAN 30</code>) می‌گویند <code>ping 10.10.1.1</code> (گیت‌وی) جواب نمی‌دهد!</li>
+<li><strong>عیب‌یابی:</strong> چون کل <code>VLAN 30</code> روی <code>SW-F1</code> درگیر است، روی <code>SW-F1</code> دستور <code>show interfaces trunk</code> می‌زنیم ← می‌بینیم ادمین دیشب حین اضافه کردن یک VLAN، سهواً شناسه‌ی <strong><code>30</code></strong> را از <code>allowed vlan</code> روی <code>Port-Channel 1</code> حذف کرده است!</li>
+<li><strong>راه‌حل:</strong> <code>switchport trunk allowed vlan add 30</code> ← کل طبقه در ۱ ثانیه وصل شد ✓.</li>
+</ul>
+<h3 id="پرونده-415-سایت-شرکت-naeim-techir-روی-سرور-dmz-بالا-است-ولی-از-بیرون-باز-نمیشود">پرونده #415: سایت شرکت <code>naeim-tech.ir</code> روی سرور DMZ بالا است ولی از بیرون باز نمی‌شود!</h3>
+<ul>
+<li><strong>گزارش:</strong> داخل سرور DMZ (<code>10.10.2.35</code>) سرویس Nginx فعال است، اما از اینترنت Timeout می‌خورد.</li>
+<li><strong>عیب‌یابی:</strong> تست از بیرون با <code>Test-NetConnection naeim-tech.ir -Port 443</code> ⟹ شکست! بررسی <code>show running-config</code> روی <code>HQ-R1</code> و <code>ufw status</code> روی سرور ⟹ قانون <code>ufw allow 443/tcp</code> فراموش شده بود!</li>
+<li><strong>راه‌حل:</strong> باز کردن پورت <code>443/tcp</code> در فایروال سرور ← تست <code>curl -I https://naeim-tech.ir</code> ⟹ <code>HTTP/2 200</code> ✓.</li>
+</ul>
 <hr />
 <h2 id="تمرینهای-فصل-۱۲">📝 تمرین‌های فصل ۱۲</h2>
 <p><strong>تمرین ۱:</strong> کاربری می‌تواند با IP به <code>1.1.1.1</code> پینگ بگیرد، اما <code>ping naeim-tech.ir</code> خطای <code>Could not find host</code> می‌دهد. علت دقیقاً چیست و با چه دستوری اثبات می‌کنید؟</p>
 <p><strong>تمرین ۲:</strong> دستور <code>show interfaces fa0/5</code> روی سوییچ <code>SW-F2</code> تعداد زیادی <strong>Late Collisions</strong> و <strong>CRC Errors</strong> نشان می‌دهد و سرعت کاربر به شدت پایین است. دو علت اصلی را نام ببرید.</p>
-<p><strong>تمرین ۳:</strong> در شرکت NovaTech تونل VPN بین تهران و شیراز وصل است و <code>ping</code> کار می‌کند، اما باز کردن صفحات وب داخلی از شیراز وسط بارگذاری گیر می‌کند (Hang). با چه دستوری فرضیه مشکل <strong>MTU</strong> را تست می‌کنید؟</p>
+<p><strong>تمرین ۳:</strong> تونل VPN بین تهران و شیراز وصل است و <code>ping</code> کوچک کار می‌کند، اما باز کردن صفحات وب داخلی از شیراز وسط بارگذاری گیر می‌کند. با چه دستوری فرضیه‌ی مشکل <strong>MTU</strong> را تست می‌کنید؟</p>
+<p><strong>تمرین ۴:</strong> هنگام اجرای <code>tracert 8.8.8.8</code>، سه گام اول جواب می‌دهند اما از گام چهارم به بعد همه‌چیز <code>* * * Request timed out</code> می‌شود. این چه معنایی دارد و چه گام احتیاطی باید بدانید؟</p>
+<p><strong>تمرین ۵:</strong> یک کابل فیبر نوری ۸۰۰ متری بین دو ساختمان ناگهان قطع شده و می‌خواهید بدون کندن کل مسیر بفهمید شکستگی دقیقاً در چند متری رخ داده است. کدام ابزار سخت‌افزاری را برمی‌دارید؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
 <ol>
-<li>مشکل در <strong>DNS (Name Resolution)</strong> است. با دستور <code>nslookup naeim-tech.ir</code> (بررسی DNS پیش‌فرض سیستم) و سپس <code>nslookup naeim-tech.ir 1.1.1.1</code> اثبات می‌کنیم آیا سرور DNS داخلی از کار افتاده یا تنظیمات DNS کلاینت اشتباه است.</li>
-<li>(۱) <strong>Duplex Mismatch</strong> (یک سمت Half-Duplex و سمت دیگر Full-Duplex) و (۲) <strong>خرابی فیزیکی کابل</strong> یا تداخل شدید EMI.</li>
-<li>ارسال <code>ping</code> با بیت <strong>Don't Fragment (DF)</strong> و اندازه‌های مختلف: در ویندوز <code>ping -f -l 1472 10.10.1.40</code> (و کاهش تدریجی تا مثلاً <code>1380</code>) یا در لینوکس <code>ping -M do -s 1472 10.10.1.40</code>؛ اگر بسته بزرگ خطای <code>Packet needs to be fragmented</code> داد ولی سایز <code>1360</code> رد شد، باید MTU/TCP MSS Clamping روی تونل VPN تنظیم شود.</li>
+<li>مشکل در <strong>DNS (Name Resolution)</strong> است. با اجرای <code>nslookup naeim-tech.ir</code> (تست DNS فعلی سیستم) و سپس <code>nslookup naeim-tech.ir 1.1.1.1</code> مشخص می‌شود سرور DNS داخلی قطع است یا تنظیمات DNS کلاینت اشتباه است.</li>
+<li>(۱) <strong>Duplex Mismatch</strong> (یک سمت Half-Duplex و سمت دیگر Full-Duplex) و (۲) <strong>خرابی فیزیکی کابل / سوکت</strong> یا تداخل شدید EMI.</li>
+<li>ارسال <code>ping</code> با بیت <strong>Don't Fragment (DF)</strong>: در ویندوز <code>ping -f -l 1472 10.10.1.40</code> (یا لینوکس <code>ping -M do -s 1472 10.10.1.40</code>) و کاهش تدریجی سایز تا جایی که بسته رد شود؛ سپس تنظیم MTU/TCP MSS Clamping روی تونل VPN.</li>
+<li>یعنی مسیر تا گام سوم سالم است و مشکل (یا مسدودسازی) از گام چهارم به بعد است؛ نکته‌ی مهم: برخی روترها و فایروال‌ها عمداً پاسخ ICMP را می‌بندند، پس اگر گام ۵ دوباره جواب داد، ستاره‌های گام ۴ خطا نیستند! اما اگر تا انتها ستاره ماند و سرویس هم قطع بود، دقیقاً بعد از گام ۳ مشکل مسیریابی یا فایروال داریم.</li>
+<li>دستگاه <strong>OTDR (Optical Time-Domain Reflectometer)</strong> — با ارسال پالس نور و اندازه‌گیری بازتاب، فاصله‌ی دقیق محل شکستگی را مشخص می‌کند.</li>
 </ol>
 </details>
 <hr />
-<p>🎉 <strong>تبریک!</strong> همه‌ی ۱۲ فصل دوره‌ی <strong>CompTIA Network+ (N10-009)</strong> را به پایان رساندید. حالا زمان جمع‌بندی همه‌چیز در یک پروژه‌ی واقعی است: برویم سراغ <strong><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی شبکه‌ی شرکت NovaTech</a></strong>!</p>
+<h2 id="پرسشهای-متداول-فصل-۱۲">❓ پرسش‌های متداول فصل ۱۲</h2>
+<p><strong>در متدولوژی عیب‌یابی CompTIA، بلافاصله بعد از اینکه علت را پیدا و مشکل را رفع کردیم کار تمام است؟</strong>
+خیر! دو گام مهم باقی می‌ماند که هم در آزمون و هم در کار واقعی بسیار مهم‌اند: <strong>گام ۶ (تأیید کامل عملکرد کل سیستم و اقدامات پیشگیرانه)</strong> و <strong>گام ۷ (مستندسازی علت و راه‌حل)</strong>.</p>
+<hr />
+<p>🎉 <strong>تبریک!</strong> تمام ۱۲ فصل جامع دوره‌ی <strong>CompTIA Network+ (N10-009)</strong> را از صفرِ صفر به پایان رساندید. حالا زمان اجرای واقعی همه‌چیز در یک پروژه‌ی کامل است: برویم سراغ <strong><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی شبکه‌ی شرکت NovaTech</a></strong>!</p>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/11-network-operations-and-monitoring/"><small>← فصل قبلی</small>فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a><a class="next" href="/courses/labs/novatech-capstone-lab/"><small>فصل بعدی →</small>لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></nav>
       </main>
@@ -329,7 +324,7 @@ dig naeim-tech.ir +short
         <div class="side-card">
           <h3>📚 سرفصل‌های دوره‌ی +Network</h3>
           <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر فصل‌ها…" autocomplete="off">
-          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a class="active" href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a class="active" href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
         </div>
 
         <div class="side-card">
@@ -381,6 +376,7 @@ dig naeim-tech.ir +short
       <span>© ۲۰۲۵–۲۰۲۶ نعیم تک (naeim-tech.ir) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
       <div class="social-pill">
         <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -394,7 +390,7 @@ dig naeim-tech.ir +short
     </div>
   </div>
 
-  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech", "summary": "آشنایی با ساختار دوره‌ی Network+، تطبیق کامل با ۵ دامنه‌ی رسمی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech که در تمام فصل‌ها ساخته می‌شود.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT", "summary": "مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "ساختار ۱۲۸ بیتی IPv6، دو قانون خلاصه‌سازی، انواع آدرس (Global Unicast، Link-Local، ULA، Multicast، Anycast)، SLAAC، روش‌های گذار (Dual-Stack/Tunneling) و تنظیم در ویندوز و لینوکس.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "تفاوت هاب و سوییچ (MAC Table و حوزه‌های Collision/Broadcast)، مفهوم و پیاده‌سازی VLAN، پورت Access و Trunk، تگ‌زنی 802.1Q در برابر ISL، جلوگیری از حلقه با STP/RSTP و تجمیع لینک با LACP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "استانداردهای IEEE 802.11 (Wi-Fi 4 تا 7)، باندهای 2.4/5/6 GHz و کانال‌های غیرهم‌پوشان، حالت‌های Ad-Hoc/Infrastructure، امنیت WPA2/WPA3 و 802.1X، مدل‌های کلود، SDN/SD-WAN، VXLAN و معماری Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "پوشش کامل دامنه‌ی سوم N10-009: افزونگی و FHRP (HSRP/VRRP)، Load Balancing، شاخص‌های SLA/RPO/RTO/MTTR/MTBF، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، Syslog، NetFlow و Baseline.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
   <script src="/assets/app.js"></script>
   <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';const dark = document.documentElement.getAttribute('data-theme') === 'dark';mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'default' });</script>
   

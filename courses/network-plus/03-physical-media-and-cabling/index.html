@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور | دوره‌ی CompTIA Network+ — نعیم تک</title>
-  <meta name="description" content="کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.">
+  <meta name="description" content="آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.">
   <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0b032d">
   <link rel="canonical" href="https://naeim-tech.ir/courses/network-plus/03-physical-media-and-cabling/">
+  <link rel="alternate" type="application/rss+xml" title="نعیم تک RSS" href="https://naeim-tech.ir/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
   <meta property="og:title" content="فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta property="og:description" content="کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.">
+  <meta property="og:description" content="آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/03-physical-media-and-cabling/">
   <meta property="og:image" content="https://naeim-tech.ir/assets/og-banner.png">
   <meta property="og:image:width" content="1200">
@@ -28,13 +29,14 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta name="twitter:description" content="کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.">
+  <meta name="twitter:description" content="آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/og-banner.png">
 
   <link rel="stylesheet" href="/assets/style.css">
-  
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "description": "کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.", "inLanguage": "fa", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "timeRequired": "PT10M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/03-physical-media-and-cabling/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "description": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "inLanguage": "fa", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "timeRequired": "PT13M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/03-physical-media-and-cabling/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "item": "https://naeim-tech.ir/courses/network-plus/03-physical-media-and-cabling/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "آیا می‌توانم کابل شبکه را مستقیم از سوکت RJ-45 مودم به مسافت ۱۵۰ متر بکشم؟", "acceptedAnswer": {"@type": "Answer", "text": "خیر؛ استاندارد اترنت مسی حداکثر ۱۰۰ متر است. بیش از این فاصله تضعیف سیگنال (Attenuation) باعث افت شدید بسته و قطعی مداوم می‌شود. برای بیش از ۱۰۰ متر باید وسط راه یک سوییچ بگذارید یا از فیبر نوری استفاده کنید."}}, {"@type": "Question", "name": "تفاوت رنگ‌های فیبر نوری چیست؟", "acceptedAnswer": {"@type": "Answer", "text": "در استاندارد رایج، روکش زرد نشانه‌ی Single-Mode (SMF) (برد کیلومتری) و روکش نارنجی یا فیروزه‌ای (Aqua) نشانه‌ی Multi-Mode (MMF) (برد چندصد متری داخل ساختمان) است."}}]}</script>
 </head>
 <body>
   <header id="siteHeader" class="site-header">
@@ -79,12 +81,12 @@
         <span class="badge-free">رایگان • فارسی</span>
       </div>
       <h1>فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</h1>
-      <p class="article-hero-summary">کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.</p>
+      <p class="article-hero-summary">آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.</p>
       <div class="article-meta-bar">
         <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-        <span>⏱ زمان مطالعه: 10 دقیقه</span>
-        <span>📓 جزوه‌ی جلسات ۵، ۶ و ۸ (فایل‌های 04، 06 و 08)</span>
-        <span>🗓 بروزرسانی: 2026-12-22</span>
+        <span>⏱ زمان مطالعه: 13 دقیقه</span>
+        <span>📓 جزوه‌ی جلسات ۵، ۶ و ۸ (فایل‌های 04، 06 و 08) + راهنمای عملی رک و لایه ۱</span>
+        <span>🗓 بروزرسانی: 2026-12-23</span>
       </div>
     </header>
 
@@ -92,15 +94,51 @@
       <main class="article-main">
         <article class="article">
           <h1 id="فصل-۳-لایهی-فیزیکی-کابلکشی-مسی-فیبر-نوری-استانداردهای-ethernet-و-اتاق-سرور">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</h1>
-<p>بخش بزرگی از قطعی‌های واقعی شبکه در <strong>لایه‌ی ۱ (Physical)</strong> اتفاق می‌افتد. شناخت دقیق کابل‌ها، استانداردها و تجهیزات اتاق سرور پایه‌ی کار هر مهندس شبکه است.</p>
+<p>آمارهای واقعی تیم‌های پشتیبانی نشان می‌دهد بخش بسیار بزرگی از قطعی‌های شبکه یک علت ساده در <strong>لایه‌ی ۱ (Physical)</strong> دارد: کابل شل، سوکت بد پرس‌شده، طول بیش از ۱۰۰ متر یا ماژول فیبر ناسازگار.</p>
 <hr />
-<h2 id="۳۱-کابلهای-زوجبههمتابیده-twisted-pair">۳.۱ کابل‌های زوج‌به‌هم‌تابیده (Twisted Pair)</h2>
-<p>کابل اترنت از <strong>۴ زوج (۸ رشته)</strong> سیم مسی تشکیل شده که دو به دو به هم تابیده شده‌اند تا تداخل الکترومغناطیسی (<strong>EMI</strong>) و هم‌شنوایی بین سیم‌ها (<strong>Crosstalk</strong>) را خنثی کنند.</p>
-<ul>
-<li><strong>UTP (Unshielded Twisted Pair):</strong> بدون شیلد؛ ارزان‌تر و رایج‌ترین گزینه در دفاتر.</li>
-<li><strong>STP / FTP (Shielded / Foiled):</strong> دارای شیلد فلزی برای محیط‌های پرنویز (کنار کابل برق سه‌فاز یا موتورهای صنعتی)؛ نیازمند اتصال زمین (Grounding).</li>
-<li><strong>Plenum در برابر PVC (Riser):</strong> اگر کابل از فضای گردش هوای سقف کاذب (Plenum) عبور می‌کند، به دلیل ایمنی آتش‌سوزی باید روکش <strong>Plenum (CMP)</strong> داشته باشد تا هنگام حریق دود سمی تولید نکند.</li>
-</ul>
+<h2 id="۳۱-چهار-مفهوم-پایهی-عملکرد-در-لایهی-فیزیکی-برای-مبتدیها">۳.۱ چهار مفهوم پایه‌ی عملکرد در لایه‌ی فیزیکی (برای مبتدی‌ها)</h2>
+<p>قبل از شناخت کابل‌ها، این ۴ واژه‌ی پرکاربرد را با یک تشبیه ساده (بزرگراه) بفهمید:</p>
+<table>
+<thead>
+<tr>
+<th>مفهوم</th>
+<th>معنی دقیق</th>
+<th>تشبیه بزرگراه</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bandwidth (پهنای باند)</strong></td>
+<td>حداکثر ظرفیت تئوری لینک (مثلاً <code>1 Gbps</code>)</td>
+<td>تعداد لاین‌های بزرگراه</td>
+</tr>
+<tr>
+<td><strong>Throughput (گذردهی واقعی)</strong></td>
+<td>سرعت واقعی داده‌ای که عملاً عبور می‌کند (همیشه کمتر از Bandwidth، به‌خاطر سربار هدرها و ترافیک)</td>
+<td>تعداد واقعی خودروهایی که در ساعت رد می‌شوند</td>
+</tr>
+<tr>
+<td><strong>Latency (تأخیر / پینگ)</strong></td>
+<td>زمان رفت‌وبرگشت یک بسته بر حسب میلی‌ثانیه (<code>ms</code>)</td>
+<td>مدت زمان سفر از مبدأ تا مقصد</td>
+</tr>
+<tr>
+<td><strong>Jitter (لرزش تأخیر)</strong></td>
+<td>نوسان در Latency (اگر یک بسته 20ms و بعدی 150ms باشد، صدای تماس VoIP بریده‌بریده می‌شود!)</td>
+<td>نامنظم رسیدن خودروها به مقصد</td>
+</tr>
+</tbody>
+</table>
+<p>سه دشمن اصلی سیگنال روی کابل مسی:
+- <strong>Attenuation (تضعیف سیگنال):</strong> هر چه کابل طولانی‌تر شود، سیگنال ضعیف‌تر می‌شود (علت محدودیت ۱۰۰ متر در اترنت مسی!).
+- <strong>EMI (تداخل الکترومغناطیسی):</strong> نویز ناشی از کابل برق فشار قوی، موتور آسانسور یا لامپ فلورسنت کنار کابل شبکه.
+- <strong>Crosstalk (هم‌شنوایی):</strong> نشت سیگنال از یک زوج سیم به زوج سیم کنارش (به همین دلیل سیم‌ها به هم <strong>تابیده</strong> می‌شوند!).</p>
+<hr />
+<h2 id="۳۲-کابلهای-زوجبههمتابیده-twisted-pair">۳.۲ کابل‌های زوج‌به‌هم‌تابیده (Twisted Pair)</h2>
+<p>کابل شبکه‌ی مسی از <strong>۴ زوج (۸ رشته)</strong> سیم تشکیل شده که دو به دو به هم تابیده شده‌اند تا Crosstalk و EMI را خنثی کنند:
+- <strong>UTP (Unshielded):</strong> بدون شیلد؛ ارزان‌تر و استاندارد ۹۰٪ دفاتر اداری.
+- <strong>STP / FTP (Shielded / Foiled):</strong> دارای لایه‌ی فویل/توری فلزی برای محیط‌های صنعتی پرنویز (حتماً باید به چاه ارت / Ground وصل شود).
+- <strong>روکش Plenum (CMP) در برابر PVC/Riser (CMR):</strong> اگر کابل از سقف کاذبی رد می‌شود که مسیر گردش هوای کولر/تهویه است (<strong>Plenum Space</strong>)، طبق قوانین ایمنی آتش‌سوزی باید کابل <strong>Plenum</strong> بکشید تا در آتش‌سوزی دود سمی تولید نکند.</p>
 <h3 id="دستهبندی-کابلهای-مسی-categories">دسته‌بندی کابل‌های مسی (Categories)</h3>
 <table>
 <thead>
@@ -132,14 +170,14 @@
 <td>1 Gbps (و 10G تا 55متر)</td>
 <td style="text-align: right;">250 MHz</td>
 <td style="text-align: right;">100 متر (55متر برای 10G)</td>
-<td>استاندارد رایج دفاتر</td>
+<td>رایج در دفاتر امروزی</td>
 </tr>
 <tr>
 <td><strong>Cat 6a</strong></td>
 <td><strong>10 Gbps</strong></td>
 <td style="text-align: right;">500 MHz</td>
 <td style="text-align: right;"><strong>100 متر</strong></td>
-<td>استاندارد پیشنهادی برای کابل‌کشی جدید و 10GBASE-T</td>
+<td>بهترین انتخاب برای کابل‌کشی جدید و <code>10GBASE-T</code></td>
 </tr>
 <tr>
 <td><strong>Cat 7 / 7a</strong></td>
@@ -153,21 +191,21 @@
 <td>25 / 40 Gbps</td>
 <td style="text-align: right;">2000 MHz</td>
 <td style="text-align: right;"><strong>30 متر</strong></td>
-<td>فقط داخل دیتاسنتر (Top-of-Rack به سرور)</td>
+<td>فقط داخل دیتاسنتر (سوییچ بالای رک به سرورها)</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>نکته‌ی مهم از جزوه:</strong> برای داشتن لینک واقعی <strong>1 Gbps (1000 Mbps)</strong>، <strong>هر سه حلقه</strong> باید گیگابیتی باشند: کارت شبکه‌ی سیستم + پورت سوییچ + کابل حداقل <strong>Cat 5e</strong>. علاوه بر این، محدودیت طول کل کانال مسی <strong>۱۰۰ متر</strong> است (۹۰ متر کابل افقی داخل داکت/دیوار + حداکثر ۱۰ متر Patch Cord در دو سر).</p>
+<p><strong>نکته‌ی خیلی مهم (حلقه‌ی ضعیف):</strong> برای داشتن سرعت واقعی <strong>1 Gbps</strong>، <strong>هر سه مورد</strong> باید گیگابیتی باشند: کارت شبکه‌ی سیستم + پورت سوییچ + کابل حداقل <strong>Cat 5e</strong> (با همه‌ی ۸ رشته سالم!). همچنین <strong>۱۰۰ متر</strong> شامل <strong>۹۰ متر</strong> کابل افقی داخل دیوار + حداکثر <strong>۱۰ متر</strong> Patch Cord در دو سر است.</p>
 </blockquote>
 <hr />
-<h2 id="۳۲-استاندارد-رنگبندی-t568a-و-t568b-کابل-straight-و-cross">۳.۲ استاندارد رنگ‌بندی T568A و T568B، کابل Straight و Cross</h2>
-<p>پین‌های سوکت <strong>RJ-45</strong> (وقتی گیره پشت است و پین‌های مسی روبه‌روی شما، از چپ به راست شماره ۱ تا ۸):</p>
+<h2 id="۳۳-استاندارد-رنگبندی-t568a-و-t568b-کابل-straight-و-cross">۳.۳ استاندارد رنگ‌بندی T568A و T568B، کابل Straight و Cross</h2>
+<p>وقتی سوکت <strong>RJ-45</strong> را طوری می‌گیرید که گیره‌اش پشت باشد و پین‌های طلایی روبه‌روی چشمتان، پین‌ها از <strong>چپ به راست</strong> ۱ تا ۸ شماره‌گذاری می‌شوند:</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: right;">پین</th>
-<th>استاندارد <strong>T568B</strong> (رایج‌ترین)</th>
+<th>استاندارد <strong>T568B</strong> (رایج‌ترین در ایران و دنیا)</th>
 <th>استاندارد <strong>T568A</strong></th>
 <th>نقش در 10/100 Mbps</th>
 </tr>
@@ -223,35 +261,42 @@
 </tr>
 </tbody>
 </table>
+<p><em>(دقت کنید در T568A و T568B فقط جای زوج <strong>نارنجی (پین ۱ و ۲)</strong> با زوج <strong>سبز (پین ۳ و ۶)</strong> عوض می‌شود!)</em></p>
 <h3 id="چه-زمانی-straight-و-چه-زمانی-crossover">چه زمانی Straight و چه زمانی Crossover؟</h3>
 <ul>
-<li>دستگاه‌ها از نظر چیدمان پین دو نوع‌اند: <strong>MDI</strong> (کامپیوتر، روتر، سرور) و <strong>MDI-X</strong> (سوییچ، هاب).</li>
-<li><strong>کابل مستقیم (Straight-Through — هر دو سر 568B):</strong> برای اتصال دستگاه‌های <strong>ناهم‌نوع</strong> (MDI به MDI-X، مثل PC به Switch یا Router به Switch).</li>
-<li><strong>کابل کراس (Crossover — یک سر 568A، سر دیگر 568B):</strong> برای اتصال دستگاه‌های <strong>هم‌نوع</strong> (PC به PC، Switch به Switch، Router به Router، یا PC مستقیم به Router).</li>
-<li><strong>Auto-MDIX:</strong> تقریباً تمام سوییچ‌ها و کارت شبکه‌های مدرن (به‌ویژه گیگابیت) قابلیت <strong>Auto-MDIX</strong> دارند و خودکار جابه‌جایی ارسال/دریافت را تشخیص می‌دهند؛ اما در آزمون Network+ و تجهیزات قدیمی باید قاعده‌ی Straight/Cross را دقیق بدانید.</li>
+<li>دستگاه‌ها از نظر چیدمان پین ارسال/دریافت دو نوع‌اند: <strong>MDI</strong> (کامپیوتر، روتر، سرور) و <strong>MDI-X</strong> (سوییچ، هاب).</li>
+<li><strong>کابل Straight-Through (هر دو سر 568B):</strong> برای دستگاه‌های <strong>ناهم‌نوع</strong> (PC به Switch، Router به Switch).</li>
+<li><strong>کابل Crossover (یک سر 568A، سر دیگر 568B):</strong> برای دستگاه‌های <strong>هم‌نوع</strong> (PC به PC، Switch به Switch، Router به Router، یا PC مستقیم به Router).</li>
+<li><strong>Auto-MDIX:</strong> تجهیزات مدرن گیگابیتی خودکار جابه‌جایی پین‌ها را تشخیص می‌دهند، پس در عمل با کابل Straight هم وصل می‌شوند؛ اما در آزمون Network+ و Packet Tracer باید قاعده‌ی Straight/Cross را دقیق بلد باشید.</li>
 </ul>
+<h3 id="چطور-یک-کابل-شبکه-درست-سوکت-زده-و-تست-میشود">چطور یک کابل شبکه درست سوکت زده و تست می‌شود؟</h3>
+<ol>
+<li>با <strong>Cable Stripper</strong> حدود ۲.۵ سانتی‌متر از روکش بیرونی را بدون زخمی کردن سیم‌های داخلی برمی‌دارید.</li>
+<li>سیم‌ها را دقیقاً به ترتیب رنگ <strong>T568B</strong> صاف و هم‌طول می‌برید (حدود ۱.۳ سانتی‌متر تا روکش اصلی زیر گیره‌ی سوکت برود و محکم شود!).</li>
+<li>داخل سوکت RJ-45 جا می‌زنید و با <strong>RJ-45 Crimper</strong> محکم پرس می‌کنید.</li>
+<li>دو سر کابل را به <strong>Cable Tester</strong> می‌زنید؛ چراغ‌های ۱ تا ۸ باید دقیقاً به ترتیب در هر دو سمت روشن شوند.</li>
+</ol>
 <hr />
-<h2 id="۳۳-کابلکشی-ساختاریافته-structured-cabling-و-اتاق-سرور">۳.۳ کابل‌کشی ساختاریافته (Structured Cabling) و اتاق سرور</h2>
-<p>برای اینکه شبکه‌ی یک شرکت مثل کابل‌های درهم‌ریخته نشود، از ساختار استاندارد استفاده می‌کنیم:</p>
-<pre><code>[PC] ──(Patch Cord)──► [Keystone Jack در دیوار] ══(کابل افقی داخل داکت ≤90m)══► [Patch Panel در رک] ──(Patch Cord)──► [Switch]
+<h2 id="۳۴-کابلکشی-ساختاریافته-structured-cabling-رک-و-poe">۳.۴ کابل‌کشی ساختاریافته (Structured Cabling)، رک و PoE</h2>
+<p>در یک شرکت حرفه‌ای هرگز کابل را مستقیم از سوییچ روی زمین تا زیر میز کاربر نمی‌کشند! ساختار استاندارد این است:</p>
+<pre><code class="language-text">[PC] ──(Patch Cord ≤3m)──► [Keystone Jack دیوار] ══(کابل افقی داخل داکت ≤90m)══► [Patch Panel رک] ──(Patch Cord ≤2m)──► [Switch]
 </code></pre>
 <ul>
-<li><strong>Keystone Jack:</strong> پریز شبکه‌ی داخل دیوار یا ترانکینگ کنار میز کاربر.</li>
-<li><strong>Patch Panel:</strong> صفحه‌ی پورت‌ها در رک؛ کابل‌های ثابت دیوار با ابزار <strong>Punch-Down Tool</strong> (تیغه‌ی 110) پشت آن پانچ می‌شوند.</li>
-<li><strong>Patch Cord:</strong> کابل کوتاه انعطاف‌پذیر برای اتصال پچ‌پنل به سوییچ یا پریز به کامپیوتر.</li>
-<li><strong>MDF (Main Distribution Frame):</strong> اتاق سرور اصلی ساختمان که خطوط بیرونی (Demarcation Point) و Core Switch در آن قرار دارند.</li>
-<li><strong>IDF (Intermediate Distribution Frame):</strong> رک‌های فرعی در هر طبقه که از طریق ستون فقرات فیبر (Backbone) به MDF وصل می‌شوند.</li>
-<li><strong>رک (Rack) و واحد U:</strong> رک استاندارد ۱۹ اینچ عرض دارد و ارتفاعش با واحد <strong>U</strong> (هر <code>1U = 1.75 اینچ ≈ 4.45 سانتی‌متر</code>) سنجیده می‌شود (رک ایستاده‌ی کامل معمولاً <code>42U</code>).</li>
-<li><strong>برق و سرمایش:</strong> استفاده از <strong>UPS</strong> (برق اضطراری)، <strong>PDU</strong> (توزیع‌کننده‌ی برق رکی با توان مانیتورینگ)، و چیدمان <strong>Hot Aisle / Cold Aisle</strong> (راهروی سرد و گرم) برای کنترل دما و رطوبت.</li>
+<li><strong>Keystone Jack:</strong> پریز شبکه‌ی داخل دیوار/ترانکینگ کنار میز.</li>
+<li><strong>Patch Panel:</strong> صفحه‌ی پورت‌های شماره‌گذاری‌شده داخل رک؛ سیم‌های ثابت دیوار با ابزار <strong>Punch-Down Tool</strong> (تیغه‌ی 110) پشت آن پانچ می‌شوند.</li>
+<li><strong>MDF (Main Distribution Frame):</strong> اتاق سرور اصلی ساختمان (محل ورود خط مخابرات / <strong>Demarcation Point</strong> و قرارگیری Core Switch و سرورها).</li>
+<li><strong>IDF (Intermediate Distribution Frame):</strong> رک‌های فرعی در هر طبقه که با فیبر نوری (Backbone) به MDF وصل می‌شوند.</li>
+<li><strong>واحد U در رک (Rack Unit):</strong> عرض استاندارد رک ۱۹ اینچ است و ارتفاع با <strong>U</strong> (<code>1U ≈ 4.45 cm</code>) اندازه گرفته می‌شود. مثلاً اگر در اتاق سرور NovaTech سه سرور <code>2U</code>، دو سوییچ <code>1U</code>، یک فایروال <code>1U</code>، دو پچ‌پنل <code>1U</code> و یک UPS <code>4U</code> داشته باشیم، جمعاً به <code>15U</code> فضا (+ فضای خالی برای تهویه و رشد آینده ⟹ رک استاندارد <code>27U</code> یا <code>42U</code>) نیاز داریم.</li>
+<li><strong>برق و سرمایش:</strong> <strong>UPS</strong> (برق اضطراری هنگام قطعی)، <strong>PDU</strong> (چندراهی هوشمند رکی) و طراحی <strong>Hot Aisle / Cold Aisle</strong> (هوای خنک از جلوی سرورها وارد و هوای داغ از پشت خارج شود).</li>
 </ul>
 <h3 id="برق-روی-کابل-شبکه-poe-power-over-ethernet">برق روی کابل شبکه (PoE — Power over Ethernet)</h3>
-<p>به جای کشیدن کابل برق جدا برای تلفن IP، دوربین مداربسته و Access Point، برق را روی همان کابل شبکه می‌فرستیم:
-- <strong>PoE (802.3af):</strong> تا <strong>15.4 وات</strong> روی پورت سوییچ.
-- <strong>PoE+ (802.3at):</strong> تا <strong>30 وات</strong> (مناسب APهای مدرن و دوربین PTZ).
-- <strong>PoE++ (802.3bt):</strong> نوع ۳ تا <strong>60 وات</strong> و نوع ۴ تا <strong>100 وات</strong>.</p>
+<p>برای نصب Access Point سقفی، دوربین مداربسته و تلفن VoIP بدون نیاز به سیم‌کشی برق جدا:
+- <strong>PoE (802.3af):</strong> تا <strong>15.4 وات</strong> (تلفن IP، دوربین ساده).
+- <strong>PoE+ (802.3at):</strong> تا <strong>30 وات</strong> (APهای Wi-Fi 6، دوربین چرخشی PTZ).
+- <strong>PoE++ (802.3bt):</strong> نوع ۳ تا <strong>60 وات</strong> و نوع ۴ تا <strong>100 وات</strong> (تجهیزات پرمصرف).</p>
 <hr />
-<h2 id="۳۴-فیبر-نوری-fiber-optic-و-ترنسیورها-transceivers">۳.۴ فیبر نوری (Fiber Optic) و ترنسیورها (Transceivers)</h2>
-<p>فیبر نوری به جای الکتریسیته از <strong>پالس نور</strong> درون تار شیشه‌ای (Core + Cladding) استفاده می‌کند؛ در نتیجه ضد نویز الکترومغناطیسی، امن‌تر در برابر شنود و مناسب مسافت‌های طولانی و Backbone است.</p>
+<h2 id="۳۵-فیبر-نوری-fiber-optic-و-ماژولهای-transceiver">۳.۵ فیبر نوری (Fiber Optic) و ماژول‌های Transceiver</h2>
+<p>فیبر نوری داده را با <strong>پالس نور</strong> داخل تار شیشه‌ای منتقل می‌کند؛ در نتیجه <strong>ضد نویز الکتریکی (EMI)</strong> است، شنود آن بسیار سخت است و تا ده‌ها کیلومتر برد دارد.</p>
 <table>
 <thead>
 <tr>
@@ -262,9 +307,9 @@
 </thead>
 <tbody>
 <tr>
-<td>قطر هسته</td>
-<td>بسیار باریک (<code>8–10 μm</code>)</td>
-<td>پهن‌تر (<code>50</code> یا <code>62.5 μm</code>)</td>
+<td>قطر هسته (Core)</td>
+<td>بسیار باریک (<code>8–10 μm</code> — یک مسیر نور)</td>
+<td>پهن‌تر (<code>50</code> یا <code>62.5 μm</code> — چند مسیر نور)</td>
 </tr>
 <tr>
 <td>منبع نور</td>
@@ -272,38 +317,32 @@
 <td>LED یا VCSEL</td>
 </tr>
 <tr>
-<td>رنگ روکش معمول</td>
+<td>رنگ روکش استاندارد</td>
 <td><strong>زرد</strong></td>
 <td><strong>نارنجی</strong> (OM1/OM2) یا <strong>فیروزه‌ای/آکوا</strong> (OM3/OM4)</td>
 </tr>
 <tr>
 <td>برد مسافت</td>
-<td>بسیار طولانی (۱۰ تا بیش از ۴۰ کیلومتر)</td>
-<td>کوتاه‌تر (تا ۳۰۰–۵۵۰ متر در 10G)</td>
+<td>۱۰ تا بیش از ۴۰ کیلومتر</td>
+<td>۳۰۰ تا ۵۵۰ متر در 10G</td>
 </tr>
 <tr>
-<td>هزینه</td>
-<td>ترنسیور گران‌تر</td>
-<td>اقتصادی‌تر برای داخل ساختمان و دیتاسنتر</td>
+<td>کاربرد و هزینه</td>
+<td>اتصال بین ساختمان‌ها/شهرها؛ ترنسیور گران‌تر</td>
+<td>اتصال بین طبقات (IDF به MDF) و داخل دیتاسنتر؛ اقتصادی‌تر</td>
 </tr>
 </tbody>
 </table>
-<h3 id="کانکتورهای-رایج-فیبر">کانکتورهای رایج فیبر</h3>
+<h3 id="کانکتورها-و-ماژولها-transceivers">کانکتورها و ماژول‌ها (Transceivers)</h3>
 <ul>
-<li><strong>LC (Lucent Connector):</strong> کوچک‌ترین و رایج‌ترین کانکتور امروز در ماژول‌های SFP (با گیره‌ی شبیه RJ45).</li>
-<li><strong>SC (Subscriber Connector):</strong> مربعی با مکانیزم فشاری (Push-Pull) — رایج در مودم‌های FTTH.</li>
-<li><strong>ST (Straight Tip):</strong> گرد و پیچی (Bayonet) — بیشتر در نصب‌های قدیمی.</li>
-<li><strong>MPO / MTP:</strong> چندتار (۱۲ تا ۲۴ تار هم‌زمان) برای لینک‌های 40G/100G در دیتاسنتر.</li>
-</ul>
-<h3 id="ماژولهای-transceiver-و-کابل-twinax">ماژول‌های Transceiver و کابل Twinax</h3>
-<ul>
-<li><strong>SFP:</strong> تا 1 Gbps | <strong>SFP+:</strong> تا 10 Gbps | <strong>SFP28:</strong> تا 25 Gbps | <strong>QSFP+ / QSFP28:</strong> 40 / 100 Gbps.</li>
-<li><strong>BiDi (Bidirectional):</strong> ارسال و دریافت روی یک تار فیبر با دو طول‌موج مختلف (در برابر Duplex که دو تار می‌خواهد).</li>
-<li><strong>DAC (Direct Attach Copper / Twinax):</strong> کابل مسی کوتاه (زیر ۵–۷ متر) با سر SFP+ برای اتصال ارزان و کم‌تأخیر سرور به سوییچ داخل یک رک.</li>
+<li><strong>کانکتورها:</strong> <strong>LC</strong> (کوچک و مدرن با گیره — استاندارد ماژول‌های SFP)، <strong>SC</strong> (مربعی فشاری — رایج در FTTH)، <strong>ST</strong> (گرد پیچی — قدیمی)، <strong>MPO/MTP</strong> (چندتار برای 40G/100G).</li>
+<li><strong>ماژول‌های Transceiver:</strong> <strong>SFP</strong> (1G) | <strong>SFP+</strong> (10G) | <strong>SFP28</strong> (25G) | <strong>QSFP+ / QSFP28</strong> (40G / 100G).</li>
+<li><strong>BiDi (Bidirectional):</strong> ارسال و دریافت هم‌زمان روی <strong>یک تار فیبر</strong> با دو طول‌موج متفاوت (به جای دو تار Duplex).</li>
+<li><strong>Twinax / DAC (Direct Attach Copper):</strong> کابل مسی کوتاه زیر ۷ متر با سر SFP+ برای اتصال ارزان و کم‌تأخیر سرور به سوییچ داخل یک رک.</li>
 </ul>
 <hr />
-<h2 id="۳۵-استانداردهای-ethernet-ieee-8023">۳.۵ استانداردهای Ethernet (IEEE 802.3)</h2>
-<p>در نام‌گذاری مثل <code>1000BASE-T</code>: عدد اول <strong>سرعت (Mbps/Gbps)</strong>، کلمه‌ی <code>BASE</code> یعنی <strong>Baseband</strong> (کل پهنای باند یک کانال برای ارسال دیجیتال — در برابر Broadband که کانال را با FDM تقسیم می‌کند)، و پسوند آخر نوع رسانه/مسافت است.</p>
+<h2 id="۳۶-استانداردهای-ethernet-ieee-8023">۳.۶ استانداردهای Ethernet (IEEE 802.3)</h2>
+<p>در نام‌گذاری مثل <code>1000BASE-T</code>: عدد اول <strong>سرعت</strong>، کلمه‌ی <code>BASE</code> یعنی <strong>Baseband</strong> (کل پهنای باند یک کانال برای ارسال سیگنال دیجیتال — در برابر Broadband که چند فرکانس را با FDM کنار هم می‌گذارد)، و پسوند آخر نوع کابل است (<code>T</code> = Twisted Pair مسی).</p>
 <table>
 <thead>
 <tr>
@@ -380,31 +419,39 @@
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>اصلاح یک نکته‌ی جزوه:</strong> در بخش 09 برای <code>10GBASE-T</code> به اشتباه نیاز به Cat 6 تا ۱۰۰ متر فرض شده بود؛ در استاندارد واقعی، <strong>Cat 6 فقط تا ۵۵ متر</strong> سرعت 10G می‌دهد و برای <strong>۱۰۰ متر کامل 10GBASE-T</strong> باید از <strong>Cat 6a</strong> استفاده کرد.</p>
-</blockquote>
 <hr />
 <h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
-<p>طراحی لایه‌ی فیزیکی ساختمان ۳ طبقه‌ی <strong>NovaTech</strong>:
-1. <strong>MDF در طبقه‌ی ۳ (اتاق سرور):</strong> یک رک 42U با UPS دوگانه، سرورها، فایروال و Core Switch. اتصال سرورها به Core Switch با <strong>DAC Twinax 10G</strong> انجام می‌شود.
-2. <strong>IDF در طبقات ۱ و ۲:</strong> رک‌های دیواری 12U با Patch Panel و سوییچ Access مجهز به <strong>PoE+ (802.3at)</strong> برای تغذیه‌ی اکسس‌پوینت‌های Wi-Fi و تلفن‌های VoIP.
-3. <strong>اتصال بین طبقات (Backbone):</strong> لینک فیبر نوری <strong>MMF OM4</strong> با ماژول <strong>10GBASE-SR (کانکتور LC)</strong> بین Core Switch و سوییچ هر طبقه.
-4. <strong>کابل‌کشی تا میز کارمندان:</strong> کابل <strong>Cat 6a (استاندارد T568B)</strong> تا Keystone میزها (همه‌ی مسیرها زیر ۷۰ متر).</p>
+<p>طراحی کامل لایه‌ی فیزیکی ساختمان ۳ طبقه‌ی <strong>NovaTech</strong>:
+1. <strong>MDF در طبقه‌ی ۳ (اتاق سرور):</strong> یک رک ایستاده‌ی <code>42U</code> با برق اضطراری <strong>UPS</strong> و اتصال سرورها به <code>HQ-Core</code> با کابل <strong>DAC Twinax 10G</strong>.
+2. <strong>IDF در طبقات ۱ و ۲:</strong> رک دیواری <code>12U</code> شامل Patch Panel، مرتب‌کننده‌ی کابل (Cable Manager) و سوییچ Access مجهز به <strong>PoE+ (802.3at)</strong> برای تغذیه‌ی اکسس‌پوینت‌های Wi-Fi 6.
+3. <strong>ستون فقرات (Backbone) بین طبقات:</strong> فیبر نوری <strong>MMF OM4</strong> با ماژول <strong>SFP+ <code>10GBASE-SR</code> (کانکتور LC)</strong> بین <code>HQ-Core</code> و سوییچ هر طبقه.
+4. <strong>کابل‌کشی افقی تا میزها:</strong> کابل <strong>Cat 6a</strong> با روکش <strong>Plenum</strong> (برای عبور از سقف کاذب) و استاندارد رنگ‌بندی <strong>T568B</strong> تا پریز Keystone میزها.</p>
 <hr />
 <h2 id="تمرینهای-فصل-۳">📝 تمرین‌های فصل ۳</h2>
-<p><strong>تمرین ۱:</strong> فاصله‌ی بین ساختمان اداری و انبار یک کارخانه <strong>۴۵۰ متر</strong> است و محیط کنار تابلوهای برق فشار قوی قرار دارد. کدام رسانه را انتخاب می‌کنید و چرا؟</p>
-<p><strong>تمرین ۲:</strong> کابل‌کشی یک شرکت با Cat 5e انجام شده و همه‌ی سیستم‌ها کارت شبکه‌ی 1Gbps دارند، ولی سرعت کپی فایل از سرور از 11 MB/s بالاتر نمی‌رود. اولین چیزی که در لایه‌ی ۱ چک می‌کنید چیست؟</p>
-<p><strong>تمرین ۳:</strong> می‌خواهید یک Access Point سقفی با مصرف ۲۲ وات نصب کنید ولی پریز برق در سقف نیست. سوییچ شما باید از کدام استاندارد پشتیبانی کند؟</p>
+<p><strong>تمرین ۱:</strong> فاصله‌ی بین ساختمان اداری و انبار یک کارخانه <strong>۴۵۰ متر</strong> است و مسیر کابل از کنار موتورهای برق فشار قوی عبور می‌کند. کدام رسانه و کدام استاندارد Ethernet را انتخاب می‌کنید؟</p>
+<p><strong>تمرین ۲:</strong> کابل‌کشی یک شرکت با Cat 5e انجام شده و همه‌ی کارت شبکه‌ها و پورت‌های سوییچ 1Gbps هستند، ولی روی یکی از میزها سرعت کپی فایل از <code>11 MB/s</code> بالاتر نمی‌رود. علت احتمالی در لایه‌ی ۱ چیست؟</p>
+<p><strong>تمرین ۳:</strong> می‌خواهید یک اکسس‌پوینت سقفی با مصرف ۲۲ وات نصب کنید و پریز برق در سقف نیست. سوییچ شما باید از کدام استاندارد PoE پشتیبانی کند؟</p>
+<p><strong>تمرین ۴:</strong> هنگام کابل‌کشی داخل فضای تهویه‌ی سقف کاذب، چرا پیمانکار نباید از کابل PVC ارزان‌تر به جای Plenum استفاده کند؟</p>
+<p><strong>تمرین ۵:</strong> دو سرور داخل یک رک اتاق سرور می‌خواهند با سرعت 10Gbps به سوییچ بالای همان رک وصل شوند (فاصله ۲ متر). ارزان‌ترین و کم‌تأخیرترین گزینه‌ی استاندارد چیست؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
 <ol>
-<li><strong>فیبر نوری</strong> (ترجیحاً <strong>Single-Mode</strong> یا <strong>MMF OM4</strong> با <code>1000BASE-SX</code> یا <code>10GBASE-LR</code>)؛ چون کابل مسی محدودیت ۱۰۰ متر دارد و کنار برق فشار قوی دچار نویز شدید EMI می‌شود.</li>
-<li>سرعت ~11 MB/s معادل <strong>100 Mbps</strong> است (100 ÷ 8 ≈ 12.5 MB/s). باید بررسی کنید آیا پورت سوییچ ۱۰۰ مگابیتی است، یا یک رشته از ۴ زوج کابل قطع شده (لینک 100M فقط ۲ زوج می‌خواهد، اما 1G به هر ۴ زوج سالم نیاز دارد؛ اگر حتی یک سیم از زوج‌های ۴-۵ یا ۷-۸ قطع باشد، لینک خودکار روی 100Mbps مذاکره می‌شود!).</li>
-<li>استاندارد <strong>PoE+ (IEEE 802.3at)</strong> چون PoE معمولی (802.3af) حداکثر 15.4 وات می‌دهد و برای ۲۲ وات کافی نیست.</li>
+<li><strong>فیبر نوری</strong> (ترجیحاً <strong>Single-Mode</strong> با <code>10GBASE-LR</code> یا <strong>MMF OM4</strong> با <code>1000BASE-SX</code>)؛ چون کابل مسی حداکثر ۱۰۰ متر برد دارد و کنار موتورهای برق دچار نویز شدید EMI می‌شود.</li>
+<li>سرعت ~11 MB/s معادل <strong>100 Mbps</strong> است ($100 \div 8 \approx 12.5\text{ MB/s}$). در اترنت، لینک 100Mbps فقط از <strong>۲ زوج</strong> (پین‌های ۱-۲ و ۳-۶) استفاده می‌کند اما 1Gbps به <strong>هر ۴ زوج</strong> نیاز دارد؛ قطع شدن حتی یک سیم از زوج آبی یا قهوه‌ای در سوکت یا کیستون باعث می‌شود لینک خودکار روی 100Mbps بیفتد!</li>
+<li>استاندارد <strong>PoE+ (IEEE 802.3at)</strong> تا ۳۰ وات، چون PoE معمولی (802.3af) حداکثر 15.4 وات می‌دهد.</li>
+<li>چون در صورت آتش‌سوزی، روکش PVC دود بسیار سمی و غلیظی تولید می‌کند که از طریق سیستم تهویه در کل ساختمان پخش می‌شود؛ روکش <strong>Plenum (CMP)</strong> ضد شعله و کم‌دود است.</li>
+<li>کابل <strong>Twinax / DAC (Direct Attach Copper)</strong> با سر <strong>SFP+</strong> (ارزان‌تر از خریدن دو ماژول فیبر نوری + پچ‌کورد فیبر، با تأخیر کمتر و مصرف برق پایین‌تر).</li>
 </ol>
 </details>
+<hr />
+<h2 id="پرسشهای-متداول-فصل-۳">❓ پرسش‌های متداول فصل ۳</h2>
+<p><strong>آیا می‌توانم کابل شبکه را مستقیم از سوکت RJ-45 مودم به مسافت ۱۵۰ متر بکشم؟</strong>
+خیر؛ استاندارد اترنت مسی حداکثر <strong>۱۰۰ متر</strong> است. بیش از این فاصله تضعیف سیگنال (<strong>Attenuation</strong>) باعث افت شدید بسته و قطعی مداوم می‌شود. برای بیش از ۱۰۰ متر باید وسط راه یک سوییچ بگذارید یا از <strong>فیبر نوری</strong> استفاده کنید.</p>
+<p><strong>تفاوت رنگ‌های فیبر نوری چیست؟</strong>
+در استاندارد رایج، روکش <strong>زرد</strong> نشانه‌ی <strong>Single-Mode (SMF)</strong> (برد کیلومتری) و روکش <strong>نارنجی یا فیروزه‌ای (Aqua)</strong> نشانه‌ی <strong>Multi-Mode (MMF)</strong> (برد چندصد متری داخل ساختمان) است.</p>
+<p>حالا آماده‌ی مهم‌ترین، جذاب‌ترین و کاربردی‌ترین فصل کل دوره‌ی شبکه هستیم: <strong><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آموزش صفر تا صد مبنای ۲، آدرس‌دهی IPv4، سابنتینگ، VLSM و NAT</a></strong>!</p>
         </article>
-        <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/02-osi-tcpip-and-ports/"><small>← فصل قبلی</small>فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a><a class="next" href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/"><small>فصل بعدی →</small>فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></nav>
+        <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/02-osi-tcpip-and-ports/"><small>← فصل قبلی</small>فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a><a class="next" href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/"><small>فصل بعدی →</small>فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</a></nav>
       </main>
 
       <aside class="article-aside" aria-label="فهرست و دسترسی سریع">
@@ -424,7 +471,7 @@
         <div class="side-card">
           <h3>📚 سرفصل‌های دوره‌ی +Network</h3>
           <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر فصل‌ها…" autocomplete="off">
-          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a class="active" href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a class="active" href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
         </div>
 
         <div class="side-card">
@@ -476,6 +523,7 @@
       <span>© ۲۰۲۵–۲۰۲۶ نعیم تک (naeim-tech.ir) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
       <div class="social-pill">
         <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -489,9 +537,9 @@
     </div>
   </div>
 
-  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech", "summary": "آشنایی با ساختار دوره‌ی Network+، تطبیق کامل با ۵ دامنه‌ی رسمی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech که در تمام فصل‌ها ساخته می‌شود.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT", "summary": "مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "ساختار ۱۲۸ بیتی IPv6، دو قانون خلاصه‌سازی، انواع آدرس (Global Unicast، Link-Local، ULA، Multicast، Anycast)، SLAAC، روش‌های گذار (Dual-Stack/Tunneling) و تنظیم در ویندوز و لینوکس.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "تفاوت هاب و سوییچ (MAC Table و حوزه‌های Collision/Broadcast)، مفهوم و پیاده‌سازی VLAN، پورت Access و Trunk، تگ‌زنی 802.1Q در برابر ISL، جلوگیری از حلقه با STP/RSTP و تجمیع لینک با LACP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "استانداردهای IEEE 802.11 (Wi-Fi 4 تا 7)، باندهای 2.4/5/6 GHz و کانال‌های غیرهم‌پوشان، حالت‌های Ad-Hoc/Infrastructure، امنیت WPA2/WPA3 و 802.1X، مدل‌های کلود، SDN/SD-WAN، VXLAN و معماری Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "پوشش کامل دامنه‌ی سوم N10-009: افزونگی و FHRP (HSRP/VRRP)، Load Balancing، شاخص‌های SLA/RPO/RTO/MTTR/MTBF، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، Syslog، NetFlow و Baseline.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
   <script src="/assets/app.js"></script>
   
-  
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
 </body>
 </html>

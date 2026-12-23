@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP | دوره‌ی CompTIA Network+ — نعیم تک</title>
-  <meta name="description" content="فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.">
+  <meta name="description" content="درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.">
   <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0b032d">
   <link rel="canonical" href="https://naeim-tech.ir/courses/network-plus/08-core-network-services/">
+  <link rel="alternate" type="application/rss+xml" title="نعیم تک RSS" href="https://naeim-tech.ir/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
   <meta property="og:title" content="فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta property="og:description" content="فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.">
+  <meta property="og:description" content="درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/08-core-network-services/">
   <meta property="og:image" content="https://naeim-tech.ir/assets/og-banner.png">
   <meta property="og:image:width" content="1200">
@@ -28,13 +29,14 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta name="twitter:description" content="فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.">
+  <meta name="twitter:description" content="درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/og-banner.png">
 
   <link rel="stylesheet" href="/assets/style.css">
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "description": "فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.", "inLanguage": "fa", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "timeRequired": "PT7M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/08-core-network-services/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "description": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "inLanguage": "fa", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "timeRequired": "PT9M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/08-core-network-services/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "item": "https://naeim-tech.ir/courses/network-plus/08-core-network-services/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "اگر فایل `hosts` سیستم را تغییر دهم، اولویت با `hosts` است یا سرور DNS؟", "acceptedAnswer": {"@type": "Answer", "text": "تقریباً در همه‌ی سیستم‌عامل‌ها اولویت با فایل hosts محلی است؛ به همین دلیل هم توسعه‌دهندگان برای تست دامنه‌ها روی سیستم خودشان از آن استفاده می‌کنند و هم بدافزارها گاهی با دستکاری آن کاربر را به سایت جعلی هدایت می‌کنند!"}}]}</script>
 </head>
 <body>
   <header id="siteHeader" class="site-header">
@@ -79,12 +81,12 @@
         <span class="badge-free">رایگان • فارسی</span>
       </div>
       <h1>فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</h1>
-      <p class="article-hero-summary">فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.</p>
+      <p class="article-hero-summary">درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.</p>
       <div class="article-meta-bar">
         <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-        <span>⏱ زمان مطالعه: 7 دقیقه</span>
-        <span>📓 جزوه‌ی جلسات ۳، ۴ و ۵ (فایل‌های 01، 02، 03 و 07)</span>
-        <span>🗓 بروزرسانی: 2026-12-22</span>
+        <span>⏱ زمان مطالعه: 9 دقیقه</span>
+        <span>📓 جزوه‌ی جلسات ۳، ۴ و ۵ (فایل‌های 01، 02، 03 و 07) + راهنمای عملی DNS/DHCP</span>
+        <span>🗓 بروزرسانی: 2026-12-23</span>
       </div>
     </header>
 
@@ -92,156 +94,167 @@
       <main class="article-main">
         <article class="article">
           <h1 id="فصل-۸-سرویسهای-حیاتی-شبکه-dhcp-dns-ntp-و-arp">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</h1>
-<p>بدون چهار سرویس زیر، حتی اگر همه‌ی کابل‌ها و روترها سالم باشند، کاربران احساس می‌کنند «شبکه قطع است»!</p>
+<p>اگر همه‌ی کابل‌ها، سوییچ‌ها و روترها سالم باشند، اما یکی از این ۴ سرویس از کار بیفتد، کاربران بلافاصله زنگ می‌زنند و می‌گویند <em>«اینترنت و شبکه کاملاً قطع شده!»</em>. بیایید هر ۴ سرویس را با مثال واقعی یاد بگیریم.</p>
 <hr />
-<h2 id="۸۱-سرویس-dhcp-اختصاص-خودکار-ip">۸.۱ سرویس DHCP (اختصاص خودکار IP)</h2>
-<p>پروتکل <strong>DHCP (UDP 67 سرور / UDP 68 کلاینت)</strong> به‌جای تنظیم دستی تک‌تک سیستم‌ها، به‌صورت خودکار <strong>IP، Subnet Mask، Default Gateway و DNS Server</strong> را تحویل می‌دهد.</p>
-<h3 id="فرآیند-۴-مرحلهای-dora">فرآیند ۴ مرحله‌ای DORA</h3>
+<h2 id="۸۱-سرویس-dhcp-چگونه-دستگاه-شما-خودکار-ip-میگیرد">۸.۱ سرویس DHCP (چگونه دستگاه شما خودکار IP می‌گیرد؟)</h2>
+<p>تصور کنید در شرکت <strong>NovaTech</strong> با ۱۱۰ کارمند و ۶۰ مهمان، هر روز مجبور بودید دستی روی تک‌تک لپ‌تاپ‌ها و موبایل‌ها IP، Subnet Mask، Gateway و DNS وارد کنید! <strong>DHCP (UDP 67 سرور / UDP 68 کلاینت)</strong> این کار را در کمتر از یک ثانیه خودکار انجام می‌دهد.</p>
+<h3 id="فرآیند-۴-مرحلهای-dora-باید-مثل-اسمتان-بلد-باشید">فرآیند ۴ مرحله‌ای DORA (باید مثل اسمتان بلد باشید!)</h3>
 <pre><code class="language-mermaid">sequenceDiagram
-    participant C as Client (0.0.0.0)
+    participant C as کلاینت جدید (0.0.0.0)
     participant S as DHCP Server (10.10.1.40)
-    C-&gt;&gt;S: 1. DHCP Discover (Broadcast)
-    S-&gt;&gt;C: 2. DHCP Offer (پیشنهاد IP + Lease Time)
-    C-&gt;&gt;S: 3. DHCP Request (Broadcast — پذیرش پیشنهاد)
-    S-&gt;&gt;C: 4. DHCP ACK (تأیید نهایی و ثبت Lease)
+    C-&gt;&gt;S: 1. Discover (Broadcast: «کسی هست به من IP بدهد؟»)
+    S-&gt;&gt;C: 2. Offer («بله! IP 10.10.0.15 با Lease ۸ روزه چطور است؟»)
+    C-&gt;&gt;S: 3. Request (Broadcast: «قبول است، همین را برای من ثبت کن!»)
+    S-&gt;&gt;C: 4. ACK («ثبت شد! این هم Gateway و DNS تو.»)
 </code></pre>
-<h3 id="مفاهیم-کلیدی-تنظیم-dhcp-و-نکات-پیادهسازی">مفاهیم کلیدی تنظیم DHCP (و نکات پیاده‌سازی)</h3>
-<ul>
-<li><strong>Scope / Pool:</strong> بازه‌ی آدرس‌های قابل توزیع (مثلاً <code>10.10.0.10 – 10.10.0.60</code>).</li>
-<li><strong>Exclusion Range:</strong> آدرس‌هایی که سرورهای استاتیک (مثل Gateway و سرور لینوکس) دارند تا <strong>تداخل IP (IP Conflict)</strong> رخ ندهد! <em>(اصلاح جزوه‌ی 02: در تمرین کلاسی، IP استاتیک لینوکس <code>.20</code> نباید داخل استخر <code>.11–.20</code> می‌بود؛ همیشه IPهای استاتیک را خارج از Pool یا در Exclusion بگذارید.)</em></li>
-<li><strong>Reservation:</strong> اختصاص همیشگی یک IP ثابت به یک <strong>MAC Address</strong> مشخص (مناسب پرینتر شبکه).</li>
-<li><strong>Lease Time:</strong> مدت اعتبار اجاره‌ی IP (مثلاً ۸ روز برای کارمندان، ۲ ساعت برای Guest Wi-Fi تا استخر پر نشود).</li>
-<li><strong>DHCP Relay Agent (<code>ip helper-address</code>):</strong> چون <code>DHCP Discover</code> یک Broadcast است و از روتر عبور نمی‌کند، وقتی سرور DHCP در <code>VLAN 40</code> است و کلاینت در <code>VLAN 20</code>، روی اینترفیس <code>VLAN 20</code> در روتر/Core Switch دستور <code>ip helper-address 10.10.1.40</code> می‌زنیم تا درخواست را Unicast به سرور DHCP برساند!</li>
-<li><strong>APIPA Fallback:</strong> اگر هیچ سرور DHCP جواب نداد، سیستم موقتاً یک IP از <code>169.254.x.x/16</code> می‌گیرد (بدون Gateway).</li>
-</ul>
-<pre><code class="language-powershell"># آزادسازی و دریافت مجدد IP از DHCP در ویندوز
+<h3 id="۵-مفهوم-کلیدی-تنظیم-dhcp-و-یک-اشتباه-رایج-مبتدیها">۵ مفهوم کلیدی تنظیم DHCP (و یک اشتباه رایج مبتدی‌ها!)</h3>
+<ol>
+<li><strong>Scope / Pool:</strong> بازه‌ی آدرس‌هایی که سرور مجاز به پخش کردن است (مثلاً <code>10.10.0.10 – 10.10.0.60</code>).</li>
+<li><strong>Exclusion Range:</strong> آدرس‌هایی که به سرورها و پرینترها <strong>دستی (Static)</strong> داده‌اید و نباید توسط DHCP پخش شوند تا <strong>تداخل IP (IP Conflict)</strong> رخ ندهد! <em>(اصلاح تمرین جزوه: IP استاتیک سرور لینوکس هرگز نباید داخل Pool آزاد DHCP باشد).</em></li>
+<li><strong>Reservation:</strong> گره زدن همیشگی یک IP خاص به یک <strong>MAC Address</strong> مشخص (عالی برای پرینتر شبکه یا دوربین).</li>
+<li><strong>Lease Time و تمدید خودکار (T1 و T2):</strong> IP به‌صورت «اجاره‌ای» داده می‌شود. وقتی <strong>۵۰٪</strong> زمان اجاره گذشت (<strong>T1</strong>)، کلاینت آرام از همان سرور درخواست تمدید می‌کند؛ اگر جواب نگرفت، در <strong>۸۷.۵٪</strong> زمان (<strong>T2</strong>) به صورت Broadcast از هر سرور DHCP دیگری کمک می‌خواهد! <em>(برای Guest Wi-Fi زمان اجاره را کوتاه — مثلاً ۲ ساعت — می‌گذاریم تا استخر پر نشود).</em></li>
+<li><strong>DHCP Relay (<code>ip helper-address</code>):</strong> چون <code>DHCP Discover</code> یک <strong>Broadcast</strong> است و از روتر عبور نمی‌کند، وقتی سرور DHCP در <code>VLAN 40</code> است و کاربران در <code>VLAN 20</code>، روی رابط <code>VLAN 20</code> در روتر/Core Switch دستور <code>ip helper-address 10.10.1.40</code> می‌زنیم تا درخواست را Unicast به سرور DHCP برساند!
+- <strong>APIPA Fallback:</strong> اگر هیچ DHCP جواب نداد، سیستم موقتاً یک IP از <code>169.254.x.x/16</code> (بدون Gateway و بدون اینترنت!) به خودش می‌دهد.</li>
+</ol>
+<pre><code class="language-powershell"># تست عملی در ویندوز: آزادسازی و دریافت مجدد IP از DHCP
 ipconfig /release
 ipconfig /renew
 </code></pre>
 <hr />
-<h2 id="۸۲-سرویس-dns-و-انواع-رکوردها-name-resolution">۸.۲ سرویس DNS و انواع رکوردها (Name Resolution)</h2>
-<p>تمام ارتباطات شبکه در نهایت با <strong>IP</strong> انجام می‌شود؛ <strong>DNS (پورت 53)</strong> نام‌های خوانا (مثل <code>naeim-tech.ir</code>) را به IP ترجمه می‌کند.</p>
-<p><em>(در جزوه به <strong>WINS</strong> و <strong>NetBIOS</strong> هم اشاره شده؛ توجه کنید WINS منسوخ شده و امروزه ترجمه‌ی نام عملاً با <strong>DNS</strong> و در شبکه‌ی محلی با mDNS/LLMNR انجام می‌شود.)</em></p>
-<h3 id="سلسلهمراتب-حل-نام-dns-resolution">سلسله‌مراتب حل نام (DNS Resolution)</h3>
+<h2 id="۸۲-سرویس-dns-دفترچهتلفن-کل-اینترنت-name-resolution">۸.۲ سرویس DNS: دفترچه‌تلفن کل اینترنت (Name Resolution)</h2>
+<p>کامپیوترها برای ارتباط فقط <strong>IP</strong> می‌فهمند (مثلاً <code>185.199.108.153</code>)، اما انسان‌ها نام‌ها را حفظ می‌کنند (<code>naeim-tech.ir</code>). سرویس <strong>DNS (پورت 53)</strong> نام دامنه را به IP ترجمه می‌کند. <em>(توجه: پروتکل قدیمی <strong>WINS</strong> که در جزوه آمده امروز منسوخ شده و همه‌چیز با DNS و در LAN با mDNS/LLMNR انجام می‌شود).</em></p>
+<h3 id="وقتی-naeim-techir-را-در-مرورگر-میزنید-دقیقا-چه-مسیری-طی-میشود">وقتی <code>naeim-tech.ir</code> را در مرورگر می‌زنید دقیقاً چه مسیری طی می‌شود؟</h3>
 <ol>
-<li>کش محلی سیستم‌عامل و فایل <code>hosts</code> (<code>/etc/hosts</code> یا <code>C:\Windows\System32\drivers\etc\hosts</code>).</li>
-<li><strong>Recursive Resolver</strong> (سرور DNS داخلی یا عمومی مثل <code>1.1.1.1</code> و <code>8.8.8.8</code>).</li>
-<li>پرس‌وجوی سلسله‌مراتبی از <strong>Root Servers (<code>.</code>)</strong> ← <strong>TLD (<code>.ir</code>, <code>.com</code>)</strong> ← <strong>Authoritative Name Server</strong> دامنه.</li>
+<li>مرورگر اول <strong>کش خودش</strong> و بعد فایل <code>hosts</code> سیستم‌عامل (<code>/etc/hosts</code> یا <code>C:\Windows\System32\drivers\etc\hosts</code>) را چک می‌کند.</li>
+<li>اگر نبود، از <strong>Recursive Resolver</strong> (سرور DNS تنظیم‌شده روی سیستم مثل DNS داخلی شرکت یا <code>1.1.1.1</code> / <code>8.8.8.8</code>) می‌پرسد.</li>
+<li>اگر در کش Resolver هم نبود، Resolver به‌صورت سلسله‌مراتبی می‌پرسد:
+   - از <strong>Root Server (<code>.</code>)</strong>: <em>«سرورهای پسوند <code>.ir</code> کجایند؟»</em>
+   - از <strong>TLD Server (<code>.ir</code>)</strong>: <em>«سرور معتبر (Authoritative) دامنه‌ی <code>naeim-tech.ir</code> کیست؟»</em> (مثلاً Cloudflare)
+   - از <strong>Authoritative Name Server</strong>: <em>«رکورد <code>A</code> برای <code>naeim-tech.ir</code> چیست؟»</em> ⟹ پاسخ: <code>185.199.108.153</code>!</li>
 </ol>
-<h3 id="جدول-رکوردهای-حیاتی-dns-ضروری-در-n10-009-و-devops">جدول رکوردهای حیاتی DNS (ضروری در N10-009 و DevOps)</h3>
+<h3 id="جدول-۹-رکورد-کلیدی-dns-بسیار-مهم-برای-آزمون-n10-009-و-کار-devops">جدول ۹ رکورد کلیدی DNS (بسیار مهم برای آزمون N10-009 و کار DevOps)</h3>
 <table>
 <thead>
 <tr>
-<th>نوع رکورد</th>
-<th>کاربرد</th>
-<th>مثال برای دامنه‌ی <code>naeim-tech.ir</code></th>
+<th>رکورد</th>
+<th>کاربرد به زبان ساده</th>
+<th>مثال واقعی</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong><code>A</code></strong></td>
-<td>نگاشت نام به <strong>IPv4</strong></td>
+<td>تبدیل نام دامنه به <strong>IPv4</strong></td>
 <td><code>naeim-tech.ir → 185.199.108.153</code></td>
 </tr>
 <tr>
 <td><strong><code>AAAA</code></strong></td>
-<td>نگاشت نام به <strong>IPv6</strong></td>
+<td>تبدیل نام دامنه به <strong>IPv6</strong></td>
 <td><code>naeim-tech.ir → 2606:50c0:8000::153</code></td>
 </tr>
 <tr>
 <td><strong><code>CNAME</code></strong></td>
-<td>نام مستعار (Alias) به یک دامنه‌ی دیگر</td>
+<td>نام مستعار (اشاره به یک دامنه‌ی دیگر)</td>
 <td><code>www.naeim-tech.ir → naeim-tech.ir</code></td>
 </tr>
 <tr>
 <td><strong><code>MX</code></strong></td>
-<td>تعیین سرور ایمیل ورودی (دارای Priority)</td>
+<td>مشخص کردن سرور دریافت ایمیل (با عدد اولویت Priority)</td>
 <td><code>10 mail.naeim-tech.ir</code></td>
 </tr>
 <tr>
 <td><strong><code>TXT</code></strong></td>
-<td>متن دلخواه؛ کلیدی برای اثبات مالکیت و <strong>امنیت ایمیل (SPF، DKIM، DMARC)</strong></td>
-<td><code>"v=spf1 include:_spf.google.com ~all"</code></td>
+<td>متن دلخواه: تأیید مالکیت در گوگل سرچ‌کنسول + <strong>امنیت ایمیل (SPF، DKIM، DMARC)</strong></td>
+<td><code>"google-site-verification=..."</code></td>
 </tr>
 <tr>
 <td><strong><code>PTR</code></strong></td>
-<td>جستجوی معکوس (<strong>Reverse DNS</strong>: IP به نام)</td>
+<td>جستجوی معکوس (<strong>Reverse DNS</strong>: از IP به نام؛ حیاتی برای سرورهای ایمیل)</td>
 <td><code>153.108.199.185.in-addr.arpa → web01</code></td>
 </tr>
 <tr>
 <td><strong><code>NS</code></strong></td>
-<td>مشخص‌کننده‌ی سرورهای DNS معتبر دامنه</td>
+<td>نام سرورهای DNS اصلی دامنه</td>
 <td><code>ns1.cloudflare.com</code></td>
 </tr>
 <tr>
 <td><strong><code>SOA</code></strong></td>
-<td>اطلاعات مدیریتی Zone (شماره سریال، Refresh، TTL)</td>
-<td>متادیتای ابتدای هر Zone</td>
+<td>شناسنامه‌ی Zone (شماره سریال، زمان کش/TTL، ایمیل ادمین)</td>
+<td>متادیتای ابتدای Zone</td>
 </tr>
 <tr>
 <td><strong><code>SRV</code></strong></td>
-<td>مشخص کردن میزبان و پورت یک سرویس خاص (بسیار مهم در Active Directory و VoIP)</td>
+<td>مشخص کردن میزبان و پورت یک سرویس خاص (Active Directory و VoIP)</td>
 <td><code>_ldap._tcp.novatech.local → dc01:389</code></td>
 </tr>
 </tbody>
 </table>
-<h3 id="امنیت-dns-تکمیلی-n10-009">امنیت DNS (تکمیلی N10-009)</h3>
+<h3 id="امنیت-dns">امنیت DNS</h3>
 <ul>
-<li><strong>DNSSEC:</strong> امضای دیجیتال رکوردهای DNS برای جلوگیری از جعل پاسخ (<strong>DNS Spoofing/Poisoning</strong>).</li>
-<li><strong>DoH (DNS over HTTPS — پورت 443)</strong> و <strong>DoT (DNS over TLS — پورت 853):</strong> رمزنگاری پرس‌وجوهای DNS بین کلاینت و Resolver تا در مسیر شنود نشوند.</li>
+<li><strong>DNSSEC:</strong> امضای دیجیتال پاسخ‌های DNS تا مهاجم نتواند پاسخ جعلی بدهد (<strong>DNS Poisoning</strong>).</li>
+<li><strong>DoH (DNS over HTTPS — پورت 443)</strong> و <strong>DoT (DNS over TLS — پورت 853):</strong> رمزنگاری درخواست‌های DNS تا در مسیر شنود نشوند.</li>
 </ul>
-<h3 id="مثال-عملی-عیبیابی-dns-در-لینوکس-و-ویندوز">مثال عملی: عیب‌یابی DNS در لینوکس و ویندوز</h3>
-<pre><code class="language-bash"># لینوکس: ابزار قدرتمند dig
-dig naeim-tech.ir A +short
-dig naeim-tech.ir MX +short
-dig @8.8.8.8 naeim-tech.ir TXT
-dig -x 8.8.8.8 +short    # Reverse DNS (PTR)
+<h3 id="آزمایش-عملی-روی-سیستم-خودتان-ویندوز-و-لینوکس">آزمایش عملی روی سیستم خودتان (ویندوز و لینوکس)</h3>
+<pre><code class="language-powershell"># ویندوز: پرس‌وجوی رکورد A و TXT دامنه‌ی خودتان!
+nslookup naeim-tech.ir 1.1.1.1
+nslookup -type=TXT naeim-tech.ir 1.1.1.1
 </code></pre>
-<pre><code class="language-powershell"># ویندوز: nslookup و PowerShell
-nslookup -type=MX naeim-tech.ir 1.1.1.1
-Resolve-DnsName naeim-tech.ir -Type A
+<pre><code class="language-bash"># لینوکس: ابزار dig (به بخش ANSWER SECTION و عدد TTL دقت کنید)
+dig naeim-tech.ir A +short
+dig naeim-tech.ir TXT +short
+dig -x 1.1.1.1 +short     # تست Reverse DNS (PTR)
 </code></pre>
 <hr />
-<h2 id="۸۳-همگامسازی-زمان-با-ntp-network-time-protocol">۸.۳ همگام‌سازی زمان با NTP (Network Time Protocol)</h2>
-<p>شاید در نگاه اول ساعت سیستم کم‌اهمیت به نظر برسد، اما در شبکه‌ی واقعی <strong>اختلاف چند دقیقه‌ای ساعت</strong> باعث فاجعه می‌شود:
-- احراز هویت <strong>Kerberos / Active Directory</strong> (اختلاف بیش از ۵ دقیقه) از کار می‌افتد!
-- گواهی‌های <strong>TLS/HTTPS</strong> نامعتبر شناخته می‌شوند!
-- تطبیق لاگ‌های امنیتی بین فایروال و سرورها (SIEM) غیرممکن می‌شود!</p>
-<p><strong>NTP (UDP 123)</strong> زمان را در ساختار لایه‌ای <strong>Stratum</strong> همگام می‌کند:
-- <strong>Stratum 0:</strong> ساعت اتمی یا گیرنده‌ی GPS.
+<h2 id="۸۳-همگامسازی-زمان-با-ntp-چرا-چند-دقیقه-اختلاف-ساعت-فاجعه-است">۸.۳ همگام‌سازی زمان با NTP (چرا چند دقیقه اختلاف ساعت فاجعه است؟)</h2>
+<p>اگر ساعت یک سرور فقط ۵ دقیقه با بقیه‌ی شبکه عقب یا جلو باشد:
+- ورود کاربران به <strong>Active Directory (Kerberos)</strong> فوراً خطا می‌دهد!
+- گواهی‌های <strong>HTTPS/TLS</strong> نامعتبر شناخته می‌شوند!
+- هنگام حمله یا خرابی، ترتیب زمانی لاگ‌ها بین فایروال و سرورها قاطی می‌شود!</p>
+<p><strong>NTP (UDP 123)</strong> زمان را در سلسله‌مراتب <strong>Stratum</strong> دقیق نگه می‌دارد:
+- <strong>Stratum 0:</strong> ساعت اتمی یا GPS.
 - <strong>Stratum 1:</strong> سرورهای مستقیم متصل به Stratum 0.
 - <strong>Stratum 2 / 3:</strong> سرورهای اینترنتی (<code>pool.ntp.org</code>) و سرور NTP داخلی سازمان.
-- <em>(در محیط‌های دقیق‌تر مالی/مخابراتی از <strong>PTP — Precision Time Protocol</strong> با دقت نانوثانیه استفاده می‌شود.)</em></p>
+<em>(برای دقت در حد نانوثانیه در شبکه‌های مالی/مخابراتی از <strong>PTP</strong> استفاده می‌شود).</em></p>
 <hr />
-<h2 id="۸۴-پروتکل-arp-address-resolution-protocol">۸.۴ پروتکل ARP (Address Resolution Protocol)</h2>
-<p>در یک LAN، سیستم شما IP مقصد (یا IP گیت‌وی) را می‌داند، اما برای ساختن <strong>Frame لایه‌ی ۲</strong> به <strong>MAC Address</strong> نیاز دارد:
-1. سیستم یک <strong>ARP Request</strong> به صورت Broadcast می‌فرستد: <em>«هر کس IP <code>10.10.0.1</code> را دارد، MAC خودش را به من بگوید!»</em>
-2. صاحب آن IP با یک <strong>ARP Reply</strong> به صورت Unicast پاسخ می‌دهد و هر دو در <strong>ARP Cache</strong> ذخیره می‌کنند.</p>
-<pre><code class="language-bash"># مشاهده و پاک‌سازی جدول ARP
-arp -a              # ویندوز و لینوکس
-ip neigh show       # دستور مدرن لینوکس
-arp -d *            # پاک‌سازی کش ARP در ویندوز (با دسترسی Admin)
+<h2 id="۸۴-پروتکل-arp-پل-بین-ip-و-mac-در-شبکهی-محلی">۸.۴ پروتکل ARP (پل بین IP و MAC در شبکه‌ی محلی)</h2>
+<p>سیستم شما IP گیت‌وی (<code>10.10.0.1</code>) را می‌داند، اما برای ارسال فریم در لایه ۲ حتماً به <strong>MAC Address</strong> آن نیاز دارد:
+1. سیستم یک <strong>ARP Request (Broadcast)</strong> در LAN می‌فرستد: <em>«هر کس IP <code>10.10.0.1</code> را دارد، MAC خودش را بگوید!»</em>
+2. روتر با یک <strong>ARP Reply (Unicast)</strong> جواب می‌دهد و سیستم آن را چند دقیقه در <strong>ARP Cache</strong> ذخیره می‌کند.</p>
+<pre><code class="language-bash"># مشاهده‌ی جدول ARP همین الان روی سیستم شما (ویندوز و لینوکس):
+arp -a
+# پاک‌سازی کش ARP در ویندوز (با دسترسی Admin):
+arp -d *
 </code></pre>
+<p><em>(پیشنهاد Wireshark: در Wireshark فیلتر <code>arp</code> یا <code>dns</code> را بزنید و یک‌بار <code>ping</code> یا سایت باز کنید تا تک‌تک پیام‌های Request و Reply را زنده ببینید!)</em></p>
 <hr />
 <h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
-<p>در شبکه‌ی <strong>NovaTech</strong>:
-1. سرورهای داخلی <code>10.10.1.40</code> (اصلی) و <code>10.10.1.41</code> (پشتیبان) در <strong><code>VLAN 40</code></strong> نقش <strong>DNS + DHCP + NTP</strong> را دارند.
-2. روی سوییچ <code>HQ-Core</code> در تمام VLANهای کاربری (<code>10, 20, 30, 60</code>) دستور <code>ip helper-address 10.10.1.40</code> و <code>10.10.1.41</code> تنظیم می‌شود تا همه‌ی کارمندان خودکار IP بگیرند.
-3. برای <strong>Guest Wi-Fi (<code>VLAN 60</code>)</strong>، Lease Time برابر <strong>۲ ساعت</strong> و DNS برابر <code>1.1.1.1</code> تنظیم می‌شود تا مهمان‌ها به DNS داخلی دسترسی نداشته باشند.
-4. دامنه‌ی داخلی <code>corp.novatech.local</code> از دامنه‌ی عمومی <code>naeim-tech.ir</code> جداست (<strong>Split-Horizon DNS</strong>).</p>
+<ol>
+<li>دو سرور <code>10.10.1.40</code> (اصلی) و <code>10.10.1.41</code> (پشتیبان) در <strong><code>VLAN 40</code></strong> سرویس‌های <strong>DNS + DHCP + NTP</strong> را ارائه می‌دهند (حالت Active/Standby برای تحمل خطا).</li>
+<li>روی <code>HQ-Core</code> در تمام VLANهای کاربری (<code>10, 20, 30, 60</code>) دستور <code>ip helper-address 10.10.1.40</code> تنظیم می‌شود.</li>
+<li>برای <strong>Guest Wi-Fi (<code>VLAN 60</code>)</strong> زمان اجاره‌ی DHCP برابر <strong>۲ ساعت</strong> و DNS برابر <code>1.1.1.1</code> است تا مهمان‌ها به دامنه‌ی داخلی (<code>corp.novatech.local</code>) دسترسی نداشته باشند (<strong>Split-Horizon DNS</strong>).</li>
+</ol>
 <hr />
 <h2 id="تمرینهای-فصل-۸">📝 تمرین‌های فصل ۸</h2>
 <p><strong>تمرین ۱:</strong> کارمند جدیدی لپ‌تاپش را به شبکه‌ی <code>VLAN 20</code> وصل کرده و <code>ipconfig</code> آدرس <code>169.254.81.14</code> را نشان می‌دهد. دو علت بسیار محتمل چیست؟</p>
 <p><strong>تمرین ۲:</strong> ایمیل‌های ارسالی از دامنه‌ی یک شرکت مدام به پوشه‌ی Spam می‌روند و ایمیل‌های ورودی هم نمی‌رسند. کدام رکوردهای DNS را باید بررسی کنید؟</p>
 <p><strong>تمرین ۳:</strong> سرور DHCP در <code>VLAN 40</code> است و کلاینت‌ها در <code>VLAN 20</code> هستند. چرا بدون تنظیم اضافه روی روتر، کلاینت‌ها IP نمی‌گیرند و راه‌حل چیست؟</p>
+<p><strong>تمرین ۴:</strong> دو سیستم در یک شرکت روی یک رنج IP قرار دارند و ناگهان ویندوز پیغام <strong>IP Address Conflict</strong> می‌دهد. محتمل‌ترین اشتباه ادمین در تنظیم DHCP چیست؟</p>
+<p><strong>تمرین ۵ (عملی):</strong> دستور <code>arp -a</code> را روی سیستم خودتان بزنید و آدرس MAC مربوط به <code>Default Gateway</code> خودتان را پیدا کنید. چرا در جدول ARP شما آدرس MAC سرور <code>google.com</code> دیده نمی‌شود؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
 <ol>
-<li>آدرس <code>169.254.x.x</code> یعنی <strong>APIPA</strong> و شکست فرآیند DHCP. علل محتمل: (الف) خاموش بودن سرویس DHCP یا پر شدن Scope، (ب) نبود <code>ip helper-address</code> روی روتر/SVI، یا (ج) وصل بودن پورت به VLAN اشتباه.</li>
-<li>برای ایمیل‌های <strong>ورودی</strong>: رکورد <strong><code>MX</code></strong> (و رکورد <code>A</code> سرور ایمیل). برای جلوگیری از رفتن ایمیل‌های <strong>خروجی</strong> به Spam: رکوردهای <strong><code>TXT</code></strong> مربوط به <strong>SPF، DKIM و DMARC</strong> و رکورد <strong><code>PTR</code></strong> (Reverse DNS) آی‌پی سرور ایمیل.</li>
-<li>چون <code>DHCP Discover</code> یک بسته‌ی <strong>Broadcast</strong> است و روتر Broadcast را از یک VLAN به VLAN دیگر عبور نمی‌دهد. راه‌حل: فعال‌سازی <strong>DHCP Relay (<code>ip helper-address</code>)</strong> روی رابط <code>VLAN 20</code> در روتر/L3 Switch.</li>
+<li>آدرس <code>169.254.x.x</code> یعنی <strong>APIPA</strong> (شکست دریافت IP از DHCP). علل محتمل: (الف) خاموش بودن سرویس DHCP یا پر شدن Scope، (ب) نبود <code>ip helper-address</code> روی رابط <code>VLAN 20</code> در روتر، یا (ج) وصل بودن پورت به VLAN اشتباه.</li>
+<li>برای ایمیل‌های <strong>ورودی</strong>: رکورد <strong><code>MX</code></strong> (و رکورد <code>A</code> سرور ایمیل). برای جلوگیری از Spam شدن ایمیل‌های <strong>خروجی</strong>: رکوردهای <strong><code>TXT</code></strong> مربوط به <strong>SPF، DKIM و DMARC</strong> و رکورد <strong><code>PTR</code></strong> (Reverse DNS).</li>
+<li>چون <code>DHCP Discover</code> یک بسته‌ی <strong>Broadcast</strong> است و روتر Broadcast را از یک VLAN به VLAN دیگر عبور نمی‌دهد. راه‌حل: تنظیم <strong>DHCP Relay (<code>ip helper-address</code>)</strong> روی رابط <code>VLAN 20</code>.</li>
+<li>یک IP استاتیک (مثلاً برای پرینتر یا سرور) داخل بازه‌ی <strong>Pool آزاد DHCP</strong> تنظیم شده بدون اینکه در <strong>Exclusion Range</strong> گذاشته شود، و DHCP همان IP را به یک لپ‌تاپ دیگر هم داده است!</li>
+<li>چون <strong>ARP فقط داخل شبکه‌ی محلی (LAN)</strong> کار می‌کند و از روتر عبور نمی‌کند (<strong>Non-routable</strong>)؛ برای هر مقصدی بیرون از شبکه‌ی شما، بسته‌ها به MAC آدرس <strong>Default Gateway</strong> تحویل داده می‌شوند.</li>
 </ol>
 </details>
+<hr />
+<h2 id="پرسشهای-متداول-فصل-۸">❓ پرسش‌های متداول فصل ۸</h2>
+<p><strong>اگر فایل <code>hosts</code> سیستم را تغییر دهم، اولویت با <code>hosts</code> است یا سرور DNS؟</strong>
+تقریباً در همه‌ی سیستم‌عامل‌ها اولویت با فایل <strong><code>hosts</code></strong> محلی است؛ به همین دلیل هم توسعه‌دهندگان برای تست دامنه‌ها روی سیستم خودشان از آن استفاده می‌کنند و هم بدافزارها گاهی با دستکاری آن کاربر را به سایت جعلی هدایت می‌کنند!</p>
+<p>در فصل بعدی می‌رویم سراغ شبکه‌های بی‌سیم (Wi-Fi 4 تا 7) و پل مستقیم به دنیای <strong>Cloud و DevOps</strong>: <strong><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم، کلود، SDN و Zero Trust</a></strong>!</p>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/07-routing-fundamentals/"><small>← فصل قبلی</small>فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a><a class="next" href="/courses/network-plus/09-wireless-and-modern-networks/"><small>فصل بعدی →</small>فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></nav>
       </main>
@@ -263,7 +276,7 @@ arp -d *            # پاک‌سازی کش ARP در ویندوز (با دست�
         <div class="side-card">
           <h3>📚 سرفصل‌های دوره‌ی +Network</h3>
           <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر فصل‌ها…" autocomplete="off">
-          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a class="active" href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a class="active" href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
         </div>
 
         <div class="side-card">
@@ -315,6 +328,7 @@ arp -d *            # پاک‌سازی کش ARP در ویندوز (با دست�
       <span>© ۲۰۲۵–۲۰۲۶ نعیم تک (naeim-tech.ir) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
       <div class="social-pill">
         <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -328,7 +342,7 @@ arp -d *            # پاک‌سازی کش ARP در ویندوز (با دست�
     </div>
   </div>
 
-  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech", "summary": "آشنایی با ساختار دوره‌ی Network+، تطبیق کامل با ۵ دامنه‌ی رسمی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech که در تمام فصل‌ها ساخته می‌شود.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT", "summary": "مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "ساختار ۱۲۸ بیتی IPv6، دو قانون خلاصه‌سازی، انواع آدرس (Global Unicast، Link-Local، ULA، Multicast، Anycast)، SLAAC، روش‌های گذار (Dual-Stack/Tunneling) و تنظیم در ویندوز و لینوکس.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "تفاوت هاب و سوییچ (MAC Table و حوزه‌های Collision/Broadcast)، مفهوم و پیاده‌سازی VLAN، پورت Access و Trunk، تگ‌زنی 802.1Q در برابر ISL، جلوگیری از حلقه با STP/RSTP و تجمیع لینک با LACP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "استانداردهای IEEE 802.11 (Wi-Fi 4 تا 7)، باندهای 2.4/5/6 GHz و کانال‌های غیرهم‌پوشان، حالت‌های Ad-Hoc/Infrastructure، امنیت WPA2/WPA3 و 802.1X، مدل‌های کلود، SDN/SD-WAN، VXLAN و معماری Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "پوشش کامل دامنه‌ی سوم N10-009: افزونگی و FHRP (HSRP/VRRP)، Load Balancing، شاخص‌های SLA/RPO/RTO/MTTR/MTBF، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، Syslog، NetFlow و Baseline.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
   <script src="/assets/app.js"></script>
   <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';const dark = document.documentElement.getAttribute('data-theme') === 'dark';mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'default' });</script>
   

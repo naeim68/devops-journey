@@ -1589,6 +1589,25 @@ def chapter_badge_num(slug: str) -> str:
     return m.group(1) if m else "LAB"
 
 
+def extract_faq_pairs(body: str) -> list[tuple[str, str]]:
+    """Extract Q&A pairs from '## ❓ پرسش‌های متداول...' sections for FAQPage JSON-LD."""
+    m = re.search(r"^##\s+.*پرسش‌های متداول[^\n]*\n([\s\S]*)$", body, re.M)
+    if not m:
+        return []
+    sec = m.group(1)
+    # Stop at next h2 or horizontal rule if any
+    sec = re.split(r"\n(?:##\s+|---)\s*", sec)[0]
+    pairs: list[tuple[str, str]] = []
+    for qm in re.finditer(r"\*\*([^*]+؟)\*\*\s*\n([^\n]+(?:\n(?!\*\*)[^\n]+)*)", sec):
+        q = qm.group(1).strip()
+        a = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", qm.group(2).strip())
+        a = re.sub(r"[`*]", "", a)
+        a = re.sub(r"\s+", " ", a)
+        if q and a:
+            pairs.append((q, a))
+    return pairs
+
+
 def convert_markdown(body: str, src_path: Path, src_to_href: dict[Path, str]) -> str:
     # Ensure Markdown inside <details> blocks (e.g. exercise answers) is parsed to HTML
     body = re.sub(r"<details(\s*>)", r'<details markdown="1"\1', body)
@@ -1704,6 +1723,7 @@ def render_shell(
   <meta name="robots" content="{robots_val}">
   <meta name="theme-color" content="#0b032d">
   <link rel="canonical" href="{html.escape(canonical_url)}">
+  <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} RSS" href="{SITE_URL}/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1796,6 +1816,7 @@ def render_shell(
       <span>© ۲۰۲۵–۲۰۲۶ {SITE_NAME} ({SITE_DOMAIN}) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
       <div class="social-pill">
         <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -1818,8 +1839,8 @@ def render_shell(
 """
 
 
-def write_seo_files(urls: list[tuple[str, str, str]]) -> None:
-    """Write sitemap.xml and robots.txt at repository root."""
+def write_seo_files(urls: list[tuple[str, str, str]], pages: list[dict[str, Any]]) -> None:
+    """Write sitemap.xml, robots.txt, and feed.xml (RSS 2.0) at repository root."""
     entries = []
     for loc, changefreq, priority in urls:
         entries.append(
@@ -1845,6 +1866,31 @@ def write_seo_files(urls: list[tuple[str, str, str]]) -> None:
         f"Sitemap: {SITE_URL}/sitemap.xml\n"
     )
     (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
+
+    rss_items = []
+    pub_date = datetime.datetime.now(datetime.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    for p in pages:
+        rss_items.append(
+            "    <item>\n"
+            f"      <title>{html.escape(p['title'])}</title>\n"
+            f"      <link>{html.escape(p['canonical'])}</link>\n"
+            f"      <guid>{html.escape(p['canonical'])}</guid>\n"
+            f"      <description>{html.escape(p['summary'])}</description>\n"
+            f"      <pubDate>{pub_date}</pubDate>\n"
+            "    </item>"
+        )
+    rss = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n'
+        "  <channel>\n"
+        f"    <title>{html.escape(SITE_NAME)} ({SITE_DOMAIN})</title>\n"
+        f"    <link>{SITE_URL}/</link>\n"
+        f"    <description>{html.escape(SITE_TAGLINE)}</description>\n"
+        "    <language>fa</language>\n"
+        + "\n".join(rss_items)
+        + "\n  </channel>\n</rss>\n"
+    )
+    (ROOT / "feed.xml").write_text(rss, encoding="utf-8")
 
 
 def build_site() -> int:
@@ -1981,8 +2027,8 @@ def build_site() -> int:
   </div>
 """
 
-        # Structured Data (TechArticle + BreadcrumbList)
-        json_ld = [
+        # Structured Data (TechArticle + BreadcrumbList + optional FAQPage)
+        json_ld: list[dict[str, Any]] = [
             {
                 "@context": "https://schema.org",
                 "@type": "TechArticle",
@@ -2017,6 +2063,22 @@ def build_site() -> int:
                 ],
             },
         ]
+        faq_pairs = extract_faq_pairs(page["body"])
+        if faq_pairs:
+            json_ld.append(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a},
+                        }
+                        for q, a in faq_pairs
+                    ],
+                }
+            )
 
         full_html = render_shell(
             title=page["title"],
@@ -2248,8 +2310,8 @@ def build_site() -> int:
     )
     built += 1
 
-    write_seo_files(sitemap_urls)
-    print(f"Built {built} HTML page(s) + sitemap.xml ({len(sitemap_urls)} URLs) + robots.txt + og-banner.png")
+    write_seo_files(sitemap_urls, all_pages)
+    print(f"Built {built} HTML page(s) + sitemap.xml ({len(sitemap_urls)} URLs) + feed.xml + robots.txt + og-banner.png")
     return built
 
 

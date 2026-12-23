@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing | دوره‌ی CompTIA Network+ — نعیم تک</title>
-  <meta name="description" content="نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.">
+  <meta name="description" content="درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.">
   <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0b032d">
   <link rel="canonical" href="https://naeim-tech.ir/courses/network-plus/07-routing-fundamentals/">
+  <link rel="alternate" type="application/rss+xml" title="نعیم تک RSS" href="https://naeim-tech.ir/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
   <meta property="og:title" content="فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta property="og:description" content="نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.">
+  <meta property="og:description" content="درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/07-routing-fundamentals/">
   <meta property="og:image" content="https://naeim-tech.ir/assets/og-banner.png">
   <meta property="og:image:width" content="1200">
@@ -28,13 +29,14 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta name="twitter:description" content="نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.">
+  <meta name="twitter:description" content="درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/og-banner.png">
 
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "description": "نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.", "inLanguage": "fa", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "timeRequired": "PT7M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/07-routing-fundamentals/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "description": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "inLanguage": "fa", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "timeRequired": "PT8M", "image": "https://naeim-tech.ir/assets/og-banner.png", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/07-routing-fundamentals/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir"}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "item": "https://naeim-tech.ir/courses/network-plus/07-routing-fundamentals/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "اگر `Default Gateway` روی کامپیوتر اشتباه باشد چه اتفاقی می‌افتد؟", "acceptedAnswer": {"@type": "Answer", "text": "سیستم همچنان می‌تواند با کامپیوترهای همان سابنت/VLAN خودش ارتباط بگیرد (چون نیاز به روتر نیست)، اما تمام ارتباطات بیرون از شبکه‌ی خودش (بقیه‌ی VLANها و کل اینترنت) کاملاً قطع می‌شود!"}}]}</script>
 </head>
 <body>
   <header id="siteHeader" class="site-header">
@@ -79,12 +81,12 @@
         <span class="badge-free">رایگان • فارسی</span>
       </div>
       <h1>فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</h1>
-      <p class="article-hero-summary">نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.</p>
+      <p class="article-hero-summary">درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.</p>
       <div class="article-meta-bar">
         <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-        <span>⏱ زمان مطالعه: 7 دقیقه</span>
-        <span>📓 جزوه‌ی جلسات ۶، ۷ و ۸ (فایل‌های 04، 05، 06 و 08)</span>
-        <span>🗓 بروزرسانی: 2026-12-22</span>
+        <span>⏱ زمان مطالعه: 8 دقیقه</span>
+        <span>📓 جزوه‌ی جلسات ۶، ۷ و ۸ (فایل‌های 04، 05، 06 و 08) + راهنمای حرکت بسته و Wildcard Mask</span>
+        <span>🗓 بروزرسانی: 2026-12-23</span>
       </div>
     </header>
 
@@ -92,56 +94,40 @@
       <main class="article-main">
         <article class="article">
           <h1 id="فصل-۷-مسیریابی-routing-پروتکلهای-پویا-و-inter-vlan-routing">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</h1>
-<p>هر وقت دو دستگاه در دو سابنت (یا دو VLAN) متفاوت بخواهند با هم صحبت کنند، نیاز به <strong>مسیریابی در لایه‌ی ۳ (Routing)</strong> دارند.</p>
+<p>سوییچ ارتباط داخل <strong>یک شبکه (LAN)</strong> را مدیریت می‌کند؛ اما به محض اینکه بخواهید از یک VLAN به VLAN دیگر یا از تهران به شیراز یا به سایت گوگل بروید، وارد دنیای <strong>مسیریابی (Routing — لایه‌ی ۳)</strong> می‌شوید.</p>
 <hr />
-<h2 id="۷۱-جدول-مسیریابی-routing-table-و-قانون-انتخاب-بهترین-مسیر">۷.۱ جدول مسیریابی (Routing Table) و قانون انتخاب بهترین مسیر</h2>
-<p><strong>Router</strong> برای هر بسته‌ی ورودی، <strong>Destination IP</strong> آن را در جدول مسیریابی خودش (<code>show ip route</code> در Cisco، <code>ip route</code> در لینوکس، <code>route print</code> در ویندوز) جستجو می‌کند.</p>
-<h3 id="سه-قانون-طلایی-انتخاب-مسیر-به-ترتیب-اولویت">سه قانون طلایی انتخاب مسیر (به ترتیب اولویت!)</h3>
+<h2 id="۷۱-یک-نکتهی-طلایی-که-همهچیز-را-برایتان-روشن-میکند-ip-ثابت-میماند-mac-عوض-میشود">۷.۱ یک نکته‌ی طلایی که همه‌چیز را برایتان روشن می‌کند: IP ثابت می‌ماند، MAC عوض می‌شود!</h2>
+<p>وقتی لپ‌تاپ شما (<code>PC1</code>) بسته‌ای از تهران به سرور (<code>SRV1</code>) در شبکه‌ی دیگر می‌فرستد و از دو روتر عبور می‌کند:
+- <strong>آدرس‌های لایه‌ی ۳ (<code>Source IP</code> و <code>Dest IP</code>)</strong> در کل مسیر <strong>ثابت می‌مانند</strong> (مگر NAT رخ دهد) — درست مثل آدرس فرستنده و گیرنده‌ی اصلی روی پاکت نامه!
+- <strong>آدرس‌های لایه‌ی ۲ (<code>Source MAC</code> و <code>Dest MAC</code>)</strong> در <strong>هر روتر (Hop)</strong> کاملاً <strong>بازنویسی می‌شوند</strong> — درست مثل پستچی‌هایی که بسته را دست‌به‌دست از یک ایستگاه به ایستگاه بعدی تحویل می‌دهند!</p>
+<pre><code class="language-text">[PC1] ──(SrcMAC:PC1, DstMAC:R1)──► [R1] ──(SrcMAC:R1, DstMAC:R2)──► [R2] ──(SrcMAC:R2, DstMAC:SRV1)──► [SRV1]
+               ↑ در کل این مسیر: SrcIP = PC1  و  DstIP = SRV1  ثابت می‌ماند! ↑
+</code></pre>
+<hr />
+<h2 id="۷۲-جدول-مسیریابی-routing-table-و-۳-قانون-طلایی-انتخاب-مسیر">۷.۲ جدول مسیریابی (Routing Table) و ۳ قانون طلایی انتخاب مسیر</h2>
+<p>روتر برای هر بسته‌ای که می‌رسد، <code>Destination IP</code> آن را در جدول مسیریابی خودش (<code>show ip route</code> در سیسکو، <code>ip route</code> در لینوکس، <code>route print</code> در ویندوز) جستجو می‌کند.</p>
+<h3 id="ترتیب-قطعی-انتخاب-مسیر-این-۳-گام-را-به-ترتیب-حفظ-کنید">ترتیب قطعی انتخاب مسیر (این ۳ گام را به ترتیب حفظ کنید!)</h3>
 <ol>
-<li><strong>طولانی‌ترین تطابق پیشوند (Longest Prefix Match):</strong> مهم‌ترین قانون مسیریابی! هر چه پیشوند دقیق‌تر (بزرگ‌تر) باشد برنده است — حتی اگر Metric بالاتری داشته باشد!
-   - ترتیب اولویت: <strong>Host Route (<code>/32</code>)</strong> ← <strong>Network Route (مثلاً <code>/28</code> بر <code>/24</code> برتری دارد)</strong> ← <strong>Default Route (<code>0.0.0.0/0</code>)</strong>.</li>
-<li><strong>فاصله‌ی اداری (Administrative Distance — AD):</strong> وقتی دو پروتکل مختلف مسیر یکسان (با پیشوند برابر) معرفی کنند، پروتکل قابل‌اعتمادتر (AD کمتر) انتخاب می‌شود:
-   - Connected: <code>0</code> | Static: <code>1</code> | eBGP: <code>20</code> | EIGRP: <code>90</code> | OSPF: <code>110</code> | RIP: <code>120</code>.</li>
-<li><strong>متریک (Metric):</strong> وقتی <strong>یک پروتکل واحد</strong> دو مسیر متفاوت به یک مقصد با پیشوند برابر دارد، مسیر با کمترین Metric انتخاب می‌شود.</li>
+<li><strong>طولانی‌ترین تطابق پیشوند (Longest Prefix Match):</strong> مهم‌ترین قانون شبکه! هر چه ماسک دقیق‌تر (عدد پیشوند بزرگ‌تر) باشد، <strong>همیشه برنده است</strong> — حتی اگر Metric بالاتری داشته باشد!
+   - ترتیب: <strong>Host Route (<code>/32</code>)</strong> ← <strong>Network Route دقیق‌تر (مثلاً <code>/28</code> بر <code>/24</code> و <code>/16</code> برتری دارد)</strong> ← <strong>Default Route (<code>0.0.0.0/0</code>)</strong>.</li>
+<li><strong>فاصله‌ی اداری (Administrative Distance — AD):</strong> اگر دو پروتکل مختلف مسیر دقیقاً یکسان (با پیشوند برابر) معرفی کنند، پروتکل قابل‌اعتمادتر (<strong>AD کوچکتر</strong>) برنده است:
+   - Connected: <strong><code>0</code></strong> | Static: <strong><code>1</code></strong> | eBGP: <strong><code>20</code></strong> | EIGRP: <strong><code>90</code></strong> | <strong>OSPF: <code>110</code></strong> | RIP: <strong><code>120</code></strong></li>
+<li><strong>متریک (Metric):</strong> اگر <strong>یک پروتکل واحد</strong> (مثلاً خود OSPF) دو مسیر متفاوت به یک مقصد با پیشوند برابر داشت، مسیر با <strong>کمترین Metric</strong> (کمترین هزینه/سریع‌ترین لینک) انتخاب می‌شود.</li>
 </ol>
-<blockquote>
-<p><strong>اصلاح یک نکته‌ی جزوه (فایل 08، ص ۱۳):</strong> در جدول نمونه‌ی جزوه تصور شده بود اگر Default Route متریک <code>1</code> داشته باشد و مسیر شبکه‌ی <code>/24</code> متریک <code>2</code>، ممکن است متریک مقایسه شود؛ در واقع <strong>ابتدا Longest Prefix Match</strong> بررسی می‌شود، پس <code>/24</code> همیشه بر <code>0.0.0.0/0</code> پیروز است!</p>
-</blockquote>
 <hr />
-<h2 id="۷۲-مسیریابی-ایستا-static-در-برابر-پویا-dynamic">۷.۲ مسیریابی ایستا (Static) در برابر پویا (Dynamic)</h2>
-<table>
-<thead>
-<tr>
-<th>نوع</th>
-<th>توضیح</th>
-<th>مزایا و معایب</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Static Route</strong></td>
-<td>ادمین مسیر را دستی وارد می‌کند</td>
-<td>مصرف CPU/پهنای باند صفر و قابل‌پیش‌بینی؛ مناسب شبکه‌های کوچک و Default Route — اما در شبکه‌ی بزرگ با قطعی لینک خودش تغییر نمی‌کند</td>
-</tr>
-<tr>
-<td><strong>Default Route (<code>0.0.0.0/0</code>)</strong></td>
-<td>مسیر پیش‌فرض («اگر در جدول نبود، بفرست اینجا»)</td>
-<td>هر شبکه‌ای برای رسیدن به اینترنت به آن نیاز دارد</td>
-</tr>
-<tr>
-<td><strong>Dynamic Routing</strong></td>
-<td>روترها خودکار شبکه‌ها را به هم اعلام (<strong>Advertise</strong>) می‌کنند</td>
-<td>مقیاس‌پذیر و خودکار در برابر قطعی لینک؛ نیازمند تنظیم دقیق امنیتی</td>
-</tr>
-</tbody>
-</table>
-<h3 id="مقایسهی-پروتکلهای-مسیریابی-پویا-n10-009">مقایسه‌ی پروتکل‌های مسیریابی پویا (N10-009)</h3>
+<h2 id="۷۳-مسیریابی-ایستا-static-در-برابر-پویا-dynamic">۷.۳ مسیریابی ایستا (Static) در برابر پویا (Dynamic)</h2>
+<ul>
+<li><strong>Static Route:</strong> ادمین مسیر را دستی وارد می‌کند (<code>ip route &lt;مقصد&gt; &lt;ماسک&gt; &lt;روتر بعدی&gt;</code>). بسیار سبک و قابل‌پیش‌بینی، اما در شبکه‌ی بزرگ اگر یک لینک قطع شود خودش مسیر جایگزین پیدا نمی‌کند.</li>
+<li><strong>Default Route (<code>0.0.0.0 0.0.0.0</code>):</strong> «مسیر آخرین راه حل» — هر مقصدی در جدول پیدا نشد، از اینجا (معمولاً به سمت ISP) فرستاده می‌شود.</li>
+<li><strong>Dynamic Routing:</strong> روترها به‌صورت خودکار شبکه‌های خود را به هم اعلام (<strong>Advertise</strong>) می‌کنند و اگر لینکی قطع شد، ظرف چند ثانیه مسیر جدید محاسبه می‌کنند.</li>
+</ul>
+<h3 id="مقایسهی-پروتکلهای-مسیریابی-پویا-ضروری-در-n10-009">مقایسه‌ی پروتکل‌های مسیریابی پویا (ضروری در N10-009)</h3>
 <table>
 <thead>
 <tr>
 <th>پروتکل</th>
 <th>نوع الگوریتم</th>
-<th>دسته‌بندی</th>
+<th>محدوده</th>
 <th style="text-align: right;">معیار (Metric)</th>
 <th style="text-align: right;">AD</th>
 <th>کاربرد واقعی</th>
@@ -151,128 +137,119 @@
 <tr>
 <td><strong>RIPv2</strong></td>
 <td>Distance-Vector</td>
-<td>IGP</td>
-<td style="text-align: right;"><strong>Hop Count</strong> (حداکثر ۱۵ گام)</td>
+<td>داخلی (IGP)</td>
+<td style="text-align: right;"><strong>Hop Count</strong> (حداکثر ۱۵ روتر!)</td>
 <td style="text-align: right;">120</td>
 <td>قدیمی/آموزشی؛ در شبکه‌های مدرن استفاده نمی‌شود</td>
 </tr>
 <tr>
 <td><strong>OSPF</strong></td>
 <td><strong>Link-State</strong> (الگوریتم Dijkstra)</td>
-<td>IGP</td>
-<td style="text-align: right;"><strong>Cost</strong> (بر اساس پهنای باند لینک)</td>
+<td>داخلی (IGP)</td>
+<td style="text-align: right;"><strong>Cost</strong> (بر اساس پهنای باند واقعی لینک)</td>
 <td style="text-align: right;">110</td>
-<td><strong>استاندارد باز و محبوب‌ترین پروتکل داخلی شرکت‌ها</strong> (سازگار با همه‌ی برندها)</td>
+<td><strong>استاندارد باز و محبوب‌ترین پروتکل داخلی سازمان‌ها</strong></td>
 </tr>
 <tr>
 <td><strong>EIGRP</strong></td>
-<td>Advanced Distance-Vector (Hybrid)</td>
-<td>IGP</td>
-<td style="text-align: right;">ترکیبی از <strong>Bandwidth و Delay</strong> (پیش‌فرض <code>K1=1, K3=1</code>)</td>
+<td>Advanced Distance-Vector</td>
+<td>داخلی (IGP)</td>
+<td style="text-align: right;">ترکیبی از <strong>Bandwidth و Delay</strong></td>
 <td style="text-align: right;">90</td>
 <td>عمدتاً در شبکه‌های یکدست سیسکو</td>
 </tr>
 <tr>
 <td><strong>BGP</strong></td>
 <td><strong>Path-Vector</strong></td>
-<td><strong>EGP</strong></td>
+<td>بیرونی (<strong>EGP</strong>)</td>
 <td style="text-align: right;">AS-Path و سیاست‌های مسیر</td>
-<td style="text-align: right;">20 (eBGP)</td>
-<td><strong>ستون فقرات اینترنت</strong> و اتصال بین سازمان‌های بزرگ و ISPها</td>
+<td style="text-align: right;">20</td>
+<td><strong>ستون فقرات کل اینترنت</strong> (بین ISPها و دیتاسنترها)</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>توضیح دقیق فرمول EIGRP (تکمیل جزوه):</strong> در فرمول واقعی، متریک پیش‌فرض برابر $256 \times \left(\frac{10^7}{\text{Min Bandwidth (kbps)}} + \frac{\sum \text{Delay}}{10}\right)$ است؛ پارامترهای Load و Reliability فقط در صورت تغییر ضرایب <code>K</code> وارد محاسبه می‌شوند.</p>
-</blockquote>
+<h3 id="نکتهی-کاربردی-برای-مبتدیها-wildcard-mask-چیست">نکته‌ی کاربردی برای مبتدی‌ها: Wildcard Mask چیست؟</h3>
+<p>در دستورات <strong>OSPF</strong> و <strong>ACL</strong> سیسکو به جای Subnet Mask، از <strong>Wildcard Mask</strong> استفاده می‌شود که دقیقاً <strong>معکوس Subnet Mask</strong> است!
+- <strong>فرمول خیلی ساده:</strong> هر عدد Subnet Mask را از <strong><code>255</code></strong> کم کنید!
+  - ماسک <code>/24</code> (<code>255.255.255.0</code>) ⟹ Wildcard: <strong><code>0.0.0.255</code></strong>
+  - ماسک <code>/26</code> (<code>255.255.255.192</code>) ⟹ $255 - 192 = 63$ ⟹ Wildcard: <strong><code>0.0.0.63</code></strong>
+  - ماسک <code>/30</code> (<code>255.255.255.252</code>) ⟹ $255 - 252 = 3$ ⟹ Wildcard: <strong><code>0.0.0.3</code></strong>
+  - <em>(معنی: <code>0</code> یعنی دقیقاً باید مطابقت داشته باشد، <code>255</code> یعنی هر عددی بود مهم نیست!)</em></p>
 <hr />
-<h2 id="۷۳-مسیریابی-بین-vlanها-inter-vlan-routing">۷.۳ مسیریابی بین VLANها (Inter-VLAN Routing)</h2>
-<p>چون هر VLAN یک سابنت جداست، برای ارتباط بین <code>VLAN 10</code> و <code>VLAN 20</code> دو روش استاندارد داریم:
-1. <strong>Router-on-a-Stick:</strong> یک روتر با یک کابل Trunk به سوییچ وصل می‌شود و روی اینترفیس روتر <strong>Sub-interface</strong> تعریف می‌کنیم (<code>gi0/0.10</code> با <code>encapsulation dot1Q 10</code>). مناسب دفاتر کوچک (مثل شعبه‌ی شیراز).
-2. <strong>Layer 3 Switch با SVI (Switched Virtual Interface):</strong> سوییچ Core خودش قابلیت مسیریابی سخت‌افزاری با سرعت سیمی دارد و برای هر VLAN یک <code>interface vlan 10</code> می‌سازیم. <strong>مناسب دفتر مرکزی NovaTech!</strong></p>
+<h2 id="۷۴-مسیریابی-بین-vlanها-inter-vlan-routing">۷.۴ مسیریابی بین VLANها (Inter-VLAN Routing)</h2>
+<p>چطور سیستم‌های <code>VLAN 10</code> و <code>VLAN 20</code> با هم صحبت کنند؟ دو روش استاندارد داریم:
+1. <strong>Router-on-a-Stick:</strong> یک کابل Trunk از سوییچ به یک روتر می‌بریم و روی یک پورت فیزیکی روتر چند پورت مجازی (<strong>Sub-interface</strong>) می‌سازیم (<code>gi0/0.10</code> با <code>encapsulation dot1Q 10</code>). مناسب دفاتر کوچک.
+2. <strong>Layer 3 Switch با SVI (<code>interface vlan 10</code>):</strong> سوییچ Core خودش سخت‌افزاری بین VLANها مسیریابی می‌کند — بسیار سریع‌تر و استاندارد شرکت‌های متوسط و بزرگ مثل <strong>NovaTech</strong>!</p>
 <hr />
-<h2 id="۷۴-پیادهسازی-عملی-cisco-ios-لینوکس-و-ویندوز-سرور">۷.۴ پیاده‌سازی عملی (Cisco IOS، لینوکس و ویندوز سرور)</h2>
-<h3 id="الف-پیکربندی-core-l3-switch-svi-و-staticospf-روی-cisco-ios">الف) پیکربندی Core L3 Switch (SVI) و Static/OSPF روی Cisco IOS</h3>
+<h2 id="۷۵-لابراتوار-گامبهگام-packet-tracer-اتصال-دو-شبکه-با-روتر-و-ospf">۷.۵ لابراتوار گام‌به‌گام Packet Tracer: اتصال دو شبکه با روتر و OSPF</h2>
+<ol>
+<li>دو روتر <code>2811</code> (<code>R1</code> و <code>R2</code>) + دو سوییچ <code>2960</code> + دو <code>PC</code> بگذارید:
+   - شبکه‌ی چپ: <code>192.168.100.0/24</code> (<code>PC1</code>: <code>.10</code> با Gateway <code>.1</code>)
+   - شبکه‌ی راست: <code>192.168.200.0/24</code> (<code>PC2</code>: <code>.10</code> با Gateway <code>.1</code>)
+   - لینک بین دو روتر (Transit Network با کابل <strong>Cross</strong>): <code>10.0.0.0/30</code> (<code>R1</code>: <code>10.0.0.1</code> و <code>R2</code>: <code>10.0.0.2</code>).</li>
+<li>کانفیگ روی <strong><code>R1</code></strong> (روی <code>R2</code> هم دقیقاً مشابه با شبکه‌ی <code>200.0</code> و IP <code>10.0.0.2</code>):</li>
+</ol>
 <pre><code class="language-ios">enable
 configure terminal
-hostname HQ-Core
-ip routing
-
-! ساخت Gateway برای هر VLAN (SVI)
-interface vlan 10
- description IT_DevOps_GW
- ip address 10.10.2.1 255.255.255.240
+hostname R1
+interface fastEthernet 0/0
+ ip address 192.168.100.1 255.255.255.0
  no shutdown
-interface vlan 20
- description Engineering_GW
- ip address 10.10.0.1 255.255.255.192
- no shutdown
-interface vlan 30
- description Finance_GW
- ip address 10.10.1.1 255.255.255.224
+interface fastEthernet 0/1
+ ip address 10.0.0.1 255.255.255.252
  no shutdown
 exit
 
-! پورت لایه ۳ به سمت روتر مرزی (Transit Network: 172.16.0.0/30)
-interface gigabitEthernet 0/24
- no switchport
- ip address 172.16.0.2 255.255.255.252
- no shutdown
-exit
+! روش ۱: Static Route (ساده برای دو روتر)
+ip route 192.168.200.0 255.255.255.0 10.0.0.2
 
-! Default Route به سمت فایروال/روتر مرزی
-ip route 0.0.0.0 0.0.0.0 172.16.0.1
-
-! یا استفاده از OSPF بین HQ-Core و HQ-R1:
+! روش ۲ (حرفه‌ای‌تر): OSPF Area 0
 router ospf 1
  router-id 1.1.1.1
- passive-interface default
- no passive-interface gigabitEthernet 0/24
- network 10.10.0.0 0.0.3.255 area 0
- network 172.16.0.0 0.0.0.3 area 0
+ network 192.168.100.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
 end
+show ip route
+show ip ospf neighbor
 </code></pre>
-<p><em>(اگر در تمرین Packet Tracer جزوه از RIPv2 استفاده می‌کنید: دستورات <code>router rip</code> ← <code>version 2</code> ← <code>no auto-summary</code> ← <code>network 192.168.100.0</code> و <code>network 10.0.0.0</code> را در دو سطر جدا وارد کنید؛ و برای حذف مسیر دستی، شکل کامل <code>no ip route &lt;net&gt; &lt;mask&gt; &lt;next-hop&gt;</code> لازم است.)</em></p>
-<h3 id="ب-تبدیل-یک-سرور-لینوکس-یا-ویندوز-به-روتر-مثال-جزوهی-06">ب) تبدیل یک سرور لینوکس یا ویندوز به روتر (مثال جزوه‌ی 06)</h3>
-<ul>
-<li><strong>در لینوکس (بسیار کاربردی در DevOps و کلود):</strong>
-  <code>bash
-  # فعال‌سازی IP Forwarding بین دو کارت شبکه:
-  sudo sysctl -w net.ipv4.ip_forward=1
-  # مشاهده‌ی جدول مسیریابی و افزودن Static Route:
-  ip route show
-  sudo ip route add 10.20.0.0/27 via 172.16.0.1</code></li>
-<li><strong>در ویندوز سرور (RRAS — Routing and Remote Access):</strong> سرور با دو کارت شبکه (مثلاً <code>192.168.33.1/24</code> و <code>192.168.44.1/24</code>) ← نصب نقش Remote Access ← اجرای <code>rrasmgmt.msc</code> و فعال‌سازی LAN Routing.</li>
-</ul>
+<p><em>(در لینوکس با دستور <code>sudo sysctl -w net.ipv4.ip_forward=1</code> و <code>ip route add</code> و در ویندوز سرور با نقش <strong>RRAS (<code>rrasmgmt.msc</code>)</strong> نیز می‌توان یک سرور دو کارته را دقیقاً تبدیل به روتر کرد.)</em></p>
 <hr />
 <h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
 <pre><code class="language-mermaid">flowchart LR
     VLANs[&quot;VLAN 10..60&lt;br/&gt;(10.10.0.0/22)&quot;] --- Core[&quot;HQ-Core (L3 Switch)&lt;br/&gt;SVI Gateways&lt;br/&gt;172.16.0.2/30&quot;]
     Core ---|&quot;OSPF Area 0&quot;| Edge[&quot;HQ-R1 / Firewall&lt;br/&gt;172.16.0.1/30&quot;]
     Edge ---|&quot;Default Route 0.0.0.0/0&quot;| ISP((&quot;اینترنت&quot;))
-    Edge -.-&gt;|&quot;Static/OSPF روی تونل VPN&quot;| BR[&quot;BR-R1 (شیراز)&lt;br/&gt;10.20.0.0/27&quot;]
+    Edge -.-&gt;|&quot;Static/OSPF روی VPN&quot;| BR[&quot;BR-R1 (شیراز)&lt;br/&gt;10.20.0.0/27&quot;]
 </code></pre>
 <ul>
-<li><strong>ترافیک داخلی بین VLANها:</strong> مستقیماً روی <code>HQ-Core</code> با سرعت سخت‌افزاری (SVI) مسیریابی می‌شود.</li>
-<li><strong>ترافیک خروجی اینترنت:</strong> از طریق <code>Default Route</code> به <code>HQ-R1</code> می‌رود و آنجا NAT می‌شود.</li>
-<li><strong>ارتباط با شعبه‌ی شیراز (<code>10.20.0.0/27</code>):</strong> از طریق Static Route (یا OSPF روی تونل VPN) هدایت می‌شود.</li>
+<li>ترافیک بین دپارتمان‌های تهران مستقیماً توسط <strong>SVIهای <code>HQ-Core</code></strong> مسیریابی می‌شود.</li>
+<li>بین <code>HQ-Core</code> و <code>HQ-R1</code> پروتکل <strong>OSPF Area 0</strong> فعال است و <code>HQ-R1</code> مسیر خروج اینترنت (<code>0.0.0.0/0</code>) را با <code>default-information originate</code> به شبکه اعلام می‌کند.</li>
 </ul>
 <hr />
 <h2 id="تمرینهای-فصل-۷">📝 تمرین‌های فصل ۷</h2>
-<p><strong>تمرین ۱:</strong> جدول مسیریابی روتری سه ورودی زیر را دارد. بسته‌ای با مقصد <strong><code>10.10.1.25</code></strong> از کدام مسیر ارسال می‌شود؟
+<p><strong>تمرین ۱:</strong> جدول مسیریابی روتر این ۳ ورودی را دارد؛ بسته‌ای با مقصد <strong><code>10.10.1.25</code></strong> از کدام مسیر می‌رود؟
 - <code>0.0.0.0/0</code> via <code>172.16.0.1</code> (Metric 1)
 - <code>10.10.0.0/16</code> via <code>172.16.0.5</code> (Metric 5)
 - <code>10.10.1.0/27</code> via <code>172.16.0.9</code> (Metric 20)</p>
-<p><strong>تمرین ۲:</strong> چرا در شبکه‌ی یک شرکت مدرن که هم سوییچ سیسکو دارد و هم فایروال لینوکسی/فورتی‌گیت، <strong>OSPF</strong> نسبت به EIGRP و RIP انتخاب بهتری است؟</p>
-<p><strong>تمرین ۳:</strong> در تست <code>ping</code> روی Packet Tracer، مقدار <code>TTL</code> پاسخ برابر <code>127</code> است. سیستم مقصد احتمالاً چه سیستم‌عاملی دارد و از چند روتر عبور کرده است؟</p>
+<p><strong>تمرین ۲:</strong> مقدار <strong>Wildcard Mask</strong> برای شبکه‌ی <code>10.10.1.0/27</code> (ماسک <code>255.255.255.224</code>) چیست؟</p>
+<p><strong>تمرین ۳:</strong> در تست <code>ping</code> روی شبکه، مقدار <code>TTL</code> پاسخ برگشتی برابر <strong><code>62</code></strong> است. سیستم مقصد احتمالاً چه سیستم‌عاملی دارد و بسته از چند روتر عبور کرده است؟</p>
+<p><strong>تمرین ۴:</strong> چرا یک شرکت که ترکیبی از تجهیزات سیسکو، میکروتیک و فایروال لینوکسی دارد، <strong>OSPF</strong> را به EIGRP و RIP ترجیح می‌دهد؟</p>
+<p><strong>تمرین ۵:</strong> وقتی یک بسته از لپ‌تاپ شما به سایت <code>naeim-tech.ir</code> می‌رود و از ۸ روتر می‌گذرد، کدام آدرس‌ها در هر روتر عوض می‌شوند و کدام ثابت می‌مانند؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
 <ol>
-<li>از مسیر سوم (<code>10.10.1.0/27</code> via <code>172.16.0.9</code>)! چون طبق قانون <strong>Longest Prefix Match</strong>، پیشوند <code>/27</code> از <code>/16</code> و <code>/0</code> دقیق‌تر است (متریک اینجا نقشی ندارد).</li>
-<li>زیرا <strong>OSPF</strong> یک استاندارد باز (RFC 2328) و چندبرندی است، بر اساس پهنای باند واقعی (Cost) تصمیم می‌گیرد، همگرایی بسیار سریعی دارد و محدودیت ۱۵ گام RIP را ندارد.</li>
-<li>سیستم‌عامل ویندوز پیش‌فرض <code>TTL = 128</code> دارد (لینوکس <code>64</code>، سیسکو <code>255</code>). مقدار <code>127</code> یعنی سیستم مقصد احتمالاً <strong>Windows</strong> است و بسته از <strong>۱ روتر</strong> عبور کرده است.</li>
+<li>از مسیر سوم (<code>10.10.1.0/27</code> via <code>172.16.0.9</code>)! چون طبق قانون اول (<strong>Longest Prefix Match</strong>)، پیشوند <code>/27</code> از <code>/16</code> و <code>/0</code> دقیق‌تر است (متریک اینجا بررسی نمی‌شود).</li>
+<li>هر عدد ماسک را از ۲۵۵ کم می‌کنیم: $255 - 224 = 31$ ⟹ <strong><code>0.0.0.31</code></strong>.</li>
+<li>لینوکس پیش‌فرض <code>TTL = 64</code> دارد (ویندوز <code>128</code>، سیسکو <code>255</code>). پس مقصد احتمالاً <strong>Linux</strong> است و بسته از <strong>۲ روتر</strong> ($64 - 62 = 2$) عبور کرده است.</li>
+<li>چون <strong>OSPF</strong> استاندارد باز و چندبرندی است، بر پایه‌ی سرعت واقعی لینک (Cost) مسیر را انتخاب می‌کند، سریع همگرا می‌شود و محدودیت ۱۵ گام RIP را ندارد.</li>
+<li><strong>Source MAC و Destination MAC</strong> در هر روتر عوض می‌شوند، اما <strong>Source IP و Destination IP</strong> در طول مسیر ثابت می‌مانند (جز هنگام ترجمه‌ی NAT در مرز شبکه).</li>
 </ol>
 </details>
+<hr />
+<h2 id="پرسشهای-متداول-فصل-۷">❓ پرسش‌های متداول فصل ۷</h2>
+<p><strong>اگر <code>Default Gateway</code> روی کامپیوتر اشتباه باشد چه اتفاقی می‌افتد؟</strong>
+سیستم همچنان می‌تواند با کامپیوترهای <strong>همان سابنت/VLAN خودش</strong> ارتباط بگیرد (چون نیاز به روتر نیست)، اما تمام ارتباطات بیرون از شبکه‌ی خودش (بقیه‌ی VLANها و کل اینترنت) کاملاً قطع می‌شود!</p>
+<p>حالا که مسیرها آماده شدند، بیایید ۴ سرویس حیاتی را بشناسیم که بدون آن‌ها شبکه برای کاربران عملاً بی‌مصرف است: <strong><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></strong>!</p>
         </article>
         <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/06-switching-and-vlans/"><small>← فصل قبلی</small>فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a><a class="next" href="/courses/network-plus/08-core-network-services/"><small>فصل بعدی →</small>فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></nav>
       </main>
@@ -294,7 +271,7 @@ end
         <div class="side-card">
           <h3>📚 سرفصل‌های دوره‌ی +Network</h3>
           <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر فصل‌ها…" autocomplete="off">
-          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a class="active" href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
+          <ul id="syllabusList" class="syllabus-list"><li><a href="/courses/network-plus/00-roadmap-and-scenario/">معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech</a></li><li><a href="/courses/network-plus/01-network-fundamentals/">فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</a></li><li><a href="/courses/network-plus/02-osi-tcpip-and-ports/">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</a></li><li><a href="/courses/network-plus/03-physical-media-and-cabling/">فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a></li><li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</a></li><li><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></li><li><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></li><li><a class="active" href="/courses/network-plus/07-routing-fundamentals/">فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</a></li><li><a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</a></li><li><a href="/courses/network-plus/09-wireless-and-modern-networks/">فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</a></li><li><a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a></li><li><a href="/courses/network-plus/11-network-operations-and-monitoring/">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</a></li><li><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></li><li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</a></li></ul>
         </div>
 
         <div class="side-card">
@@ -346,6 +323,7 @@ end
       <span>© ۲۰۲۵–۲۰۲۶ نعیم تک (naeim-tech.ir) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
       <div class="social-pill">
         <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
         <a href="/sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -359,7 +337,7 @@ end
     </div>
   </div>
 
-  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره و سناریوی یکپارچه‌ی شرکت NovaTech", "summary": "آشنایی با ساختار دوره‌ی Network+، تطبیق کامل با ۵ دامنه‌ی رسمی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech که در تمام فصل‌ها ساخته می‌شود.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "تعریف شبکه، اشتراک منابع، تفاوت Device/Node/Host، انواع شبکه (PAN تا WAN)، توپولوژی‌های فیزیکی و منطقی، و مدل‌های Peer-to-Peer در برابر Client/Server.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "تشریح دقیق ۷ لایه‌ی OSI و نگاشت به TCP/IP، مفهوم Encapsulation و PDU، تفاوت TCP و UDP، جدول جامع پورت‌های آزمون N10-009 و بررسی پورت‌های باز با netstat و ss.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "کابل‌های Twisted Pair (Cat5e تا Cat8)، استاندارد 568A/568B، Straight در برابر Cross، PoE، فیبر نوری و کانکتورها، ترنسیورها (SFP/QSFP)، استانداردهای اترنت و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، سابنتینگ، CIDR، VLSM و NAT", "summary": "مبناهای عددی، ساختار ۳۲ بیتی IPv4، Subnet Mask و عملیات AND، محاسبه‌ی NN/BC/Range، کلاس‌های IP و CIDR، سابنتینگ متغیر (VLSM) روی شبکه‌ی NovaTech، و انواع NAT/PAT.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "ساختار ۱۲۸ بیتی IPv6، دو قانون خلاصه‌سازی، انواع آدرس (Global Unicast، Link-Local، ULA، Multicast، Anycast)، SLAAC، روش‌های گذار (Dual-Stack/Tunneling) و تنظیم در ویندوز و لینوکس.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "تفاوت هاب و سوییچ (MAC Table و حوزه‌های Collision/Broadcast)، مفهوم و پیاده‌سازی VLAN، پورت Access و Trunk، تگ‌زنی 802.1Q در برابر ISL، جلوگیری از حلقه با STP/RSTP و تجمیع لینک با LACP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "نحوه‌ی کار Routing Table، Longest Prefix Match، مسیرهای Static و Default، پروتکل‌های مسیریابی پویا (RIP، OSPF، EIGRP، BGP)، معیار Administrative Distance و Metric، Inter-VLAN Routing و پیاده‌سازی در Cisco IOS و لینوکس/ویندوز.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "فرآیند DORA و تنظیم Scope/Relay در DHCP، معماری DNS و انواع رکوردها (A, AAAA, CNAME, MX, TXT, PTR, SRV) به همراه DNSSEC/DoH، همگام‌سازی زمان با NTP Stratum، و عملکرد ARP.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "استانداردهای IEEE 802.11 (Wi-Fi 4 تا 7)، باندهای 2.4/5/6 GHz و کانال‌های غیرهم‌پوشان، حالت‌های Ad-Hoc/Infrastructure، امنیت WPA2/WPA3 و 802.1X، مدل‌های کلود، SDN/SD-WAN، VXLAN و معماری Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "مثلث CIA و دفاع در عمق، رمزنگاری متقارن و نامتقارن، PKI/CA/CSR/HTTPS، پروتکل‌های VPN (IPsec، WireGuard، OpenVPN)، فایروال و ACL، حملات رایج شبکه و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "پوشش کامل دامنه‌ی سوم N10-009: افزونگی و FHRP (HSRP/VRRP)، Load Balancing، شاخص‌های SLA/RPO/RTO/MTTR/MTBF، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، Syslog، NetFlow و Baseline.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی آزمون N10-009 (۲۴٪): متدولوژی ۷ مرحله‌ای عیب‌یابی CompTIA، ابزارهای سخت‌افزاری و نرم‌افزاری، روش‌های Top-Down/Bottom-Up و دفترچه‌ی عملی رفع خطاهای رایج.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}];</script>
   <script src="/assets/app.js"></script>
   <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';const dark = document.documentElement.getAttribute('data-theme') === 'dark';mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'default' });</script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.querySelector('.article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>
