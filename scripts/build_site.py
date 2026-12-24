@@ -1036,6 +1036,7 @@ i[class*="fa-"] {
 .mermaid {
   direction: ltr;
   text-align: center;
+  line-height: 1.35;
   background: var(--surface-soft);
   border: 1.5px solid var(--border-strong);
   border-radius: 16px;
@@ -1047,6 +1048,11 @@ i[class*="fa-"] {
   height: auto;
   max-width: 100%;
   display: inline-block;
+}
+.mermaid foreignObject,
+.mermaid foreignObject div {
+  overflow: visible !important;
+  line-height: 1.35 !important;
 }
 [data-theme="dark"] .mermaid-static {
   background: #f5f2fc;
@@ -1677,7 +1683,7 @@ def ensure_mermaid_svgs(pages: list[dict[str, Any]]) -> None:
   src: url('/assets/vendor/fonts/Vazirmatn-Variable.woff2') format('woff2');
   font-weight: 100 900;
 }}
-body {{ font-family: 'Vazirmatn', Tahoma, sans-serif; margin: 0; padding: 20px; }}
+body {{ font-family: 'Vazirmatn', Tahoma, sans-serif; line-height: 1.55; margin: 0; padding: 20px; }}
 </style>
 </head>
 <body>

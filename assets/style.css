@@ -941,6 +941,7 @@ i[class*="fa-"] {
 .mermaid {
   direction: ltr;
   text-align: center;
+  line-height: 1.35;
   background: var(--surface-soft);
   border: 1.5px solid var(--border-strong);
   border-radius: 16px;
@@ -952,6 +953,11 @@ i[class*="fa-"] {
   height: auto;
   max-width: 100%;
   display: inline-block;
+}
+.mermaid foreignObject,
+.mermaid foreignObject div {
+  overflow: visible !important;
+  line-height: 1.35 !important;
 }
 [data-theme="dark"] .mermaid-static {
   background: #f5f2fc;
