@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس | نعیم تک</title>
+  <meta name="description" content="آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.">
+  <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
+  <meta name="author" content="نعیم">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#8136e5">
+  <link rel="canonical" href="https://naeim-tech.ir/blog/freeipa-complete-guide/">
+  <link rel="alternate" type="application/rss+xml" title="نعیم تک RSS" href="https://naeim-tech.ir/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
+  <meta property="og:title" content="راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس | نعیم تک">
+  <meta property="og:description" content="آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.">
+  <meta property="og:url" content="https://naeim-tech.ir/blog/freeipa-complete-guide/">
+  <meta property="og:image" content="https://naeim-tech.ir/assets/covers/freeipa-complete-guide.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس | نعیم تک">
+  <meta name="twitter:description" content="آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.">
+  <meta name="twitter:image" content="https://naeim-tech.ir/assets/covers/freeipa-complete-guide.jpg">
+
+  <link rel="stylesheet" href="/assets/style.css">
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "description": "آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.", "inLanguage": "fa", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "timeRequired": "PT13M", "image": "https://naeim-tech.ir/assets/covers/freeipa-complete-guide.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/blog/freeipa-complete-guide/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir", "logo": {"@type": "ImageObject", "url": "https://naeim-tech.ir/assets/logo.png"}}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "مقالات تخصصی", "item": "https://naeim-tech.ir/#blog"}, {"@type": "ListItem", "position": 3, "name": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "item": "https://naeim-tech.ir/blog/freeipa-complete-guide/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "تفاوت FreeIPA با Active Directory چیست؟", "acceptedAnswer": {"@type": "Answer", "text": "Active Directory محصول تجاری مایکروسافت و محور شبکه‌های ویندوزی (با Group Policy برای ویندوز) است؛ FreeIPA معادل رایگان و متن‌باز آن برای دنیای لینوکس/یونیکس است که مدیریت متمرکز SSH، Sudo، HBAC، SELinux و گواهی‌های TLS را بومی پشتیبانی می‌کند و می‌تواند با AD نیز Trust برقرار کند."}}, {"@type": "Question", "name": "آیا می‌توانم FreeIPA را روی یک ماشین مجازی کوچک (VirtualBox / KVM) برای تمرین نصب کنم؟", "acceptedAnswer": {"@type": "Answer", "text": "بله! یک ماشین مجازی Rocky Linux 9 با حداقل ۲ گیگابایت رم (پیشنهاد ۴ گیگابایت) و ۲ هسته CPU برای سرور FreeIPA و یک ماشین مجازی سبک (۱ گیگابایت رم) برای کلاینت کاملاً کافی است."}}, {"@type": "Question", "name": "اگر سرور FreeIPA موقتاً خاموش شود، کاربران لینوکس دیگر نمی‌توانند لاگین کنند؟", "acceptedAnswer": {"@type": "Answer", "text": "خیر؛ سرویس SSSD روی کلاینت‌ها اطلاعات احراز هویت را امن کش (Cache) می‌کند، بنابراین کاربرانی که قبلاً روی آن سرور وارد شده‌اند همچنان می‌توانند به صورت Offline لاگین کنند تا سرور برگردد."}}]}</script>
+</head>
+<body>
+  <header id="siteHeader" class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="نعیم تک">
+        <span class="brand-logo-wrap">
+          <img class="brand-logo-img" src="/assets/logo.png" alt="لوگوی نعیم تک" width="48" height="58">
+        </span>
+        <span>
+          نعیم تک
+          <span class="brand-sub">naeim-tech.ir</span>
+        </span>
+      </a>
+      <nav id="mainNav" class="main-nav" aria-label="منوی اصلی">
+        <a href="/">خانه</a>
+        <a href="/courses/network-plus/00-roadmap-and-scenario/">دوره‌ی +Network</a>
+        <a href="/courses/labs/novatech-capstone-lab/">پروژه‌ی NovaTech</a>
+        <a class="active" href="/#blog">مقالات تخصصی</a>
+        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">گیت‌هاب</a>
+      </nav>
+      <div class="header-actions">
+        <button id="openSearch" class="icon-btn" type="button" title="جستجو (Ctrl+K)" aria-label="جستجو در سایت">🔍</button>
+        <button id="themeToggle" class="icon-btn" type="button" title="تغییر تم" aria-label="تغییر تم">🌙</button>
+        <a class="btn btn-dark header-cta" href="/courses/network-plus/00-roadmap-and-scenario/">شروع رایگان دوره</a>
+        <button id="mobileToggle" class="icon-btn mobile-toggle" type="button" aria-label="باز کردن منو">☰</button>
+      </div>
+    </div>
+  </header>
+  <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+
+  <div class="ambient-wrap">
+    
+  <div class="article-shell">
+    <nav class="breadcrumbs" aria-label="مسیر صفحه">
+      <a href="/">خانه</a>
+      <span>/</span>
+      <a href="/#blog">مقالات تخصصی</a>
+      <span>/</span>
+      <span aria-current="page">راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس</span>
+    </nav>
+
+    <header class="article-hero">
+      <div>
+        <div class="article-hero-top">
+          <span class="domain-chip">مقالات تخصصی • Linux &amp; IAM</span>
+          <span class="badge-free">رایگان • فارسی</span>
+        </div>
+        <h1>راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس</h1>
+        <p class="article-hero-summary">آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.</p>
+        <div class="article-meta-bar">
+          <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
+          <span>⏱ زمان مطالعه: 13 دقیقه</span>
+          <span>📓 بر پایه‌ی مستندات رسمی freeipa.org + سناریوی عملی سرورهای NovaTech</span>
+          <span>🗓 2026-12-24</span>
+        </div>
+      </div>
+      <div class="article-hero-cover">
+        <img src="/assets/covers/freeipa-complete-guide.jpg" alt="تصویر کاور راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس" loading="eager">
+      </div>
+    </header>
+
+    <div class="article-grid">
+      <main class="article-main">
+        <article class="article">
+          <h1 id="راهنمای-جامع-freeipa-از-صفر-تا-صد-مدیریت-هویت-و-دسترسی-متمرکز-در-لینوکس">راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت و دسترسی متمرکز در لینوکس</h1>
+<h2 id="۱-freeipa-چیست-و-دقیقا-چه-مشکلی-را-حل-میکند-توضیح-از-صفر-صفر">۱. FreeIPA چیست و دقیقاً چه مشکلی را حل می‌کند؟ (توضیح از صفرِ صفر)</h2>
+<p>تصور کنید شرکت <strong>نوا تک (NovaTech)</strong> رشد کرده و حالا <strong>۴۰ سرور لینوکسی</strong> (وب‌سرور، دیتابیس، مانیتورینگ، داکر، گیت‌لب و…) و <strong>۳۰ مهندس و توسعه‌دهنده</strong> دارد. بدون سیستم مدیریت هویت متمرکز:
+- هر وقت کارمند جدیدی استخدام شود، باید روی ۴۰ سرور جداگانه <code>useradd</code> و کلید SSH و دسترسی <code>sudo</code> بسازید!
+- هر وقت کارمندی از شرکت برود، اگر فقط از روی <strong>یک سرور</strong> یادتان برود اکانتش را پاک کنید، یک حفره‌ی امنیتی خطرناک جا می‌ماند!
+- صدور گواهی TLS برای سرویس‌های داخلی و مدیریت رمزها تبدیل به کابوس می‌شود.</p>
+<p>در دنیای ویندوز این مشکل را <strong>Active Directory (AD)</strong> حل می‌کند. در دنیای لینوکس و یونیکس، پاسخ استاندارد، رایگان و متن‌باز دقیقاً <strong>FreeIPA</strong> است (که نسخه‌ی تجاری Red Hat آن با نام <strong>Red Hat Identity Management — IdM</strong> شناخته می‌شود).</p>
+<blockquote>
+<p><strong>نام IPA از کجا آمده است؟</strong>
+- <strong>I = Identity (هویت):</strong> مدیریت مرکزی کاربران، گروه‌ها، سرورها (Hosts) و سرویس‌ها.
+- <strong>P = Policy (سیاست‌ها):</strong> کنترل دقیق اینکه <em>چه کسی</em>، <em>به کدام سرور</em> (<strong>HBAC</strong>) و با <em>چه دستوراتی</em> (<strong>Sudo</strong>) دسترسی داشته باشد + سیاست رمز و 2FA.
+- <strong>A = Audit (حسابرسی و امنیت):</strong> ثبت رخدادها، احراز هویت بلیط‌محور (<strong>Kerberos SSO</strong>) و گواهی‌های دیجیتال (<strong>PKI/CA</strong>).</p>
+</blockquote>
+<hr />
+<h2 id="۲-معماری-رسمی-freeipa-شش-چرخدندهی-قدرتمند-در-یک-بسته">۲. معماری رسمی FreeIPA: شش چرخ‌دنده‌ی قدرتمند در یک بسته!</h2>
+<p>FreeIPA چرخ را از نو اختراع نکرده است؛ بلکه <strong>۶ پروژه‌ی متن‌باز و اثبات‌شده‌ی لینوکسی</strong> را طوری یکپارچه کرده که با یک دستور نصب و از یک <strong>Web UI</strong> و <strong>CLI واحد (<code>ipa</code>)</strong> مدیریت می‌شوند:</p>
+<pre><code class="language-mermaid">flowchart TB
+    subgraph FreeIPA[&quot;🛡️ سرور مرکزی FreeIPA (ipa01.corp.novatech.ir)&quot;]
+        LDAP[&quot;389 Directory Server&lt;br/&gt;(LDAP: کاربران، گروه‌ها، قوانین)&quot;]
+        KRB[&quot;MIT Kerberos (KDC)&lt;br/&gt;(احراز هویت و SSO با Ticket)&quot;]
+        CA[&quot;Dogtag PKI (CA)&lt;br/&gt;(صدور و تمدید خودکار گواهی TLS)&quot;]
+        DNS[&quot;BIND Integrated DNS&lt;br/&gt;(رکوردهای A، PTR و SRV)&quot;]
+        AD[&quot;Samba / Winbind&lt;br/&gt;(پل اتصال Trust با Active Directory)&quot;]
+    end
+
+    Client1[&quot;🐧 سرور وب (SSSD + certmonger)&quot;] &lt;--&gt;|&quot;Kerberos / LDAPS&quot;| FreeIPA
+    Client2[&quot;🐧 سرور دیتابیس (SSSD)&quot;] &lt;--&gt;|&quot;HBAC + Sudo + SSH Keys&quot;| FreeIPA
+    Admin[&quot;👨‍💻 مهندس DevOps&quot;] --&gt;|&quot;Web UI (HTTPS) / ipa CLI&quot;| FreeIPA
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>جزء رسمی معماری</th>
+<th>نقش دقیق به زبان ساده</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>389 Directory Server (LDAP)</strong></td>
+<td>پایگاه‌داده‌ی مرکزی هویت‌ها: تمام کاربران، گروه‌ها، Hostها، قوانین HBAC، قوانین Sudo و کلیدهای عمومی SSH اینجا ذخیره می‌شوند</td>
+</tr>
+<tr>
+<td><strong>MIT Kerberos (KDC)</strong></td>
+<td>مغز احراز هویت و <strong>Single Sign-On (SSO)</strong>: به‌جای فرستادن رمز عبور روی شبکه، یک <strong>بلیط رمزنگاری‌شده (Ticket / TGT)</strong> صادر می‌کند تا بدون زدن مجدد رمز وارد سرورها شوید</td>
+</tr>
+<tr>
+<td><strong>Dogtag Certificate System (CA)</strong></td>
+<td>مرجع صدور گواهی داخلی (<strong>Certificate Authority</strong>): برای همه‌ی سرورها، وب‌سایت‌های داخلی و سرویس‌ها گواهی X.509 صادر می‌کند و با <strong><code>certmonger</code></strong> قبل از انقضا <strong>خودکار تمدیدشان</strong> می‌کند!</td>
+</tr>
+<tr>
+<td><strong>BIND + bind-dyndb-ldap (DNS)</strong></td>
+<td>سرور DNS یکپارچه (اختیاری ولی بسیار پیشنهادی): خودکار رکوردهای <code>A</code>، <code>AAAA</code>، <code>PTR</code> و به‌ویژه رکوردهای حیاتی <strong><code>SRV</code></strong> (مثل <code>_kerberos._tcp</code> و <code>_ldap._tcp</code>) را مدیریت می‌کند</td>
+</tr>
+<tr>
+<td><strong>SSSD (روی کلاینت‌ها)</strong></td>
+<td>سرویس سبک و هوشمند روی تک‌تک سرورهای لینوکسی عضو دامنه: اطلاعات هویت، کلید SSH، قوانین HBAC و Sudo را از FreeIPA می‌گیرد و <strong>کش می‌کند</strong> (حتی اگر سرور FreeIPA لحظه‌ای قطع شود، کاربران قبلی همچنان می‌توانند لاگین کنند!)</td>
+</tr>
+<tr>
+<td><strong>Samba / Winbind</strong></td>
+<td>زیرساخت برقراری <strong>Cross-Realm Trust</strong> با Active Directory ویندوز</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="۳-پیشنیازهای-حیاتی-و-جدول-پورتهای-فایروال-ارتباط-مستقیم-با-network">۳. پیش‌نیازهای حیاتی و جدول پورت‌های فایروال (ارتباط مستقیم با Network+!)</h2>
+<p>قبل از اجرای نصب، <strong>۳ پیش‌نیاز شبکه‌ای</strong> را که در دوره‌ی <a href="/courses/network-plus/08-core-network-services/">Network+</a> یاد گرفتید باید ۱۰۰٪ رعایت کنید:
+1. <strong>نام کامل دامنه‌ای (FQDN) و IP ثابت:</strong> مثلاً <code>ipa01.corp.novatech.ir</code> با IP ثابت <code>10.10.1.42/27</code>. (از پسوند <code>.local</code> برای FreeIPA پرهیز کنید تا با mDNS تداخل نکند!)
+2. <strong>همگام‌سازی دقیق ساعت (NTP / Chrony):</strong> پروتکل <strong>Kerberos</strong> روی اختلاف زمان به شدت حساس است؛ اگر ساعت سرور و کلاینت بیش از <strong>۵ دقیقه</strong> اختلاف داشته باشد، احراز هویت کاملاً شکست می‌خورد!
+3. <strong>باز بودن پورت‌های رسمی در فایروال (<code>firewalld</code>):</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">پورت</th>
+<th>پروتکل</th>
+<th>سرویس</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>53</strong></td>
+<td>TCP / UDP</td>
+<td>DNS (در صورت استفاده از DNS داخلی FreeIPA)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>80 / 443</strong></td>
+<td>TCP</td>
+<td>HTTP / HTTPS (پنل وب Web UI و API مدیریت <code>ipa</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>88</strong></td>
+<td>TCP / UDP</td>
+<td><strong>Kerberos</strong> (صدور بلیط احراز هویت KDC)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>123</strong></td>
+<td>UDP</td>
+<td><strong>NTP</strong> (همگام‌سازی زمان)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>389 / 636</strong></td>
+<td>TCP</td>
+<td><strong>LDAP / LDAPS</strong> (دسترسی به دایرکتوری)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>464</strong></td>
+<td>TCP / UDP</td>
+<td>تغییر رمز عبور Kerberos (<code>kpasswd</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><em>(اختیاری)</em> <strong>135، 445، 1024–1300</strong></td>
+<td>TCP</td>
+<td>فقط در صورت نیاز به <strong>Active Directory Trust</strong></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash"># باز کردن پورت‌های رسمی FreeIPA در Rocky Linux / RHEL / AlmaLinux / Fedora:
+sudo firewall-cmd --permanent --add-service={freeipa-ldap,freeipa-ldaps,dns,ntp}
+sudo firewall-cmd --reload
+</code></pre>
+<hr />
+<h2 id="۴-نصب-گامبهگام-سرور-freeipa-و-عضو-کردن-کلاینت-سناریوی-novatech">۴. نصب گام‌به‌گام سرور FreeIPA و عضو کردن کلاینت (سناریوی NovaTech)</h2>
+<p>بهترین سیستم‌عامل برای سرور FreeIPA خانواده‌ی Enterprise Linux است (<strong>Rocky Linux 9</strong>، <strong>AlmaLinux 9</strong>، <strong>RHEL 9</strong> یا <strong>Fedora</strong>)؛ برای کلاینت‌ها علاوه بر این‌ها <strong>Ubuntu / Debian</strong> هم پشتیبانی رسمی و عالی دارد.</p>
+<h3 id="گام-۱-آمادهسازی-و-نصب-سرور-اول-ipa01corpnovatechir">گام ۱: آماده‌سازی و نصب سرور اول (<code>ipa01.corp.novatech.ir</code>)</h3>
+<pre><code class="language-bash"># 1. تنظیم FQDN و بررسی /etc/hosts
+sudo hostnamectl set-hostname ipa01.corp.novatech.ir
+echo &quot;10.10.1.42 ipa01.corp.novatech.ir ipa01&quot; | sudo tee -a /etc/hosts
+
+# 2. نصب بسته‌های رسمی سرور + DNS یکپارچه
+sudo dnf install -y freeipa-server freeipa-server-dns
+
+# 3. اجرای نصب تعاملی (یا غیرتعاملی)
+sudo ipa-server-install \
+  --setup-dns \
+  --hostname=ipa01.corp.novatech.ir \
+  --domain=corp.novatech.ir \
+  --realm=CORP.NOVATECH.IR \
+  --forwarder=1.1.1.1 \
+  --auto-reverse
+</code></pre>
+<p><em>(نکته‌ی کلیدی: نام <strong>Realm</strong> در Kerberos به صورت قراردادی همیشه با <strong>حروف بزرگ</strong> نوشته می‌شود: <code>CORP.NOVATECH.IR</code>.)</em></p>
+<p>پس از اتمام نصب، با دستور زیر بلیط Kerberos مدیر (<code>admin</code>) را می‌گیرید و پنل وب را روی <code>https://ipa01.corp.novatech.ir</code> باز می‌کنید:</p>
+<pre><code class="language-bash">kinit admin       # دریافت بلیط احراز هویت (TGT)
+klist             # مشاهده‌ی بلیط فعال و زمان انقضای آن
+</code></pre>
+<h3 id="گام-۲-عضو-کردن-یک-سرور-لینوکسی-enrollment-در-۱-دقیقه">گام ۲: عضو کردن یک سرور لینوکسی (Enrollment) در ۱ دقیقه!</h3>
+<p>فرض کنید می‌خواهیم وب‌سرور DMZ (<code>web01.corp.novatech.ir</code>) یا سرورهای لینوکسی را عضو دامنه کنیم:</p>
+<pre><code class="language-bash"># روی Rocky/RHEL: sudo dnf install -y freeipa-client
+# روی Ubuntu/Debian: sudo apt update &amp;&amp; sudo apt install -y freeipa-client
+
+sudo ipa-client-install \
+  --mkhomedir \
+  --enable-dns-updates
+</code></pre>
+<ul>
+<li>کلید <strong><code>--mkhomedir</code></strong> بسیار مهم است: به محض اینکه یک کاربر دامنه‌ای برای اولین بار با SSH وارد سرور شود، پوشه‌ی <code>/home/username</code> به‌صورت خودکار برایش ساخته می‌شود!</li>
+<li>به لطف رکوردهای <code>SRV</code> در DNS، کلاینت خودش سرور <code>ipa01</code> و Realm را کشف می‌کند!</li>
+</ul>
+<hr />
+<h2 id="۵-مدیریت-روزمرهی-هویتها-کلید-ssh-و-ورود-دو-مرحلهای-2fa">۵. مدیریت روزمره‌ی هویت‌ها، کلید SSH و ورود دو مرحله‌ای (2FA)</h2>
+<pre><code class="language-bash"># 1. ساخت کاربر جدید با درخواست تعیین رمز اولیه
+ipa user-add ali --first=Ali --last=Rezaei --email=ali@naeim-tech.ir --password
+
+# 2. ثبت کلید عمومی SSH کاربر در دایرکتوری مرکزی (بدون نیاز به کپی دستی authorized_keys روی ۴۰ سرور!)
+ipa user-mod ali --sshpubkey=&quot;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... ali@laptop&quot;
+
+# 3. ساخت گروه کاربری و گروه سرور (Hostgroup)
+ipa group-add devops-team --desc=&quot;تیم DevOps و زیرساخت NovaTech&quot;
+ipa group-add-member devops-team --users=ali
+
+ipa hostgroup-add web-servers --desc=&quot;سرورهای وب DMZ&quot;
+ipa hostgroup-add-member web-servers --hosts=web01.corp.novatech.ir
+
+# 4. غیرفعال کردن فوری کاربر هنگام خروج از شرکت (در ۱ ثانیه دسترسی از کل ۴۰ سرور قطع می‌شود!)
+ipa user-disable ali
+</code></pre>
+<h3 id="فعالسازی-ورود-دو-مرحلهای-otp-2fa">فعال‌سازی ورود دو مرحله‌ای (OTP / 2FA)</h3>
+<p>FreeIPA به‌صورت بومی از <strong>TOTP</strong> (اپلیکیشن‌هایی مثل Google Authenticator، FreeOTP و Authy) پشتیبانی می‌کند:</p>
+<pre><code class="language-bash"># اجباری کردن رمز + توکن OTP برای کاربر حساس
+ipa user-mod ali --user-auth-type=otp
+# تولید توکن (یا از پنل وب با اسکن QR Code توسط خود کاربر)
+ipa otptoken-add --type=totp --owner=ali --desc=&quot;Ali Phone&quot;
+</code></pre>
+<hr />
+<h2 id="۶-کنترل-دسترسی-حرفهای-hbac-و-sudo-متمرکز">۶. کنترل دسترسی حرفه‌ای: HBAC و Sudo متمرکز</h2>
+<h3 id="الف-hbac-host-based-access-control-چه-کسی-حق-ورود-به-کدام-سرور-را-دارد">الف) HBAC (Host-Based Access Control) — «چه کسی حق ورود به کدام سرور را دارد؟»</h3>
+<p>به‌طور پیش‌فرض، FreeIPA یک قانون به نام <code>allow_all</code> دارد که به همه‌ی کاربران اجازه‌ی ورود به همه‌ی سرورها را می‌دهد. در محیط واقعی <strong>اصل حداقل دسترسی (Least Privilege)</strong> را اجرا می‌کنیم:</p>
+<pre><code class="language-bash"># 1. ساخت قانون جدید: فقط گروه devops-team با sshd اجازه‌ی ورود به web-servers را دارند
+ipa hbacrule-add allow_devops_ssh_web --desc=&quot;دسترسی SSH تیم DevOps به وب‌سرورها&quot;
+ipa hbacrule-add-user allow_devops_ssh_web --groups=devops-team
+ipa hbacrule-add-host allow_devops_ssh_web --hostgroups=web-servers
+ipa hbacrule-add-service allow_devops_ssh_web --hbacservices=sshd
+
+# 2. قبل از خاموش کردن allow_all، حتماً یک قانون برای دسترسی ادمین‌ها بسازید و شبیه‌سازی (Test) کنید!
+ipa hbactest --user=ali --host=web01.corp.novatech.ir --service=sshd
+# خروجی: Access granted: True  ✓
+
+# 3. حالا با خیال راحت قانون پیش‌فرض همه‌باز را غیرفعال کنید:
+ipa hbacrule-disable allow_all
+</code></pre>
+<blockquote>
+<p><strong>نکته‌ی حیاتی جلوگیری از قفل شدن (Lockout):</strong> قبل از <code>ipa hbacrule-disable allow_all</code> همیشه قانون دسترسی ادمین‌ها را بسازید و با <strong><code>ipa hbactest</code></strong> تست کنید تا دسترسی خودتان قطع نشود!</p>
+</blockquote>
+<h3 id="ب-sudo-متمرکز-بعد-از-ورود-اجازهی-چه-دستوراتی-با-root-دارد">ب) Sudo متمرکز — «بعد از ورود، اجازه‌ی چه دستوراتی با root دارد؟»</h3>
+<p>دیگر هرگز نیازی به ویرایش دستی <code>/etc/sudoers</code> روی ۴۰ سرور ندارید!</p>
+<pre><code class="language-bash"># 1. تعریف دستور مجاز و گروه دستورات
+ipa sudocmd-add /usr/bin/systemctl
+ipa sudocmdgroup-add service-ops
+ipa sudocmdgroup-add-member service-ops --sudocmds=/usr/bin/systemctl
+
+# 2. تعریف قانون Sudo برای گروه devops-team روی وب‌سرورها
+ipa sudorule-add devops_restart_web --desc=&quot;اجازه‌ی ریستارت سرویس‌ها روی وب‌سرور&quot;
+ipa sudorule-add-user devops_restart_web --groups=devops-team
+ipa sudorule-add-host devops_restart_web --hostgroups=web-servers
+ipa sudorule-add-allow-command devops_restart_web --sudocmdgroups=service-ops
+</code></pre>
+<hr />
+<h2 id="۷-گواهی-خودکار-tls-dogtag-ca-افزونگی-replica-و-active-directory-trust">۷. گواهی خودکار TLS (Dogtag CA)، افزونگی (Replica) و Active Directory Trust</h2>
+<h3 id="۱-تمدید-خودکار-گواهیهای-tls-داخلی-با-certmonger">۱) تمدید خودکار گواهی‌های TLS داخلی با <code>certmonger</code></h3>
+<p>روی هر سرور عضو FreeIPA می‌توانید با یک دستور، گواهی معتبر داخلی برای Nginx/Apache بگیرید و <code>certmonger</code> قبل از انقضا آن را خودکار تمدید می‌کند:</p>
+<pre><code class="language-bash">sudo ipa-getcert request \
+  -k /etc/pki/tls/private/web01.key \
+  -f /etc/pki/tls/certs/web01.crt \
+  -K HTTP/web01.corp.novatech.ir \
+  -D web01.corp.novatech.ir \
+  -C &quot;systemctl reload nginx&quot;
+</code></pre>
+<h3 id="۲-دسترسپذیری-بالا-multi-master-replica-حذف-single-point-of-failure">۲) دسترس‌پذیری بالا: Multi-Master Replica (حذف Single Point of Failure)</h3>
+<p>در شبکه‌ی واقعی <strong>هرگز فقط یک سرور FreeIPA نداشته باشید</strong>! FreeIPA از معماری <strong>Multi-Master</strong> پشتیبانی می‌کند؛ یعنی هر دو سرور <code>ipa01</code> و <code>ipa02</code> هم‌زمان خواندن و نوشتن انجام می‌دهند و تغییرات را لحظه‌ای همگام می‌کنند:</p>
+<pre><code class="language-bash"># روی سرور دوم (ipa02.corp.novatech.ir) پس از نصب freeipa-server و عضو کردن به‌عنوان کلاینت:
+sudo ipa-replica-install --setup-ca --setup-dns --forwarder=1.1.1.1
+</code></pre>
+<h3 id="۳-اتصال-به-دنیای-ویندوز-active-directory-trust">۳) اتصال به دنیای ویندوز: Active Directory Trust</h3>
+<p>اگر شرکت علاوه بر سرورهای لینوکسی، <strong>Windows Active Directory</strong> هم دارد (مثلاً برای کامپیوترهای مالی و اداری)، نیاز نیست کاربران را دوبار بسازید! با <strong>Cross-Realm Trust</strong>:
+- کاربران ویندوزی همان نام کاربری/رمز AD خودشان را دارند.
+- سرورهای لینوکسی عضو FreeIPA هستند و قوانین HBAC و Sudo روی آن‌ها اعمال می‌شود!</p>
+<pre><code class="language-bash"># روی سرور FreeIPA:
+sudo ipa-adtrust-install --netbios-name=NOVATECH
+ipa trust-add --type=ad ad.novatech.ir --admin=Administrator --password
+</code></pre>
+<hr />
+<h2 id="جایگاه-freeipa-در-معماری-شرکت-novatech">🏢 جایگاه FreeIPA در معماری شرکت NovaTech</h2>
+<p>در <strong><code>VLAN 40</code> (اتاق سرور داخلی NovaTech)</strong>:
+- <code>ipa01.corp.novatech.ir</code> (<code>10.10.1.42</code>) و <code>ipa02.corp.novatech.ir</code> (<code>10.10.1.43</code>) به‌صورت <strong>Multi-Master Replica</strong> مدیریت هویت، کلیدهای SSH، DNS داخلی، قوانین HBAC/Sudo و گواهی‌های TLS تمام سرورهای لینوکسی شرکت را بر عهده دارند.
+- این زیرساخت دقیقاً پل ورود ما به <strong>دوره‌ی ۲ (لینوکس LPIC-1)</strong> و <strong>دوره‌ی ۳ (DevOps)</strong> خواهد بود!</p>
+<hr />
+<h2 id="تمرینهای-عملی-freeipa">📝 تمرین‌های عملی FreeIPA</h2>
+<p><strong>تمرین ۱:</strong> نام <code>FreeIPA</code> مخفف چیست و کدام جزء داخلی آن مسئول صدور بلیط احراز هویت (SSO) و کدام جزء مسئول کش کردن اطلاعات روی کلاینت لینوکسی است؟</p>
+<p><strong>تمرین ۲:</strong> یک سرور جدید اوبونتو را عضو FreeIPA کرده‌اید اما <code>kinit</code> خطای <code>Clock skew too great</code> می‌دهد. علت دقیق چیست و کدام پورت/سرویس شبکه مشکل دارد؟</p>
+<p><strong>تمرین ۳:</strong> ادمین یک شرکت قانون پیش‌فرض <code>allow_all</code> را در HBAC غیرفعال کرده بدون اینکه قانون جایگزینی برای خودش بسازد! چه اتفاقی می‌افتد و قبل از این کار از چه دستوری باید استفاده می‌کرد؟</p>
+<p><strong>تمرین ۴:</strong> می‌خواهید اگر سرور <code>ipa01</code> در اتاق سرور سوخت، ورود کاربران به سرورهای لینوکسی و صدور گواهی‌ها هیچ‌گونه قطعی نداشته باشد. چه معماری‌ای پیاده‌سازی می‌کنید؟</p>
+<p><strong>تمرین ۵:</strong> چرا در FreeIPA بهتر است کلید عمومی SSH توسعه‌دهندگان را با <code>ipa user-mod --sshpubkey</code> ثبت کنیم تا اینکه دستی داخل فایل <code>~/.ssh/authorized_keys</code> هر سرور کپی کنیم؟</p>
+<p><strong>تمرین ۶:</strong> شرکت ۵۰ سیستم ویندوزی (متصل به Active Directory) و ۳۰ سرور لینوکسی دارد و نمی‌خواهد برای هر کارمند دو اکانت جدا بسازد. کدام قابلیت رسمی FreeIPA این دو دنیا را به هم وصل می‌کند؟</p>
+<details>
+<summary>نمایش پاسخ تمرین‌ها</summary>
+<ol>
+<li><strong>IPA</strong> مخفف <strong>Identity, Policy, Audit</strong> است. جزء مسئول احراز هویت و بلیط SSO، <strong>MIT Kerberos (KDC)</strong> است و سرویس سمت کلاینت که اطلاعات را می‌گیرد و کش می‌کند <strong>SSSD</strong> نام دارد.</li>
+<li>ساعت کلاینت و سرور FreeIPA بیش از <strong>۵ دقیقه</strong> اختلاف دارد! باید سرویس <strong>NTP / Chrony (<code>UDP 123</code>)</strong> روی هر دو سیستم فعال و همگام شود.</li>
+<li>تمام کاربران (حتی خود ادمین‌ها روی SSH) قفل شده و اجازه‌ی ورود نخواهند داشت! قبل از غیرفعال کردن <code>allow_all</code> باید قوانین لازم را ساخت و با دستور شبیه‌ساز <strong><code>ipa hbactest</code></strong> از برقرار بودن دسترسی مطمئن شد.</li>
+<li>راه‌اندازی حداقل یک سرور دوم به‌صورت <strong>Multi-Master Replica</strong> با دستور <code>ipa-replica-install --setup-ca --setup-dns</code> (تا هم دایرکتوری، هم Kerberos، هم CA و هم DNS افزونگی داشته باشند).</li>
+<li>چون با ثبت متمرکز در LDAP، کلید SSH کاربر روی تمام ۴۰ سرور خودکار اعمال می‌شود و به محض خروج کارمند از شرکت و اجرای یک دستور <code>ipa user-disable</code>، کلیدش در همان لحظه روی همه‌ی سرورها بی‌اعتبار می‌گردد.</li>
+<li>قابلیت <strong>Active Directory Trust</strong> (<code>ipa-adtrust-install</code> و <code>ipa trust-add --type=ad ...</code>) مبتنی بر Samba/Winbind و Kerberos Cross-Realm Trust.</li>
+</ol>
+</details>
+<hr />
+<h2 id="پرسشهای-متداول-freeipa">❓ پرسش‌های متداول FreeIPA</h2>
+<p><strong>تفاوت FreeIPA با Active Directory چیست؟</strong>
+Active Directory محصول تجاری مایکروسافت و محور شبکه‌های ویندوزی (با Group Policy برای ویندوز) است؛ <strong>FreeIPA</strong> معادل رایگان و متن‌باز آن برای دنیای لینوکس/یونیکس است که مدیریت متمرکز SSH، Sudo، HBAC، SELinux و گواهی‌های TLS را بومی پشتیبانی می‌کند و می‌تواند با AD نیز Trust برقرار کند.</p>
+<p><strong>آیا می‌توانم FreeIPA را روی یک ماشین مجازی کوچک (VirtualBox / KVM) برای تمرین نصب کنم؟</strong>
+بله! یک ماشین مجازی <strong>Rocky Linux 9</strong> با حداقل <strong>۲ گیگابایت رم</strong> (پیشنهاد ۴ گیگابایت) و ۲ هسته CPU برای سرور FreeIPA و یک ماشین مجازی سبک (۱ گیگابایت رم) برای کلاینت کاملاً کافی است.</p>
+<p><strong>اگر سرور FreeIPA موقتاً خاموش شود، کاربران لینوکس دیگر نمی‌توانند لاگین کنند؟</strong>
+خیر؛ سرویس <strong>SSSD</strong> روی کلاینت‌ها اطلاعات احراز هویت را امن کش (Cache) می‌کند، بنابراین کاربرانی که قبلاً روی آن سرور وارد شده‌اند همچنان می‌توانند به صورت Offline لاگین کنند تا سرور برگردد.</p>
+        </article>
+        <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/"><small>← بازگشت</small>صفحه‌ی اصلی نعیم تک</a><a class="next" href="/courses/network-plus/00-roadmap-and-scenario/"><small>دوره‌ی کامل →</small>شروع دوره‌ی CompTIA Network+</a></nav>
+      </main>
+
+      <aside class="article-aside" aria-label="فهرست و دسترسی سریع">
+        <div class="side-card tinted">
+          <h3>🏢 پروژه‌ی یکپارچه‌ی NovaTech</h3>
+          <p style="margin:0 0 .85rem;font-size:.86rem;color:var(--fg-secondary);line-height:1.85">
+            تمام مباحث این فصل بخشی از شبکه‌ی واقعی شرکت نوا تک است.
+          </p>
+          <a class="btn btn-dark" style="width:100%;font-size:.86rem;padding:.52rem" href="/courses/labs/novatech-capstone-lab/">مشاهده‌ی لابراتوار کامل ←</a>
+        </div>
+
+        <div class="side-card">
+          <h3>📑 در این مقاله می‌خوانید</h3>
+          <ul id="tocList" class="toc-list"></ul>
+        </div>
+
+        <div class="side-card">
+          <h3>✨ مقالات تخصصی</h3>
+          <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر…" autocomplete="off">
+          <ul id="syllabusList" class="syllabus-list"><li><a class="active" href="/blog/freeipa-complete-guide/">راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس</a></li></ul>
+        </div>
+
+        <div class="side-card">
+          <div class="share-row">
+            <button id="copyLinkBtn" type="button">🔗 کپی لینک</button>
+            <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ بالا</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="/">
+          <span class="brand-logo-wrap">
+            <img class="footer-logo-img" src="/assets/logo.png" alt="لوگوی نعیم تک" width="56" height="68">
+          </span>
+          <span>
+            نعیم تک
+            <span class="brand-sub">naeim-tech.ir</span>
+          </span>
+        </a>
+        <p>
+          آکادمی شخصی و وبلاگ فنی مسیر مهندسی شبکه، لینوکس و DevOps. تمام مقالات بر پایه‌ی جزوات واقعی،
+          سرفصل‌های استاندارد جهانی (CompTIA Network+ N10-009) و یک سناریوی عملی یکپارچه نوشته شده‌اند تا یادگیری
+          عمیق، کاربردی و رایگان در دسترس همه باشد.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>دوره‌های آموزشی</h4>
+        <ul>
+          <li><a href="/courses/network-plus/00-roadmap-and-scenario/">دوره‌ی جامع CompTIA Network+</a></li>
+          <li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی NovaTech</a></li>
+          <li><a href="/#courses">دوره‌ی لینوکس LPIC-1 (به‌زودی)</a></li>
+          <li><a href="/#courses">دوره‌ی مهندسی DevOps (به‌زودی)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>دسترسی سریع</h4>
+        <ul>
+          <li><a href="/blog/freeipa-complete-guide/">راهنمای جامع FreeIPA در لینوکس</a></li>
+          <li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">آموزش سابنتینگ و VLSM</a></li>
+          <li><a href="/courses/network-plus/06-switching-and-vlans/">سوییچینگ، VLAN و Trunking</a></li>
+          <li><a href="/courses/network-plus/10-network-security-and-vpn/">امنیت شبکه، فایروال و VPN</a></li>
+          <li><a href="/sitemap.xml">نقشه‌ی سایت (Sitemap)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ۲۰۲۵–۲۰۲۶ نعیم تک (naeim-tech.ir) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
+      <div class="social-pill">
+        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Instant Global Search Modal -->
+  <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-label="جستجو در مقالات">
+    <div class="search-box">
+      <input id="globalSearchInput" type="search" placeholder="جستجو در عنوان و مباحث (مثلاً VLSM، OSPF، VLAN، DNS…)" autocomplete="off">
+      <ul id="globalSearchResults" class="search-results"></ul>
+    </div>
+  </div>
+
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}, {"title": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "summary": "آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.", "domain": "مقالات تخصصی • Linux & IAM", "url": "/blog/freeipa-complete-guide/"}];</script>
+  <script src="/assets/app.js"></script>
+  <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';const dark = document.documentElement.getAttribute('data-theme') === 'dark';mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'default' });</script>
+  
+</body>
+</html>

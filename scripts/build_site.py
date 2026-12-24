@@ -32,6 +32,7 @@ from markdown.extensions.toc import slugify_unicode
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
+BLOG = DOCS / "blog"
 LABS = ROOT / "labs"
 ASSETS_OUT = ROOT / "assets"
 COVERS_DIR = ASSETS_OUT / "covers"
@@ -1850,7 +1851,7 @@ def render_shell(
         <a{nav_cls('home')} href="/">خانه</a>
         <a{nav_cls('network-plus')} href="/courses/network-plus/00-roadmap-and-scenario/">دوره‌ی +Network</a>
         <a{nav_cls('labs')} href="/courses/labs/novatech-capstone-lab/">پروژه‌ی NovaTech</a>
-        <a href="/#syllabus">فهرست مقالات</a>
+        <a{nav_cls('blog')} href="/#blog">مقالات تخصصی</a>
         <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">گیت‌هاب</a>
       </nav>
       <div class="header-actions">
@@ -1897,10 +1898,10 @@ def render_shell(
       <div class="footer-col">
         <h4>دسترسی سریع</h4>
         <ul>
+          <li><a href="/blog/freeipa-complete-guide/">راهنمای جامع FreeIPA در لینوکس</a></li>
           <li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">آموزش سابنتینگ و VLSM</a></li>
           <li><a href="/courses/network-plus/06-switching-and-vlans/">سوییچینگ، VLAN و Trunking</a></li>
           <li><a href="/courses/network-plus/10-network-security-and-vpn/">امنیت شبکه، فایروال و VPN</a></li>
-          <li><a href="/courses/network-plus/12-network-troubleshooting/">متدولوژی عیب‌یابی CompTIA</a></li>
           <li><a href="/sitemap.xml">نقشه‌ی سایت (Sitemap)</a></li>
         </ul>
       </div>
@@ -1993,13 +1994,20 @@ def build_site() -> int:
     if COURSES_OUT.exists():
         shutil.rmtree(COURSES_OUT)
     COURSES_OUT.mkdir(parents=True, exist_ok=True)
+    blog_out = ROOT / "blog"
+    if blog_out.exists():
+        shutil.rmtree(blog_out)
 
     net_pages = collect_pages(DOCS / "01-network-plus", "courses/network-plus")
     lab_pages = collect_pages(LABS / "network-plus", "courses/labs")
-    all_pages = net_pages + lab_pages
+    blog_pages = collect_pages(BLOG, "blog")
+    for bp in blog_pages:
+        bp["num"] = "ویژه"
+    all_course_pages = net_pages + lab_pages
+    all_pages = all_course_pages + blog_pages
     src_to_href = {p["src"].resolve(): p["href"] for p in all_pages}
 
-    total_minutes = sum(p["minutes"] for p in all_pages)
+    total_minutes = sum(p["minutes"] for p in all_course_pages)
     sitemap_urls: list[tuple[str, str, str]] = [(f"{SITE_URL}/", "weekly", "1.0")]
 
     def search_payload() -> str:
@@ -2018,36 +2026,62 @@ def build_site() -> int:
 
     for idx, page in enumerate(all_pages):
         is_lab = page in lab_pages
+        is_blog = page in blog_pages
         out_path = ROOT / page["out_rel"]
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        sitemap_urls.append((page["canonical"], "monthly", "0.9" if is_lab or idx == 0 else "0.85"))
+        sitemap_urls.append((page["canonical"], "monthly", "0.9" if (is_lab or is_blog or idx == 0) else "0.85"))
 
+        sidebar_source = blog_pages if is_blog else all_course_pages
         syl_items = []
-        for item in all_pages:
+        for item in sidebar_source:
             cls = ' class="active"' if item is page else ""
             syl_items.append(
                 f'<li><a{cls} href="{item["href"]}">{html.escape(item["title"])}</a></li>'
             )
 
-        prev_link = (
-            f'<a href="{all_pages[idx - 1]["href"]}">'
-            f'<small>← فصل قبلی</small>{html.escape(all_pages[idx - 1]["title"])}</a>'
-            if idx > 0
-            else "<div></div>"
-        )
-        next_link = (
-            f'<a class="next" href="{all_pages[idx + 1]["href"]}">'
-            f'<small>فصل بعدی →</small>{html.escape(all_pages[idx + 1]["title"])}</a>'
-            if idx + 1 < len(all_pages)
-            else "<div></div>"
-        )
+        if is_blog:
+            b_idx = blog_pages.index(page)
+            prev_link = (
+                f'<a href="{blog_pages[b_idx - 1]["href"]}">'
+                f'<small>← مقاله‌ی قبلی</small>{html.escape(blog_pages[b_idx - 1]["title"])}</a>'
+                if b_idx > 0
+                else '<a href="/"><small>← بازگشت</small>صفحه‌ی اصلی نعیم تک</a>'
+            )
+            next_link = (
+                f'<a class="next" href="{blog_pages[b_idx + 1]["href"]}">'
+                f'<small>مقاله‌ی بعدی →</small>{html.escape(blog_pages[b_idx + 1]["title"])}</a>'
+                if b_idx + 1 < len(blog_pages)
+                else '<a class="next" href="/courses/network-plus/00-roadmap-and-scenario/"><small>دوره‌ی کامل →</small>شروع دوره‌ی CompTIA Network+</a>'
+            )
+        else:
+            prev_link = (
+                f'<a href="{all_course_pages[idx - 1]["href"]}">'
+                f'<small>← فصل قبلی</small>{html.escape(all_course_pages[idx - 1]["title"])}</a>'
+                if idx > 0
+                else "<div></div>"
+            )
+            next_link = (
+                f'<a class="next" href="{all_course_pages[idx + 1]["href"]}">'
+                f'<small>فصل بعدی →</small>{html.escape(all_course_pages[idx + 1]["title"])}</a>'
+                if idx + 1 < len(all_course_pages)
+                else "<div></div>"
+            )
 
-        section_label = "لابراتوار یکپارچه" if is_lab else "دوره‌ی CompTIA Network+"
-        section_url = (
-            "/courses/labs/novatech-capstone-lab/"
-            if is_lab
-            else "/courses/network-plus/00-roadmap-and-scenario/"
-        )
+        if is_blog:
+            section_label = "مقالات تخصصی"
+            section_url = "/#blog"
+            sidebar_list_title = "✨ مقالات تخصصی"
+            active_nav_key = "blog"
+        elif is_lab:
+            section_label = "لابراتوار یکپارچه"
+            section_url = "/courses/labs/novatech-capstone-lab/"
+            sidebar_list_title = "📚 سرفصل‌های دوره‌ی +Network"
+            active_nav_key = "labs"
+        else:
+            section_label = "دوره‌ی CompTIA Network+"
+            section_url = "/courses/network-plus/00-roadmap-and-scenario/"
+            sidebar_list_title = "📚 سرفصل‌های دوره‌ی +Network"
+            active_nav_key = "network-plus"
         notes_meta = f'<span>📓 {html.escape(page["notes_ref"])}</span>' if page["notes_ref"] else ""
         content_html = convert_markdown(page["body"], page["src"], src_to_href)
 
@@ -2104,8 +2138,8 @@ def build_site() -> int:
         </div>
 
         <div class="side-card">
-          <h3>📚 سرفصل‌های دوره‌ی +Network</h3>
-          <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر فصل‌ها…" autocomplete="off">
+          <h3>{sidebar_list_title}</h3>
+          <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر…" autocomplete="off">
           <ul id="syllabusList" class="syllabus-list">{"".join(syl_items)}</ul>
         </div>
 
@@ -2179,14 +2213,14 @@ def build_site() -> int:
 
         full_html = render_shell(
             title=page["title"],
-            meta_title=f"{page['title']} | دوره‌ی CompTIA Network+ — {SITE_NAME}",
+            meta_title=f"{page['title']} | {SITE_NAME}" if is_blog else f"{page['title']} | دوره‌ی CompTIA Network+ — {SITE_NAME}",
             description=page["summary"],
             canonical_url=page["canonical"],
             body_html=body_html,
             search_json=search_payload(),
             json_ld_objects=json_ld,
             og_image_path=page["cover"],
-            active_nav="labs" if is_lab else "network-plus",
+            active_nav=active_nav_key,
             og_type="article",
             include_mermaid=page["has_mermaid"],
             include_math=page["has_math"],
@@ -2227,7 +2261,7 @@ def build_site() -> int:
         )
 
     lesson_cards = []
-    for p in all_pages:
+    for p in all_course_pages:
         lesson_cards.append(
             f'<a class="lesson-card" href="{p["href"]}" data-domain="{html.escape(p["domain"])}">'
             f'  <div class="lesson-thumb">'
@@ -2245,6 +2279,37 @@ def build_site() -> int:
             f'  </div>'
             f'</a>'
         )
+
+    blog_cards = []
+    for p in blog_pages:
+        blog_cards.append(
+            f'<a class="lesson-card" href="{p["href"]}">'
+            f'  <div class="lesson-thumb">'
+            f'    <img src="{p["cover"]}" alt="تصویر {html.escape(p["title"])}" loading="lazy">'
+            f'    <span class="lesson-num-badge">✨ مقاله‌ی ویژه</span>'
+            f'  </div>'
+            f'  <div class="lesson-info">'
+            f'    <span class="lesson-domain">{html.escape(p["domain"])}</span>'
+            f'    <h3>{html.escape(p["title"])}</h3>'
+            f'    <p>{html.escape(p["summary"])}</p>'
+            f'    <div class="lesson-foot">'
+            f'      <span>⏱ حدود {p["minutes"]} دقیقه</span>'
+            f'      <span style="color:var(--primary)">مطالعه‌ی مقاله ←</span>'
+            f'    </div>'
+            f'  </div>'
+            f'</a>'
+        )
+
+    blog_section_html = ""
+    if blog_cards:
+        blog_section_html = f"""
+    <section id="blog">
+      <div class="section-head">
+        <div class="section-head-center"><h2>مقالات تخصصی و یادداشت‌های ویژه</h2></div>
+      </div>
+      <div class="lesson-grid">{"".join(blog_cards)}</div>
+    </section>
+"""
 
     first_href = net_pages[0]["href"] if net_pages else "/"
     lab_href = lab_pages[0]["href"] if lab_pages else first_href
@@ -2343,7 +2408,7 @@ def build_site() -> int:
         <div class="section-head-center"><h2>سرفصل‌ها و مقالات دوره‌ی CompTIA Network+</h2></div>
       </div>
       <div class="filter-bar" role="tablist" aria-label="فیلتر بر اساس دامنه‌ی CompTIA">
-        <button class="filter-btn active" type="button" data-filter="all">همه‌ی فصل‌ها ({len(all_pages)})</button>
+        <button class="filter-btn active" type="button" data-filter="all">همه‌ی فصل‌ها ({len(all_course_pages)})</button>
         <button class="filter-btn" type="button" data-filter="Domain 1">Domain 1 • مفاهیم (23%)</button>
         <button class="filter-btn" type="button" data-filter="Domain 2">Domain 2 • پیاده‌سازی (20%)</button>
         <button class="filter-btn" type="button" data-filter="Domain 3">Domain 3 • عملیات (19%)</button>
@@ -2353,6 +2418,7 @@ def build_site() -> int:
       </div>
       <div class="lesson-grid">{"".join(lesson_cards)}</div>
     </section>
+    {blog_section_html}
   </main>
 """
 
