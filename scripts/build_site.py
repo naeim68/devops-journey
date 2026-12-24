@@ -1648,7 +1648,8 @@ def ensure_mermaid_svgs(pages: list[dict[str, Any]]) -> None:
         for m in re.finditer(r"```mermaid\r?\n([\s\S]*?)```", p["body"]):
             code = m.group(1).strip()
             h = mermaid_hash(code)
-            if not (DIAGRAMS_DIR / f"{h}.svg").exists():
+            svg_file = DIAGRAMS_DIR / f"{h}.svg"
+            if not svg_file.exists() or "viewBox=" not in svg_file.read_text(encoding="utf-8"):
                 needed[h] = code
     if not needed:
         return
@@ -1665,10 +1666,7 @@ def ensure_mermaid_svgs(pages: list[dict[str, Any]]) -> None:
         print(f"[WARN] No headless Chrome/Edge found to pre-render {len(needed)} Mermaid diagram(s); using client fallback.")
         return
 
-    blocks_html = "\n".join(
-        f'<div class="m-slot" data-hash="{h}"><div class="mermaid">{html.escape(code)}</div></div>'
-        for h, code in needed.items()
-    )
+    payload_json = json.dumps(needed, ensure_ascii=False)
     batch_page = f"""<!doctype html>
 <html lang="fa" dir="ltr">
 <head>
@@ -1683,44 +1681,33 @@ body {{ font-family: 'Vazirmatn', Tahoma, sans-serif; margin: 0; padding: 20px; 
 </style>
 </head>
 <body>
-{blocks_html}
+<div id="out"></div>
 <script src="/assets/vendor/mermaid/mermaid.min.js"></script>
 <script>
+window.mermaid.initialize({{
+  startOnLoad: false,
+  theme: 'base',
+  themeVariables: {{
+    fontFamily: "'Vazirmatn', 'JetBrains Mono', Tahoma, sans-serif",
+    primaryColor: '#f3ecff',
+    primaryTextColor: '#130829',
+    primaryBorderColor: '#8136e5',
+    lineColor: '#6c24cf',
+    secondaryColor: '#e8fbff',
+    tertiaryColor: '#faf8ff'
+  }}
+}});
 (async () => {{
   await (document.fonts ? document.fonts.ready : Promise.resolve());
-  window.mermaid.initialize({{
-    startOnLoad: false,
-    deterministicIds: true,
-    theme: 'base',
-    themeVariables: {{
-      fontFamily: "'Vazirmatn', 'JetBrains Mono', Tahoma, sans-serif",
-      primaryColor: '#f3ecff',
-      primaryTextColor: '#130829',
-      primaryBorderColor: '#8136e5',
-      lineColor: '#6c24cf',
-      secondaryColor: '#e8fbff',
-      tertiaryColor: '#faf8ff'
-    }}
-  }});
-  for (const slot of document.querySelectorAll('.m-slot')) {{
-    const h = slot.dataset.hash;
-    const node = slot.querySelector('.mermaid');
-    window.mermaid.initialize({{
-      startOnLoad: false,
-      deterministicIds: true,
-      deterministicIDSeed: h,
-      theme: 'base',
-      themeVariables: {{
-        fontFamily: "'Vazirmatn', 'JetBrains Mono', Tahoma, sans-serif",
-        primaryColor: '#f3ecff',
-        primaryTextColor: '#130829',
-        primaryBorderColor: '#8136e5',
-        lineColor: '#6c24cf',
-        secondaryColor: '#e8fbff',
-        tertiaryColor: '#faf8ff'
-      }}
-    }});
-    await window.mermaid.run({{ nodes: [node] }});
+  const items = {payload_json};
+  const out = document.getElementById('out');
+  for (const [h, code] of Object.entries(items)) {{
+    const {{ svg }} = await window.mermaid.render('m_' + h, code);
+    const wrap = document.createElement('div');
+    wrap.className = 'm-done';
+    wrap.setAttribute('data-hash', h);
+    wrap.innerHTML = svg;
+    out.appendChild(wrap);
   }}
   document.body.setAttribute('data-done', '1');
 }})();
@@ -1748,17 +1735,18 @@ body {{ font-family: 'Vazirmatn', Tahoma, sans-serif; margin: 0; padding: 20px; 
             "--disable-gpu",
             "--no-sandbox",
             "--window-size=1400,2000",
-            "--virtual-time-budget=9000",
+            "--virtual-time-budget=10000",
             "--dump-dom",
             f"http://127.0.0.1:{port}/assets/diagrams/_render_batch.html",
         ]
         res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
         dom = res.stdout
         saved = 0
-        for m in re.finditer(r'<div class="m-slot" data-hash="([0-9a-f]+)">[\s\S]*?(<svg\b[\s\S]*?</svg>)\s*</div>\s*</div>', dom):
+        for m in re.finditer(r'<div class="m-done" data-hash="([0-9a-f]+)">\s*(<svg\b[\s\S]*?</svg>)\s*</div>', dom):
             h, svg = m.group(1), m.group(2)
-            (DIAGRAMS_DIR / f"{h}.svg").write_text(svg, encoding="utf-8")
-            saved += 1
+            if "viewBox=" in svg:
+                (DIAGRAMS_DIR / f"{h}.svg").write_text(svg, encoding="utf-8")
+                saved += 1
         print(f"Pre-rendered {saved}/{len(needed)} Mermaid diagram(s) to static SVG (0 KB client JS needed).")
     finally:
         httpd.shutdown()
