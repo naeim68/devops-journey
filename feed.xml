@@ -10,105 +10,105 @@
       <link>https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/</guid>
       <description>راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی</title>
       <link>https://naeim-tech.ir/courses/network-plus/01-network-fundamentals/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/01-network-fundamentals/</guid>
       <description>شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</title>
       <link>https://naeim-tech.ir/courses/network-plus/02-osi-tcpip-and-ports/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/02-osi-tcpip-and-ports/</guid>
       <description>درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</title>
       <link>https://naeim-tech.ir/courses/network-plus/03-physical-media-and-cabling/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/03-physical-media-and-cabling/</guid>
       <description>آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</title>
       <link>https://naeim-tech.ir/courses/network-plus/04-ipv4-subnetting-and-vlsm/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/04-ipv4-subnetting-and-vlsm/</guid>
       <description>جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</title>
       <link>https://naeim-tech.ir/courses/network-plus/05-ipv6-addressing/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/05-ipv6-addressing/</guid>
       <description>راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</title>
       <link>https://naeim-tech.ir/courses/network-plus/06-switching-and-vlans/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/06-switching-and-vlans/</guid>
       <description>آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing</title>
       <link>https://naeim-tech.ir/courses/network-plus/07-routing-fundamentals/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/07-routing-fundamentals/</guid>
       <description>درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP</title>
       <link>https://naeim-tech.ir/courses/network-plus/08-core-network-services/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/08-core-network-services/</guid>
       <description>درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust</title>
       <link>https://naeim-tech.ir/courses/network-plus/09-wireless-and-modern-networks/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/09-wireless-and-modern-networks/</guid>
       <description>آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</title>
       <link>https://naeim-tech.ir/courses/network-plus/10-network-security-and-vpn/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/10-network-security-and-vpn/</guid>
       <description>آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</title>
       <link>https://naeim-tech.ir/courses/network-plus/11-network-operations-and-monitoring/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/11-network-operations-and-monitoring/</guid>
       <description>آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</title>
       <link>https://naeim-tech.ir/courses/network-plus/12-network-troubleshooting/</link>
       <guid>https://naeim-tech.ir/courses/network-plus/12-network-troubleshooting/</guid>
       <description>پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech</title>
       <link>https://naeim-tech.ir/courses/labs/novatech-capstone-lab/</link>
       <guid>https://naeim-tech.ir/courses/labs/novatech-capstone-lab/</guid>
       <description>پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
     <item>
       <title>راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس</title>
       <link>https://naeim-tech.ir/blog/freeipa-complete-guide/</link>
       <guid>https://naeim-tech.ir/blog/freeipa-complete-guide/</guid>
       <description>آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.</description>
-      <pubDate>Thu, 24 Dec 2026 10:30:22 +0000</pubDate>
+      <pubDate>Thu, 24 Dec 2026 10:49:34 +0000</pubDate>
     </item>
   </channel>
 </rss>

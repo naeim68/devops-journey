@@ -127,35 +127,12 @@
             <h1 id="فصل-۲-مدلهای-osi-و-tcpip-پروتکلها-و-پورتهای-کلیدی">فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی</h1>
 <h2 id="۲۱-پروتکل-چیست-و-چرا-مدل-لایهبندی-ساخته-شد">۲.۱ پروتکل چیست و چرا مدل لایه‌بندی ساخته شد؟</h2>
 <p><strong>پروتکل (Protocol)</strong> یعنی «مجموعه‌ای از قوانین مشترک برای گفتگو». درست مثل وقتی دو نفر توافق می‌کنند به زبان فارسی صحبت کنند و هنگام صحبت یکی، دیگری گوش دهد. در دهه‌ی ۱۹۸۰ هر شرکت پروتکل اختصاصی خودش را داشت (IBM از <strong>DLC</strong>، اپل از <strong>AppleTalk</strong>، مایکروسافت از <strong>NetBEUI</strong> و Novell از <strong>IPX/SPX</strong> استفاده می‌کرد) و دستگاه‌های برندهای مختلف زبان هم را نمی‌فهمیدند!</p>
-<p>با فراگیر شدن مجموعه‌پروتکل <strong>TCP/IP</strong> همه‌ی دنیا به یک زبان استاندارد رسیدند. برای اینکه مهندسان شبکه بتوانند ارتباطات پیچیده را طراحی و <strong>سریع عیب‌یابی</strong> کنند، کل فرآیند انتقال داده را به لایه‌های مستقل تقسیم کردند:
-- <strong>مدل مرجع OSI (۷ لایه):</strong> بهترین نقشه برای یادگیری و عیب‌یابی («مشکل در لایه‌ی ۱ است یا لایه‌ی ۳؟»).
-- <strong>مدل عملی TCP/IP (۴ لایه):</strong> همان مدلی که اینترنت امروز واقعاً روی آن کار می‌کند.</p>
-<pre><code class="language-mermaid">flowchart LR
-    subgraph OSI[&quot;مدل مرجع OSI (۷ لایه)&quot;]
-        direction TB
-        L7[&quot;7. Application (کاربرد)&quot;]
-        L6[&quot;6. Presentation (نمایش)&quot;]
-        L5[&quot;5. Session (نشست)&quot;]
-        L4[&quot;4. Transport (انتقال)&quot;]
-        L3[&quot;3. Network (شبکه)&quot;]
-        L2[&quot;2. Data Link (پیوند داده)&quot;]
-        L1[&quot;1. Physical (فیزیکی)&quot;]
-    end
-    subgraph TCPIP[&quot;مدل عملی TCP/IP (۴ لایه)&quot;]
-        direction TB
-        T4[&quot;Application&quot;]
-        T3[&quot;Transport&quot;]
-        T2[&quot;Internet&quot;]
-        T1[&quot;Network Access / Link&quot;]
-    end
-    L7 --- T4
-    L6 --- T4
-    L5 --- T4
-    L4 --- T3
-    L3 --- T2
-    L2 --- T1
-    L1 --- T1
-</code></pre>
+<p>با فراگیر شدن مجموعه‌پروتکل <strong>TCP/IP</strong> همه‌ی دنیا به یک زبان استاندارد رسیدند. برای اینکه مهندسان شبکه بتوانند ارتباطات پیچیده را طراحی و <strong>سریع عیب‌یابی</strong> کنند، کل فرآیند انتقال داده را به لایه‌های مستقل تقسیم کردند:</p>
+<ul>
+<li><strong>مدل مرجع OSI (۷ لایه):</strong> بهترین نقشه برای یادگیری و عیب‌یابی («مشکل در لایه‌ی ۱ است یا لایه‌ی ۳؟»).</li>
+<li><strong>مدل عملی TCP/IP (۴ لایه):</strong> همان مدلی که اینترنت امروز واقعاً روی آن کار می‌کند.</li>
+</ul>
+<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid-12"><style>#mermaid-12{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#mermaid-12 .error-icon{fill:#faf8ff;}#mermaid-12 .error-text{fill:#050700;stroke:#050700;}#mermaid-12 .edge-thickness-normal{stroke-width:2px;}#mermaid-12 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-12 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-12 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-12 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-12 .marker{fill:#6c24cf;stroke:#6c24cf;}#mermaid-12 .marker.cross{stroke:#6c24cf;}#mermaid-12 svg{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#mermaid-12 .label{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;color:#130829;}#mermaid-12 .cluster-label text{fill:#050700;}#mermaid-12 .cluster-label span,#mermaid-12 p{color:#050700;}#mermaid-12 .label text,#mermaid-12 span,#mermaid-12 p{fill:#130829;color:#130829;}#mermaid-12 .node rect,#mermaid-12 .node circle,#mermaid-12 .node ellipse,#mermaid-12 .node polygon,#mermaid-12 .node path{fill:#f3ecff;stroke:#8136e5;stroke-width:1px;}#mermaid-12 .flowchart-label text{text-anchor:middle;}#mermaid-12 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-12 .node .label{text-align:center;}#mermaid-12 .node.clickable{cursor:pointer;}#mermaid-12 .arrowheadPath{fill:#0b0b0b;}#mermaid-12 .edgePath .path{stroke:#6c24cf;stroke-width:2.0px;}#mermaid-12 .flowchart-link{stroke:#6c24cf;fill:none;}#mermaid-12 .edgeLabel{background-color:#e8fbff;text-align:center;}#mermaid-12 .edgeLabel rect{opacity:0.5;background-color:#e8fbff;fill:#e8fbff;}#mermaid-12 .labelBkg{background-color:rgba(232, 251, 255, 0.5);}#mermaid-12 .cluster rect{fill:#faf8ff;stroke:hsl(257.1428571429, 60%, 88.6274509804%);stroke-width:1px;}#mermaid-12 .cluster text{fill:#050700;}#mermaid-12 .cluster span,#mermaid-12 p{color:#050700;}#mermaid-12 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:12px;background:#faf8ff;border:1px solid hsl(257.1428571429, 60%, 88.6274509804%);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-12 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#130829;}#mermaid-12 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g></g></svg></div>
 <blockquote>
 <p><strong>رمز حفظ کردن ترتیب ۷ لایه‌ی OSI (از پایین به بالا ۱ تا ۷):</strong>
 <strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way
@@ -289,14 +266,7 @@
 </table>
 <h3 id="دستدادن-سهمرحلهای-tcp-three-way-handshake">دست‌دادن سه‌مرحله‌ای TCP (Three-Way Handshake)</h3>
 <p>قبل از اینکه حتی یک حرف داده در TCP ردوبدل شود، این ۳ پیام رد می‌شود:</p>
-<pre><code class="language-mermaid">sequenceDiagram
-    participant C as کلاینت (مرورگر شما)
-    participant S as سرور وب (پورت 443)
-    C-&gt;&gt;S: 1. SYN (سلام، می‌خواهم وصل شوم! Seq=100)
-    S-&gt;&gt;C: 2. SYN-ACK (سلام، قبول است! Seq=300, Ack=101)
-    C-&gt;&gt;S: 3. ACK (عالی، شروع کنیم! Ack=301)
-    Note over C,S: اتصال TCP برقرار شد — تبادل داده‌ی TLS/HTTP شروع می‌شود
-</code></pre>
+<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="sequence" role="graphics-document document" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid-12"><style>#mermaid-12{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#mermaid-12 .error-icon{fill:#faf8ff;}#mermaid-12 .error-text{fill:#050700;stroke:#050700;}#mermaid-12 .edge-thickness-normal{stroke-width:2px;}#mermaid-12 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-12 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-12 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-12 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-12 .marker{fill:#6c24cf;stroke:#6c24cf;}#mermaid-12 .marker.cross{stroke:#6c24cf;}#mermaid-12 svg{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#mermaid-12 .actor{stroke:#8136e5;fill:#f3ecff;}#mermaid-12 text.actor&gt;tspan{fill:#130829;stroke:none;}#mermaid-12 .actor-line{stroke:grey;}#mermaid-12 .messageLine0{stroke-width:1.5;stroke-dasharray:none;stroke:#130829;}#mermaid-12 .messageLine1{stroke-width:1.5;stroke-dasharray:2,2;stroke:#130829;}#mermaid-12 #arrowhead path{fill:#130829;stroke:#130829;}#mermaid-12 .sequenceNumber{fill:#93db30;}#mermaid-12 #sequencenumber{fill:#130829;}#mermaid-12 #crosshead path{fill:#130829;stroke:#130829;}#mermaid-12 .messageText{fill:#130829;stroke:none;}#mermaid-12 .labelBox{stroke:#8136e5;fill:#f3ecff;}#mermaid-12 .labelText,#mermaid-12 .labelText&gt;tspan{fill:#130829;stroke:none;}#mermaid-12 .loopText,#mermaid-12 .loopText&gt;tspan{fill:#130829;stroke:none;}#mermaid-12 .loopLine{stroke-width:2px;stroke-dasharray:2,2;stroke:#8136e5;fill:#8136e5;}#mermaid-12 .note{stroke:hsl(52.6829268293, 60%, 73.9215686275%);fill:#fff5ad;}#mermaid-12 .noteText,#mermaid-12 .noteText&gt;tspan{fill:#333;stroke:none;}#mermaid-12 .activation0{fill:#e8fbff;stroke:hsl(190.4347826087, 100%, 85.4901960784%);}#mermaid-12 .activation1{fill:#e8fbff;stroke:hsl(190.4347826087, 100%, 85.4901960784%);}#mermaid-12 .activation2{fill:#e8fbff;stroke:hsl(190.4347826087, 100%, 85.4901960784%);}#mermaid-12 .actorPopupMenu{position:absolute;}#mermaid-12 .actorPopupMenuPanel{position:absolute;fill:#f3ecff;box-shadow:0px 8px 16px 0px rgba(0,0,0,0.2);filter:drop-shadow(3px 5px 2px rgb(0 0 0 / 0.4));}#mermaid-12 .actor-man line{stroke:#8136e5;fill:#f3ecff;}#mermaid-12 .actor-man circle,#mermaid-12 line{stroke:#8136e5;fill:#f3ecff;stroke-width:2px;}#mermaid-12 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g></g></svg></div>
 <hr />
 <h2 id="۲۵-مفهوم-port-سوکت-و-جدول-جامع-پورتهای-comptia-n10-009">۲.۵ مفهوم Port، سوکت و جدول جامع پورت‌های CompTIA N10-009</h2>
 <p>یک سرور فقط <strong>یک IP</strong> دارد، اما شاید هم‌زمان وب‌سایت، SSH و DNS رویش اجرا باشد. <strong>شماره‌ی پورت (یک عدد ۱۶ بیتی از <code>0</code> تا <code>65535</code>)</strong> مثل <strong>شماره‌ی واحد آپارتمان</strong> است: IP شما را به ساختمان می‌رساند و Port بسته را دقیقاً به برنامه‌ی درست تحویل می‌دهد!</p>
@@ -459,10 +429,12 @@ ss -tulnp
 </ol>
 <hr />
 <h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
-<p>در فایروال مرزی <strong>NovaTech</strong> قوانین لایه‌ی ۴ این‌گونه بسته می‌شوند:
-- از اینترنت به وب‌سرور <strong>DMZ (<code>10.10.2.35</code>)</strong>: فقط <code>TCP 80</code> و <code>TCP/UDP 443</code> باز است.
-- پورت‌های <strong><code>SSH (22)</code></strong> و <strong><code>RDP (3389)</code></strong> روی اینترنت کاملاً بسته هستند و فقط از تیم IT (<code>VLAN 10</code>) یا از داخل VPN قابل دسترسی‌اند.
-- سرورهای داخلی (<code>VLAN 40</code>) فقط پورت‌های ضروری (<code>DNS 53</code>، <code>DHCP 67</code>، <code>NTP 123</code>، <code>Syslog 514</code>، <code>SNMP 161</code>) را به شبکه‌ی داخلی ارائه می‌دهند.</p>
+<p>در فایروال مرزی <strong>NovaTech</strong> قوانین لایه‌ی ۴ این‌گونه بسته می‌شوند:</p>
+<ul>
+<li>از اینترنت به وب‌سرور <strong>DMZ (<code>10.10.2.35</code>)</strong>: فقط <code>TCP 80</code> و <code>TCP/UDP 443</code> باز است.</li>
+<li>پورت‌های <strong><code>SSH (22)</code></strong> و <strong><code>RDP (3389)</code></strong> روی اینترنت کاملاً بسته هستند و فقط از تیم IT (<code>VLAN 10</code>) یا از داخل VPN قابل دسترسی‌اند.</li>
+<li>سرورهای داخلی (<code>VLAN 40</code>) فقط پورت‌های ضروری (<code>DNS 53</code>، <code>DHCP 67</code>، <code>NTP 123</code>، <code>Syslog 514</code>، <code>SNMP 161</code>) را به شبکه‌ی داخلی ارائه می‌دهند.</li>
+</ul>
 <hr />
 <h2 id="تمرینهای-فصل-۲">📝 تمرین‌های فصل ۲</h2>
 <p><strong>تمرین ۱:</strong> کاربری در NovaTech می‌گوید «سایت شرکت باز نمی‌شود، ولی <code>ping 10.10.2.35</code> جواب می‌دهد». با مدل OSI بگویید تا کدام لایه سالم است و مشکل احتمالاً در کدام لایه‌هاست؟</p>

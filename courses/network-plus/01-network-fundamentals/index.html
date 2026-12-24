@@ -139,10 +139,12 @@
 <li>امواج رادیویی مثل Wi-Fi، بلوتوث، اینترنت موبایل (4G/5G) و ماهواره.</li>
 </ul>
 <h3 id="ب-اشتراک-منابع-resource-sharing-و-نقش-سرورها">ب) اشتراک منابع (Resource Sharing) و نقش سرورها</h3>
-<p>سه نوع منبع در شبکه به اشتراک گذاشته می‌شود:
-1. <strong>سخت‌افزار (Hardware):</strong> مثل پرینتر شبکه. ماشینی که صف چاپ کاربران را مدیریت می‌کند <strong>Print Server</strong> نام دارد (امروزه بیشتر پرینترهای اداری خودشان کارت شبکه دارند و مستقیم به سوییچ وصل می‌شوند).
-2. <strong>داده و فایل (Data):</strong> اشتراک پوشه برای کل تیم؛ سرور ارائه‌دهنده‌ی آن <strong>File Server</strong> است (با پروتکل SMB در ویندوز یا NFS در لینوکس).
-3. <strong>نرم‌افزار و سرویس (Application):</strong> مثل <strong>Web Server</strong> (در ویندوز <code>IIS</code> و در لینوکس <code>Nginx</code> یا <code>Apache</code>) و <strong>Database Server</strong> (<code>PostgreSQL</code>، <code>MySQL</code>، <code>SQL Server</code>).</p>
+<p>سه نوع منبع در شبکه به اشتراک گذاشته می‌شود:</p>
+<ol>
+<li><strong>سخت‌افزار (Hardware):</strong> مثل پرینتر شبکه. ماشینی که صف چاپ کاربران را مدیریت می‌کند <strong>Print Server</strong> نام دارد (امروزه بیشتر پرینترهای اداری خودشان کارت شبکه دارند و مستقیم به سوییچ وصل می‌شوند).</li>
+<li><strong>داده و فایل (Data):</strong> اشتراک پوشه برای کل تیم؛ سرور ارائه‌دهنده‌ی آن <strong>File Server</strong> است (با پروتکل SMB در ویندوز یا NFS در لینوکس).</li>
+<li><strong>نرم‌افزار و سرویس (Application):</strong> مثل <strong>Web Server</strong> (در ویندوز <code>IIS</code> و در لینوکس <code>Nginx</code> یا <code>Apache</code>) و <strong>Database Server</strong> (<code>PostgreSQL</code>، <code>MySQL</code>، <code>SQL Server</code>).</li>
+</ol>
 <blockquote>
 <p><strong>نکته‌ی طلایی مهندسی (Load Balancing و Fault Tolerance):</strong>
 شاید بپرسید «چرا همه‌ی سرویس‌ها (فایل، پرینت، وب، دیتابیس) را روی یک سرور قوی نیندازیم؟» به دو دلیل حیاتی:
@@ -187,10 +189,12 @@
 </blockquote>
 <hr />
 <h2 id="۱۳-کارت-شبکه-nic-و-۳-شناسهی-هر-کامپیوتر-در-شبکه">۱.۳ کارت شبکه (NIC) و ۳ شناسه‌ی هر کامپیوتر در شبکه</h2>
-<p>برای اینکه هر کامپیوتر بتواند وارد شبکه شود، نیاز به قطعه‌ای به نام <strong>کارت شبکه (NIC — Network Interface Card)</strong> دارد:
-- پورت شبکه‌ی سیمی استاندارد <strong>RJ-45</strong> (8 پین) است؛ شبیه پورت تلفن (<strong>RJ-11</strong>، کوچکتر و ۲ تا ۶ پین) ولی پهن‌تر.
-- کارت شبکه‌های خیلی قدیمی پورت <strong>BNC</strong> یا <strong>AUI</strong> داشتند.
-- کارت شبکه‌های بی‌سیم (Wi-Fi) آنتن دارند و مدل‌های اکسترنال با <strong>USB</strong> وصل می‌شوند.</p>
+<p>برای اینکه هر کامپیوتر بتواند وارد شبکه شود، نیاز به قطعه‌ای به نام <strong>کارت شبکه (NIC — Network Interface Card)</strong> دارد:</p>
+<ul>
+<li>پورت شبکه‌ی سیمی استاندارد <strong>RJ-45</strong> (8 پین) است؛ شبیه پورت تلفن (<strong>RJ-11</strong>، کوچکتر و ۲ تا ۶ پین) ولی پهن‌تر.</li>
+<li>کارت شبکه‌های خیلی قدیمی پورت <strong>BNC</strong> یا <strong>AUI</strong> داشتند.</li>
+<li>کارت شبکه‌های بی‌سیم (Wi-Fi) آنتن دارند و مدل‌های اکسترنال با <strong>USB</strong> وصل می‌شوند.</li>
+</ul>
 <p>هر دستگاه در شبکه با <strong>۳ شناسه‌ی متفاوت</strong> شناخته می‌شود (این تشبیه را همیشه یادتان بماند!):</p>
 <table>
 <thead>
@@ -291,18 +295,7 @@ DNS Servers . . . . . . . . . . . : 1.1.1.1             ← مترجم نام س
 <li><strong>توپولوژی فیزیکی (Physical):</strong> نقشه‌ای که واقعاً با چشم می‌بینید کابل‌ها چطور کشیده شده‌اند.</li>
 <li><strong>توپولوژی منطقی (Logical):</strong> مسیری که داده‌ها واقعاً داخل شبکه طی می‌کنند.</li>
 </ul>
-<pre><code class="language-mermaid">flowchart LR
-    subgraph Star[&quot;ستاره‌ای (Star — استاندارد دفاتر)&quot;]
-        S[Switch] --- PC1[PC 1]
-        S --- PC2[PC 2]
-        S --- PC3[PC 3]
-    end
-    subgraph Mesh[&quot;مش کامل (Full Mesh — حداکثر پایداری)&quot;]
-        R1((R1)) --- R2((R2))
-        R1 --- R3((R3))
-        R2 --- R3
-    end
-</code></pre>
+<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid-12"><style>#mermaid-12{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#mermaid-12 .error-icon{fill:#faf8ff;}#mermaid-12 .error-text{fill:#050700;stroke:#050700;}#mermaid-12 .edge-thickness-normal{stroke-width:2px;}#mermaid-12 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-12 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-12 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-12 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-12 .marker{fill:#6c24cf;stroke:#6c24cf;}#mermaid-12 .marker.cross{stroke:#6c24cf;}#mermaid-12 svg{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#mermaid-12 .label{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;color:#130829;}#mermaid-12 .cluster-label text{fill:#050700;}#mermaid-12 .cluster-label span,#mermaid-12 p{color:#050700;}#mermaid-12 .label text,#mermaid-12 span,#mermaid-12 p{fill:#130829;color:#130829;}#mermaid-12 .node rect,#mermaid-12 .node circle,#mermaid-12 .node ellipse,#mermaid-12 .node polygon,#mermaid-12 .node path{fill:#f3ecff;stroke:#8136e5;stroke-width:1px;}#mermaid-12 .flowchart-label text{text-anchor:middle;}#mermaid-12 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-12 .node .label{text-align:center;}#mermaid-12 .node.clickable{cursor:pointer;}#mermaid-12 .arrowheadPath{fill:#0b0b0b;}#mermaid-12 .edgePath .path{stroke:#6c24cf;stroke-width:2.0px;}#mermaid-12 .flowchart-link{stroke:#6c24cf;fill:none;}#mermaid-12 .edgeLabel{background-color:#e8fbff;text-align:center;}#mermaid-12 .edgeLabel rect{opacity:0.5;background-color:#e8fbff;fill:#e8fbff;}#mermaid-12 .labelBkg{background-color:rgba(232, 251, 255, 0.5);}#mermaid-12 .cluster rect{fill:#faf8ff;stroke:hsl(257.1428571429, 60%, 88.6274509804%);stroke-width:1px;}#mermaid-12 .cluster text{fill:#050700;}#mermaid-12 .cluster span,#mermaid-12 p{color:#050700;}#mermaid-12 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:12px;background:#faf8ff;border:1px solid hsl(257.1428571429, 60%, 88.6274509804%);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-12 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#130829;}#mermaid-12 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g></g></svg></div>
 <table>
 <thead>
 <tr>
@@ -385,11 +378,13 @@ DNS Servers . . . . . . . . . . . : 1.1.1.1             ← مترجم نام س
 </table>
 <hr />
 <h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
-<p>بیایید اولین تصمیم‌های معماری شبکه‌ی <strong>شرکت نوا تک</strong> را بگیریم:
-1. <strong>مدل مدیریتی:</strong> چون ۱۱۰ کارمند در تهران و ۲۰ کارمند در شیراز داریم، حتماً <strong>Client/Server (Domain)</strong> انتخاب می‌کنیم تا با رفتن یک کارمند، تنها با یک کلیک دسترسی‌اش از کل شرکت قطع شود.
-2. <strong>توپولوژی فیزیکی دفتر تهران:</strong> <strong>Hybrid (Star-Star)</strong> — در هر طبقه یک Access Switch با توپولوژی ستاره‌ای، و اتصال همه‌ی طبقات به Core Switch اتاق سرور.
-3. <strong>اتصال شعبه‌ی شیراز:</strong> از طریق یک <strong>WAN Link</strong> اینترنتی و تونل امن (که در <a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰</a> می‌سازیم).
-4. <strong>جلوگیری از قطعی:</strong> هیچ سرویس حیاتی (DNS، DHCP، اینترنت) تک‌سروره نخواهد بود.</p>
+<p>بیایید اولین تصمیم‌های معماری شبکه‌ی <strong>شرکت نوا تک</strong> را بگیریم:</p>
+<ol>
+<li><strong>مدل مدیریتی:</strong> چون ۱۱۰ کارمند در تهران و ۲۰ کارمند در شیراز داریم، حتماً <strong>Client/Server (Domain)</strong> انتخاب می‌کنیم تا با رفتن یک کارمند، تنها با یک کلیک دسترسی‌اش از کل شرکت قطع شود.</li>
+<li><strong>توپولوژی فیزیکی دفتر تهران:</strong> <strong>Hybrid (Star-Star)</strong> — در هر طبقه یک Access Switch با توپولوژی ستاره‌ای، و اتصال همه‌ی طبقات به Core Switch اتاق سرور.</li>
+<li><strong>اتصال شعبه‌ی شیراز:</strong> از طریق یک <strong>WAN Link</strong> اینترنتی و تونل امن (که در <a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰</a> می‌سازیم).</li>
+<li><strong>جلوگیری از قطعی:</strong> هیچ سرویس حیاتی (DNS، DHCP، اینترنت) تک‌سروره نخواهد بود.</li>
+</ol>
 <hr />
 <h2 id="تمرینهای-فصل-۱">📝 تمرین‌های فصل ۱</h2>
 <p><strong>تمرین ۱:</strong> اگر ۶ روتر در ستون فقرات یک شرکت با توپولوژی <strong>Full Mesh</strong> به هم وصل شوند، دقیقاً چند کابل/لینک ارتباطی نیاز داریم؟</p>

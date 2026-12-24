@@ -948,6 +948,15 @@ i[class*="fa-"] {
   margin: 1.55rem 0;
   overflow-x: auto;
 }
+.mermaid svg {
+  height: auto;
+  max-width: 100%;
+  display: inline-block;
+}
+[data-theme="dark"] .mermaid-static {
+  background: #f5f2fc;
+  border-color: var(--primary-border);
+}
 
 .table-wrap { overflow-x: auto; margin: 1.45rem 0; border-radius: 14px; border: 1px solid var(--border-strong); }
 .article table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.8; margin: 0; }

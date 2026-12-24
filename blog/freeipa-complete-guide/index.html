@@ -125,10 +125,12 @@
           <article class="article">
             <h1 id="راهنمای-جامع-freeipa-از-صفر-تا-صد-مدیریت-هویت-و-دسترسی-متمرکز-در-لینوکس">راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت و دسترسی متمرکز در لینوکس</h1>
 <h2 id="۱-freeipa-چیست-و-دقیقا-چه-مشکلی-را-حل-میکند-توضیح-از-صفر-صفر">۱. FreeIPA چیست و دقیقاً چه مشکلی را حل می‌کند؟ (توضیح از صفرِ صفر)</h2>
-<p>تصور کنید شرکت <strong>نوا تک (NovaTech)</strong> رشد کرده و حالا <strong>۴۰ سرور لینوکسی</strong> (وب‌سرور، دیتابیس، مانیتورینگ، داکر، گیت‌لب و…) و <strong>۳۰ مهندس و توسعه‌دهنده</strong> دارد. بدون سیستم مدیریت هویت متمرکز:
-- هر وقت کارمند جدیدی استخدام شود، باید روی ۴۰ سرور جداگانه <code>useradd</code> و کلید SSH و دسترسی <code>sudo</code> بسازید!
-- هر وقت کارمندی از شرکت برود، اگر فقط از روی <strong>یک سرور</strong> یادتان برود اکانتش را پاک کنید، یک حفره‌ی امنیتی خطرناک جا می‌ماند!
-- صدور گواهی TLS برای سرویس‌های داخلی و مدیریت رمزها تبدیل به کابوس می‌شود.</p>
+<p>تصور کنید شرکت <strong>نوا تک (NovaTech)</strong> رشد کرده و حالا <strong>۴۰ سرور لینوکسی</strong> (وب‌سرور، دیتابیس، مانیتورینگ، داکر، گیت‌لب و…) و <strong>۳۰ مهندس و توسعه‌دهنده</strong> دارد. بدون سیستم مدیریت هویت متمرکز:</p>
+<ul>
+<li>هر وقت کارمند جدیدی استخدام شود، باید روی ۴۰ سرور جداگانه <code>useradd</code> و کلید SSH و دسترسی <code>sudo</code> بسازید!</li>
+<li>هر وقت کارمندی از شرکت برود، اگر فقط از روی <strong>یک سرور</strong> یادتان برود اکانتش را پاک کنید، یک حفره‌ی امنیتی خطرناک جا می‌ماند!</li>
+<li>صدور گواهی TLS برای سرویس‌های داخلی و مدیریت رمزها تبدیل به کابوس می‌شود.</li>
+</ul>
 <p>در دنیای ویندوز این مشکل را <strong>Active Directory (AD)</strong> حل می‌کند. در دنیای لینوکس و یونیکس، پاسخ استاندارد، رایگان و متن‌باز دقیقاً <strong>FreeIPA</strong> است (که نسخه‌ی تجاری Red Hat آن با نام <strong>Red Hat Identity Management — IdM</strong> شناخته می‌شود).</p>
 <blockquote>
 <p><strong>نام IPA از کجا آمده است؟</strong>
@@ -139,19 +141,7 @@
 <hr />
 <h2 id="۲-معماری-رسمی-freeipa-شش-چرخدندهی-قدرتمند-در-یک-بسته">۲. معماری رسمی FreeIPA: شش چرخ‌دنده‌ی قدرتمند در یک بسته!</h2>
 <p>FreeIPA چرخ را از نو اختراع نکرده است؛ بلکه <strong>۶ پروژه‌ی متن‌باز و اثبات‌شده‌ی لینوکسی</strong> را طوری یکپارچه کرده که با یک دستور نصب و از یک <strong>Web UI</strong> و <strong>CLI واحد (<code>ipa</code>)</strong> مدیریت می‌شوند:</p>
-<pre><code class="language-mermaid">flowchart TB
-    subgraph FreeIPA[&quot;🛡️ سرور مرکزی FreeIPA (ipa01.corp.novatech.ir)&quot;]
-        LDAP[&quot;389 Directory Server&lt;br/&gt;(LDAP: کاربران، گروه‌ها، قوانین)&quot;]
-        KRB[&quot;MIT Kerberos (KDC)&lt;br/&gt;(احراز هویت و SSO با Ticket)&quot;]
-        CA[&quot;Dogtag PKI (CA)&lt;br/&gt;(صدور و تمدید خودکار گواهی TLS)&quot;]
-        DNS[&quot;BIND Integrated DNS&lt;br/&gt;(رکوردهای A، PTR و SRV)&quot;]
-        AD[&quot;Samba / Winbind&lt;br/&gt;(پل اتصال Trust با Active Directory)&quot;]
-    end
-
-    Client1[&quot;🐧 سرور وب (SSSD + certmonger)&quot;] &lt;--&gt;|&quot;Kerberos / LDAPS&quot;| FreeIPA
-    Client2[&quot;🐧 سرور دیتابیس (SSSD)&quot;] &lt;--&gt;|&quot;HBAC + Sudo + SSH Keys&quot;| FreeIPA
-    Admin[&quot;👨‍💻 مهندس DevOps&quot;] --&gt;|&quot;Web UI (HTTPS) / ipa CLI&quot;| FreeIPA
-</code></pre>
+<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid-12"><style>#mermaid-12{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#mermaid-12 .error-icon{fill:#faf8ff;}#mermaid-12 .error-text{fill:#050700;stroke:#050700;}#mermaid-12 .edge-thickness-normal{stroke-width:2px;}#mermaid-12 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-12 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-12 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-12 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-12 .marker{fill:#6c24cf;stroke:#6c24cf;}#mermaid-12 .marker.cross{stroke:#6c24cf;}#mermaid-12 svg{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#mermaid-12 .label{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;color:#130829;}#mermaid-12 .cluster-label text{fill:#050700;}#mermaid-12 .cluster-label span,#mermaid-12 p{color:#050700;}#mermaid-12 .label text,#mermaid-12 span,#mermaid-12 p{fill:#130829;color:#130829;}#mermaid-12 .node rect,#mermaid-12 .node circle,#mermaid-12 .node ellipse,#mermaid-12 .node polygon,#mermaid-12 .node path{fill:#f3ecff;stroke:#8136e5;stroke-width:1px;}#mermaid-12 .flowchart-label text{text-anchor:middle;}#mermaid-12 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-12 .node .label{text-align:center;}#mermaid-12 .node.clickable{cursor:pointer;}#mermaid-12 .arrowheadPath{fill:#0b0b0b;}#mermaid-12 .edgePath .path{stroke:#6c24cf;stroke-width:2.0px;}#mermaid-12 .flowchart-link{stroke:#6c24cf;fill:none;}#mermaid-12 .edgeLabel{background-color:#e8fbff;text-align:center;}#mermaid-12 .edgeLabel rect{opacity:0.5;background-color:#e8fbff;fill:#e8fbff;}#mermaid-12 .labelBkg{background-color:rgba(232, 251, 255, 0.5);}#mermaid-12 .cluster rect{fill:#faf8ff;stroke:hsl(257.1428571429, 60%, 88.6274509804%);stroke-width:1px;}#mermaid-12 .cluster text{fill:#050700;}#mermaid-12 .cluster span,#mermaid-12 p{color:#050700;}#mermaid-12 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:12px;background:#faf8ff;border:1px solid hsl(257.1428571429, 60%, 88.6274509804%);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-12 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#130829;}#mermaid-12 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g></g></svg></div>
 <table>
 <thead>
 <tr>
@@ -188,10 +178,12 @@
 </table>
 <hr />
 <h2 id="۳-پیشنیازهای-حیاتی-و-جدول-پورتهای-فایروال-ارتباط-مستقیم-با-network">۳. پیش‌نیازهای حیاتی و جدول پورت‌های فایروال (ارتباط مستقیم با Network+!)</h2>
-<p>قبل از اجرای نصب، <strong>۳ پیش‌نیاز شبکه‌ای</strong> را که در دوره‌ی <a href="/courses/network-plus/08-core-network-services/">Network+</a> یاد گرفتید باید ۱۰۰٪ رعایت کنید:
-1. <strong>نام کامل دامنه‌ای (FQDN) و IP ثابت:</strong> مثلاً <code>ipa01.corp.novatech.ir</code> با IP ثابت <code>10.10.1.42/27</code>. (از پسوند <code>.local</code> برای FreeIPA پرهیز کنید تا با mDNS تداخل نکند!)
-2. <strong>همگام‌سازی دقیق ساعت (NTP / Chrony):</strong> پروتکل <strong>Kerberos</strong> روی اختلاف زمان به شدت حساس است؛ اگر ساعت سرور و کلاینت بیش از <strong>۵ دقیقه</strong> اختلاف داشته باشد، احراز هویت کاملاً شکست می‌خورد!
-3. <strong>باز بودن پورت‌های رسمی در فایروال (<code>firewalld</code>):</strong></p>
+<p>قبل از اجرای نصب، <strong>۳ پیش‌نیاز شبکه‌ای</strong> را که در دوره‌ی <a href="/courses/network-plus/08-core-network-services/">Network+</a> یاد گرفتید باید ۱۰۰٪ رعایت کنید:</p>
+<ol>
+<li><strong>نام کامل دامنه‌ای (FQDN) و IP ثابت:</strong> مثلاً <code>ipa01.corp.novatech.ir</code> با IP ثابت <code>10.10.1.42/27</code>. (از پسوند <code>.local</code> برای FreeIPA پرهیز کنید تا با mDNS تداخل نکند!)</li>
+<li><strong>همگام‌سازی دقیق ساعت (NTP / Chrony):</strong> پروتکل <strong>Kerberos</strong> روی اختلاف زمان به شدت حساس است؛ اگر ساعت سرور و کلاینت بیش از <strong>۵ دقیقه</strong> اختلاف داشته باشد، احراز هویت کاملاً شکست می‌خورد!</li>
+<li><strong>باز بودن پورت‌های رسمی در فایروال (<code>firewalld</code>):</strong></li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -359,18 +351,22 @@ sudo ipa-client-install --mkhomedir
 sudo ipa-replica-install --setup-ca --setup-dns --forwarder=1.1.1.1
 </code></pre>
 <h3 id="۳-اتصال-به-دنیای-ویندوز-active-directory-trust">۳) اتصال به دنیای ویندوز: Active Directory Trust</h3>
-<p>اگر شرکت علاوه بر سرورهای لینوکسی، <strong>Windows Active Directory</strong> هم دارد (مثلاً برای کامپیوترهای مالی و اداری)، نیاز نیست کاربران را دوبار بسازید! با <strong>Cross-Realm Trust</strong>:
-- کاربران ویندوزی همان نام کاربری/رمز AD خودشان را دارند.
-- سرورهای لینوکسی عضو FreeIPA هستند و قوانین HBAC و Sudo روی آن‌ها اعمال می‌شود!</p>
+<p>اگر شرکت علاوه بر سرورهای لینوکسی، <strong>Windows Active Directory</strong> هم دارد (مثلاً برای کامپیوترهای مالی و اداری)، نیاز نیست کاربران را دوبار بسازید! با <strong>Cross-Realm Trust</strong>:</p>
+<ul>
+<li>کاربران ویندوزی همان نام کاربری/رمز AD خودشان را دارند.</li>
+<li>سرورهای لینوکسی عضو FreeIPA هستند و قوانین HBAC و Sudo روی آن‌ها اعمال می‌شود!</li>
+</ul>
 <pre><code class="language-bash"># روی سرور FreeIPA:
 sudo ipa-adtrust-install --netbios-name=NOVATECH
 ipa trust-add --type=ad ad.novatech.ir --admin=Administrator --password
 </code></pre>
 <hr />
 <h2 id="جایگاه-freeipa-در-معماری-شرکت-novatech">🏢 جایگاه FreeIPA در معماری شرکت NovaTech</h2>
-<p>در <strong><code>VLAN 40</code> (اتاق سرور داخلی NovaTech)</strong>:
-- <code>ipa01.corp.novatech.ir</code> (<code>10.10.1.42</code>) و <code>ipa02.corp.novatech.ir</code> (<code>10.10.1.43</code>) به‌صورت <strong>Multi-Master Replica</strong> مدیریت هویت، کلیدهای SSH، DNS داخلی، قوانین HBAC/Sudo و گواهی‌های TLS تمام سرورهای لینوکسی شرکت را بر عهده دارند.
-- این زیرساخت دقیقاً پل ورود ما به <strong>دوره‌ی ۲ (لینوکس LPIC-1)</strong> و <strong>دوره‌ی ۳ (DevOps)</strong> خواهد بود!</p>
+<p>در <strong><code>VLAN 40</code> (اتاق سرور داخلی NovaTech)</strong>:</p>
+<ul>
+<li><code>ipa01.corp.novatech.ir</code> (<code>10.10.1.42</code>) و <code>ipa02.corp.novatech.ir</code> (<code>10.10.1.43</code>) به‌صورت <strong>Multi-Master Replica</strong> مدیریت هویت، کلیدهای SSH، DNS داخلی، قوانین HBAC/Sudo و گواهی‌های TLS تمام سرورهای لینوکسی شرکت را بر عهده دارند.</li>
+<li>این زیرساخت دقیقاً پل ورود ما به <strong>دوره‌ی ۲ (لینوکس LPIC-1)</strong> و <strong>دوره‌ی ۳ (DevOps)</strong> خواهد بود!</li>
+</ul>
 <hr />
 <h2 id="تمرینهای-عملی-freeipa">📝 تمرین‌های عملی FreeIPA</h2>
 <p><strong>تمرین ۱:</strong> نام <code>FreeIPA</code> مخفف چیست و کدام جزء داخلی آن مسئول صدور بلیط احراز هویت (SSO) و کدام جزء مسئول کش کردن اطلاعات روی کلاینت لینوکسی است؟</p>

@@ -127,22 +127,7 @@
 <p>این پروژه تمام مباحثی را که در <strong>۱۲ فصل دوره‌ی Network+</strong> یاد گرفتید (از کابل‌کشی و VLSM تا VLAN، Trunking، Inter-VLAN، OSPF، NAT، DHCP Relay، ACL و عیب‌یابی) در یک سناریوی واقعی به هم گره می‌زند. می‌توانید کل این لابراتوار را مستقیم در <strong>Cisco Packet Tracer</strong> یا <strong>GNS3 / EVE-NG</strong> پیاده‌سازی کنید.</p>
 <hr />
 <h2 id="۱-دیاگرام-کامل-شبکهی-novatech">۱. دیاگرام کامل شبکه‌ی NovaTech</h2>
-<pre><code class="language-mermaid">flowchart TB
-    ISP((&quot;🌐 اینترنت / ISP&lt;br/&gt;Public: 203.0.113.0/30&quot;))
-    ISP ---|&quot;Gi0/0: 203.0.113.2/30&quot;| HQ_R1[&quot;🔀 HQ-R1 (Edge Router + NAT + VPN)&lt;br/&gt;Gi0/1: 172.16.0.1/30&lt;br/&gt;Gi0/2: 10.10.2.33/28 (DMZ)&quot;]
-    ISP ---|&quot;203.0.113.6/30&quot;| BR_R1[&quot;🏢 BR-R1 (شعبه‌ی شیراز)&lt;br/&gt;Gi0/1: 10.20.0.1/27&quot;]
-    HQ_R1 -.-&gt;|&quot;Site-to-Site IPsec VPN&quot;| BR_R1
-
-    HQ_R1 ---|&quot;VLAN 50 (DMZ)&quot;| WebSrv[&quot;🌍 Web Server&lt;br/&gt;10.10.2.35/28&lt;br/&gt;naeim-tech.ir&quot;]
-    HQ_R1 ---|&quot;Transit: 172.16.0.0/30 (OSPF)&quot;| HQ_Core[&quot;⚡ HQ-Core (L3 Switch 3560/3650)&lt;br/&gt;Gi0/24: 172.16.0.2/30&lt;br/&gt;SVIs: VLAN 10,20,30,40,60,99&quot;]
-
-    HQ_Core ===|&quot;LACP Trunk (802.1Q)&quot;| SW_F1[&quot;SW-F1 (طبقه ۱ • 2960)&lt;br/&gt;Finance (VLAN 30) + Guest AP (VLAN 60)&quot;]
-    HQ_Core ===|&quot;LACP Trunk (802.1Q)&quot;| SW_F2[&quot;SW-F2 (طبقه ۲ • 2960)&lt;br/&gt;Engineering (VLAN 20)&quot;]
-    HQ_Core ===|&quot;LACP Trunk (802.1Q)&quot;| SW_F3[&quot;SW-F3 (طبقه ۳ • 2960)&lt;br/&gt;IT (VLAN 10) + Servers (VLAN 40)&quot;]
-
-    SW_F3 ---|&quot;Access VLAN 40&quot;| Srv1[&quot;🖥️ SRV-CORE-01&lt;br/&gt;10.10.1.40/27&lt;br/&gt;DNS + DHCP + NTP&quot;]
-    SW_F3 ---|&quot;Access VLAN 40&quot;| Srv2[&quot;📊 SRV-MON-01&lt;br/&gt;10.10.1.45/27&lt;br/&gt;Syslog + SNMPv3&quot;]
-</code></pre>
+<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid-12"><style>#mermaid-12{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#mermaid-12 .error-icon{fill:#faf8ff;}#mermaid-12 .error-text{fill:#050700;stroke:#050700;}#mermaid-12 .edge-thickness-normal{stroke-width:2px;}#mermaid-12 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-12 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-12 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-12 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-12 .marker{fill:#6c24cf;stroke:#6c24cf;}#mermaid-12 .marker.cross{stroke:#6c24cf;}#mermaid-12 svg{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#mermaid-12 .label{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;color:#130829;}#mermaid-12 .cluster-label text{fill:#050700;}#mermaid-12 .cluster-label span,#mermaid-12 p{color:#050700;}#mermaid-12 .label text,#mermaid-12 span,#mermaid-12 p{fill:#130829;color:#130829;}#mermaid-12 .node rect,#mermaid-12 .node circle,#mermaid-12 .node ellipse,#mermaid-12 .node polygon,#mermaid-12 .node path{fill:#f3ecff;stroke:#8136e5;stroke-width:1px;}#mermaid-12 .flowchart-label text{text-anchor:middle;}#mermaid-12 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-12 .node .label{text-align:center;}#mermaid-12 .node.clickable{cursor:pointer;}#mermaid-12 .arrowheadPath{fill:#0b0b0b;}#mermaid-12 .edgePath .path{stroke:#6c24cf;stroke-width:2.0px;}#mermaid-12 .flowchart-link{stroke:#6c24cf;fill:none;}#mermaid-12 .edgeLabel{background-color:#e8fbff;text-align:center;}#mermaid-12 .edgeLabel rect{opacity:0.5;background-color:#e8fbff;fill:#e8fbff;}#mermaid-12 .labelBkg{background-color:rgba(232, 251, 255, 0.5);}#mermaid-12 .cluster rect{fill:#faf8ff;stroke:hsl(257.1428571429, 60%, 88.6274509804%);stroke-width:1px;}#mermaid-12 .cluster text{fill:#050700;}#mermaid-12 .cluster span,#mermaid-12 p{color:#050700;}#mermaid-12 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:12px;background:#faf8ff;border:1px solid hsl(257.1428571429, 60%, 88.6274509804%);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-12 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#130829;}#mermaid-12 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g></g></svg></div>
 <hr />
 <h2 id="۲-جدول-مرجع-آدرسدهی-ipam">۲. جدول مرجع آدرس‌دهی (IPAM)</h2>
 <table>

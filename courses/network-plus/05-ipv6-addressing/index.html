@@ -197,9 +197,11 @@
 </blockquote>
 <hr />
 <h2 id="۵۲-ساختار-۱۲۸-بیتی-ipv6-و-دو-قانون-خلاصهنویسی">۵.۲ ساختار ۱۲۸ بیتی IPv6 و دو قانون خلاصه‌نویسی</h2>
-<p>یک آدرس <strong>IPv6</strong> دقیقاً <strong>۱۲۸ بیت</strong> است ($2^{128} \approx 3.4 \times 10^{38}$ — یعنی آن‌قدر زیاد که به هر دانه شن روی زمین میلیون‌ها IP می‌رسد!).
-- به <strong>۸ بلاک (Hextet) ۱۶ بیتی</strong> تقسیم می‌شود (هر بلاک = ۴ رقم هگزادسیمال) و با دونقطه (<code>:</code>) جدا می‌شوند:
-  <code>2001:0db8:0000:0000:0000:0000:0014:0001</code></p>
+<p>یک آدرس <strong>IPv6</strong> دقیقاً <strong>۱۲۸ بیت</strong> است ($2^{128} \approx 3.4 \times 10^{38}$ — یعنی آن‌قدر زیاد که به هر دانه شن روی زمین میلیون‌ها IP می‌رسد!).</p>
+<ul>
+<li>به <strong>۸ بلاک (Hextet) ۱۶ بیتی</strong> تقسیم می‌شود (هر بلاک = ۴ رقم هگزادسیمال) و با دونقطه (<code>:</code>) جدا می‌شوند:
+  <code>2001:0db8:0000:0000:0000:0000:0014:0001</code></li>
+</ul>
 <h3 id="دو-قانون-استاندارد-خلاصهنویسی-rfc-5952">دو قانون استاندارد خلاصه‌نویسی (RFC 5952)</h3>
 <ol>
 <li><strong>قانون ۱ — حذف صفرهای سمت چپ (Leading Zeros) در هر بلاک:</strong>
@@ -210,14 +212,18 @@
    - اگر دو گروه صفر با طول برابر داشتید، اولی از سمت چپ به <code>::</code> تبدیل می‌شود.</li>
 </ol>
 <h3 id="چطور-یک-آدرس-خلاصهشده-را-دوباره-کامل-expand-کنیم">چطور یک آدرس خلاصه‌شده را دوباره کامل (Expand) کنیم؟</h3>
-<p>بشمارید چند بلاک می‌بینید؛ کمبودش تا <strong>۸ بلاک</strong> دقیقاً تعداد <code>0000</code>هایی است که داخل <code>::</code> پنهان شده‌اند!
-- مثال: <code>fd00:1010:20::1</code> دارای ۴ بلاک قابل مشاهده است ← پس <code>::</code> برابر ۴ بلاک <code>0000</code> است:
-  <code>fd00:1010:0020:0000:0000:0000:0000:0001</code></p>
+<p>بشمارید چند بلاک می‌بینید؛ کمبودش تا <strong>۸ بلاک</strong> دقیقاً تعداد <code>0000</code>هایی است که داخل <code>::</code> پنهان شده‌اند!</p>
+<ul>
+<li>مثال: <code>fd00:1010:20::1</code> دارای ۴ بلاک قابل مشاهده است ← پس <code>::</code> برابر ۴ بلاک <code>0000</code> است:
+  <code>fd00:1010:0020:0000:0000:0000:0000:0001</code></li>
+</ul>
 <hr />
 <h2 id="۵۳-پیشوند-64-و-انواع-آدرس-در-ipv6">۵.۳ پیشوند <code>/64</code> و انواع آدرس در IPv6</h2>
-<p>در IPv6 تقریباً تمام شبکه‌های محلی (LAN) پیشوند استاندارد <strong><code>/64</code></strong> دارند:
-- <strong>۶۴ بیت اول (۴ بلاک اول):</strong> شناسه‌ی شبکه (<strong>Network Prefix</strong> — در Global Unicast شامل <code>48</code> بیت Global Routing Prefix + <strong><code>16</code> بیت Subnet ID</strong>).
-- <strong>۶۴ بیت دوم (۴ بلاک آخر):</strong> شناسه‌ی دستگاه (<strong>Interface ID</strong>).</p>
+<p>در IPv6 تقریباً تمام شبکه‌های محلی (LAN) پیشوند استاندارد <strong><code>/64</code></strong> دارند:</p>
+<ul>
+<li><strong>۶۴ بیت اول (۴ بلاک اول):</strong> شناسه‌ی شبکه (<strong>Network Prefix</strong> — در Global Unicast شامل <code>48</code> بیت Global Routing Prefix + <strong><code>16</code> بیت Subnet ID</strong>).</li>
+<li><strong>۶۴ بیت دوم (۴ بلاک آخر):</strong> شناسه‌ی دستگاه (<strong>Interface ID</strong>).</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -277,18 +283,20 @@
 </blockquote>
 <hr />
 <h2 id="۵۴-پیکربندی-خودکار-slaac-eui-64-و-dhcpv6">۵.۴ پیکربندی خودکار (SLAAC، EUI-64 و DHCPv6)</h2>
-<p>یکی از بهترین ویژگی‌های IPv6، <strong>پیکربندی خودکار بدون نیاز به سرور DHCP</strong> است:
-- <strong>SLAAC (Stateless Address Autoconfiguration):</strong>
+<p>یکی از بهترین ویژگی‌های IPv6، <strong>پیکربندی خودکار بدون نیاز به سرور DHCP</strong> است:</p>
+<ul>
+<li><strong>SLAAC (Stateless Address Autoconfiguration):</strong>
   1. کلاینت پیام <strong>RS (Router Solicitation)</strong> می‌فرستد: <em>«روتری اینجا هست؟»</em>
   2. روتر با پیام <strong>RA (Router Advertisement)</strong> پیشوند <code>/64</code> شبکه و آدرس Link-Local خودش (به‌عنوان Gateway) را اعلام می‌کند.
-  3. کلاینت خودش ۶۴ بیت دوم (Interface ID) را تولید کرده و بلافاصله صاحب IP می‌شود!
-- <strong>روش EUI-64 (ساختن Interface ID 64 بیتی از MAC 48 بیتی):</strong>
+  3. کلاینت خودش ۶۴ بیت دوم (Interface ID) را تولید کرده و بلافاصله صاحب IP می‌شود!</li>
+<li><strong>روش EUI-64 (ساختن Interface ID 64 بیتی از MAC 48 بیتی):</strong>
   1. آدرس MAC را از وسط نصف کنید و <strong><code>FF:FE</code></strong> وسطش بگذارید:
      <code>00:1A:2B:3C:4D:5E</code> ⟶ <code>001A:2BFF:FE3C:4D5E</code>
   2. بیت هفتم از چپ (بیت دومِ رقم هگز دوم) را <strong>برعکس (Invert)</strong> کنید:
      <code>00</code> (<code>0000 0000</code>) ⟶ <code>02</code> (<code>0000 0010</code>)
-  3. نتیجه: <strong><code>021a:2bff:fe3c:4d5e</code></strong> <em>(در سیستم‌عامل‌های مدرن برای حفظ حریم خصوصی، به‌جای EUI-64 از آدرس تصادفی موقت هم استفاده می‌شود).</em>
-- <strong>DHCPv6:</strong> وقتی سازمان کنترل متمرکز (ثبت دقیق Leaseها، تنظیم DNS و گزینه‌های خاص) می‌خواهد، کنار SLAAC یا به‌صورت کامل (Stateful) از DHCPv6 استفاده می‌کند.</p>
+  3. نتیجه: <strong><code>021a:2bff:fe3c:4d5e</code></strong> <em>(در سیستم‌عامل‌های مدرن برای حفظ حریم خصوصی، به‌جای EUI-64 از آدرس تصادفی موقت هم استفاده می‌شود).</em></li>
+<li><strong>DHCPv6:</strong> وقتی سازمان کنترل متمرکز (ثبت دقیق Leaseها، تنظیم DNS و گزینه‌های خاص) می‌خواهد، کنار SLAAC یا به‌صورت کامل (Stateful) از DHCPv6 استفاده می‌کند.</li>
+</ul>
 <hr />
 <h2 id="۵۵-روشهای-گذار-از-ipv4-به-ipv6-همزیستی-در-دنیای-واقعی">۵.۵ روش‌های گذار از IPv4 به IPv6 (همزیستی در دنیای واقعی)</h2>
 <ol>
@@ -310,12 +318,14 @@ dig AAAA google.com +short
 </code></pre>
 <hr />
 <h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
-<p>در شبکه‌ی <strong>NovaTech</strong> از روز اول با <strong>Dual-Stack</strong> طراحی کردیم تا برای آینده آماده باشد:
-- بلوک داخلی اختصاصی دفتر تهران: <strong><code>fd00:1010::/48</code></strong> (نوع ULA)
-- هر VLAN دقیقاً شماره‌ی خودش را در بلاک چهارم (Subnet ID 16 بیتی) می‌گیرد!
-  - <code>VLAN 10</code> (IT): <code>fd00:1010:10::/64</code> (Gateway: <code>fd00:1010:10::1</code>)
-  - <code>VLAN 20</code> (Engineering): <code>fd00:1010:20::/64</code> (Gateway: <code>fd00:1010:20::1</code>)
-  - <code>VLAN 50</code> (DMZ): <code>fd00:1010:50::/64</code></p>
+<p>در شبکه‌ی <strong>NovaTech</strong> از روز اول با <strong>Dual-Stack</strong> طراحی کردیم تا برای آینده آماده باشد:</p>
+<ul>
+<li>بلوک داخلی اختصاصی دفتر تهران: <strong><code>fd00:1010::/48</code></strong> (نوع ULA)</li>
+<li>هر VLAN دقیقاً شماره‌ی خودش را در بلاک چهارم (Subnet ID 16 بیتی) می‌گیرد!</li>
+<li><code>VLAN 10</code> (IT): <code>fd00:1010:10::/64</code> (Gateway: <code>fd00:1010:10::1</code>)</li>
+<li><code>VLAN 20</code> (Engineering): <code>fd00:1010:20::/64</code> (Gateway: <code>fd00:1010:20::1</code>)</li>
+<li><code>VLAN 50</code> (DMZ): <code>fd00:1010:50::/64</code></li>
+</ul>
 <hr />
 <h2 id="تمرینهای-فصل-۵">📝 تمرین‌های فصل ۵</h2>
 <p><strong>تمرین ۱:</strong> آدرس <code>2001:0db8:0000:0000:00a0:0000:0000:0005</code> را به کوتاه‌ترین شکل استاندارد خلاصه کنید.</p>

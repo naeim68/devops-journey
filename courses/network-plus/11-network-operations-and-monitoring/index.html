@@ -214,13 +214,15 @@
 </ul>
 <hr />
 <h2 id="۱۱۳-مستندسازی-مدیریت-تغییر-change-management-و-چرخهی-عمر">۱۱.۳ مستندسازی، مدیریت تغییر (Change Management) و چرخه‌ی عمر</h2>
-<p>اگر فردا مهندس شبکه به مرخصی برود، آیا نفر بعدی می‌داند کدام کابل به کدام VLAN رفته؟ بدون مستندات نه!
-1. <strong>دیاگرام منطقی (Logical):</strong> VLANها، IPها، سابنت‌ها، OSPF و قوانین فایروال.
-2. <strong>دیاگرام فیزیکی و نقشه‌ی رک (Physical / Rack Diagram):</strong> شماره‌ی پورت‌های Patch Panel، مسیر کابل‌ها و چیدمان <code>U</code>های رک.
-3. <strong>IPAM (IP Address Management):</strong> ابزار متمرکز مدیریت IP و VLAN مثل <strong>NetBox</strong> (به‌جای فایل اکسل قدیمی).
-4. <strong>SOP (Standard Operating Procedure):</strong> دستورالعمل دقیق و گام‌به‌گام کارهای تکراری.
-5. <strong>Change Management:</strong> هر تغییر حساس (آپدیت فایروال، تغییر مسیر) باید در <strong>پنجره‌ی نگهداری (Maintenance Window)</strong>، با <strong>برنامه‌ی بازگشت (Rollback Plan)</strong> و تست قبلی انجام شود.
-6. <strong>Lifecycle Management:</strong> پیگیری تاریخ <strong>EoL (End of Life)</strong> و <strong>EoS (End of Support)</strong> تجهیزات تا دستگاه بدون آپدیت امنیتی در شبکه باقی نماند.</p>
+<p>اگر فردا مهندس شبکه به مرخصی برود، آیا نفر بعدی می‌داند کدام کابل به کدام VLAN رفته؟ بدون مستندات نه!</p>
+<ol>
+<li><strong>دیاگرام منطقی (Logical):</strong> VLANها، IPها، سابنت‌ها، OSPF و قوانین فایروال.</li>
+<li><strong>دیاگرام فیزیکی و نقشه‌ی رک (Physical / Rack Diagram):</strong> شماره‌ی پورت‌های Patch Panel، مسیر کابل‌ها و چیدمان <code>U</code>های رک.</li>
+<li><strong>IPAM (IP Address Management):</strong> ابزار متمرکز مدیریت IP و VLAN مثل <strong>NetBox</strong> (به‌جای فایل اکسل قدیمی).</li>
+<li><strong>SOP (Standard Operating Procedure):</strong> دستورالعمل دقیق و گام‌به‌گام کارهای تکراری.</li>
+<li><strong>Change Management:</strong> هر تغییر حساس (آپدیت فایروال، تغییر مسیر) باید در <strong>پنجره‌ی نگهداری (Maintenance Window)</strong>، با <strong>برنامه‌ی بازگشت (Rollback Plan)</strong> و تست قبلی انجام شود.</li>
+<li><strong>Lifecycle Management:</strong> پیگیری تاریخ <strong>EoL (End of Life)</strong> و <strong>EoS (End of Support)</strong> تجهیزات تا دستگاه بدون آپدیت امنیتی در شبکه باقی نماند.</li>
+</ol>
 <hr />
 <h2 id="۱۱۴-مانیتورینگ-baseline-snmpv3-syslog-و-netflow">۱۱.۴ مانیتورینگ، Baseline، SNMPv3، Syslog و NetFlow</h2>
 <p>قبل از هر چیز باید وضعیت عادی شبکه را در طول یک هفته‌ی معمولی اندازه بگیرید (<strong>Baseline</strong>)؛ مثلاً بدانید مصرف عادی CPU روتر ۱۵٪ و پهنای باند ۲۰٪ است. آن‌وقت اگر ناگهان CPU شد ۸۵٪، فوری می‌فهمید اتفاق غیرعادی افتاده!</p>
@@ -317,11 +319,13 @@
 </table>
 <hr />
 <h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
-<p>در <strong><code>VLAN 40</code></strong> سرور مانیتورینگ <code>SRV-MON-01</code> (<code>10.10.1.45</code>) را قرار می‌دهیم:
-1. تمام سوییچ‌ها و روترها لاگ‌های سطح <code>Warning (4)</code> و بحرانی‌تر را به <code>10.10.1.45:514</code> می‌فرستند.
-2. وضعیت پورت‌ها و ترافیک LACP با <strong>SNMPv3</strong> پایش می‌شود (و در دوره‌ی DevOps با Prometheus/Grafana داشبوردش را می‌سازیم).
-3. کانفیگ تجهیزات هر شب خودکار بکاپ‌گیری شده و در Git ذخیره می‌شود.
-4. طرح توسعه‌ی پایداری NovaTech: جفت Core/Router با <strong>VRRP</strong> و دو خط ISP با هدف <strong>SLA 99.9%</strong> و <strong>RTO زیر ۱۵ دقیقه</strong>.</p>
+<p>در <strong><code>VLAN 40</code></strong> سرور مانیتورینگ <code>SRV-MON-01</code> (<code>10.10.1.45</code>) را قرار می‌دهیم:</p>
+<ol>
+<li>تمام سوییچ‌ها و روترها لاگ‌های سطح <code>Warning (4)</code> و بحرانی‌تر را به <code>10.10.1.45:514</code> می‌فرستند.</li>
+<li>وضعیت پورت‌ها و ترافیک LACP با <strong>SNMPv3</strong> پایش می‌شود (و در دوره‌ی DevOps با Prometheus/Grafana داشبوردش را می‌سازیم).</li>
+<li>کانفیگ تجهیزات هر شب خودکار بکاپ‌گیری شده و در Git ذخیره می‌شود.</li>
+<li>طرح توسعه‌ی پایداری NovaTech: جفت Core/Router با <strong>VRRP</strong> و دو خط ISP با هدف <strong>SLA 99.9%</strong> و <strong>RTO زیر ۱۵ دقیقه</strong>.</li>
+</ol>
 <hr />
 <h2 id="تمرینهای-فصل-۱۱">📝 تمرین‌های فصل ۱۱</h2>
 <p><strong>تمرین ۱:</strong> مدیر مالی NovaTech می‌گوید: «اگر سرور مالی بسوزد، باید حداکثر ظرف ۲ ساعت سیستم برگردد و نباید بیش از ۳۰ دقیقه از تراکنش‌ها از بین برود.» مقادیر <strong>RTO</strong> و <strong>RPO</strong> چیست؟</p>

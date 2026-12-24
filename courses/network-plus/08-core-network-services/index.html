@@ -129,14 +129,7 @@
 <h2 id="۸۱-سرویس-dhcp-چگونه-دستگاه-شما-خودکار-ip-میگیرد">۸.۱ سرویس DHCP (چگونه دستگاه شما خودکار IP می‌گیرد؟)</h2>
 <p>تصور کنید در شرکت <strong>NovaTech</strong> با ۱۱۰ کارمند و ۶۰ مهمان، هر روز مجبور بودید دستی روی تک‌تک لپ‌تاپ‌ها و موبایل‌ها IP، Subnet Mask، Gateway و DNS وارد کنید! <strong>DHCP (UDP 67 سرور / UDP 68 کلاینت)</strong> این کار را در کمتر از یک ثانیه خودکار انجام می‌دهد.</p>
 <h3 id="فرآیند-۴-مرحلهای-dora-باید-مثل-اسمتان-بلد-باشید">فرآیند ۴ مرحله‌ای DORA (باید مثل اسمتان بلد باشید!)</h3>
-<pre><code class="language-mermaid">sequenceDiagram
-    participant C as کلاینت جدید (0.0.0.0)
-    participant S as DHCP Server (10.10.1.40)
-    C-&gt;&gt;S: 1. Discover (Broadcast: «کسی هست به من IP بدهد؟»)
-    S-&gt;&gt;C: 2. Offer («بله! IP 10.10.0.15 با Lease ۸ روزه چطور است؟»)
-    C-&gt;&gt;S: 3. Request (Broadcast: «قبول است، همین را برای من ثبت کن!»)
-    S-&gt;&gt;C: 4. ACK («ثبت شد! این هم Gateway و DNS تو.»)
-</code></pre>
+<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="sequence" role="graphics-document document" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="100%" id="mermaid-12"><style>#mermaid-12{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#mermaid-12 .error-icon{fill:#faf8ff;}#mermaid-12 .error-text{fill:#050700;stroke:#050700;}#mermaid-12 .edge-thickness-normal{stroke-width:2px;}#mermaid-12 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-12 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-12 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-12 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-12 .marker{fill:#6c24cf;stroke:#6c24cf;}#mermaid-12 .marker.cross{stroke:#6c24cf;}#mermaid-12 svg{font-family:'Vazirmatn','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#mermaid-12 .actor{stroke:#8136e5;fill:#f3ecff;}#mermaid-12 text.actor&gt;tspan{fill:#130829;stroke:none;}#mermaid-12 .actor-line{stroke:grey;}#mermaid-12 .messageLine0{stroke-width:1.5;stroke-dasharray:none;stroke:#130829;}#mermaid-12 .messageLine1{stroke-width:1.5;stroke-dasharray:2,2;stroke:#130829;}#mermaid-12 #arrowhead path{fill:#130829;stroke:#130829;}#mermaid-12 .sequenceNumber{fill:#93db30;}#mermaid-12 #sequencenumber{fill:#130829;}#mermaid-12 #crosshead path{fill:#130829;stroke:#130829;}#mermaid-12 .messageText{fill:#130829;stroke:none;}#mermaid-12 .labelBox{stroke:#8136e5;fill:#f3ecff;}#mermaid-12 .labelText,#mermaid-12 .labelText&gt;tspan{fill:#130829;stroke:none;}#mermaid-12 .loopText,#mermaid-12 .loopText&gt;tspan{fill:#130829;stroke:none;}#mermaid-12 .loopLine{stroke-width:2px;stroke-dasharray:2,2;stroke:#8136e5;fill:#8136e5;}#mermaid-12 .note{stroke:hsl(52.6829268293, 60%, 73.9215686275%);fill:#fff5ad;}#mermaid-12 .noteText,#mermaid-12 .noteText&gt;tspan{fill:#333;stroke:none;}#mermaid-12 .activation0{fill:#e8fbff;stroke:hsl(190.4347826087, 100%, 85.4901960784%);}#mermaid-12 .activation1{fill:#e8fbff;stroke:hsl(190.4347826087, 100%, 85.4901960784%);}#mermaid-12 .activation2{fill:#e8fbff;stroke:hsl(190.4347826087, 100%, 85.4901960784%);}#mermaid-12 .actorPopupMenu{position:absolute;}#mermaid-12 .actorPopupMenuPanel{position:absolute;fill:#f3ecff;box-shadow:0px 8px 16px 0px rgba(0,0,0,0.2);filter:drop-shadow(3px 5px 2px rgb(0 0 0 / 0.4));}#mermaid-12 .actor-man line{stroke:#8136e5;fill:#f3ecff;}#mermaid-12 .actor-man circle,#mermaid-12 line{stroke:#8136e5;fill:#f3ecff;stroke-width:2px;}#mermaid-12 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g></g></svg></div>
 <h3 id="۵-مفهوم-کلیدی-تنظیم-dhcp-و-یک-اشتباه-رایج-مبتدیها">۵ مفهوم کلیدی تنظیم DHCP (و یک اشتباه رایج مبتدی‌ها!)</h3>
 <ol>
 <li><strong>Scope / Pool:</strong> بازه‌ی آدرس‌هایی که سرور مجاز به پخش کردن است (مثلاً <code>10.10.0.10 – 10.10.0.60</code>).</li>
@@ -236,10 +229,12 @@ dig -x 1.1.1.1 +short     # تست Reverse DNS (PTR)
 </code></pre>
 <hr />
 <h2 id="۸۳-همگامسازی-زمان-با-ntp-چرا-چند-دقیقه-اختلاف-ساعت-فاجعه-است">۸.۳ همگام‌سازی زمان با NTP (چرا چند دقیقه اختلاف ساعت فاجعه است؟)</h2>
-<p>اگر ساعت یک سرور فقط ۵ دقیقه با بقیه‌ی شبکه عقب یا جلو باشد:
-- ورود کاربران به <strong>Active Directory (Kerberos)</strong> فوراً خطا می‌دهد!
-- گواهی‌های <strong>HTTPS/TLS</strong> نامعتبر شناخته می‌شوند!
-- هنگام حمله یا خرابی، ترتیب زمانی لاگ‌ها بین فایروال و سرورها قاطی می‌شود!</p>
+<p>اگر ساعت یک سرور فقط ۵ دقیقه با بقیه‌ی شبکه عقب یا جلو باشد:</p>
+<ul>
+<li>ورود کاربران به <strong>Active Directory (Kerberos)</strong> فوراً خطا می‌دهد!</li>
+<li>گواهی‌های <strong>HTTPS/TLS</strong> نامعتبر شناخته می‌شوند!</li>
+<li>هنگام حمله یا خرابی، ترتیب زمانی لاگ‌ها بین فایروال و سرورها قاطی می‌شود!</li>
+</ul>
 <p><strong>NTP (UDP 123)</strong> زمان را در سلسله‌مراتب <strong>Stratum</strong> دقیق نگه می‌دارد:
 - <strong>Stratum 0:</strong> ساعت اتمی یا GPS.
 - <strong>Stratum 1:</strong> سرورهای مستقیم متصل به Stratum 0.
@@ -247,9 +242,11 @@ dig -x 1.1.1.1 +short     # تست Reverse DNS (PTR)
 <em>(برای دقت در حد نانوثانیه در شبکه‌های مالی/مخابراتی از <strong>PTP</strong> استفاده می‌شود).</em></p>
 <hr />
 <h2 id="۸۴-پروتکل-arp-پل-بین-ip-و-mac-در-شبکهی-محلی">۸.۴ پروتکل ARP (پل بین IP و MAC در شبکه‌ی محلی)</h2>
-<p>سیستم شما IP گیت‌وی (<code>10.10.0.1</code>) را می‌داند، اما برای ارسال فریم در لایه ۲ حتماً به <strong>MAC Address</strong> آن نیاز دارد:
-1. سیستم یک <strong>ARP Request (Broadcast)</strong> در LAN می‌فرستد: <em>«هر کس IP <code>10.10.0.1</code> را دارد، MAC خودش را بگوید!»</em>
-2. روتر با یک <strong>ARP Reply (Unicast)</strong> جواب می‌دهد و سیستم آن را چند دقیقه در <strong>ARP Cache</strong> ذخیره می‌کند.</p>
+<p>سیستم شما IP گیت‌وی (<code>10.10.0.1</code>) را می‌داند، اما برای ارسال فریم در لایه ۲ حتماً به <strong>MAC Address</strong> آن نیاز دارد:</p>
+<ol>
+<li>سیستم یک <strong>ARP Request (Broadcast)</strong> در LAN می‌فرستد: <em>«هر کس IP <code>10.10.0.1</code> را دارد، MAC خودش را بگوید!»</em></li>
+<li>روتر با یک <strong>ARP Reply (Unicast)</strong> جواب می‌دهد و سیستم آن را چند دقیقه در <strong>ARP Cache</strong> ذخیره می‌کند.</li>
+</ol>
 <pre><code class="language-bash"># مشاهده‌ی جدول ARP همین الان روی سیستم شما (ویندوز و لینوکس):
 arp -a
 # پاک‌سازی کش ARP در ویندوز (با دسترسی Admin):

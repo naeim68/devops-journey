@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
 import html
 import http.server
 import json
@@ -22,6 +23,8 @@ import math
 import re
 import shutil
 import socketserver
+import subprocess
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -34,6 +37,7 @@ BLOG = DOCS / "blog"
 LABS = ROOT / "labs"
 ASSETS_OUT = ROOT / "assets"
 COVERS_DIR = ASSETS_OUT / "covers"
+DIAGRAMS_DIR = ASSETS_OUT / "diagrams"
 COURSES_OUT = ROOT / "courses"
 
 SITE_NAME = "نعیم تک"
@@ -1039,6 +1043,15 @@ i[class*="fa-"] {
   margin: 1.55rem 0;
   overflow-x: auto;
 }
+.mermaid svg {
+  height: auto;
+  max-width: 100%;
+  display: inline-block;
+}
+[data-theme="dark"] .mermaid-static {
+  background: #f5f2fc;
+  border-color: var(--primary-border);
+}
 
 .table-wrap { overflow-x: auto; margin: 1.45rem 0; border-radius: 14px; border: 1px solid var(--border-strong); }
 .article table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.8; margin: 0; }
@@ -1623,6 +1636,137 @@ def extract_faq_pairs(body: str) -> list[tuple[str, str]]:
     return pairs
 
 
+def mermaid_hash(code: str) -> str:
+    norm = "\n".join(line.rstrip() for line in code.strip().splitlines())
+    return hashlib.sha256(norm.encode("utf-8")).hexdigest()[:12]
+
+
+def ensure_mermaid_svgs(pages: list[dict[str, Any]]) -> None:
+    DIAGRAMS_DIR.mkdir(parents=True, exist_ok=True)
+    needed: dict[str, str] = {}
+    for p in pages:
+        for m in re.finditer(r"```mermaid\r?\n([\s\S]*?)```", p["body"]):
+            code = m.group(1).strip()
+            h = mermaid_hash(code)
+            if not (DIAGRAMS_DIR / f"{h}.svg").exists():
+                needed[h] = code
+    if not needed:
+        return
+
+    browser_bin = None
+    for candidate in (
+        Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"),
+        Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
+    ):
+        if candidate.exists():
+            browser_bin = str(candidate)
+            break
+    if not browser_bin:
+        print(f"[WARN] No headless Chrome/Edge found to pre-render {len(needed)} Mermaid diagram(s); using client fallback.")
+        return
+
+    blocks_html = "\n".join(
+        f'<div class="m-slot" data-hash="{h}"><div class="mermaid">{html.escape(code)}</div></div>'
+        for h, code in needed.items()
+    )
+    batch_page = f"""<!doctype html>
+<html lang="fa" dir="ltr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face {{
+  font-family: 'Vazirmatn';
+  src: url('/assets/vendor/fonts/Vazirmatn-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+}}
+body {{ font-family: 'Vazirmatn', Tahoma, sans-serif; margin: 0; padding: 20px; }}
+</style>
+</head>
+<body>
+{blocks_html}
+<script src="/assets/vendor/mermaid/mermaid.min.js"></script>
+<script>
+(async () => {{
+  await (document.fonts ? document.fonts.ready : Promise.resolve());
+  window.mermaid.initialize({{
+    startOnLoad: false,
+    deterministicIds: true,
+    theme: 'base',
+    themeVariables: {{
+      fontFamily: "'Vazirmatn', 'JetBrains Mono', Tahoma, sans-serif",
+      primaryColor: '#f3ecff',
+      primaryTextColor: '#130829',
+      primaryBorderColor: '#8136e5',
+      lineColor: '#6c24cf',
+      secondaryColor: '#e8fbff',
+      tertiaryColor: '#faf8ff'
+    }}
+  }});
+  for (const slot of document.querySelectorAll('.m-slot')) {{
+    const h = slot.dataset.hash;
+    const node = slot.querySelector('.mermaid');
+    window.mermaid.initialize({{
+      startOnLoad: false,
+      deterministicIds: true,
+      deterministicIDSeed: h,
+      theme: 'base',
+      themeVariables: {{
+        fontFamily: "'Vazirmatn', 'JetBrains Mono', Tahoma, sans-serif",
+        primaryColor: '#f3ecff',
+        primaryTextColor: '#130829',
+        primaryBorderColor: '#8136e5',
+        lineColor: '#6c24cf',
+        secondaryColor: '#e8fbff',
+        tertiaryColor: '#faf8ff'
+      }}
+    }});
+    await window.mermaid.run({{ nodes: [node] }});
+  }}
+  document.body.setAttribute('data-done', '1');
+}})();
+</script>
+</body>
+</html>"""
+
+    tmp_html = DIAGRAMS_DIR / "_render_batch.html"
+    tmp_html.write_text(batch_page, encoding="utf-8")
+
+    class QuietHandler(http.server.SimpleHTTPRequestHandler):
+        def __init__(self, *a: Any, **kw: Any) -> None:
+            super().__init__(*a, directory=str(ROOT), **kw)
+
+        def log_message(self, *a: Any) -> None:
+            pass
+
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), QuietHandler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        cmd = [
+            browser_bin,
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--window-size=1400,2000",
+            "--virtual-time-budget=9000",
+            "--dump-dom",
+            f"http://127.0.0.1:{port}/assets/diagrams/_render_batch.html",
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
+        dom = res.stdout
+        saved = 0
+        for m in re.finditer(r'<div class="m-slot" data-hash="([0-9a-f]+)">[\s\S]*?(<svg\b[\s\S]*?</svg>)\s*</div>\s*</div>', dom):
+            h, svg = m.group(1), m.group(2)
+            (DIAGRAMS_DIR / f"{h}.svg").write_text(svg, encoding="utf-8")
+            saved += 1
+        print(f"Pre-rendered {saved}/{len(needed)} Mermaid diagram(s) to static SVG (0 KB client JS needed).")
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+        if tmp_html.exists():
+            tmp_html.unlink()
+
+
 def convert_markdown(body: str, src_path: Path, src_to_href: dict[Path, str]) -> str:
     body = re.sub(r"<details(\s*>)", r'<details markdown="1"\1', body)
     md = markdown.Markdown(
@@ -1630,6 +1774,21 @@ def convert_markdown(body: str, src_path: Path, src_to_href: dict[Path, str]) ->
         extension_configs={"toc": {"slugify": slugify_unicode}},
     )
     rendered = md.convert(body)
+
+    def inline_cached_mermaid(m: re.Match[str]) -> str:
+        raw_code = html.unescape(m.group(1)).strip()
+        h = mermaid_hash(raw_code)
+        svg_path = DIAGRAMS_DIR / f"{h}.svg"
+        if svg_path.exists():
+            svg = svg_path.read_text(encoding="utf-8").strip()
+            return f'<div class="mermaid mermaid-static" data-processed="true">{svg}</div>'
+        return m.group(0)
+
+    rendered = re.sub(
+        r'<pre><code class="language-mermaid">([\s\S]*?)</code></pre>',
+        inline_cached_mermaid,
+        rendered,
+    )
 
     def rewrite_md_href(m: re.Match[str]) -> str:
         target = m.group(1) + ".md"
@@ -1982,6 +2141,7 @@ def build_site() -> int:
         bp["num"] = "ویژه"
     all_course_pages = net_pages + lab_pages
     all_pages = all_course_pages + blog_pages
+    ensure_mermaid_svgs(all_pages)
     src_to_href = {p["src"].resolve(): p["href"] for p in all_pages}
 
     total_minutes = sum(p["minutes"] for p in all_course_pages)

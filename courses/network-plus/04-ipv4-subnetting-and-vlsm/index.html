@@ -175,24 +175,30 @@
 - <code>4</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>3</code> · <code>2</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>1</code> · <code>1</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>0</code>
 - نتیجه: <code>231</code> = <strong><code>11100111</code></strong></p>
 <h3 id="روش-برعکس-تبدیل-دودویی-به-دسیمال">روش برعکس: تبدیل دودویی به دسیمال</h3>
-<p>فقط ارزش مکانی خانه‌هایی را که <strong><code>1</code></strong> هستند با هم جمع کنید!
-- مثال: <code>11110000</code> ⟶ $128 + 64 + 32 + 16 = \mathbf{240}$
-- مثال: <code>00001010</code> ⟶ $8 + 2 = \mathbf{10}$</p>
+<p>فقط ارزش مکانی خانه‌هایی را که <strong><code>1</code></strong> هستند با هم جمع کنید!</p>
+<ul>
+<li>مثال: <code>11110000</code> ⟶ $128 + 64 + 32 + 16 = \mathbf{240}$</li>
+<li>مثال: <code>00001010</code> ⟶ $8 + 2 = \mathbf{10}$</li>
+</ul>
 <hr />
 <h2 id="۴۲-ساختار-ipv4-netid-hostid-و-subnet-mask">۴.۲ ساختار IPv4، NetID، HostID و Subnet Mask</h2>
 <p>یک آدرس <strong>IPv4</strong> دقیقاً <strong>۳۲ بیت</strong> است (۴ بخش ۸ بیتی به نام <strong>Octet</strong> که با نقطه جدا می‌شوند، مثل <code>192.168.100.1</code>). کل فضای ممکن آن برابر است با:
 $$2^{32} = 4,294,967,296 \text{ آدرس}$$</p>
 <p><em>(اصلاح تاریخی از جزوه: ذخیره‌ی مرکزی IANA در فوریه‌ی <strong>۲۰۱۱</strong> به پایان رسید؛ راه‌حل کوتاه‌مدت <strong>NAT</strong> و راه‌حل بلندمدت <strong>IPv6</strong> شد.)</em></p>
-<p>هر آدرس IP مثل آدرس پستی دو قسمت دارد:
-- <strong>NetID (بخش شبکه):</strong> مثل <strong>نام خیابان</strong> — تمام کامپیوترهای یک LAN باید NetID یکسان داشته باشند.
-- <strong>HostID (بخش میزبان):</strong> مثل <strong>پلاک خانه</strong> — درون یک شبکه باید برای هر دستگاه یکتا باشد.</p>
+<p>هر آدرس IP مثل آدرس پستی دو قسمت دارد:</p>
+<ul>
+<li><strong>NetID (بخش شبکه):</strong> مثل <strong>نام خیابان</strong> — تمام کامپیوترهای یک LAN باید NetID یکسان داشته باشند.</li>
+<li><strong>HostID (بخش میزبان):</strong> مثل <strong>پلاک خانه</strong> — درون یک شبکه باید برای هر دستگاه یکتا باشد.</li>
+</ul>
 <h3 id="subnet-mask-چیست-و-چه-کاری-میکند">Subnet Mask چیست و چه کاری می‌کند؟</h3>
-<p>به‌تنهایی از روی عدد <code>192.168.100.1</code> نمی‌توان فهمید کدام بخش «نام خیابان» و کدام بخش «پلاک خانه» است! <strong>Subnet Mask</strong> این مرز را مشخص می‌کند و به دو شکل نوشته می‌شود:
-1. <strong>Slash Notation (CIDR):</strong> مثلاً <code>/24</code> یعنی ۲۴ بیت سمت چپ NetID و $32 - 24 = 8$ بیت سمت راست HostID است.
-2. <strong>Dotted Decimal:</strong> به تعداد بیت‌های NetID عدد <strong><code>1</code></strong> و برای HostID عدد <strong><code>0</code></strong> می‌گذاریم و هر ۸ بیت را دسیمال می‌خوانیم:
+<p>به‌تنهایی از روی عدد <code>192.168.100.1</code> نمی‌توان فهمید کدام بخش «نام خیابان» و کدام بخش «پلاک خانه» است! <strong>Subnet Mask</strong> این مرز را مشخص می‌کند و به دو شکل نوشته می‌شود:</p>
+<ol>
+<li><strong>Slash Notation (CIDR):</strong> مثلاً <code>/24</code> یعنی ۲۴ بیت سمت چپ NetID و $32 - 24 = 8$ بیت سمت راست HostID است.</li>
+<li><strong>Dotted Decimal:</strong> به تعداد بیت‌های NetID عدد <strong><code>1</code></strong> و برای HostID عدد <strong><code>0</code></strong> می‌گذاریم و هر ۸ بیت را دسیمال می‌خوانیم:
    - <code>/24</code> ⟶ <code>11111111.11111111.11111111.00000000</code> ⟶ <strong><code>255.255.255.0</code></strong>
    - <code>/26</code> ⟶ <code>11111111.11111111.11111111.11000000</code> ⟶ <strong><code>255.255.255.192</code></strong>
-   - <code>/28</code> ⟶ <code>11111111.11111111.11111111.11110000</code> ⟶ <strong><code>255.255.255.240</code></strong></p>
+   - <code>/28</code> ⟶ <code>11111111.11111111.11111111.11110000</code> ⟶ <strong><code>255.255.255.240</code></strong></li>
+</ol>
 <h3 id="عملیات-and-چطور-کامپیوتر-میفهمد-مقصد-داخل-شبکهی-خودش-است-یا-بیرون">عملیات AND (چطور کامپیوتر می‌فهمد مقصد داخل شبکه‌ی خودش است یا بیرون؟)</h3>
 <p>در منطق دودویی، عمل <strong>AND</strong> فقط وقتی خروجی <strong><code>1</code></strong> می‌دهد که <strong>هر دو بیت <code>1</code> باشند</strong> (<code>1 AND 1 = 1</code>، بقیه‌ی حالت‌ها <code>0</code>). کامپیوتر IP را با Mask خودش AND می‌کند تا <strong>Network Number (NN)</strong> را به دست آورد:</p>
 <pre><code class="language-text">IP Address:   192.168.100. 20   →  ... . 00010100
@@ -206,12 +212,14 @@ Network ID:   192.168.100.  0   →  ... . 00000000
 </ul>
 <hr />
 <h2 id="۴۳-جدول-جادویی-سابنتینگ-و-تکنیک-۱۵-ثانیهای-block-size">۴.۳ جدول جادویی سابنتینگ و تکنیک ۱۵ ثانیه‌ای (Block Size)</h2>
-<p>برای هر سابنت ۵ عدد حیاتی باید حساب شود (اگر $h = 32 - \text{prefix}$ تعداد بیت‌های Host باشد):
-1. <strong>Network Number (NN):</strong> اولین آدرس (همه‌ی بیت‌های Host صفر) — قابل دادن به کامپیوتر <strong>نیست</strong>.
-2. <strong>Broadcast Address (BC):</strong> آخرین آدرس (همه‌ی بیت‌های Host یک) — ارسال به همه‌ی سیستم‌های همان شبکه؛ قابل دادن به کامپیوتر <strong>نیست</strong>.
-3. <strong>First Valid IP:</strong> یک عدد بعد از NN (<code>NN + 1</code>).
-4. <strong>Last Valid IP:</strong> یک عدد قبل از BC (<code>BC - 1</code>).
-5. <strong>تعداد هاست معتبر (Usable Hosts):</strong> برابر $2^h - 2$ (چون NN و BC رزرو هستند).</p>
+<p>برای هر سابنت ۵ عدد حیاتی باید حساب شود (اگر $h = 32 - \text{prefix}$ تعداد بیت‌های Host باشد):</p>
+<ol>
+<li><strong>Network Number (NN):</strong> اولین آدرس (همه‌ی بیت‌های Host صفر) — قابل دادن به کامپیوتر <strong>نیست</strong>.</li>
+<li><strong>Broadcast Address (BC):</strong> آخرین آدرس (همه‌ی بیت‌های Host یک) — ارسال به همه‌ی سیستم‌های همان شبکه؛ قابل دادن به کامپیوتر <strong>نیست</strong>.</li>
+<li><strong>First Valid IP:</strong> یک عدد بعد از NN (<code>NN + 1</code>).</li>
+<li><strong>Last Valid IP:</strong> یک عدد قبل از BC (<code>BC - 1</code>).</li>
+<li><strong>تعداد هاست معتبر (Usable Hosts):</strong> برابر $2^h - 2$ (چون NN و BC رزرو هستند).</li>
+</ol>
 <h3 id="جدول-طلایی-سابنتینگ-24-تا-30-۹۰-کار-روزمرهی-شما">جدول طلایی سابنتینگ (<code>/24</code> تا <code>/30</code> — ۹۰٪ کار روزمره‌ی شما!)</h3>
 <table>
 <thead>
