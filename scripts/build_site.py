@@ -1725,14 +1725,19 @@ def mermaid_hash(code: str) -> str:
 
 def ensure_mermaid_svgs(pages: list[dict[str, Any]]) -> None:
     DIAGRAMS_DIR.mkdir(parents=True, exist_ok=True)
+    active_hashes: set[str] = set()
     needed: dict[str, str] = {}
     for p in pages:
         for m in re.finditer(r"```mermaid\r?\n([\s\S]*?)```", p["body"]):
             code = m.group(1).strip()
             h = mermaid_hash(code)
+            active_hashes.add(h)
             svg_file = DIAGRAMS_DIR / f"{h}.svg"
             if not svg_file.exists() or "viewBox=" not in svg_file.read_text(encoding="utf-8"):
                 needed[h] = code
+    for old_svg in DIAGRAMS_DIR.glob("*.svg"):
+        if old_svg.stem not in active_hashes:
+            old_svg.unlink()
     if not needed:
         return
 
@@ -2303,6 +2308,67 @@ def build_site() -> int:
         )
         content_html = convert_markdown(page["body"], page["src"], src_to_href)
 
+        if is_blog:
+            aside_html = f"""
+          <div class="side-card">
+            <h2 class="side-heading"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> در این مقاله می‌خوانید</h2>
+            <ul id="tocList" class="toc-list"></ul>
+          </div>
+
+          <div class="side-card">
+            <h2 class="side-heading">{sidebar_list_title}</h2>
+            <label for="sideSearch" class="visually-hidden">فیلتر فهرست</label>
+            <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر سریع…" autocomplete="off">
+            <ul id="syllabusList" class="syllabus-list">{"".join(syl_items)}</ul>
+          </div>
+
+          <div class="side-card tinted">
+            <h2 class="side-heading"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> مطالعه‌ی تکمیلی (اختیاری)</h2>
+            <p style="margin:0 0 .85rem;font-size:.85rem;color:var(--fg-secondary);line-height:1.85">
+              این مقاله کاملاً مستقل و بدون پیش‌نیاز است. اگر دوست دارید مفاهیم پایه مثل DNS، پورت‌ها، فایروال و VLAN را هم از صفر یاد بگیرید، دوره‌ی رایگان +Network را ببینید.
+            </p>
+            <a class="btn-nt btn-nt-dark w-100" style="font-size:.85rem;padding:.5rem" href="/courses/network-plus/00-roadmap-and-scenario/">
+              مشاهده‌ی دوره‌ی رایگان +Network <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="side-card">
+            <div class="share-row">
+              <button id="copyLinkBtn" type="button"><i class="fa-solid fa-link" aria-hidden="true"></i> کپی لینک</button>
+              <button type="button" onclick="window.scrollTo({{top:0,behavior:'smooth'}})"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> بالا</button>
+            </div>
+          </div>"""
+        else:
+            aside_html = f"""
+          <div class="side-card tinted">
+            <h2 class="side-heading"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> پروژه‌ی یکپارچه‌ی NovaTech</h2>
+            <p style="margin:0 0 .85rem;font-size:.86rem;color:var(--fg-secondary);line-height:1.85">
+              تمام مباحث این بخش روی شبکه‌ی واقعی شرکت نوا تک پیاده‌سازی می‌شود.
+            </p>
+            <a class="btn-nt btn-nt-dark w-100" style="font-size:.86rem;padding:.52rem" href="/courses/labs/novatech-capstone-lab/">
+              مشاهده‌ی لابراتوار کامل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="side-card">
+            <h2 class="side-heading"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> در این مقاله می‌خوانید</h2>
+            <ul id="tocList" class="toc-list"></ul>
+          </div>
+
+          <div class="side-card">
+            <h2 class="side-heading">{sidebar_list_title}</h2>
+            <label for="sideSearch" class="visually-hidden">فیلتر فهرست</label>
+            <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر سریع…" autocomplete="off">
+            <ul id="syllabusList" class="syllabus-list">{"".join(syl_items)}</ul>
+          </div>
+
+          <div class="side-card">
+            <div class="share-row">
+              <button id="copyLinkBtn" type="button"><i class="fa-solid fa-link" aria-hidden="true"></i> کپی لینک</button>
+              <button type="button" onclick="window.scrollTo({{top:0,behavior:'smooth'}})"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> بالا</button>
+            </div>
+          </div>"""
+
         body_html = f"""
   <div class="container-xxl main-container px-3 px-md-4">
     <nav class="breadcrumbs" aria-label="مسیر صفحه">
@@ -2348,35 +2414,7 @@ def build_site() -> int:
       </div>
 
       <div class="col-12 col-lg-4">
-        <aside class="article-aside" aria-label="فهرست و دسترسی سریع">
-          <div class="side-card tinted">
-            <h2 class="side-heading"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> پروژه‌ی یکپارچه‌ی NovaTech</h2>
-            <p style="margin:0 0 .85rem;font-size:.86rem;color:var(--fg-secondary);line-height:1.85">
-              تمام مباحث این بخش روی شبکه‌ی واقعی شرکت نوا تک پیاده‌سازی می‌شود.
-            </p>
-            <a class="btn-nt btn-nt-dark w-100" style="font-size:.86rem;padding:.52rem" href="/courses/labs/novatech-capstone-lab/">
-              مشاهده‌ی لابراتوار کامل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-            </a>
-          </div>
-
-          <div class="side-card">
-            <h2 class="side-heading"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> در این مقاله می‌خوانید</h2>
-            <ul id="tocList" class="toc-list"></ul>
-          </div>
-
-          <div class="side-card">
-            <h2 class="side-heading">{sidebar_list_title}</h2>
-            <label for="sideSearch" class="visually-hidden">فیلتر فهرست</label>
-            <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر سریع…" autocomplete="off">
-            <ul id="syllabusList" class="syllabus-list">{"".join(syl_items)}</ul>
-          </div>
-
-          <div class="side-card">
-            <div class="share-row">
-              <button id="copyLinkBtn" type="button"><i class="fa-solid fa-link" aria-hidden="true"></i> کپی لینک</button>
-              <button type="button" onclick="window.scrollTo({{top:0,behavior:'smooth'}})"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> بالا</button>
-            </div>
-          </div>
+        <aside class="article-aside" aria-label="فهرست و دسترسی سریع">{aside_html}
         </aside>
       </div>
     </div>

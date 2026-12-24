@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس | نعیم تک</title>
-  <meta name="description" content="آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.">
+  <meta name="description" content="آموزش کاملاً مستقل و گام‌به‌گام FreeIPA از صفرِ صفر بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM): معماری ۶ جزء اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، راه‌اندازی لابراتوار ۲ ماشین مجازی، مدیریت کاربران و کلید SSH، قوانین HBAC و Sudo متمرکز، 2FA، گواهی خودکار TLS، Replica و اتصال به Active Directory.">
   <meta name="keywords" content="CompTIA Network+, N10-009, FreeIPA, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -24,7 +24,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
   <meta property="og:title" content="راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس | نعیم تک">
-  <meta property="og:description" content="آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.">
+  <meta property="og:description" content="آموزش کاملاً مستقل و گام‌به‌گام FreeIPA از صفرِ صفر بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM): معماری ۶ جزء اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، راه‌اندازی لابراتوار ۲ ماشین مجازی، مدیریت کاربران و کلید SSH، قوانین HBAC و Sudo متمرکز، 2FA، گواهی خودکار TLS، Replica و اتصال به Active Directory.">
   <meta property="og:url" content="https://naeim-tech.ir/blog/freeipa-complete-guide/">
   <meta property="og:image" content="https://naeim-tech.ir/assets/covers/freeipa-complete-guide.jpg">
   <meta property="og:image:width" content="1200">
@@ -33,7 +33,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس | نعیم تک">
-  <meta name="twitter:description" content="آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.">
+  <meta name="twitter:description" content="آموزش کاملاً مستقل و گام‌به‌گام FreeIPA از صفرِ صفر بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM): معماری ۶ جزء اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، راه‌اندازی لابراتوار ۲ ماشین مجازی، مدیریت کاربران و کلید SSH، قوانین HBAC و Sudo متمرکز، 2FA، گواهی خودکار TLS، Replica و اتصال به Active Directory.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/covers/freeipa-complete-guide.jpg">
 
   <!-- Local Bootstrap 5.3 RTL + Local Font Awesome 6 (non-blocking) + Theme CSS -->
@@ -42,9 +42,9 @@
   <noscript><link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css"></noscript>
   <link rel="stylesheet" href="/assets/style.css">
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "description": "آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.", "inLanguage": "fa", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "timeRequired": "PT13M", "image": "https://naeim-tech.ir/assets/covers/freeipa-complete-guide.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/blog/freeipa-complete-guide/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir", "logo": {"@type": "ImageObject", "url": "https://naeim-tech.ir/assets/logo.png"}}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "description": "آموزش کاملاً مستقل و گام‌به‌گام FreeIPA از صفرِ صفر بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM): معماری ۶ جزء اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، راه‌اندازی لابراتوار ۲ ماشین مجازی، مدیریت کاربران و کلید SSH، قوانین HBAC و Sudo متمرکز، 2FA، گواهی خودکار TLS، Replica و اتصال به Active Directory.", "inLanguage": "fa", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "timeRequired": "PT21M", "image": "https://naeim-tech.ir/assets/covers/freeipa-complete-guide.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/blog/freeipa-complete-guide/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir", "logo": {"@type": "ImageObject", "url": "https://naeim-tech.ir/assets/logo.png"}}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "مقالات تخصصی", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 3, "name": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "item": "https://naeim-tech.ir/blog/freeipa-complete-guide/"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "تفاوت FreeIPA با Active Directory چیست؟", "acceptedAnswer": {"@type": "Answer", "text": "Active Directory محصول تجاری مایکروسافت و محور شبکه‌های ویندوزی (با Group Policy برای ویندوز) است؛ FreeIPA معادل رایگان و متن‌باز آن برای دنیای لینوکس/یونیکس است که مدیریت متمرکز SSH، Sudo، HBAC، SELinux و گواهی‌های TLS را بومی پشتیبانی می‌کند و می‌تواند با AD نیز Trust برقرار کند."}}, {"@type": "Question", "name": "آیا می‌توانم FreeIPA را روی یک ماشین مجازی کوچک (VirtualBox / KVM) یا کانتینر برای تمرین نصب کنم؟", "acceptedAnswer": {"@type": "Answer", "text": "بله! یک ماشین مجازی Rocky Linux 9 با حداقل ۲ گیگابایت رم (پیشنهاد ۴ گیگابایت) برای سرور FreeIPA و یک ماشین مجازی سبک (۱ گیگابایت رم) برای کلاینت کافی است. همچنین ایمیج رسمی کانتینری quay.io/freeipa/freeipa-server:rocky-9 برای تست سریع با Podman/Docker منتشر شده است."}}, {"@type": "Question", "name": "اگر سرور FreeIPA موقتاً خاموش شود، کاربران لینوکس دیگر نمی‌توانند لاگین کنند؟", "acceptedAnswer": {"@type": "Answer", "text": "خیر؛ سرویس SSSD روی کلاینت‌ها اطلاعات احراز هویت را امن کش (Cache) می‌کند، بنابراین کاربرانی که قبلاً روی آن سرور وارد شده‌اند همچنان می‌توانند به صورت Offline لاگین کنند تا سرور برگردد."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "تفاوت FreeIPA با Active Directory چیست؟", "acceptedAnswer": {"@type": "Answer", "text": "Active Directory محصول تجاری مایکروسافت و مخصوص مدیریت متمرکز شبکه‌ها و کلاینت‌های ویندوزی است؛ FreeIPA راهکار رایگان و متن‌باز استاندارد برای دنیای لینوکس و یونیکس است که مدیریت متمرکز کلیدهای SSH، قوانین Sudo، کنترل دسترسی HBAC و صدور خودکار گواهی‌های TLS لینوکسی را بومی انجام می‌دهد و در عین حال می‌تواند با Active Directory نیز ارتباط Trust برقرار کند."}}, {"@type": "Question", "name": "آیا برای یادگیری و تمرین FreeIPA به سرور قوی نیاز دارم؟", "acceptedAnswer": {"@type": "Answer", "text": "خیر؛ یک ماشین مجازی Rocky Linux 9 یا AlmaLinux 9 با حداقل ۲ گیگابایت رم (پیشنهادی ۴ گیگابایت) برای سرور FreeIPA و یک ماشین مجازی سبک با ۱ گیگابایت رم برای کلاینت کاملاً کافی است. همچنین می‌توانید از کانتینر رسمی quay.io/freeipa/freeipa-server:rocky-9 در Docker یا Podman استفاده کنید."}}, {"@type": "Question", "name": "اگر سرور مرکزی FreeIPA موقتاً خاموش یا از شبکه قطع شود، آیا کاربران لینوکس قفل می‌شوند؟", "acceptedAnswer": {"@type": "Answer", "text": "خیر؛ سرویس SSSD روی تمام کلاینت‌های لینوکسی اطلاعات هویت و دسترسی را به شکل امن کش (Cache) می‌کند، بنابراین کاربرانی که پیش‌تر وارد سرور شده‌اند حتی در زمان قطعی موقت سرور مرکزی نیز می‌توانند به صورت Offline لاگین کنند."}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent">پرش به محتوای اصلی</a>
@@ -104,11 +104,11 @@
             <span class="badge-free">رایگان • فارسی</span>
           </div>
           <h1>راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس</h1>
-          <p class="article-hero-summary">آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.</p>
+          <p class="article-hero-summary">آموزش کاملاً مستقل و گام‌به‌گام FreeIPA از صفرِ صفر بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM): معماری ۶ جزء اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، راه‌اندازی لابراتوار ۲ ماشین مجازی، مدیریت کاربران و کلید SSH، قوانین HBAC و Sudo متمرکز، 2FA، گواهی خودکار TLS، Replica و اتصال به Active Directory.</p>
           <div class="article-meta-bar">
             <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> زمان مطالعه: 13 دقیقه</span>
-            <span><i class="fa-solid fa-file-lines" aria-hidden="true"></i> بر پایه‌ی مستندات رسمی freeipa.org + سناریوی عملی سرورهای NovaTech</span>
+            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> زمان مطالعه: 21 دقیقه</span>
+            <span><i class="fa-solid fa-file-lines" aria-hidden="true"></i> راهنمای مستقل و بدون پیش‌نیاز • منطبق بر مستندات رسمی freeipa.org</span>
             <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-24</span>
           </div>
         </div>
@@ -125,278 +125,355 @@
         <main class="article-main">
           <article class="article">
             <h1 id="راهنمای-جامع-freeipa-از-صفر-تا-صد-مدیریت-هویت-و-دسترسی-متمرکز-در-لینوکس">راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت و دسترسی متمرکز در لینوکس</h1>
+<blockquote>
+<p><strong>این مقاله کاملاً مستقل و بدون پیش‌نیاز است:</strong> برای یادگیری و اجرای تمام مراحل این راهنما به هیچ دوره‌ی قبلی نیاز ندارید؛ تمام مفاهیم پایه‌ای (مثل نام دامنه، همگام‌سازی ساعت، گواهی امنیتی و پورت‌ها) به زبان ساده در خود مقاله توضیح داده شده‌اند و در انتهای مقاله نیز نحوه‌ی جای‌گذاری آن در یک شبکه‌ی سازمانی بزرگ را بررسی می‌کنیم.</p>
+</blockquote>
+<hr />
 <h2 id="۱-freeipa-چیست-و-دقیقا-چه-مشکلی-را-حل-میکند-توضیح-از-صفر-صفر">۱. FreeIPA چیست و دقیقاً چه مشکلی را حل می‌کند؟ (توضیح از صفرِ صفر)</h2>
-<p>تصور کنید شرکت <strong>نوا تک (NovaTech)</strong> رشد کرده و حالا <strong>۴۰ سرور لینوکسی</strong> (وب‌سرور، دیتابیس، مانیتورینگ، داکر، گیت‌لب و…) و <strong>۳۰ مهندس و توسعه‌دهنده</strong> دارد. بدون سیستم مدیریت هویت متمرکز:</p>
+<p>تصور کنید مدیریت زیرساخت یک تیم فنی را بر عهده دارید که <strong>۲۰ یا ۴۰ سرور لینوکسی</strong> (سرور وب، دیتابیس، مانیتورینگ، داکر، گیت‌لب و…) و <strong>۳۰ توسعه‌دهنده و مهندس سیستم</strong> دارد. اگر سیستم مدیریت هویت متمرکز نداشته باشید، با سه کابوس روزمره روبه‌رو می‌شوید:</p>
 <ul>
-<li>هر وقت کارمند جدیدی استخدام شود، باید روی ۴۰ سرور جداگانه <code>useradd</code> و کلید SSH و دسترسی <code>sudo</code> بسازید!</li>
-<li>هر وقت کارمندی از شرکت برود، اگر فقط از روی <strong>یک سرور</strong> یادتان برود اکانتش را پاک کنید، یک حفره‌ی امنیتی خطرناک جا می‌ماند!</li>
-<li>صدور گواهی TLS برای سرویس‌های داخلی و مدیریت رمزها تبدیل به کابوس می‌شود.</li>
+<li><strong>کابوس استخدام فرد جدید:</strong> هر بار که یک همکار جدید به تیم اضافه می‌شود، باید به ۴۰ سرور تک‌به‌تک SSH بزنید، دستور <code>useradd</code> اجرا کنید، کلید عمومی SSH او را در <code>~/.ssh/authorized_keys</code> کپی کنید و فایل <code>/etc/sudoers</code> را ویرایش نمایید!</li>
+<li><strong>کابوس امنیتی خروج کارمند:</strong> وقتی فردی از تیم جدا می‌شود، اگر فقط از روی <strong>یک سرور</strong> فراموش کنید حساب کاربری یا کلید SSH او را پاک کنید، یک حفره‌ی امنیتی خطرناک جا می‌ماند!</li>
+<li><strong>کابوس رمزها و گواهی‌های داخلی:</strong> هر کاربر روی هر سرور رمز متفاوتی می‌گذارد و صدور و تمدید گواهی HTTPS/TLS برای سرویس‌های داخلی به کاری طاقت‌فرسا تبدیل می‌شود.</li>
 </ul>
-<p>در دنیای ویندوز این مشکل را <strong>Active Directory (AD)</strong> حل می‌کند. در دنیای لینوکس و یونیکس، پاسخ استاندارد، رایگان و متن‌باز دقیقاً <strong>FreeIPA</strong> است (که نسخه‌ی تجاری Red Hat آن با نام <strong>Red Hat Identity Management — IdM</strong> شناخته می‌شود).</p>
+<p>در دنیای ویندوز این مشکل را <strong>Microsoft Active Directory (AD)</strong> حل می‌کند. در دنیای لینوکس و یونیکس، پاسخ استاندارد، رایگان و متن‌باز دقیقاً <strong>FreeIPA</strong> است (که شرکت Red Hat نسخه‌ی پشتیبانی تجاری همین پروژه را با نام <strong>Red Hat Identity Management — IdM</strong> عرضه می‌کند).</p>
 <blockquote>
 <p><strong>نام IPA از کجا آمده است؟</strong></p>
 <ul>
-<li><strong>I = Identity (هویت):</strong> مدیریت مرکزی کاربران، گروه‌ها، سرورها (Hosts) و سرویس‌ها.</li>
-<li><strong>P = Policy (سیاست‌ها):</strong> کنترل دقیق اینکه <em>چه کسی</em>، <em>به کدام سرور</em> (<strong>HBAC</strong>) و با <em>چه دستوراتی</em> (<strong>Sudo</strong>) دسترسی داشته باشد + سیاست رمز و 2FA.</li>
-<li><strong>A = Audit (حسابرسی و امنیت):</strong> ثبت رخدادها، احراز هویت بلیط‌محور (<strong>Kerberos SSO</strong>) و گواهی‌های دیجیتال (<strong>PKI/CA</strong>).</li>
+<li><strong>I = Identity (هویت):</strong> یک دفترچه‌ی مرکزی برای ثبت تمام کاربران، گروه‌ها، سرورها (Hosts) و سرویس‌ها.</li>
+<li><strong>P = Policy (سیاست و قوانین):</strong> تعیین دقیق اینکه <em>چه کسی</em>، <em>اجازه‌ی ورود به کدام سرور</em> (<strong>HBAC</strong>) و <em>اجازه‌ی اجرای چه دستورات مدیریتی</em> (<strong>Sudo</strong>) را داشته باشد + سیاست پیچیدگی رمز و ورود دومرحله‌ای (<strong>2FA</strong>).</li>
+<li><strong>A = Audit (حسابرسی و امنیت):</strong> احراز هویت امن بدون ارسال رمز عبور روی شبکه (<strong>Kerberos SSO</strong>) و صدور خودکار گواهی دیجیتال (<strong>PKI / CA</strong>).</li>
 </ul>
 </blockquote>
 <hr />
 <h2 id="۲-معماری-رسمی-freeipa-شش-چرخدندهی-قدرتمند-در-یک-بسته">۲. معماری رسمی FreeIPA: شش چرخ‌دنده‌ی قدرتمند در یک بسته!</h2>
-<p>FreeIPA چرخ را از نو اختراع نکرده است؛ بلکه <strong>۶ پروژه‌ی متن‌باز و اثبات‌شده‌ی لینوکسی</strong> را طوری یکپارچه کرده که با یک دستور نصب و از یک <strong>Web UI</strong> و <strong>CLI واحد (<code>ipa</code>)</strong> مدیریت می‌شوند:</p>
-<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="-8 -8 730.890625 723.5625" style="max-width: 730.890625px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="m_55c28e8314fa"><style>#m_55c28e8314fa{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#m_55c28e8314fa .error-icon{fill:#faf8ff;}#m_55c28e8314fa .error-text{fill:#050700;stroke:#050700;}#m_55c28e8314fa .edge-thickness-normal{stroke-width:2px;}#m_55c28e8314fa .edge-thickness-thick{stroke-width:3.5px;}#m_55c28e8314fa .edge-pattern-solid{stroke-dasharray:0;}#m_55c28e8314fa .edge-pattern-dashed{stroke-dasharray:3;}#m_55c28e8314fa .edge-pattern-dotted{stroke-dasharray:2;}#m_55c28e8314fa .marker{fill:#6c24cf;stroke:#6c24cf;}#m_55c28e8314fa .marker.cross{stroke:#6c24cf;}#m_55c28e8314fa svg{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#m_55c28e8314fa .label{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;color:#130829;}#m_55c28e8314fa .cluster-label text{fill:#050700;}#m_55c28e8314fa .cluster-label span,#m_55c28e8314fa p{color:#050700;}#m_55c28e8314fa .label text,#m_55c28e8314fa span,#m_55c28e8314fa p{fill:#130829;color:#130829;}#m_55c28e8314fa .node rect,#m_55c28e8314fa .node circle,#m_55c28e8314fa .node ellipse,#m_55c28e8314fa .node polygon,#m_55c28e8314fa .node path{fill:#f3ecff;stroke:#8136e5;stroke-width:1px;}#m_55c28e8314fa .flowchart-label text{text-anchor:middle;}#m_55c28e8314fa .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m_55c28e8314fa .node .label{text-align:center;}#m_55c28e8314fa .node.clickable{cursor:pointer;}#m_55c28e8314fa .arrowheadPath{fill:#0b0b0b;}#m_55c28e8314fa .edgePath .path{stroke:#6c24cf;stroke-width:2.0px;}#m_55c28e8314fa .flowchart-link{stroke:#6c24cf;fill:none;}#m_55c28e8314fa .edgeLabel{background-color:#e8fbff;text-align:center;}#m_55c28e8314fa .edgeLabel rect{opacity:0.5;background-color:#e8fbff;fill:#e8fbff;}#m_55c28e8314fa .labelBkg{background-color:rgba(232, 251, 255, 0.5);}#m_55c28e8314fa .cluster rect{fill:#faf8ff;stroke:hsl(257.1428571429, 60%, 88.6274509804%);stroke-width:1px;}#m_55c28e8314fa .cluster text{fill:#050700;}#m_55c28e8314fa .cluster span,#m_55c28e8314fa p{color:#050700;}#m_55c28e8314fa div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:12px;background:#faf8ff;border:1px solid hsl(257.1428571429, 60%, 88.6274509804%);border-radius:2px;pointer-events:none;z-index:100;}#m_55c28e8314fa .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#130829;}#m_55c28e8314fa :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="6" viewBox="0 0 10 10" class="marker flowchart" id="m_55c28e8314fa_flowchart-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart" id="m_55c28e8314fa_flowchart-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart" id="m_55c28e8314fa_flowchart-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart" id="m_55c28e8314fa_flowchart-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart" id="m_55c28e8314fa_flowchart-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart" id="m_55c28e8314fa_flowchart-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m_55c28e8314fa_flowchart-pointEnd)" marker-start="url(#m_55c28e8314fa_flowchart-pointStart)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Client1 LE-FreeIPA" id="L-Client1-FreeIPA-0" d="M129.25,45.097L129.25,50.447C129.25,55.796,129.25,66.496,145.716,91.914C162.181,117.332,195.113,157.469,211.579,177.537L228.044,197.605"></path><path marker-end="url(#m_55c28e8314fa_flowchart-pointEnd)" marker-start="url(#m_55c28e8314fa_flowchart-pointStart)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Client2 LE-FreeIPA" id="L-Client2-FreeIPA-0" d="M403.195,45.097L403.195,50.447C403.195,55.796,403.195,66.496,403.195,77.195C403.195,87.895,403.195,98.594,403.195,103.944L403.195,109.294"></path><path marker-end="url(#m_55c28e8314fa_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Admin LE-FreeIPA" id="L-Admin-FreeIPA-0" d="M623.984,39.797L623.984,46.03C623.984,52.263,623.984,64.729,616.305,82.575C608.626,100.421,593.267,123.647,585.587,135.26L577.908,146.874"></path></g><g class="edgeLabels"><g transform="translate(129.25, 77.1953125)" class="edgeLabel"><g transform="translate(-62.09375, -12.3984375)" class="label"><foreignObject height="24.796875" width="124.1875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">Kerberos / LDAPS</span></div></foreignObject></g></g><g transform="translate(403.1953125, 77.1953125)" class="edgeLabel"><g transform="translate(-92.015625, -12.3984375)" class="label"><foreignObject height="24.796875" width="184.03125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">HBAC + Sudo + SSH Keys</span></div></foreignObject></g></g><g transform="translate(623.984375, 77.1953125)" class="edgeLabel"><g transform="translate(-90.90625, -12.3984375)" class="label"><foreignObject height="24.796875" width="181.8125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">Web UI (HTTPS) / ipa CLI</span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(243.546875, 106.59375)" class="root"><g class="clusters"><g id="FreeIPA" class="cluster default flowchart-label"><rect height="592.96875" width="343.578125" y="8" x="-11.640625" ry="0" rx="0" style=""></rect><g transform="translate(-11.640625, 8)" class="cluster-label"><foreignObject height="24.796875" width="343.578125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">🛡️ سرور مرکزی FreeIPA (ipa01.corp.novatech.ir)</span></div></foreignObject></g></g></g><g class="edgePaths"></g><g class="edgeLabels"></g><g class="nodes"><g transform="translate(160.1484375, 75.296875)" data-id="LDAP" data-node="true" id="flowchart-LDAP-107" class="node default default flowchart-label"><rect height="64.59375" width="223.984375" y="-32.296875" x="-111.9921875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-104.4921875, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="208.984375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">389 Directory Server<br>(LDAP: کاربران، گروه‌ها، قوانین)</span></div></foreignObject></g></g><g transform="translate(160.1484375, 189.890625)" data-id="KRB" data-node="true" id="flowchart-KRB-108" class="node default default flowchart-label"><rect height="64.59375" width="207.140625" y="-32.296875" x="-103.5703125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-96.0703125, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="192.140625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">MIT Kerberos (KDC)<br>(احراز هویت و SSO با Ticket)</span></div></foreignObject></g></g><g transform="translate(160.1484375, 304.484375)" data-id="CA" data-node="true" id="flowchart-CA-109" class="node default default flowchart-label"><rect height="64.59375" width="243.28125" y="-32.296875" x="-121.640625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-114.140625, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="228.28125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Dogtag PKI (CA)<br>(صدور و تمدید خودکار گواهی TLS)</span></div></foreignObject></g></g><g transform="translate(160.1484375, 419.078125)" data-id="DNS" data-node="true" id="flowchart-DNS-110" class="node default default flowchart-label"><rect height="64.59375" width="188.953125" y="-32.296875" x="-94.4765625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-86.9765625, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="173.953125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">BIND Integrated DNS<br>(رکوردهای A، PTR و SRV)</span></div></foreignObject></g></g><g transform="translate(160.1484375, 533.671875)" data-id="AD" data-node="true" id="flowchart-AD-111" class="node default default flowchart-label"><rect height="64.59375" width="254.296875" y="-32.296875" x="-127.1484375" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-119.6484375, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="239.296875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Samba / Winbind<br>(پل اتصال Trust با Active Directory)</span></div></foreignObject></g></g></g></g><g transform="translate(129.25, 19.8984375)" data-id="Client1" data-node="true" id="flowchart-Client1-112" class="node default default flowchart-label"><rect height="39.796875" width="258.5" y="-19.8984375" x="-129.25" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-121.75, -12.3984375)" style="" class="label"><rect></rect><foreignObject height="24.796875" width="243.5"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">🐧 سرور وب (SSSD + certmonger)</span></div></foreignObject></g></g><g transform="translate(403.1953125, 19.8984375)" data-id="Client2" data-node="true" id="flowchart-Client2-114" class="node default default flowchart-label"><rect height="39.796875" width="189.390625" y="-19.8984375" x="-94.6953125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-87.1953125, -12.3984375)" style="" class="label"><rect></rect><foreignObject height="24.796875" width="174.390625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">🐧 سرور دیتابیس (SSSD)</span></div></foreignObject></g></g><g transform="translate(623.984375, 19.8984375)" data-id="Admin" data-node="true" id="flowchart-Admin-116" class="node default default flowchart-label"><rect height="39.796875" width="152.1875" y="-19.8984375" x="-76.09375" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-68.59375, -12.3984375)" style="" class="label"><rect></rect><foreignObject height="24.796875" width="137.1875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">👨‍💻 مهندس DevOps</span></div></foreignObject></g></g></g></g></g></svg></div>
+<p>FreeIPA چرخ را از نو اختراع نکرده است؛ بلکه <strong>۶ پروژه‌ی متن‌باز و امتحان‌پس‌داده‌ی دنیای لینوکس</strong> را طوری زیر یک سقف یکپارچه کرده که با <strong>یک دستور نصب</strong> راه‌اندازی می‌شوند و از طریق یک <strong>پنل وب زیبا (Web UI)</strong> و یک <strong>ابزار خط فرمان واحد (<code>ipa</code>)</strong> مدیریت می‌گردند:</p>
+<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="-8 -8 901.328125 723.5625" style="max-width: 901.328125px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="m_c66152428e60"><style>#m_c66152428e60{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#m_c66152428e60 .error-icon{fill:#faf8ff;}#m_c66152428e60 .error-text{fill:#050700;stroke:#050700;}#m_c66152428e60 .edge-thickness-normal{stroke-width:2px;}#m_c66152428e60 .edge-thickness-thick{stroke-width:3.5px;}#m_c66152428e60 .edge-pattern-solid{stroke-dasharray:0;}#m_c66152428e60 .edge-pattern-dashed{stroke-dasharray:3;}#m_c66152428e60 .edge-pattern-dotted{stroke-dasharray:2;}#m_c66152428e60 .marker{fill:#6c24cf;stroke:#6c24cf;}#m_c66152428e60 .marker.cross{stroke:#6c24cf;}#m_c66152428e60 svg{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#m_c66152428e60 .label{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;color:#130829;}#m_c66152428e60 .cluster-label text{fill:#050700;}#m_c66152428e60 .cluster-label span,#m_c66152428e60 p{color:#050700;}#m_c66152428e60 .label text,#m_c66152428e60 span,#m_c66152428e60 p{fill:#130829;color:#130829;}#m_c66152428e60 .node rect,#m_c66152428e60 .node circle,#m_c66152428e60 .node ellipse,#m_c66152428e60 .node polygon,#m_c66152428e60 .node path{fill:#f3ecff;stroke:#8136e5;stroke-width:1px;}#m_c66152428e60 .flowchart-label text{text-anchor:middle;}#m_c66152428e60 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m_c66152428e60 .node .label{text-align:center;}#m_c66152428e60 .node.clickable{cursor:pointer;}#m_c66152428e60 .arrowheadPath{fill:#0b0b0b;}#m_c66152428e60 .edgePath .path{stroke:#6c24cf;stroke-width:2.0px;}#m_c66152428e60 .flowchart-link{stroke:#6c24cf;fill:none;}#m_c66152428e60 .edgeLabel{background-color:#e8fbff;text-align:center;}#m_c66152428e60 .edgeLabel rect{opacity:0.5;background-color:#e8fbff;fill:#e8fbff;}#m_c66152428e60 .labelBkg{background-color:rgba(232, 251, 255, 0.5);}#m_c66152428e60 .cluster rect{fill:#faf8ff;stroke:hsl(257.1428571429, 60%, 88.6274509804%);stroke-width:1px;}#m_c66152428e60 .cluster text{fill:#050700;}#m_c66152428e60 .cluster span,#m_c66152428e60 p{color:#050700;}#m_c66152428e60 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:12px;background:#faf8ff;border:1px solid hsl(257.1428571429, 60%, 88.6274509804%);border-radius:2px;pointer-events:none;z-index:100;}#m_c66152428e60 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#130829;}#m_c66152428e60 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="6" viewBox="0 0 10 10" class="marker flowchart" id="m_c66152428e60_flowchart-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart" id="m_c66152428e60_flowchart-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart" id="m_c66152428e60_flowchart-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart" id="m_c66152428e60_flowchart-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart" id="m_c66152428e60_flowchart-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart" id="m_c66152428e60_flowchart-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m_c66152428e60_flowchart-pointEnd)" marker-start="url(#m_c66152428e60_flowchart-pointStart)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Client1 LE-FreeIPA" id="L-Client1-FreeIPA-0" d="M163.469,45.097L163.469,50.447C163.469,55.796,163.469,66.496,193.434,101.067C223.399,135.638,283.33,194.081,313.295,223.302L343.26,252.523"></path><path marker-end="url(#m_c66152428e60_flowchart-pointEnd)" marker-start="url(#m_c66152428e60_flowchart-pointStart)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Client2 LE-FreeIPA" id="L-Client2-FreeIPA-0" d="M505.852,45.097L505.852,50.447C505.852,55.796,505.852,66.496,505.852,77.195C505.852,87.895,505.852,98.594,505.852,103.944L505.852,109.294"></path><path marker-end="url(#m_c66152428e60_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Admin LE-FreeIPA" id="L-Admin-FreeIPA-0" d="M785.047,39.797L785.047,46.03C785.047,52.263,785.047,64.729,765.547,94.282C746.047,123.834,707.048,170.472,687.548,193.792L668.048,217.111"></path></g><g class="edgeLabels"><g transform="translate(163.46875, 77.1953125)" class="edgeLabel"><g transform="translate(-62.09375, -12.3984375)" class="label"><foreignObject height="24.796875" width="124.1875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">Kerberos / LDAPS</span></div></foreignObject></g></g><g transform="translate(505.8515625, 77.1953125)" class="edgeLabel"><g transform="translate(-92.015625, -12.3984375)" class="label"><foreignObject height="24.796875" width="184.03125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">HBAC + Sudo + SSH Keys</span></div></foreignObject></g></g><g transform="translate(785.046875, 77.1953125)" class="edgeLabel"><g transform="translate(-90.90625, -12.3984375)" class="label"><foreignObject height="24.796875" width="181.8125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">Web UI (HTTPS) / ipa CLI</span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(339.5546875, 106.59375)" class="root"><g class="clusters"><g id="FreeIPA" class="cluster default flowchart-label"><rect height="592.96875" width="317.59375" y="8" x="8" ry="0" rx="0" style=""></rect><g transform="translate(17.34375, 8)" class="cluster-label"><foreignObject height="24.796875" width="298.90625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">🛡️ سرور مرکزی FreeIPA (ipa1.idm.lab.lan)</span></div></foreignObject></g></g></g><g class="edgePaths"></g><g class="edgeLabels"></g><g class="nodes"><g transform="translate(166.796875, 75.296875)" data-id="LDAP" data-node="true" id="flowchart-LDAP-0" class="node default default flowchart-label"><rect height="64.59375" width="267.59375" y="-32.296875" x="-133.796875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-126.296875, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="252.59375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">389 Directory Server<br>(LDAP: بانک اطلاعات کاربران و قوانین)</span></div></foreignObject></g></g><g transform="translate(166.796875, 189.890625)" data-id="KRB" data-node="true" id="flowchart-KRB-1" class="node default default flowchart-label"><rect height="64.59375" width="236.203125" y="-32.296875" x="-118.1015625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-110.6015625, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="221.203125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">MIT Kerberos (KDC)<br>(احراز هویت امن و SSO با Ticket)</span></div></foreignObject></g></g><g transform="translate(166.796875, 304.484375)" data-id="CA" data-node="true" id="flowchart-CA-2" class="node default default flowchart-label"><rect height="64.59375" width="243.28125" y="-32.296875" x="-121.640625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-114.140625, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="228.28125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Dogtag PKI (CA)<br>(صدور و تمدید خودکار گواهی TLS)</span></div></foreignObject></g></g><g transform="translate(166.796875, 419.078125)" data-id="DNS" data-node="true" id="flowchart-DNS-3" class="node default default flowchart-label"><rect height="64.59375" width="246.15625" y="-32.296875" x="-123.078125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-115.578125, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="231.15625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">BIND Integrated DNS<br>(مدیریت خودکار نام‌ها و رکورد SRV)</span></div></foreignObject></g></g><g transform="translate(166.796875, 533.671875)" data-id="AD" data-node="true" id="flowchart-AD-4" class="node default default flowchart-label"><rect height="64.59375" width="229.75" y="-32.296875" x="-114.875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-107.375, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="214.75"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">Samba / Winbind<br>(پل ارتباطی با Active Directory)</span></div></foreignObject></g></g></g></g><g transform="translate(163.46875, 19.8984375)" data-id="Client1" data-node="true" id="flowchart-Client1-5" class="node default default flowchart-label"><rect height="39.796875" width="326.9375" y="-19.8984375" x="-163.46875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-155.96875, -12.3984375)" style="" class="label"><rect></rect><foreignObject height="24.796875" width="311.9375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">🐧 سرور وب لینوکسی (SSSD + certmonger)</span></div></foreignObject></g></g><g transform="translate(505.8515625, 19.8984375)" data-id="Client2" data-node="true" id="flowchart-Client2-7" class="node default default flowchart-label"><rect height="39.796875" width="257.828125" y="-19.8984375" x="-128.9140625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-121.4140625, -12.3984375)" style="" class="label"><rect></rect><foreignObject height="24.796875" width="242.828125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">🐧 سرور دیتابیس لینوکسی (SSSD)</span></div></foreignObject></g></g><g transform="translate(785.046875, 19.8984375)" data-id="Admin" data-node="true" id="flowchart-Admin-9" class="node default default flowchart-label"><rect height="39.796875" width="200.5625" y="-19.8984375" x="-100.28125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-92.78125, -12.3984375)" style="" class="label"><rect></rect><foreignObject height="24.796875" width="185.5625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">👨‍💻 مدیر سیستم / DevOps</span></div></foreignObject></g></g></g></g></g></svg></div>
 <table>
 <thead>
 <tr>
 <th>جزء رسمی معماری</th>
-<th>نقش دقیق به زبان ساده</th>
+<th>نقش دقیق به زبان ساده (بدون اصطلاحات پیچیده)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>389 Directory Server (LDAP)</strong></td>
-<td>پایگاه‌داده‌ی مرکزی هویت‌ها: تمام کاربران، گروه‌ها، Hostها، قوانین HBAC، قوانین Sudo و کلیدهای عمومی SSH اینجا ذخیره می‌شوند</td>
+<td><strong>بانک اطلاعاتی مرکزی هویت‌ها:</strong> تمام کاربران، گروه‌ها، نام سرورها، قوانین دسترسی (HBAC)، قوانین Sudo و کلیدهای عمومی SSH اینجا ذخیره می‌شوند</td>
 </tr>
 <tr>
 <td><strong>MIT Kerberos (KDC)</strong></td>
-<td>مغز احراز هویت و <strong>Single Sign-On (SSO)</strong>: به‌جای فرستادن رمز عبور روی شبکه، یک <strong>بلیط رمزنگاری‌شده (Ticket / TGT)</strong> صادر می‌کند تا بدون زدن مجدد رمز وارد سرورها شوید</td>
+<td><strong>موتور ورود یکپارچه (Single Sign-On — SSO):</strong> به‌جای اینکه هر بار رمز عبورتان در شبکه ارسال شود، یک <strong>بلیط دیجیتال رمزنگاری‌شده و زمان‌دار (Ticket)</strong> به شما می‌دهد تا بدون زدن مجدد رمز وارد سرورهای مجاز شوید</td>
 </tr>
 <tr>
 <td><strong>Dogtag Certificate System (CA)</strong></td>
-<td>مرجع صدور گواهی داخلی (<strong>Certificate Authority</strong>): برای همه‌ی سرورها، وب‌سایت‌های داخلی و سرویس‌ها گواهی X.509 صادر می‌کند و با <strong><code>certmonger</code></strong> قبل از انقضا <strong>خودکار تمدیدشان</strong> می‌کند!</td>
+<td><strong>مرجع صدور گواهی داخلی (Certificate Authority):</strong> برای وب‌سایت‌ها و سرویس‌های داخلی گواهی امنیتی X.509 (HTTPS/TLS) صادر می‌کند و به کمک سرویس <strong><code>certmonger</code></strong> قبل از انقضا <strong>به‌طور خودکار تمدیدشان</strong> می‌کند</td>
 </tr>
 <tr>
 <td><strong>BIND + bind-dyndb-ldap (DNS)</strong></td>
-<td>سرور DNS یکپارچه (اختیاری ولی بسیار پیشنهادی): خودکار رکوردهای <code>A</code>، <code>AAAA</code>، <code>PTR</code> و به‌ویژه رکوردهای حیاتی <strong><code>SRV</code></strong> (مثل <code>_kerberos._tcp</code> و <code>_ldap._tcp</code>) را مدیریت می‌کند</td>
+<td><strong>دفترچه‌ی تلفن خودکار شبکه (DNS یکپارچه):</strong> نام سرورها را به IP تبدیل می‌کند و رکوردهای هوشمندی به نام <strong><code>SRV</code></strong> می‌سازد تا سرورهای جدید هنگام عضویت، خودشان سرور FreeIPA را در شبکه پیدا کنند</td>
 </tr>
 <tr>
 <td><strong>SSSD (روی کلاینت‌ها)</strong></td>
-<td>سرویس سبک و هوشمند روی تک‌تک سرورهای لینوکسی عضو دامنه: اطلاعات هویت، کلید SSH، قوانین HBAC و Sudo را از FreeIPA می‌گیرد و <strong>کش می‌کند</strong> (حتی اگر سرور FreeIPA لحظه‌ای قطع شود، کاربران قبلی همچنان می‌توانند لاگین کنند!)</td>
+<td><strong>نماینده‌ی هوشمند روی هر سرور لینوکسی:</strong> اطلاعات کاربران، کلیدهای SSH و قوانین دسترسی را از FreeIPA می‌گیرد و <strong>کش (Cache)</strong> می‌کند؛ حتی اگر سرور مرکزی موقتاً قطع شود، کاربران قبلی همچنان می‌توانند وارد سرور شوند!</td>
 </tr>
 <tr>
 <td><strong>Samba / Winbind</strong></td>
-<td>زیرساخت برقراری <strong>Cross-Realm Trust</strong> با Active Directory ویندوز</td>
+<td><strong>مترجم دنیای ویندوز:</strong> در سازمان‌هایی که از قبل ویندوز سرور و Active Directory دارند، ارتباط اعتماد متقابل (<strong>Cross-Realm Trust</strong>) برقرار می‌کند</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="۳-پیشنیازهای-حیاتی-و-جدول-پورتهای-فایروال-ارتباط-مستقیم-با-network">۳. پیش‌نیازهای حیاتی و جدول پورت‌های فایروال (ارتباط مستقیم با Network+!)</h2>
-<p>قبل از اجرای نصب، <strong>۳ پیش‌نیاز شبکه‌ای</strong> را که در دوره‌ی <a href="/courses/network-plus/08-core-network-services/">Network+</a> یاد گرفتید باید ۱۰۰٪ رعایت کنید:</p>
-<ol>
-<li><strong>نام کامل دامنه‌ای (FQDN) و IP ثابت:</strong> مثلاً <code>ipa01.corp.novatech.ir</code> با IP ثابت <code>10.10.1.42/27</code>. (از پسوند <code>.local</code> برای FreeIPA پرهیز کنید تا با mDNS تداخل نکند!)</li>
-<li><strong>همگام‌سازی دقیق ساعت (NTP / Chrony):</strong> پروتکل <strong>Kerberos</strong> روی اختلاف زمان به شدت حساس است؛ اگر ساعت سرور و کلاینت بیش از <strong>۵ دقیقه</strong> اختلاف داشته باشد، احراز هویت کاملاً شکست می‌خورد!</li>
-<li><strong>باز بودن پورت‌های رسمی در فایروال (<code>firewalld</code>):</strong></li>
-</ol>
+<h2 id="۳-پیشنیازهای-نصب-به-زبان-ساده-حتی-اگر-متخصص-شبکه-نیستید">۳. پیش‌نیازهای نصب به زبان ساده (حتی اگر متخصص شبکه نیستید!)</h2>
+<p>نصب FreeIPA فوق‌العاده سرراست است، به شرطی که قبل از زدن دستور نصب، <strong>۳ پیش‌نیاز ساده اما حیاتی</strong> را چک کنید (۹۰٪ خطاهای مبتدی‌ها در نصب FreeIPA به خاطر نادیده گرفتن یکی از همین سه مورد است):</p>
+<h3 id="۱-نام-کامل-دامنهای-fqdn-و-ip-ثابت">۱) نام کامل دامنه‌ای (<code>FQDN</code>) و IP ثابت</h3>
+<p>سرور FreeIPA نباید IP متغیر داشته باشد و نامش (<code>hostname</code>) باید به شکل <strong>سه بخشیِ کامل</strong> باشد که به آن <strong>FQDN (Fully Qualified Domain Name)</strong> می‌گویند؛ مثلاً:</p>
+<ul>
+<li>نام کوتاه اشتباه: <code>ipa1</code> ❌</li>
+<li>نام کامل درست (FQDN): <strong><code>ipa1.idm.lab.lan</code></strong> ✅ <em>(یعنی سرور <code>ipa1</code> در دامنه‌ی داخلی <code>idm.lab.lan</code>)</em></li>
+</ul>
+<blockquote>
+<p><strong>هشدار مهم در انتخاب پسوند دامنه:</strong> هرگز از پسوند <strong><code>.local</code></strong> (مثل <code>ipa1.company.local</code>) استفاده نکنید! در لینوکس و مک، پسوند <code>.local</code> برای سرویس کشف خودکار چاپگرها و دستگاه‌های خانگی (<code>mDNS / Avahi</code>) رزرو شده و باعث اختلال DNS در FreeIPA می‌شود. برای محیط تمرین از <code>.lan</code> یا <code>.internal</code> و در شرکت واقعی از زیردامنه‌ی رسمی شرکت (مثل <code>idm.example.ir</code>) استفاده کنید.</p>
+</blockquote>
+<h3 id="۲-همگام-بودن-ساعت-سرورها-ntp-chrony">۲) همگام بودن ساعت سرورها (<code>NTP / Chrony</code>)</h3>
+<p>موتور امنیتی <strong>Kerberos</strong> برای جلوگیری از حملات تکرار بسته (Replay Attack)، روی تمام بلیط‌های ورود <strong>مُهر زمان دقیق</strong> می‌زند. اگر ساعت سرور FreeIPA و کلاینت لینوکسی شما <strong>بیش از ۵ دقیقه</strong> با هم اختلاف داشته باشند، Kerberos فکر می‌کند حمله رخ داده و اجازه‌ی ورود نمی‌دهد!</p>
+<p>در لینوکس‌های مدرن سرویس <code>chronyd</code> به‌طور پیش‌فرض این کار را انجام می‌دهد؛ با یک دستور مطمئن شوید فعال است:</p>
+<pre><code class="language-bash">sudo systemctl enable --now chronyd
+timedatectl status   # مطمئن شوید System clock synchronized: yes باشد
+</code></pre>
+<h3 id="۳-باز-بودن-پورتهای-مورد-نیاز-در-فایروال-لینوکس-firewalld">۳) باز بودن پورت‌های مورد نیاز در فایروال لینوکس (<code>firewalld</code>)</h3>
+<p>برای اینکه کلاینت‌ها و مدیر سیستم بتوانند با سرور FreeIPA صحبت کنند، این پورت‌ها روی سرور FreeIPA استفاده می‌شوند:</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: right;">پورت</th>
 <th>پروتکل</th>
-<th>سرویس</th>
+<th>کاربرد به زبان ساده</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;"><strong>53</strong></td>
-<td>TCP / UDP</td>
-<td>DNS (در صورت استفاده از DNS داخلی FreeIPA)</td>
-</tr>
-<tr>
 <td style="text-align: right;"><strong>80 / 443</strong></td>
 <td>TCP</td>
-<td>HTTP / HTTPS (پنل وب Web UI و API مدیریت <code>ipa</code>)</td>
-</tr>
-<tr>
-<td style="text-align: right;"><strong>88</strong></td>
-<td>TCP / UDP</td>
-<td><strong>Kerberos</strong> (صدور بلیط احراز هویت KDC)</td>
-</tr>
-<tr>
-<td style="text-align: right;"><strong>123</strong></td>
-<td>UDP</td>
-<td><strong>NTP</strong> (همگام‌سازی زمان)</td>
+<td>باز کردن پنل مدیریتی وب (Web UI) و اجرای دستورات مدیریتی <code>ipa</code></td>
 </tr>
 <tr>
 <td style="text-align: right;"><strong>389 / 636</strong></td>
 <td>TCP</td>
-<td><strong>LDAP / LDAPS</strong> (دسترسی به دایرکتوری)</td>
+<td>خواندن اطلاعات کاربران و قوانین از بانک اطلاعاتی مرکزی (<strong>LDAP / LDAPS</strong>)</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>464</strong></td>
+<td style="text-align: right;"><strong>88 و 464</strong></td>
 <td>TCP / UDP</td>
-<td>تغییر رمز عبور Kerberos (<code>kpasswd</code>)</td>
+<td>دریافت بلیط ورود (<strong>Kerberos</strong>) و تغییر رمز عبور (<code>kpasswd</code>)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>53</strong></td>
+<td>TCP / UDP</td>
+<td>پاسخ‌گویی <strong>DNS</strong> داخلی (در صورت فعال کردن DNS یکپارچه‌ی FreeIPA)</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>123</strong></td>
+<td>UDP</td>
+<td>همگام‌سازی ساعت (<strong>NTP</strong>)</td>
 </tr>
 <tr>
 <td style="text-align: right;"><em>(اختیاری)</em> <strong>135، 445، 1024–1300</strong></td>
 <td>TCP</td>
-<td>فقط در صورت نیاز به <strong>Active Directory Trust</strong></td>
+<td>فقط اگر بخواهید به ویندوز سرور (<strong>Active Directory</strong>) متصل شوید</td>
 </tr>
 </tbody>
 </table>
-<pre><code class="language-bash"># باز کردن یکجای تمام پورت‌های رسمی FreeIPA 4.x (وب، LDAP/S، Kerberos، kpasswd) + DNS و NTP:
-sudo firewall-cmd --permanent --add-service={freeipa-4,dns,ntp}
+<p>در لینوکس‌های خانواده‌ی RHEL / Rocky / AlmaLinux نیازی به حفظ کردن شماره‌ی پورت‌ها نیست؛ یک سرویس آماده به نام <code>freeipa-4</code> همه‌ی پورت‌های اصلی را یکجا باز می‌کند:</p>
+<pre><code class="language-bash">sudo firewall-cmd --permanent --add-service={freeipa-4,dns,ntp}
 sudo firewall-cmd --reload
 </code></pre>
 <hr />
-<h2 id="۴-نصب-گامبهگام-سرور-freeipa-و-عضو-کردن-کلاینت-سناریوی-novatech">۴. نصب گام‌به‌گام سرور FreeIPA و عضو کردن کلاینت (سناریوی NovaTech)</h2>
-<p>بهترین سیستم‌عامل برای سرور FreeIPA خانواده‌ی Enterprise Linux است (<strong>Rocky Linux 9</strong>، <strong>AlmaLinux 9</strong>، <strong>RHEL 9</strong> یا <strong>Fedora</strong>)؛ برای کلاینت‌ها علاوه بر این‌ها <strong>Ubuntu / Debian</strong> هم پشتیبانی رسمی و عالی دارد.</p>
-<h3 id="گام-۱-آمادهسازی-و-نصب-سرور-اول-ipa01corpnovatechir">گام ۱: آماده‌سازی و نصب سرور اول (<code>ipa01.corp.novatech.ir</code>)</h3>
-<pre><code class="language-bash"># 1. تنظیم FQDN و بررسی /etc/hosts
-sudo hostnamectl set-hostname ipa01.corp.novatech.ir
-echo &quot;10.10.1.42 ipa01.corp.novatech.ir ipa01&quot; | sudo tee -a /etc/hosts
+<h2 id="۴-آزمایشگاه-عملی-مستقل-نصب-سرور-و-کلاینت-در-۱۵-دقیقه">۴. آزمایشگاه عملی مستقل: نصب سرور و کلاینت در ۱۵ دقیقه!</h2>
+<p>بیایید در یک محیط آزمایشگاهی کاملاً مستقل (روی <strong>VirtualBox</strong>، <strong>VMware</strong>، <strong>KVM</strong> یا دو سرور ابری) کل FreeIPA را از صفر بالا بیاوریم:</p>
+<ul>
+<li><strong>ماشین اول (سرور مرکزی FreeIPA):</strong> سیستم‌عامل <strong>Rocky Linux 9</strong> یا <strong>AlmaLinux 9</strong> (رم ۲ تا ۴ گیگابایت)، با IP ثابت <code>192.168.56.10</code> و نام <code>ipa1.idm.lab.lan</code></li>
+<li><strong>ماشین دوم (سرور کلاینت لینوکس):</strong> سیستم‌عامل <strong>Rocky Linux 9</strong> یا <strong>Ubuntu 22.04 / 24.04</strong> (رم ۱ گیگابایت)، با IP ثابت <code>192.168.56.20</code> و نام <code>web1.idm.lab.lan</code></li>
+</ul>
+<p><em>(نکته: اگر فقط می‌خواهید بدون ساخت ماشین مجازی، FreeIPA را در ۲ دقیقه تست کنید، ایمیج رسمی کانتینر <code>quay.io/freeipa/freeipa-server:rocky-9</code> نیز برای Podman و Docker وجود دارد.)</em></p>
+<h3 id="گام-۱-نصب-سرور-مرکزی-freeipa-روی-ماشین-اول-1921685610">گام ۱: نصب سرور مرکزی FreeIPA روی ماشین اول (<code>192.168.56.10</code>)</h3>
+<pre><code class="language-bash"># 1. تنظیم نام کامل (FQDN) و ثبت IP ثابت سرور در /etc/hosts
+sudo hostnamectl set-hostname ipa1.idm.lab.lan
+echo &quot;192.168.56.10 ipa1.idm.lab.lan ipa1&quot; | sudo tee -a /etc/hosts
 
-# 2. نصب بسته‌های رسمی سرور + DNS یکپارچه
+# 2. نصب بسته‌های رسمی سرور FreeIPA به همراه ماژول DNS یکپارچه
 sudo dnf install -y freeipa-server freeipa-server-dns
 
-# 3. اجرای نصب تعاملی (یا غیرتعاملی)
+# 3. راه‌اندازی کامل سرور، Kerberos، CA و DNS با یک دستور
 sudo ipa-server-install \
   --setup-dns \
-  --hostname=ipa01.corp.novatech.ir \
-  --domain=corp.novatech.ir \
-  --realm=CORP.NOVATECH.IR \
+  --hostname=ipa1.idm.lab.lan \
+  --domain=idm.lab.lan \
+  --realm=IDM.LAB.LAN \
   --forwarder=1.1.1.1 \
   --auto-reverse
 </code></pre>
-<p><em>(نکته‌ی کلیدی: نام <strong>Realm</strong> در Kerberos به صورت قراردادی همیشه با <strong>حروف بزرگ</strong> نوشته می‌شود: <code>CORP.NOVATECH.IR</code>.)</em></p>
-<p>پس از اتمام نصب، با دستور زیر بلیط Kerberos مدیر (<code>admin</code>) را می‌گیرید و پنل وب را روی <code>https://ipa01.corp.novatech.ir</code> باز می‌کنید:</p>
-<pre><code class="language-bash">kinit admin       # دریافت بلیط احراز هویت (TGT)
-klist             # مشاهده‌ی بلیط فعال و زمان انقضای آن
+<p><strong>توضیح گزینه‌های بالا به زبان ساده:</strong>
+- <code>--domain=idm.lab.lan</code>: نام دامنه‌ی داخلی شما (با حروف کوچک).
+- <code>--realm=IDM.LAB.LAN</code>: نام قلمرو امنیتی Kerberos که طبق قرارداد جهانی همیشه دقیقاً همان نام دامنه ولی با <strong>حروف بزرگ</strong> نوشته می‌شود.
+- <code>--forwarder=1.1.1.1</code>: می‌گوید اگر کلاینتی آدرس یک سایت اینترنتی بیرونی (مثل <code>google.com</code>) را پرسید، سرور DNS داخلی ما آن را از <code>1.1.1.1</code> بپرسد.
+- <code>--auto-reverse</code>: تبدیل معکوس IP به نام (رکورد <code>PTR</code>) را خودکار می‌سازد.
+- در طول نصب از شما دو رمز عبور می‌پرسد: <strong>Directory Manager Password</strong> (رمز سطح دیتابیس LDAP) و <strong>IPA admin Password</strong> (رمز مدیر روزمره‌ی پنل وب و خط فرمان).</p>
+<p>پس از پایان نصب (حدود ۳ تا ۵ دقیقه)، اولین بلیط Kerberos خودتان را دریافت کنید:</p>
+<pre><code class="language-bash">kinit admin       # رمز admin را وارد کنید تا بلیط ورود (TGT) صادر شود
+klist             # مشاهده‌ی بلیط فعال شما و ساعت انقضای آن
 </code></pre>
-<h3 id="گام-۲-عضو-کردن-یک-سرور-لینوکسی-enrollment-در-۱-دقیقه">گام ۲: عضو کردن یک سرور لینوکسی (Enrollment) در ۱ دقیقه!</h3>
-<p>فرض کنید می‌خواهیم وب‌سرور DMZ (<code>web01.corp.novatech.ir</code>) یا سرورهای لینوکسی را عضو دامنه کنیم:</p>
-<pre><code class="language-bash"># روی Rocky/RHEL: sudo dnf install -y freeipa-client
-# روی Ubuntu/Debian: sudo apt update &amp;&amp; sudo apt install -y freeipa-client
+<p>اکنون اگر در مرورگر آدرس <code>https://ipa1.idm.lab.lan</code> را باز کنید، با نام کاربری <code>admin</code> وارد پنل وب رسمی FreeIPA می‌شوید!</p>
+<h3 id="گام-۲-عضو-کردن-ماشین-دوم-به-دامنه-enrollment-در-۱-دقیقه">گام ۲: عضو کردن ماشین دوم به دامنه (Enrollment) در ۱ دقیقه!</h3>
+<p>حالا به سراغ ماشین دوم (<code>web1.idm.lab.lan</code> با IP <code>192.168.56.20</code>) می‌رویم. ابتدا DNS این ماشین را روی IP سرور FreeIPA (<code>192.168.56.10</code>) تنظیم کنید تا بتواند دامنه را ببیند، سپس:</p>
+<pre><code class="language-bash"># تنظیم نام ماشین دوم
+sudo hostnamectl set-hostname web1.idm.lab.lan
 
+# نصب بسته‌ی کلاینت:
+# اگر ماشین دوم Rocky / Alma / RHEL است:
+sudo dnf install -y freeipa-client
+# اگر ماشین دوم Ubuntu / Debian است:
+# sudo apt update &amp;&amp; sudo apt install -y freeipa-client
+
+# عضو کردن سرور به دامنه‌ی FreeIPA:
 sudo ipa-client-install \
   --mkhomedir \
   --enable-dns-updates
 </code></pre>
 <ul>
-<li>کلید <strong><code>--mkhomedir</code></strong> بسیار مهم است: به محض اینکه یک کاربر دامنه‌ای برای اولین بار با SSH وارد سرور شود، پوشه‌ی <code>/home/username</code> به‌صورت خودکار برایش ساخته می‌شود!</li>
-<li>به لطف رکوردهای <code>SRV</code> در DNS، کلاینت خودش سرور <code>ipa01</code> و Realm را کشف می‌کند!</li>
+<li>به لطف رکوردهای هوشمندی که DNS داخلی FreeIPA ساخته است، دستور بالا <strong>به‌طور خودکار</strong> سرور <code>ipa1.idm.lab.lan</code> را کشف می‌کند؛ کافی است <code>yes</code> بزنید و نام کاربری <code>admin</code> و رمزش را وارد کنید!</li>
+<li>کلید <strong><code>--mkhomedir</code></strong> باعث می‌شود هر کاربری از FreeIPA برای اولین بار با SSH وارد این سرور شود، پوشه‌ی خانگی <code>/home/username</code> بلافاصله به شکل خودکار برایش ساخته شود.</li>
 </ul>
 <hr />
-<h2 id="۵-مدیریت-روزمرهی-هویتها-کلید-ssh-و-ورود-دو-مرحلهای-2fa">۵. مدیریت روزمره‌ی هویت‌ها، کلید SSH و ورود دو مرحله‌ای (2FA)</h2>
-<pre><code class="language-bash"># 1. ساخت کاربر جدید با درخواست تعیین رمز اولیه
-ipa user-add ali --first=Ali --last=Rezaei --email=ali@naeim-tech.ir --password
+<h2 id="۵-مدیریت-روزمرهی-کاربران-کلیدهای-ssh-و-ورود-دومرحلهای-2fa">۵. مدیریت روزمره‌ی کاربران، کلیدهای SSH و ورود دومرحله‌ای (2FA)</h2>
+<p>تمام کارهای زیر را هم می‌توانید با چند کلیک در <strong>پنل وب (Web UI)</strong> انجام دهید و هم با دستور <code>ipa</code> روی سرور (بعد از <code>kinit admin</code>):</p>
+<pre><code class="language-bash"># 1. ساخت کاربر جدید برای همکار جدید (با درخواست تعیین رمز اولیه)
+ipa user-add ali --first=Ali --last=Rezaei --email=ali@example.ir --password
 
-# 2. ثبت کلید عمومی SSH کاربر در دایرکتوری مرکزی (بدون نیاز به کپی دستی authorized_keys روی ۴۰ سرور!)
+# 2. ثبت کلید عمومی SSH کاربر در مرکز (دیگر نیازی به کپی دستی authorized_keys روی سرورها نیست!)
 ipa user-mod ali --sshpubkey=&quot;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... ali@laptop&quot;
 
-# 3. ساخت گروه کاربری و گروه سرور (Hostgroup)
-ipa group-add devops-team --desc=&quot;تیم DevOps و زیرساخت NovaTech&quot;
+# 3. دسته‌بندی منظم: ساخت گروه کاربری و گروه سرورها (Hostgroup)
+ipa group-add devops-team --desc=&quot;تیم مهندسی زیرساخت و DevOps&quot;
 ipa group-add-member devops-team --users=ali
 
-ipa hostgroup-add web-servers --desc=&quot;سرورهای وب DMZ&quot;
-ipa hostgroup-add-member web-servers --hosts=web01.corp.novatech.ir
+ipa hostgroup-add web-servers --desc=&quot;سرورهای وب لینوکسی&quot;
+ipa hostgroup-add-member web-servers --hosts=web1.idm.lab.lan
 
-# 4. غیرفعال کردن فوری کاربر هنگام خروج از شرکت (در ۱ ثانیه دسترسی از کل ۴۰ سرور قطع می‌شود!)
+# 4. شبیه‌سازی خروج کارمند از تیم: قطع فوری دسترسی از تمام سرورها در ۱ ثانیه!
 ipa user-disable ali
+# (و برای فعال‌سازی مجدد در صورت نیاز: ipa user-enable ali)
 </code></pre>
-<h3 id="فعالسازی-ورود-دو-مرحلهای-otp-2fa">فعال‌سازی ورود دو مرحله‌ای (OTP / 2FA)</h3>
-<p>FreeIPA به‌صورت بومی از <strong>TOTP</strong> (اپلیکیشن‌هایی مثل Google Authenticator، FreeOTP و Authy) پشتیبانی می‌کند:</p>
-<pre><code class="language-bash"># اجباری کردن رمز + توکن OTP برای کاربر حساس
+<h3 id="فعالسازی-ورود-دومرحلهای-2fa-otp-با-google-authenticator">فعال‌سازی ورود دومرحله‌ای (2FA / OTP) با Google Authenticator</h3>
+<p>FreeIPA بدون نیاز به هیچ ابزار پولی جانبی، به‌طور بومی از رمز یک‌بارمصرف زمان‌محور (<strong>TOTP</strong>) پشتیبانی می‌کند:</p>
+<pre><code class="language-bash"># الزام کاربر حساس به استفاده از «رمز عبور ثابت + کد ۶ رقمی موبایل (OTP)»
 ipa user-mod ali --user-auth-type=otp
-# تولید توکن (یا از پنل وب با اسکن QR Code توسط خود کاربر)
-ipa otptoken-add --type=totp --owner=ali --desc=&quot;Ali Phone&quot;
+
+# ساخت توکن برای کاربر (کاربر می‌تواند از پنل وب خودش هم QR Code را اسکن کند)
+ipa otptoken-add --type=totp --owner=ali --desc=&quot;Ali Mobile Authenticator&quot;
 </code></pre>
+<p>از این لحظه هنگام ورود کاربر، ابتدا رمز عبور خودش و بلافاصله در انتهای آن کد ۶ رقمی اپلیکیشن موبایل را وارد می‌کند (<code>Password + 6-digit OTP</code>).</p>
 <hr />
-<h2 id="۶-کنترل-دسترسی-حرفهای-hbac-و-sudo-متمرکز">۶. کنترل دسترسی حرفه‌ای: HBAC و Sudo متمرکز</h2>
-<h3 id="الف-hbac-host-based-access-control-چه-کسی-حق-ورود-به-کدام-سرور-را-دارد">الف) HBAC (Host-Based Access Control) — «چه کسی حق ورود به کدام سرور را دارد؟»</h3>
-<p>به‌طور پیش‌فرض، FreeIPA یک قانون به نام <code>allow_all</code> دارد که به همه‌ی کاربران اجازه‌ی ورود به همه‌ی سرورها را می‌دهد. در محیط واقعی <strong>اصل حداقل دسترسی (Least Privilege)</strong> را اجرا می‌کنیم:</p>
-<pre><code class="language-bash"># 1. ساخت قانون جدید: فقط گروه devops-team با sshd اجازه‌ی ورود به web-servers را دارند
-ipa hbacrule-add allow_devops_ssh_web --desc=&quot;دسترسی SSH تیم DevOps به وب‌سرورها&quot;
+<h2 id="۶-کنترل-دسترسی-حرفهای-قوانین-hbac-و-sudo-متمرکز">۶. کنترل دسترسی حرفه‌ای: قوانین HBAC و Sudo متمرکز</h2>
+<p>قدرت واقعی FreeIPA وقتی مشخص می‌شود که بخواهید مشخص کنید <strong>«هر تیم فقط به سرورهای مرتبط با خودش وارد شود و فقط دستورات مجاز خودش را اجرا کند»</strong>:</p>
+<h3 id="الف-قوانین-hbac-host-based-access-control-چه-کسی-حق-ورود-به-کدام-سرور-را-دارد">الف) قوانین HBAC (Host-Based Access Control) — «چه کسی حق ورود به کدام سرور را دارد؟»</h3>
+<p>به‌طور پیش‌فرض پس از نصب اولیه، یک قانون عمومی به نام <code>allow_all</code> فعال است که به همه‌ی کاربران دامنه‌ای اجازه می‌دهد به همه‌ی سرورهای عضو وارد شوند. در محیط واقعی به این ترتیب آن را محدود می‌کنیم:</p>
+<pre><code class="language-bash"># 1. ابتدا حتماً یک قانون برای دسترسی کامل مدیران (گروه admins) به همه جا بسازید!
+ipa hbacrule-add allow_admins_all --hostcat=all --servicecat=all
+ipa hbacrule-add-user allow_admins_all --groups=admins
+
+# 2. ساخت قانون اختصاصی: اعضای devops-team فقط با SSH بتوانند وارد گروه web-servers شوند
+ipa hbacrule-add allow_devops_ssh_web --desc=&quot;ورود SSH تیم DevOps به وب‌سرورها&quot;
 ipa hbacrule-add-user allow_devops_ssh_web --groups=devops-team
 ipa hbacrule-add-host allow_devops_ssh_web --hostgroups=web-servers
 ipa hbacrule-add-service allow_devops_ssh_web --hbacservices=sshd
 
-# 2. قبل از خاموش کردن allow_all، حتماً یک قانون برای دسترسی ادمین‌ها بسازید و شبیه‌سازی (Test) کنید!
-ipa hbactest --user=ali --host=web01.corp.novatech.ir --service=sshd
-# خروجی: Access granted: True  ✓
+# 3. شبیه‌سازی و تست قانون قبل از اعمال نهایی!
+ipa hbactest --user=ali --host=web1.idm.lab.lan --service=sshd
+# خروجی مورد انتظار: Access granted: True ✓
 
-# 3. حالا با خیال راحت قانون پیش‌فرض همه‌باز را غیرفعال کنید:
+# 4. حالا با خیال آسوده قانون پیش‌فرض allow_all را خاموش کنید
 ipa hbacrule-disable allow_all
 </code></pre>
 <blockquote>
-<p><strong>نکته‌ی حیاتی جلوگیری از قفل شدن (Lockout):</strong> قبل از <code>ipa hbacrule-disable allow_all</code> همیشه قانون دسترسی ادمین‌ها را بسازید و با <strong><code>ipa hbactest</code></strong> تست کنید تا دسترسی خودتان قطع نشود!</p>
+<p><strong>قانون طلایی جلوگیری از قفل شدن (Lockout):</strong> همیشه <strong>قبل</strong> از اجرای <code>ipa hbacrule-disable allow_all</code>، قانون دسترسی گروه <code>admins</code> را بسازید و با دستور شبیه‌ساز <strong><code>ipa hbactest</code></strong> تست کنید تا دسترسی SSH خودتان قطع نشود!</p>
 </blockquote>
-<h3 id="ب-sudo-متمرکز-بعد-از-ورود-اجازهی-چه-دستوراتی-با-root-دارد">ب) Sudo متمرکز — «بعد از ورود، اجازه‌ی چه دستوراتی با root دارد؟»</h3>
-<p>دیگر هرگز نیازی به ویرایش دستی <code>/etc/sudoers</code> روی ۴۰ سرور ندارید!</p>
-<pre><code class="language-bash"># 1. تعریف دستور مجاز و گروه دستورات
+<h3 id="ب-مدیریت-متمرکز-sudo-بعد-از-ورود-کاربر-اجازهی-اجرای-چه-دستوری-با-sudo-دارد">ب) مدیریت متمرکز Sudo — «بعد از ورود، کاربر اجازه‌ی اجرای چه دستوری با <code>sudo</code> دارد؟»</h3>
+<p>به‌جای ویرایش دستی <code>/etc/sudoers</code> روی ده‌ها سرور، قوانین <code>sudo</code> را یک‌بار در FreeIPA تعریف می‌کنید:</p>
+<pre><code class="language-bash"># 1. تعریف دستور مجاز و قرار دادن در یک گروه دستوری
 ipa sudocmd-add /usr/bin/systemctl
 ipa sudocmdgroup-add service-ops
 ipa sudocmdgroup-add-member service-ops --sudocmds=/usr/bin/systemctl
 
-# 2. تعریف قانون Sudo برای گروه devops-team روی وب‌سرورها
-ipa sudorule-add devops_restart_web --desc=&quot;اجازه‌ی ریستارت سرویس‌ها روی وب‌سرور&quot;
-ipa sudorule-add-user devops_restart_web --groups=devops-team
-ipa sudorule-add-host devops_restart_web --hostgroups=web-servers
-ipa sudorule-add-allow-command devops_restart_web --sudocmdgroups=service-ops
+# 2. صدور مجوز اجرای systemctl با sudo برای تیم devops-team فقط روی web-servers
+ipa sudorule-add devops_manage_services --desc=&quot;مدیریت سرویس‌ها روی وب‌سرورها&quot;
+ipa sudorule-add-user devops_manage_services --groups=devops-team
+ipa sudorule-add-host devops_manage_services --hostgroups=web-servers
+ipa sudorule-add-allow-command devops_manage_services --sudocmdgroups=service-ops
 </code></pre>
 <hr />
-<h2 id="۷-گواهی-خودکار-tls-dogtag-ca-افزونگی-replica-و-active-directory-trust">۷. گواهی خودکار TLS (Dogtag CA)، افزونگی (Replica) و Active Directory Trust</h2>
-<h3 id="۱-تمدید-خودکار-گواهیهای-tls-داخلی-با-certmonger">۱) تمدید خودکار گواهی‌های TLS داخلی با <code>certmonger</code></h3>
-<p>روی هر سرور عضو FreeIPA می‌توانید با یک دستور، گواهی معتبر داخلی برای Nginx/Apache بگیرید و <code>certmonger</code> قبل از انقضا آن را خودکار تمدید می‌کند:</p>
+<h2 id="۷-قابلیتهای-سطح-پروداکشن-گواهی-خودکار-tls-افزونگی-replica-و-اتصال-به-ویندوز">۷. قابلیت‌های سطح پروداکشن: گواهی خودکار TLS، افزونگی (Replica) و اتصال به ویندوز</h2>
+<h3 id="۱-صدور-و-تمدید-خودکار-گواهی-httpstls-داخلی-با-certmonger">۱) صدور و تمدید خودکار گواهی HTTPS/TLS داخلی با <code>certmonger</code></h3>
+<p>دیگر در پنل‌های داخلی شرکت با خطای قرمز مرورگر (<code>Self-Signed Certificate Warning</code>) یا منقضی شدن ناگهانی گواهی‌ها مواجه نمی‌شوید! چون تمام کلاینت‌های عضو دامنه به CA داخلی FreeIPA اعتماد دارند، روی هر سرور وب داخلی کافی است بزنید:</p>
 <pre><code class="language-bash">sudo ipa-getcert request \
-  -k /etc/pki/tls/private/web01.key \
-  -f /etc/pki/tls/certs/web01.crt \
-  -K HTTP/web01.corp.novatech.ir \
-  -D web01.corp.novatech.ir \
+  -k /etc/pki/tls/private/web1.key \
+  -f /etc/pki/tls/certs/web1.crt \
+  -K HTTP/web1.idm.lab.lan \
+  -D web1.idm.lab.lan \
   -C &quot;systemctl reload nginx&quot;
 </code></pre>
-<h3 id="۲-دسترسپذیری-بالا-multi-master-replica-حذف-single-point-of-failure">۲) دسترس‌پذیری بالا: Multi-Master Replica (حذف Single Point of Failure)</h3>
-<p>در شبکه‌ی واقعی <strong>هرگز فقط یک سرور FreeIPA نداشته باشید</strong>! FreeIPA از معماری <strong>Multi-Master</strong> پشتیبانی می‌کند؛ یعنی هر دو سرور <code>ipa01</code> و <code>ipa02</code> هم‌زمان خواندن و نوشتن انجام می‌دهند و تغییرات را لحظه‌ای همگام می‌کنند:</p>
-<pre><code class="language-bash"># گام اول روی سرور دوم (ipa02.corp.novatech.ir): نصب بسته‌ها و عضو کردن به عنوان کلاینت
+<p>سرویس <code>certmonger</code> گواهی معتبر را از FreeIPA می‌گیرد، کلید و فایل گواهی را ذخیره می‌کند و هر زمان به تاریخ انقضا نزدیک شد، <strong>خودش در پس‌زمینه گواهی را تمدید کرده و Nginx را Reload می‌کند!</strong></p>
+<h3 id="۲-حذف-نقطهی-شکست-واحد-راهاندازی-سرور-دوم-multi-master-replica">۲) حذف نقطه‌ی شکست واحد: راه‌اندازی سرور دوم (Multi-Master Replica)</h3>
+<p>در محیط عملیاتی واقعی <strong>هرگز نباید فقط به یک سرور FreeIPA تکیه کرد</strong>. معماری FreeIPA به صورت <strong>Multi-Master</strong> است؛ یعنی اگر سرور دوم (<code>ipa2.idm.lab.lan</code>) را اضافه کنید، هر دو سرور هم‌زمان فعال هستند، تغییرات در کسری از ثانیه بین آن‌ها همگام می‌شود و در صورت سوختن یکی، دیگری بدون یک ثانیه قطعی کار را ادامه می‌دهد:</p>
+<pre><code class="language-bash"># مرحله‌ی ۱ روی ماشین سرور دوم (ipa2.idm.lab.lan): نصب بسته‌ها و عضویت اولیه به‌عنوان کلاینت
 sudo dnf install -y freeipa-server freeipa-server-dns
 sudo ipa-client-install --mkhomedir
 
-# گام دوم: ارتقای سرور دوم به Multi-Master Replica (شامل CA و DNS)
+# مرحله‌ی ۲: ارتقای ماشین دوم به Replica کامل (همراه با نسخه‌ی پشتیبان CA و DNS)
 sudo ipa-replica-install --setup-ca --setup-dns --forwarder=1.1.1.1
 </code></pre>
-<h3 id="۳-اتصال-به-دنیای-ویندوز-active-directory-trust">۳) اتصال به دنیای ویندوز: Active Directory Trust</h3>
-<p>اگر شرکت علاوه بر سرورهای لینوکسی، <strong>Windows Active Directory</strong> هم دارد (مثلاً برای کامپیوترهای مالی و اداری)، نیاز نیست کاربران را دوبار بسازید! با <strong>Cross-Realm Trust</strong>:</p>
-<ul>
-<li>کاربران ویندوزی همان نام کاربری/رمز AD خودشان را دارند.</li>
-<li>سرورهای لینوکسی عضو FreeIPA هستند و قوانین HBAC و Sudo روی آن‌ها اعمال می‌شود!</li>
-</ul>
-<pre><code class="language-bash"># روی سرور FreeIPA:
-sudo ipa-adtrust-install --netbios-name=NOVATECH
-ipa trust-add --type=ad ad.novatech.ir --admin=Administrator --password
+<h3 id="۳-همزیستی-با-ویندوز-سرور-active-directory-trust">۳) همزیستی با ویندوز سرور: Active Directory Trust</h3>
+<p>اگر سازمانی از قبل برای کامپیوترهای ویندوزی کارمندانش <strong>Active Directory</strong> دارد و حالا می‌خواهد سرورهای لینوکسی‌اش را با FreeIPA مدیریت کند، نیازی به ساخت دوباره‌ی حساب کاربری برای افراد نیست! با قابلیت <strong>Cross-Realm Trust</strong> کاربران با همان حساب ویندوزی خودشان، تحت قوانین دقیق HBAC و Sudo وارد سرورهای لینوکسی می‌شوند:</p>
+<pre><code class="language-bash">sudo ipa-adtrust-install --netbios-name=IDMLAB
+ipa trust-add --type=ad ad.company.lan --admin=Administrator --password
 </code></pre>
 <hr />
-<h2 id="جایگاه-freeipa-در-معماری-شرکت-novatech">🏢 جایگاه FreeIPA در معماری شرکت NovaTech</h2>
-<p>در <strong><code>VLAN 40</code> (اتاق سرور داخلی NovaTech)</strong>:</p>
+<h2 id="۸-جدول-عیبیابی-سریع-۵-خطای-پرتکرار-freeipa">۸. جدول عیب‌یابی سریع ۵ خطای پرتکرار FreeIPA</h2>
+<table>
+<thead>
+<tr>
+<th>خطا یا علامت مشکل</th>
+<th>علت اصلی</th>
+<th>راه‌حل فوری</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kinit: Clock skew too great while getting initial credentials</code></td>
+<td>اختلاف ساعت بیش از ۵ دقیقه بین کلاینت و سرور</td>
+<td>اجرای <code>sudo systemctl restart chronyd</code> و بررسی <code>timedatectl</code> روی هر دو ماشین</td>
+</tr>
+<tr>
+<td><code>ipa-client-install</code> سرور FreeIPA را خودکار پیدا نمی‌کند</td>
+<td>DNS کلاینت روی IP سرور FreeIPA تنظیم نشده است</td>
+<td>تنظیم DNS کارت شبکه‌ی کلاینت روی IP سرور FreeIPA (مثلاً <code>192.168.56.10</code>)</td>
+</tr>
+<tr>
+<td>قانون HBAC یا Sudo جدید ساخته‌اید اما روی کلاینت هنوز اثر نکرده است</td>
+<td>سرویس <code>SSSD</code> روی کلاینت قوانین قبلی را تا چند دقیقه کش کرده است</td>
+<td>پاک کردن کش روی کلاینت با <code>sudo sss_cache -E &amp;&amp; sudo systemctl restart sssd</code></td>
+</tr>
+<tr>
+<td>دستور <code>ipa user-add</code> خطای <code>Insufficient access</code> یا <code>Ticket expired</code> می‌دهد</td>
+<td>بلیط Kerberos مدیر منقضی شده یا هنوز دریافت نشده است</td>
+<td>اجرای مجدد <code>kinit admin</code> و بررسی با <code>klist</code></td>
+</tr>
+<tr>
+<td>پنل وب <code>https://ipa1...</code> از سیستم شما باز نمی‌شود</td>
+<td>نام دامنه در سیستم شما Resolve نمی‌شود یا پورت <code>443</code> در فایروال بسته است</td>
+<td>ثبت IP و نام <code>ipa1.idm.lab.lan</code> در فایل <code>hosts</code> سیستم خودتان و بررسی <code>firewall-cmd --list-all</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="۹-بخش-تکمیلی-اتصال-freeipa-به-یک-شبکهی-سازمانی-واقعی-پل-ارتباطی-با-دورهی-network">۹. بخش تکمیلی: اتصال FreeIPA به یک شبکه‌ی سازمانی واقعی (پل ارتباطی با دوره‌ی <code>+Network</code>)</h2>
+<p>تا اینجای مقاله، شما <strong>FreeIPA را به‌صورت ۱۰۰٪ مستقل</strong> یاد گرفتید و می‌توانید همین الان روی سرورهای خودتان پیاده‌سازی کنید.</p>
+<p>حالا اگر می‌خواهید ببینید در یک <strong>شبکه‌ی سازمانی چندلایه و تفکیک‌شده</strong> (مانند شبکه‌ی شرکت نمونه‌ی <strong>NovaTech</strong> که سناریوی عملی دوره‌ی رایگان <strong>CompTIA Network+</strong> همین سایت است) معمار شبکه و مهندس لینوکس چطور کنار هم کار می‌کنند، تصویر کلان به این شکل تکمیل می‌شود:</p>
 <ul>
-<li><code>ipa01.corp.novatech.ir</code> (<code>10.10.1.42</code>) و <code>ipa02.corp.novatech.ir</code> (<code>10.10.1.43</code>) به‌صورت <strong>Multi-Master Replica</strong> مدیریت هویت، کلیدهای SSH، DNS داخلی، قوانین HBAC/Sudo و گواهی‌های TLS تمام سرورهای لینوکسی شرکت را بر عهده دارند.</li>
-<li>این زیرساخت دقیقاً پل ورود ما به <strong>دوره‌ی ۲ (لینوکس LPIC-1)</strong> و <strong>دوره‌ی ۳ (DevOps)</strong> خواهد بود!</li>
+<li><strong>جانمایی امن در اتاق سرور (<code>VLAN 40</code>):</strong> در شبکه‌های سازمانی، سرورهای حیاتی هویت را در شبکه‌ی عادی کارمندان نمی‌گذارند؛ دو سرور <code>ipa01.corp.novatech.ir</code> (<code>10.10.1.42</code>) و <code>ipa02.corp.novatech.ir</code> (<code>10.10.1.43</code>) به‌صورت <strong>Multi-Master Replica</strong> در زون ایزوله‌ی سرورهای داخلی قرار می‌گیرند.</li>
+<li><strong>عبور کنترل‌شده از فایروال بین بخش‌ها (DMZ و VLANها):</strong> وب‌سرورهای عمومی شرکت که در منطقه‌ی نیمه‌ایزوله‌ی <code>DMZ</code> هستند، فقط اجازه‌ی باز کردن پورت‌های مشخص FreeIPA (<code>88</code>، <code>389/636</code>، <code>443</code> و <code>123</code>) به سمت <code>ipa01</code> و <code>ipa02</code> را در فایروال دارند تا اگر روزی وب‌سرور DMZ هدف حمله قرار گرفت، مهاجم نتواند به کل شبکه‌ی داخلی نفوذ کند.</li>
+<li><strong>مطالعه‌ی تکمیلی پیشنهادی (اختیاری):</strong> اگر هنگام خواندن این مقاله دوست داشتید مفاهیم زیربنایی شبکه را هم از صفرِ مطلق یاد بگیرید، این فصل‌های دوره‌ی رایگان <code>+Network</code> مستقیماً مکمل دانش FreeIPA شما هستند:</li>
+<li>برای درک عمیق‌تر کارکرد <strong>DNS، رکوردهای شبکه و سرویس زمان NTP</strong>: <a href="/courses/network-plus/08-core-network-services/">فصل ۸: سرویس‌های حیاتی شبکه (DHCP، DNS، NTP)</a></li>
+<li>برای درک عمیق‌تر <strong>گواهی‌های دیجیتال (PKI/CA)، TLS، فایروال، DMZ و اصل Zero Trust</strong>: <a href="/courses/network-plus/10-network-security-and-vpn/">فصل ۱۰: امنیت شبکه، رمزنگاری، فایروال و VPN</a></li>
+<li>برای دیدن توپولوژی کامل یک شبکه‌ی شرکتی واقعی: <a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی شبکه‌ی شرکت NovaTech</a></li>
 </ul>
 <hr />
 <h2 id="تمرینهای-عملی-freeipa">📝 تمرین‌های عملی FreeIPA</h2>
-<p><strong>تمرین ۱:</strong> نام <code>FreeIPA</code> مخفف چیست و کدام جزء داخلی آن مسئول صدور بلیط احراز هویت (SSO) و کدام جزء مسئول کش کردن اطلاعات روی کلاینت لینوکسی است؟</p>
-<p><strong>تمرین ۲:</strong> یک سرور جدید اوبونتو را عضو FreeIPA کرده‌اید اما <code>kinit</code> خطای <code>Clock skew too great</code> می‌دهد. علت دقیق چیست و کدام پورت/سرویس شبکه مشکل دارد؟</p>
-<p><strong>تمرین ۳:</strong> ادمین یک شرکت قانون پیش‌فرض <code>allow_all</code> را در HBAC غیرفعال کرده بدون اینکه قانون جایگزینی برای خودش بسازد! چه اتفاقی می‌افتد و قبل از این کار از چه دستوری باید استفاده می‌کرد؟</p>
-<p><strong>تمرین ۴:</strong> می‌خواهید اگر سرور <code>ipa01</code> در اتاق سرور سوخت، ورود کاربران به سرورهای لینوکسی و صدور گواهی‌ها هیچ‌گونه قطعی نداشته باشد. چه معماری‌ای پیاده‌سازی می‌کنید؟</p>
-<p><strong>تمرین ۵:</strong> چرا در FreeIPA بهتر است کلید عمومی SSH توسعه‌دهندگان را با <code>ipa user-mod --sshpubkey</code> ثبت کنیم تا اینکه دستی داخل فایل <code>~/.ssh/authorized_keys</code> هر سرور کپی کنیم؟</p>
-<p><strong>تمرین ۶:</strong> شرکت ۵۰ سیستم ویندوزی (متصل به Active Directory) و ۳۰ سرور لینوکسی دارد و نمی‌خواهد برای هر کارمند دو اکانت جدا بسازد. کدام قابلیت رسمی FreeIPA این دو دنیا را به هم وصل می‌کند؟</p>
+<p><strong>تمرین ۱:</strong> سه حرف <code>I</code>، <code>P</code> و <code>A</code> در نام <code>FreeIPA</code> مخفف چیستند؟ کدام جزء داخلی وظیفه‌ی صدور بلیط ورود یکپارچه (SSO) و کدام سرویس سمت کلاینت وظیفه‌ی کش کردن هویت‌ها را بر عهده دارد؟</p>
+<p><strong>تمرین ۲:</strong> یک سرور جدید اوبونتو را عضو دامنه‌ی FreeIPA کرده‌اید، اما هنگام اجرای <code>kinit</code> با خطای <code>Clock skew too great</code> روبه‌رو می‌شوید. علت دقیق این خطا چیست و چطور برطرفش می‌کنید؟</p>
+<p><strong>تمرین ۳:</strong> چرا در انتخاب نام دامنه‌ی داخلی برای FreeIPA توصیه می‌شود از پسوند <code>.local</code> (مثلاً <code>company.local</code>) استفاده <strong>نکنیم</strong>؟</p>
+<p><strong>تمرین ۴:</strong> مدیری در شرکت قانون پیش‌فرض <code>allow_all</code> را در بخش HBAC غیرفعال کرده بدون اینکه قانون جایگزینی بسازد! چه اتفاقی می‌افتد و قبل از این کار باید چه مراحلی را طی می‌کرد؟</p>
+<p><strong>تمرین ۵:</strong> چرا ثبت کلید عمومی SSH مهندسان در FreeIPA (<code>ipa user-mod --sshpubkey</code>) بسیار امن‌تر و سریع‌تر از کپی دستی کلید در فایل <code>~/.ssh/authorized_keys</code> تک‌تک سرورهاست؟</p>
+<p><strong>تمرین ۶:</strong> برای اینکه در صورت خرابی سخت‌افزاری سرور اصلی FreeIPA، ورود کاربران به سرورهای لینوکسی، پاسخ‌گویی DNS و صدور گواهی‌های TLS هیچ قطعی‌ای نداشته باشد، چه معماری‌ای پیاده‌سازی می‌کنید؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
 <ol>
-<li><strong>IPA</strong> مخفف <strong>Identity, Policy, Audit</strong> است. جزء مسئول احراز هویت و بلیط SSO، <strong>MIT Kerberos (KDC)</strong> است و سرویس سمت کلاینت که اطلاعات را می‌گیرد و کش می‌کند <strong>SSSD</strong> نام دارد.</li>
-<li>ساعت کلاینت و سرور FreeIPA بیش از <strong>۵ دقیقه</strong> اختلاف دارد! باید سرویس <strong>NTP / Chrony (<code>UDP 123</code>)</strong> روی هر دو سیستم فعال و همگام شود.</li>
-<li>تمام کاربران (حتی خود ادمین‌ها روی SSH) قفل شده و اجازه‌ی ورود نخواهند داشت! قبل از غیرفعال کردن <code>allow_all</code> باید قوانین لازم را ساخت و با دستور شبیه‌ساز <strong><code>ipa hbactest</code></strong> از برقرار بودن دسترسی مطمئن شد.</li>
-<li>راه‌اندازی حداقل یک سرور دوم به‌صورت <strong>Multi-Master Replica</strong> با دستور <code>ipa-replica-install --setup-ca --setup-dns</code> (تا هم دایرکتوری، هم Kerberos، هم CA و هم DNS افزونگی داشته باشند).</li>
-<li>چون با ثبت متمرکز در LDAP، کلید SSH کاربر روی تمام ۴۰ سرور خودکار اعمال می‌شود و به محض خروج کارمند از شرکت و اجرای یک دستور <code>ipa user-disable</code>، کلیدش در همان لحظه روی همه‌ی سرورها بی‌اعتبار می‌گردد.</li>
-<li>قابلیت <strong>Active Directory Trust</strong> (<code>ipa-adtrust-install</code> و <code>ipa trust-add --type=ad ...</code>) مبتنی بر Samba/Winbind و Kerberos Cross-Realm Trust.</li>
+<li>نام <strong>IPA</strong> مخفف <strong>Identity (هویت)، Policy (سیاست‌ها) و Audit (حسابرسی)</strong> است. صدور بلیط ورود SSO بر عهده‌ی <strong>MIT Kerberos (KDC)</strong> است و سرویس سمت کلاینت که اطلاعات را دریافت و کش می‌کند <strong>SSSD</strong> نام دارد.</li>
+<li>ساعت سیستم کلاینت و سرور FreeIPA بیش از <strong>۵ دقیقه</strong> با هم اختلاف دارد (حفاظت Kerberos در برابر حملات Replay). با فعال‌سازی و همگام‌سازی سرویس زمان <strong><code>chronyd</code> (پروتکل NTP — پورت UDP 123)</strong> روی هر دو ماشین مشکل بلافاصله حل می‌شود.</li>
+<li>زیرا پسوند <code>.local</code> در سیستم‌عامل‌های لینوکس و مک برای پروتکل کشف محلی <strong><code>mDNS / Avahi</code></strong> رزرو شده است و باعث تداخل در عملکرد صحیح DNS در FreeIPA می‌شود (بهتر است از زیردامنه‌ی رسمی سازمان یا پسوندهایی مثل <code>.lan</code> / <code>.internal</code> در آزمایشگاه استفاده شود).</li>
+<li>دسترسی ورود تمام کاربران (حتی خود مدیران سیستم از طریق SSH!) قطع می‌شود. پیش از غیرفعال کردن <code>allow_all</code> باید ابتدا قانون دسترسی گروه <code>admins</code> و قوانین تیم‌ها را ساخت و با دستور شبیه‌ساز <strong><code>ipa hbactest</code></strong> از صحت دسترسی اطمینان حاصل کرد.</li>
+<li>چون کلید فقط یک بار در دایرکتوری مرکزی LDAP ثبت می‌شود و خودکار روی همه‌ی سرورهای عضو معتبر است؛ مهم‌تر اینکه به محض خروج فرد از تیم، با اجرای یک دستور <code>ipa user-disable</code> کلید SSH او در همان ثانیه روی تمام ده‌ها سرور بی‌اعتبار می‌شود.</li>
+<li>راه‌اندازی حداقل یک سرور دوم به‌صورت <strong>Multi-Master Replica</strong> با اجرای <code>ipa-client-install</code> و سپس <code>ipa-replica-install --setup-ca --setup-dns</code> روی سرور دوم تا تمام اجزا (LDAP، Kerberos، CA و DNS) افزونگی فعال داشته باشند.</li>
 </ol>
 </details>
 <hr />
 <h2 id="پرسشهای-متداول-freeipa">❓ پرسش‌های متداول FreeIPA</h2>
 <p><strong>تفاوت FreeIPA با Active Directory چیست؟</strong>
-Active Directory محصول تجاری مایکروسافت و محور شبکه‌های ویندوزی (با Group Policy برای ویندوز) است؛ <strong>FreeIPA</strong> معادل رایگان و متن‌باز آن برای دنیای لینوکس/یونیکس است که مدیریت متمرکز SSH، Sudo، HBAC، SELinux و گواهی‌های TLS را بومی پشتیبانی می‌کند و می‌تواند با AD نیز Trust برقرار کند.</p>
-<p><strong>آیا می‌توانم FreeIPA را روی یک ماشین مجازی کوچک (VirtualBox / KVM) یا کانتینر برای تمرین نصب کنم؟</strong>
-بله! یک ماشین مجازی <strong>Rocky Linux 9</strong> با حداقل <strong>۲ گیگابایت رم</strong> (پیشنهاد ۴ گیگابایت) برای سرور FreeIPA و یک ماشین مجازی سبک (۱ گیگابایت رم) برای کلاینت کافی است. همچنین ایمیج رسمی کانتینری <code>quay.io/freeipa/freeipa-server:rocky-9</code> برای تست سریع با Podman/Docker منتشر شده است.</p>
-<p><strong>اگر سرور FreeIPA موقتاً خاموش شود، کاربران لینوکس دیگر نمی‌توانند لاگین کنند؟</strong>
-خیر؛ سرویس <strong>SSSD</strong> روی کلاینت‌ها اطلاعات احراز هویت را امن کش (Cache) می‌کند، بنابراین کاربرانی که قبلاً روی آن سرور وارد شده‌اند همچنان می‌توانند به صورت Offline لاگین کنند تا سرور برگردد.</p>
+Active Directory محصول تجاری مایکروسافت و مخصوص مدیریت متمرکز شبکه‌ها و کلاینت‌های ویندوزی است؛ <strong>FreeIPA</strong> راهکار رایگان و متن‌باز استاندارد برای دنیای لینوکس و یونیکس است که مدیریت متمرکز کلیدهای SSH، قوانین Sudo، کنترل دسترسی HBAC و صدور خودکار گواهی‌های TLS لینوکسی را بومی انجام می‌دهد و در عین حال می‌تواند با Active Directory نیز ارتباط Trust برقرار کند.</p>
+<p><strong>آیا برای یادگیری و تمرین FreeIPA به سرور قوی نیاز دارم؟</strong>
+خیر؛ یک ماشین مجازی <strong>Rocky Linux 9</strong> یا <strong>AlmaLinux 9</strong> با حداقل <strong>۲ گیگابایت رم</strong> (پیشنهادی ۴ گیگابایت) برای سرور FreeIPA و یک ماشین مجازی سبک با <strong>۱ گیگابایت رم</strong> برای کلاینت کاملاً کافی است. همچنین می‌توانید از کانتینر رسمی <code>quay.io/freeipa/freeipa-server:rocky-9</code> در Docker یا Podman استفاده کنید.</p>
+<p><strong>اگر سرور مرکزی FreeIPA موقتاً خاموش یا از شبکه قطع شود، آیا کاربران لینوکس قفل می‌شوند؟</strong>
+خیر؛ سرویس <strong>SSSD</strong> روی تمام کلاینت‌های لینوکسی اطلاعات هویت و دسترسی را به شکل امن کش (Cache) می‌کند، بنابراین کاربرانی که پیش‌تر وارد سرور شده‌اند حتی در زمان قطعی موقت سرور مرکزی نیز می‌توانند به صورت Offline لاگین کنند.</p>
           </article>
           <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/"><small><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> بازگشت</small>صفحه‌ی اصلی نعیم تک</a><a class="next" href="/courses/network-plus/00-roadmap-and-scenario/"><small>دوره‌ی کامل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></small>شروع دوره‌ی CompTIA Network+</a></nav>
         </main>
@@ -404,16 +481,6 @@ Active Directory محصول تجاری مایکروسافت و محور شبکه
 
       <div class="col-12 col-lg-4">
         <aside class="article-aside" aria-label="فهرست و دسترسی سریع">
-          <div class="side-card tinted">
-            <h2 class="side-heading"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> پروژه‌ی یکپارچه‌ی NovaTech</h2>
-            <p style="margin:0 0 .85rem;font-size:.86rem;color:var(--fg-secondary);line-height:1.85">
-              تمام مباحث این بخش روی شبکه‌ی واقعی شرکت نوا تک پیاده‌سازی می‌شود.
-            </p>
-            <a class="btn-nt btn-nt-dark w-100" style="font-size:.86rem;padding:.52rem" href="/courses/labs/novatech-capstone-lab/">
-              مشاهده‌ی لابراتوار کامل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-            </a>
-          </div>
-
           <div class="side-card">
             <h2 class="side-heading"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> در این مقاله می‌خوانید</h2>
             <ul id="tocList" class="toc-list"></ul>
@@ -424,6 +491,16 @@ Active Directory محصول تجاری مایکروسافت و محور شبکه
             <label for="sideSearch" class="visually-hidden">فیلتر فهرست</label>
             <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر سریع…" autocomplete="off">
             <ul id="syllabusList" class="syllabus-list"><li><a class="active" href="/blog/freeipa-complete-guide/">راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس</a></li></ul>
+          </div>
+
+          <div class="side-card tinted">
+            <h2 class="side-heading"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> مطالعه‌ی تکمیلی (اختیاری)</h2>
+            <p style="margin:0 0 .85rem;font-size:.85rem;color:var(--fg-secondary);line-height:1.85">
+              این مقاله کاملاً مستقل و بدون پیش‌نیاز است. اگر دوست دارید مفاهیم پایه مثل DNS، پورت‌ها، فایروال و VLAN را هم از صفر یاد بگیرید، دوره‌ی رایگان +Network را ببینید.
+            </p>
+            <a class="btn-nt btn-nt-dark w-100" style="font-size:.85rem;padding:.5rem" href="/courses/network-plus/00-roadmap-and-scenario/">
+              مشاهده‌ی دوره‌ی رایگان +Network <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
           </div>
 
           <div class="side-card">
@@ -499,7 +576,7 @@ Active Directory محصول تجاری مایکروسافت و محور شبکه
     </div>
   </div>
 
-  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}, {"title": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "summary": "آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.", "domain": "مقالات تخصصی • Linux & IAM", "url": "/blog/freeipa-complete-guide/"}];</script>
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}, {"title": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "summary": "آموزش کاملاً مستقل و گام‌به‌گام FreeIPA از صفرِ صفر بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM): معماری ۶ جزء اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، راه‌اندازی لابراتوار ۲ ماشین مجازی، مدیریت کاربران و کلید SSH، قوانین HBAC و Sudo متمرکز، 2FA، گواهی خودکار TLS، Replica و اتصال به Active Directory.", "domain": "مقالات تخصصی • Linux & IAM", "url": "/blog/freeipa-complete-guide/"}];</script>
   <script defer src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script defer src="/assets/app.js"></script>
   
