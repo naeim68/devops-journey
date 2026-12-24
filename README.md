@@ -26,10 +26,18 @@
 - [۱۲. متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا](docs/01-network-plus/12-network-troubleshooting.md)
 - [🧪 لابراتوار یکپارچه‌ی نهایی: پیاده‌سازی کامل شبکه‌ی NovaTech](labs/network-plus/novatech-capstone-lab.md)
 
-### ۲. دوره‌ی لینوکس (LPIC-1 & Admin) — 🔜 به‌زودی
-### ۳. دوره‌ی DevOps (Docker, Ansible, CI/CD, Monitoring) — 🔜 به‌زودی
+### ۲. مقالات تخصصی مستقل (Identity & Infrastructure)
+- [🔐 راهنمای جامع FreeIPA از صفر تا پروداکشن: مدیریت متمرکز هویت، دسترسی و DNS در لینوکس](docs/blog/freeipa-complete-guide.md)
+
+### ۳. دوره‌ی لینوکس (LPIC-1 & Admin) — 🔜 به‌زودی
+### ۴. دوره‌ی DevOps (Docker, Ansible, CI/CD, Monitoring) — 🔜 به‌زودی
 
 ---
+
+## ⚡ معماری فنی و بهینه‌سازی سرعت (100% Self-Hosted)
+
+- **صفر وابستگی به CDN خارجی:** تمام کتابخانه‌ها در `assets/vendor/` داخل همین مخزن میزبانی شده‌اند (Bootstrap 5.3.3 RTL، Font Awesome 6.5.2 Free، فونت متغیر Vazirmatn و JetBrains Mono، KaTeX و Mermaid با بارگذاری تنبل).
+- **تصاویر WebP ریسپانسیو و `CLS = 0`:** نسخه‌های ۶۰۰ پیکسلی (`assets/covers/thumbs/*.webp`) و ۱۲۰۰ پیکسلی (`assets/covers/*.webp`) با `srcset`، ابعاد صریح و `fetchpriority="high"` برای بهینه‌سازی Core Web Vitals و Google PageSpeed Insights.
 
 ## 🛠️ ساخت و پیش‌نمایش محلی وبلاگ
 

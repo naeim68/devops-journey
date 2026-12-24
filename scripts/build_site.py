@@ -1,16 +1,14 @@
 """Static blog & course platform generator for naeim-tech.ir.
 
-Brand identity derived directly from assets/logo.png:
-  - Electric Violet (#8136e5) + Cyber Cyan (#02d2fb) + Deep Cosmic Navy (#130829)
-  - Crisp white surfaces with subtle violet/cyan ambient glows + full Dark Mode
-  - Unique 16:9 cover artwork per chapter & lab (hosted locally in /assets/covers/)
-  - Full technical SEO: clean extensionless URLs, canonicals, per-page og:image,
-    JSON-LD (WebSite, Course, TechArticle, BreadcrumbList, FAQPage), sitemap.xml,
-    feed.xml (RSS 2.0), robots.txt.
-
-Usage:
-    python scripts/build_site.py            # build static site into repo root
-    python scripts/build_site.py --serve    # build and preview on http://127.0.0.1:8000
+100% Self-Hosted (Zero external CDNs) + Google PageSpeed Insights Optimized:
+  - Local Vazirmatn Variable & JetBrains Mono (.woff2, font-display: swap, preloaded)
+  - Local Bootstrap 5.3.3 RTL responsive grid & utilities
+  - Local Font Awesome 6.5.2 Free icons (all UI icons vector crisp)
+  - Local KaTeX (non-blocking print->all CSS + deferred JS) & lazy-loaded local Mermaid
+  - Responsive WebP images (600x338 thumbs + 1200x675 hero, explicit width/height -> CLS = 0)
+  - Brand Palette extracted from logo.png (#8136e5 Electric Violet + #02d2fb Cyber Cyan)
+  - Full Technical SEO (clean URLs, canonicals, JPG og:image, JSON-LD Course/TechArticle/
+    BreadcrumbList/FAQPage, sitemap.xml, feed.xml, robots.txt)
 """
 
 from __future__ import annotations
@@ -57,8 +55,8 @@ COURSES = [
         "price_label": "رایگان",
         "status": "active",
         "accent": "#8136e5",
-        "icon": "NET+",
-        "cover": "/assets/covers/00-roadmap-and-scenario.jpg",
+        "fa_icon": "fa-solid fa-network-wired",
+        "cover_slug": "00-roadmap-and-scenario",
         "desc": "یادگیری عمیق و اصولی شبکه از صفرِ مطلق بر پایه‌ی ۵ دامنه‌ی رسمی CompTIA N10-009؛ از مبنای ۲ و سابنتینگ تا VLAN، OSPF، IPv6، امنیت، مانیتورینگ و پروژه‌ی واقعی NovaTech.",
     },
     {
@@ -71,8 +69,8 @@ COURSES = [
         "price_label": "به‌زودی",
         "status": "soon",
         "accent": "#02d2fb",
-        "icon": "LNX",
-        "cover": "",
+        "fa_icon": "fa-brands fa-linux",
+        "cover_slug": "",
         "desc": "راه‌اندازی سرورهای لینوکسی شرکت NovaTech، مدیریت سیستم‌فایل و کاربران، systemd، فایروال UFW/nftables، اسکریپت‌نویسی Bash و امن‌سازی.",
     },
     {
@@ -85,18 +83,41 @@ COURSES = [
         "price_label": "به‌زودی",
         "status": "soon",
         "accent": "#6c24cf",
-        "icon": "OPS",
-        "cover": "",
+        "fa_icon": "fa-solid fa-infinity",
+        "cover_slug": "",
         "desc": "کانتینرسازی با Docker، خودکارسازی با Ansible و Terraform، پایپ‌لاین CI/CD و مانیتورینگ کامل زیرساخت NovaTech با Prometheus و Grafana.",
     },
 ]
 
 CSS_CONTENT = r"""/* ==========================================================================
-   Naeim Tech (naeim-tech.ir) — Modern Persian Academy & Technical Blog
+   Naeim Tech (naeim-tech.ir) — 100% Local Fonts + Bootstrap 5.3 RTL Theme
    Brand Palette extracted from logo.png:
      - Electric Violet: #8136e5  |  Cyber Cyan: #02d2fb  |  Cosmic Ink: #130829
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/assets/vendor/fonts/Vazirmatn-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/assets/vendor/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/assets/vendor/fonts/JetBrainsMono-Bold.woff2') format('woff2');
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --bg: #ffffff;
@@ -105,72 +126,69 @@ CSS_CONTENT = r"""/* ===========================================================
   --surface-tint: #f3ecff;
   --surface-cyan: #e8fbff;
   --fg: #130829;
-  --fg-secondary: rgba(19, 8, 41, 0.76);
-  --fg-muted: #675e7d;
-  --primary: #8136e5;
-  --primary-hover: #6c24cf;
-  --primary-active: #5718ad;
-  --primary-border: #dac6fc;
+  --fg-secondary: rgba(19, 8, 41, 0.78);
+  --fg-muted: #594f70; /* WCAG AA >= 4.6:1 contrast on white & soft surfaces */
+  --primary: #7226d9;  /* High-contrast accessible Electric Violet */
+  --primary-bright: #8136e5;
+  --primary-hover: #5e1ab8;
+  --primary-border: #d8c2fc;
   --cyan: #02d2fb;
-  --cyan-deep: #0095b8;
-  --cyan-border: #a6ecfc;
+  --cyan-deep: #006f8a; /* WCAG AA >= 5.3:1 contrast on light backgrounds */
+  --cyan-border: #9be8fb;
   --brand-gradient: linear-gradient(135deg, #8136e5 0%, #02d2fb 100%);
   --secondary: #130829;
-  --secondary-hover: #24124d;
-  --link: #6c24cf;
-  --success: #16a36b;
-  --badge-bg: #e8fbff;
-  --badge-fg: #0082a3;
-  --border: #eeeaf7;
-  --border-strong: #dfd8ef;
-  --code-bg: #160e2e;
-  --code-fg: #e8e4f5;
+  --link: #681ec9;
+  --badge-bg: #e6f9fe;
+  --badge-fg: #006882;
+  --border: #ece7f6;
+  --border-strong: #ddd5ee;
+  --code-bg: #150d2b;
+  --code-fg: #ece8f8;
   --inline-code-bg: #f3ecff;
-  --inline-code-fg: #6c24cf;
+  --inline-code-fg: #5e1ab8;
   --shadow-card: 0 18px 42px rgba(19, 8, 41, 0.06);
-  --shadow-hover: 0 24px 56px rgba(129, 54, 229, 0.14);
+  --shadow-hover: 0 24px 56px rgba(129, 54, 229, 0.15);
   --shadow-sm: 0 4px 16px rgba(19, 8, 41, 0.045);
   --radius-xl: 26px;
   --radius-lg: 20px;
   --radius-md: 14px;
-  --radius-sm: 10px;
+  --bs-body-font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--fg);
 }
 
 [data-theme="dark"] {
   --bg: #0b0618;
   --surface: #130b29;
   --surface-soft: #1b1138;
-  --surface-tint: rgba(129, 54, 229, 0.18);
+  --surface-tint: rgba(129, 54, 229, 0.2);
   --surface-cyan: rgba(2, 210, 251, 0.12);
   --fg: #f6f4fc;
-  --fg-secondary: rgba(246, 244, 252, 0.8);
-  --fg-muted: #a49bc0;
-  --primary: #9b5cff;
-  --primary-hover: #ad77ff;
-  --primary-active: #8136e5;
-  --primary-border: rgba(155, 92, 255, 0.35);
-  --cyan-deep: #38e0ff;
-  --cyan-border: rgba(2, 210, 251, 0.32);
+  --fg-secondary: rgba(246, 244, 252, 0.84);
+  --fg-muted: #b5add0;
+  --primary: #b180ff;
+  --primary-bright: #9b5cff;
+  --primary-hover: #c49eff;
+  --primary-border: rgba(155, 92, 255, 0.36);
+  --cyan-deep: #4de4ff;
+  --cyan-border: rgba(2, 210, 251, 0.34);
   --secondary: #02d2fb;
-  --secondary-hover: #38e0ff;
-  --link: #38e0ff;
+  --link: #5ce7ff;
   --badge-bg: rgba(2, 210, 251, 0.15);
-  --badge-fg: #5ce7ff;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.15);
+  --badge-fg: #6eeaff;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
   --code-bg: #070312;
-  --code-fg: #e8e4f5;
-  --inline-code-bg: rgba(129, 54, 229, 0.24);
-  --inline-code-fg: #5ce7ff;
-  --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.42);
-  --shadow-hover: 0 24px 56px rgba(129, 54, 229, 0.28);
+  --code-fg: #ece8f8;
+  --inline-code-bg: rgba(129, 54, 229, 0.26);
+  --inline-code-fg: #70ebff;
+  --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.44);
+  --shadow-hover: 0 24px 56px rgba(129, 54, 229, 0.3);
   --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
-* { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-  margin: 0;
   font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
   background: var(--bg);
   color: var(--fg);
@@ -180,11 +198,30 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Ambient Soft Glows matching logo Violet + Cyan */
-.ambient-wrap {
-  position: relative;
-  overflow-x: clip;
+/* Reserve icon box before async Font Awesome CSS swaps in (Zero CLS) */
+i[class*="fa-"] {
+  display: inline-block;
+  min-width: 1em;
+  text-align: center;
+  font-style: normal;
 }
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  right: 1rem;
+  background: var(--primary);
+  color: #fff;
+  padding: .5rem 1rem;
+  border-radius: 10px;
+  z-index: 999;
+  text-decoration: none;
+  font-weight: 700;
+}
+.skip-link:focus { top: .75rem; }
+
+/* Ambient Soft Glows matching logo Violet + Cyan */
+.ambient-wrap { position: relative; overflow-x: clip; }
 .ambient-wrap::before,
 .ambient-wrap::after {
   content: "";
@@ -195,64 +232,48 @@ body {
   z-index: 0;
 }
 .ambient-wrap::before {
-  width: 540px;
-  height: 540px;
-  top: -140px;
-  right: -130px;
-  background: rgba(129, 54, 229, 0.16);
+  width: 540px; height: 540px;
+  top: -140px; right: -130px;
+  background: rgba(129, 54, 229, 0.15);
 }
 .ambient-wrap::after {
-  width: 480px;
-  height: 480px;
-  top: 120px;
-  left: -140px;
-  background: rgba(2, 210, 251, 0.15);
+  width: 480px; height: 480px;
+  top: 120px; left: -140px;
+  background: rgba(2, 210, 251, 0.14);
 }
 [data-theme="dark"] .ambient-wrap::before { background: rgba(129, 54, 229, 0.2); }
 [data-theme="dark"] .ambient-wrap::after { background: rgba(2, 210, 251, 0.13); }
 
-/* ================= Sticky Glass Header (Prominent Logo + Top Gradient Strip) ================= */
+/* ================= Sticky Glass Header ================= */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 90;
-  height: 90px;
+  min-height: 88px;
   display: flex;
   align-items: center;
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-top: 3px solid transparent;
   border-image: var(--brand-gradient) 1 0 0 0;
   border-bottom: 1.5px solid var(--border);
   transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .site-header.is-sticky {
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
   border-bottom-color: var(--primary-border);
   box-shadow: 0 10px 30px rgba(129, 54, 229, 0.08);
 }
 .read-progress {
   position: fixed;
-  top: 90px;
+  top: 88px;
   right: 0;
   height: 3px;
   width: 0;
   background: var(--brand-gradient);
   z-index: 95;
   transition: width 80ms linear;
-}
-.header-inner {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
 }
 .brand {
   display: inline-flex;
@@ -261,11 +282,11 @@ body {
   text-decoration: none;
   color: var(--fg);
   font-weight: 900;
-  font-size: 1.32rem;
+  font-size: 1.3rem;
   letter-spacing: -0.015em;
   transition: transform .18s ease;
 }
-.brand:hover { transform: translateY(-1px); }
+.brand:hover { color: var(--fg); transform: translateY(-1px); }
 .brand-logo-wrap {
   display: grid;
   place-items: center;
@@ -276,27 +297,24 @@ body {
   box-shadow: 0 6px 18px rgba(129, 54, 229, 0.14);
 }
 .brand-logo-img {
-  height: 58px;
-  width: auto;
+  height: 56px;
+  width: 46px;
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 4px 10px rgba(129, 54, 229, 0.25));
 }
 .footer-logo-img {
   height: 68px;
-  width: auto;
+  width: 56px;
   object-fit: contain;
   display: block;
   filter: drop-shadow(0 6px 14px rgba(129, 54, 229, 0.28));
 }
 .brand-sub {
   display: block;
-  font-size: .78rem;
+  font-size: .77rem;
   font-weight: 700;
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--primary);
   line-height: 1.2;
   font-family: 'JetBrains Mono', monospace;
 }
@@ -304,16 +322,19 @@ body {
 .main-nav {
   display: flex;
   align-items: center;
-  gap: .35rem;
+  gap: .3rem;
 }
 .main-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
   text-decoration: none;
   color: var(--fg);
   font-weight: 700;
-  font-size: .95rem;
-  padding: .5rem .95rem;
+  font-size: .93rem;
+  padding: .48rem .9rem;
   border-radius: 12px;
-  transition: color .15s, background .15s, transform .15s;
+  transition: color .15s, background .15s;
 }
 .main-nav a:hover, .main-nav a.active {
   color: var(--primary);
@@ -332,95 +353,89 @@ body {
   border: 1.5px solid var(--border-strong);
   background: var(--surface);
   color: var(--fg);
-  display: grid;
+  display: inline-grid;
   place-items: center;
   cursor: pointer;
   font-size: 1rem;
-  transition: border-color .15s, background .15s, transform .15s;
+  transition: border-color .15s, background .15s, color .15s, transform .15s;
 }
 .icon-btn:hover {
   border-color: var(--primary);
   background: var(--surface-tint);
+  color: var(--primary);
   transform: translateY(-1px);
 }
-.btn {
+.btn-nt {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .5rem;
-  padding: .64rem 1.38rem;
+  padding: .62rem 1.32rem;
   border-radius: 12px;
   font-family: inherit;
   font-weight: 700;
-  font-size: .93rem;
+  font-size: .92rem;
   text-decoration: none;
   cursor: pointer;
   border: 1.5px solid transparent;
-  transition: background .15s, border-color .15s, transform .15s, box-shadow .15s;
+  transition: background .15s, border-color .15s, transform .15s, box-shadow .15s, color .15s;
 }
-.btn-primary {
-  background: var(--brand-gradient);
+.btn-nt-primary {
+  background: linear-gradient(135deg, #6c22d9 0%, #007799 100%);
   color: #ffffff;
   box-shadow: 0 10px 24px rgba(129, 54, 229, 0.28);
 }
-.btn-primary:hover {
+.btn-nt-primary:hover {
+  color: #ffffff;
   filter: brightness(1.06);
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(129, 54, 229, 0.36);
 }
-.btn-dark {
+.btn-nt-dark {
   background: #130829;
   color: #ffffff;
 }
-.btn-dark:hover {
-  background: #8136e5;
+.btn-nt-dark:hover {
+  background: #7226d9;
+  color: #ffffff;
   transform: translateY(-1px);
 }
-[data-theme="dark"] .btn-dark {
-  background: var(--primary);
+[data-theme="dark"] .btn-nt-dark {
+  background: #8136e5;
   color: #ffffff;
 }
-[data-theme="dark"] .btn-dark:hover { background: var(--primary-hover); }
+[data-theme="dark"] .btn-nt-dark:hover { background: #9b5cff; }
 
-.btn-outline {
+.btn-nt-outline {
   background: var(--surface);
   color: var(--fg);
   border-color: var(--border-strong);
 }
-.btn-outline:hover {
+.btn-nt-outline:hover {
   border-color: var(--primary);
   color: var(--primary);
   background: var(--surface-tint);
 }
-.mobile-toggle { display: none; }
 
-/* ================= Homepage Container & Hero ================= */
-.container {
+/* ================= Hero & Sections ================= */
+.main-container {
   position: relative;
   z-index: 1;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 5rem;
+  padding-top: 1.75rem;
+  padding-bottom: 4.5rem;
 }
-
-.hero-split {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 2.6rem;
-  align-items: center;
-  padding: 2.4rem 0 3.6rem;
-  background-image: radial-gradient(rgba(129, 54, 229, 0.13) 1px, transparent 1px);
+.hero-box {
+  padding: 2rem 0 3rem;
+  background-image: radial-gradient(rgba(129, 54, 229, 0.12) 1px, transparent 1px);
   background-size: 24px 24px;
-  border-radius: 32px;
+  border-radius: 30px;
 }
-[data-theme="dark"] .hero-split {
-  background-image: radial-gradient(rgba(2, 210, 251, 0.14) 1px, transparent 1px);
+[data-theme="dark"] .hero-box {
+  background-image: radial-gradient(rgba(2, 210, 251, 0.13) 1px, transparent 1px);
 }
 .hero-pill {
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
+  gap: .5rem;
   background: var(--surface-tint);
   border: 1px solid var(--primary-border);
   color: var(--primary);
@@ -432,133 +447,105 @@ body {
 }
 .hero-title {
   margin: 0 0 1.1rem;
-  font-size: clamp(1.9rem, 3.6vw, 2.68rem);
+  font-size: clamp(1.85rem, 3.5vw, 2.62rem);
   font-weight: 900;
   line-height: 1.55;
   letter-spacing: -0.02em;
 }
 .hero-title mark {
-  background: linear-gradient(120deg, #8136e5 0%, #02d2fb 100%);
+  background: linear-gradient(120deg, #8136e5 0%, #0095b8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   padding: 0;
 }
+[data-theme="dark"] .hero-title mark {
+  background: linear-gradient(120deg, #b589ff 0%, #02d2fb 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
 .hero-desc {
   margin: 0 0 1.7rem;
-  font-size: 1.03rem;
+  font-size: 1.02rem;
   color: var(--fg-secondary);
   line-height: 2.1;
-  max-width: 600px;
-}
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .85rem;
-  margin-bottom: 2rem;
-}
-.hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.4rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-}
-.stat-item {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
 }
 .stat-icon {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
   background: var(--surface-tint);
   border: 1px solid var(--primary-border);
+  color: var(--primary);
   display: grid;
   place-items: center;
   font-size: 1.05rem;
+  flex-shrink: 0;
 }
-.stat-item strong { display: block; font-size: .95rem; line-height: 1.3; }
+.stat-item strong { display: block; font-size: .94rem; line-height: 1.35; }
 .stat-item span { font-size: .8rem; color: var(--fg-muted); }
 
 .hero-visual {
   position: relative;
   background: linear-gradient(145deg, #1b0b3d, #0f0724);
-  border: 2px solid transparent;
-  background-clip: padding-box;
-  border-radius: 28px;
+  border-radius: 26px;
   padding: .75rem;
-  box-shadow: 0 28px 65px rgba(129, 54, 229, 0.28), 0 0 0 1.5px rgba(2, 210, 251, 0.35);
+  box-shadow: 0 26px 62px rgba(129, 54, 229, 0.26), 0 0 0 1.5px rgba(2, 210, 251, 0.36);
   overflow: hidden;
-  transition: transform .25s ease, box-shadow .25s ease;
 }
-.hero-visual:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 34px 74px rgba(129, 54, 229, 0.36), 0 0 0 2px rgba(2, 210, 251, 0.55);
+.hero-visual img.hero-cover-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border-radius: 18px;
 }
 .hero-floating-tag {
   position: absolute;
-  top: 1.35rem;
-  right: 1.35rem;
+  top: 1.3rem;
+  right: 1.3rem;
   z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: .45rem;
-  background: rgba(19, 8, 41, 0.82);
-  backdrop-filter: blur(10px);
+  background: rgba(19, 8, 41, 0.86);
+  backdrop-filter: blur(8px);
   border: 1px solid rgba(2, 210, 251, 0.45);
   color: #ffffff;
-  padding: .3rem .8rem;
+  padding: .28rem .8rem;
   border-radius: 999px;
   font-size: .78rem;
   font-weight: 700;
-}
-.hero-floating-tag img {
-  width: 18px !important;
-  height: 22px !important;
-  aspect-ratio: auto !important;
-  border-radius: 0 !important;
-  object-fit: contain !important;
-}
-.hero-visual img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-  border-radius: 20px;
 }
 .hero-caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .75rem;
-  padding: .75rem .85rem .35rem;
-  color: #e8e4f5;
-  font-size: .82rem;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .7rem .75rem .3rem;
+  color: #ece8f8;
+  font-size: .81rem;
 }
-.hero-caption span.dot {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  color: #02d2fb;
+.hero-caption .dot {
+  color: #4de4ff;
   font-family: 'JetBrains Mono', monospace;
   font-weight: 600;
 }
 
-/* ================= Section Headings ================= */
 .section-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin: 3.5rem 0 1.75rem;
+  margin: 3.4rem 0 1.6rem;
   flex-wrap: wrap;
 }
 .section-head-center {
   display: flex;
   align-items: center;
-  gap: .85rem;
+  gap: .8rem;
 }
 .section-head-center::before {
   content: "";
@@ -570,18 +557,14 @@ body {
 }
 .section-head h2 {
   margin: 0;
-  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+  font-size: clamp(1.32rem, 2.2vw, 1.72rem);
   font-weight: 900;
   line-height: 1.5;
 }
 
-/* ================= Course Cards (3-col Elevated Cards) ================= */
-.course-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.6rem;
-}
+/* ================= Course Cards ================= */
 .course-card {
+  height: 100%;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xl);
@@ -594,11 +577,11 @@ body {
 .course-card:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-hover);
-  border-color: var(--primary);
+  border-color: var(--primary-bright);
 }
 .course-banner {
   position: relative;
-  height: 195px;
+  height: 190px;
   background:
     radial-gradient(circle at 20% 25%, rgba(2, 210, 251, 0.22), transparent 55%),
     radial-gradient(circle at 80% 75%, rgba(129, 54, 229, 0.38), transparent 58%),
@@ -615,50 +598,30 @@ body {
   transition: transform .35s ease;
 }
 .course-card:hover .course-banner img { transform: scale(1.05); }
-.course-banner::before {
-  content: "";
-  position: absolute;
-  width: 230px;
-  height: 230px;
-  border-radius: 50%;
-  border: 1.5px dashed rgba(2, 210, 251, 0.3);
-  pointer-events: none;
-}
-.course-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px);
-  background-size: 18px 18px;
-  opacity: .35;
-  pointer-events: none;
-}
 .course-emblem {
   position: relative;
   z-index: 1;
   width: 80px;
   height: 80px;
   border-radius: 22px;
-  background: rgba(19, 8, 41, 0.88);
+  background: rgba(19, 8, 41, 0.9);
   border: 2px solid var(--card-accent, #8136e5);
   box-shadow: 0 0 32px rgba(2, 210, 251, 0.24), 0 12px 26px rgba(0, 0, 0, 0.45);
   display: grid;
   place-items: center;
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 800;
-  font-size: 1.2rem;
+  font-size: 2rem;
   color: #02d2fb;
 }
 .course-body {
   position: relative;
-  margin-top: -22px;
+  margin-top: -20px;
   background: var(--surface);
-  border-radius: 24px 24px 0 0;
-  padding: 1.4rem 1.45rem 1.5rem;
+  border-radius: 22px 22px 0 0;
+  padding: 1.35rem 1.4rem 1.45rem;
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: .8rem;
+  gap: .75rem;
 }
 .course-title-row {
   display: flex;
@@ -668,7 +631,7 @@ body {
 }
 .course-title-row h3 {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   font-weight: 800;
   line-height: 1.65;
 }
@@ -677,9 +640,9 @@ body {
   background: var(--badge-bg);
   color: var(--badge-fg);
   border: 1px solid var(--cyan-border);
-  padding: .18rem .72rem;
+  padding: .16rem .7rem;
   border-radius: 999px;
-  font-size: .78rem;
+  font-size: .77rem;
   font-weight: 700;
 }
 .badge-soon {
@@ -687,9 +650,9 @@ body {
   background: var(--surface-soft);
   color: var(--fg-muted);
   border: 1px solid var(--border-strong);
-  padding: .18rem .72rem;
+  padding: .16rem .7rem;
   border-radius: 999px;
-  font-size: .78rem;
+  font-size: .77rem;
   font-weight: 700;
 }
 .course-desc {
@@ -701,66 +664,50 @@ body {
 .course-meta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: .75rem 1.1rem;
-  font-size: .82rem;
+  gap: .65rem 1rem;
+  font-size: .81rem;
   color: var(--fg-muted);
   padding: .65rem 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   margin-top: auto;
 }
-.course-cta {
-  width: 100%;
-  margin-top: .25rem;
-  border-radius: 14px;
-}
+.course-meta-row i { color: var(--primary); margin-left: .28rem; }
 
 /* ================= Featured Capstone Card ================= */
 .capstone-card {
   position: relative;
   overflow: hidden;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 2rem;
-  align-items: center;
   background: var(--surface);
   border: 1.5px solid var(--primary-border);
   border-radius: var(--radius-xl);
-  padding: 2.2rem 2.3rem;
+  padding: 2.1rem 2.2rem;
   box-shadow: var(--shadow-card);
-  margin-top: 1rem;
 }
 .capstone-card::before {
   content: "";
   position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
+  top: 0; right: 0; left: 0;
   height: 4px;
   background: var(--brand-gradient);
 }
 .capstone-card h3 {
-  margin: .5rem 0 .7rem;
-  font-size: 1.42rem;
+  margin: .6rem 0 .7rem;
+  font-size: 1.38rem;
   font-weight: 900;
   line-height: 1.55;
-}
-.capstone-card p {
-  margin: 0 0 1.2rem;
-  color: var(--fg-secondary);
-  font-size: .95rem;
 }
 .chip-list {
   display: flex;
   flex-wrap: wrap;
   gap: .45rem;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.35rem;
 }
 .chip {
   background: var(--surface-tint);
   border: 1px solid var(--primary-border);
   color: var(--primary);
-  padding: .22rem .75rem;
+  padding: .2rem .75rem;
   border-radius: 999px;
   font-size: .8rem;
   font-weight: 700;
@@ -778,41 +725,41 @@ body {
   line-height: 1.75;
   border: 2px solid rgba(2, 210, 251, 0.35);
 }
-.capstone-panel .k { color: #02d2fb; font-weight: 700; }
-.capstone-panel .g { color: #a78bfa; font-weight: 700; }
+.capstone-panel .k { color: #4de4ff; font-weight: 700; }
+.capstone-panel .g { color: #c4b5fd; font-weight: 700; }
 
-/* ================= Domain Filter Pills & Lesson Cards with Covers ================= */
+/* ================= Filter Pills & Lesson Cards ================= */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: .55rem;
-  margin-bottom: 1.6rem;
+  gap: .5rem;
+  margin-bottom: 1.5rem;
 }
 .filter-btn {
-  padding: .44rem 1.05rem;
+  padding: .44rem 1.02rem;
   border-radius: 999px;
   border: 1.5px solid var(--border-strong);
   background: var(--surface);
   color: var(--fg-secondary);
   font-family: inherit;
-  font-size: .86rem;
+  font-size: .85rem;
   font-weight: 700;
   cursor: pointer;
   transition: all .15s ease;
 }
 .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
 .filter-btn.active {
-  background: var(--brand-gradient);
-  border-color: transparent;
+  background: #681ec9;
+  border-color: #681ec9;
   color: #ffffff;
 }
-
-.lesson-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.35rem;
+[data-theme="dark"] .filter-btn.active {
+  background: #8136e5;
+  border-color: #8136e5;
 }
+
 .lesson-card {
+  height: 100%;
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -825,8 +772,9 @@ body {
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
 .lesson-card:hover {
+  color: inherit;
   transform: translateY(-4px);
-  border-color: var(--primary);
+  border-color: var(--primary-bright);
   box-shadow: var(--shadow-hover);
 }
 .lesson-thumb {
@@ -847,15 +795,14 @@ body {
   position: absolute;
   top: .75rem;
   right: .75rem;
-  background: rgba(19, 8, 41, 0.82);
+  background: rgba(19, 8, 41, 0.86);
   backdrop-filter: blur(8px);
-  color: #02d2fb;
+  color: #4de4ff;
   border: 1px solid rgba(2, 210, 251, 0.45);
-  padding: .16rem .62rem;
+  padding: .16rem .65rem;
   border-radius: 999px;
-  font-size: .78rem;
+  font-size: .77rem;
   font-weight: 800;
-  font-family: 'JetBrains Mono', 'Vazirmatn', sans-serif;
 }
 .lesson-info {
   padding: 1.15rem 1.25rem 1.25rem;
@@ -865,7 +812,7 @@ body {
 }
 .lesson-domain {
   display: inline-block;
-  font-size: .75rem;
+  font-size: .76rem;
   font-weight: 700;
   color: var(--primary);
   margin-bottom: .3rem;
@@ -899,13 +846,6 @@ body {
 }
 
 /* ================= Article / Course Detail Layout ================= */
-.article-shell {
-  position: relative;
-  z-index: 1;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 1.4rem 1.5rem 5rem;
-}
 .breadcrumbs {
   display: flex;
   flex-wrap: wrap;
@@ -913,33 +853,26 @@ body {
   gap: .45rem;
   font-size: .85rem;
   color: var(--fg-muted);
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.35rem;
 }
-.breadcrumbs a { color: var(--fg-muted); text-decoration: none; font-weight: 500; }
+.breadcrumbs a { color: var(--fg-muted); text-decoration: none; font-weight: 600; }
 .breadcrumbs a:hover { color: var(--primary); }
 .breadcrumbs span[aria-current="page"] { color: var(--fg); font-weight: 700; }
 
-/* Split Article Hero with Cover Image */
 .article-hero {
   position: relative;
   overflow: hidden;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 2rem;
-  align-items: center;
   background: var(--surface);
   border: 1.5px solid var(--primary-border);
   border-radius: var(--radius-xl);
-  padding: 2rem 2.2rem;
+  padding: 1.9rem 2.1rem;
   box-shadow: var(--shadow-card);
   margin-bottom: 2rem;
 }
 .article-hero::before {
   content: "";
   position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
+  top: 0; right: 0; left: 0;
   height: 4px;
   background: var(--brand-gradient);
 }
@@ -952,18 +885,15 @@ body {
 }
 .article-hero-cover img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   display: block;
 }
-.article-hero-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .65rem;
-  margin-bottom: .85rem;
-}
 .domain-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
   background: var(--surface-tint);
   border: 1px solid var(--primary-border);
   color: var(--primary);
@@ -973,27 +903,28 @@ body {
   font-weight: 700;
 }
 .article-hero h1 {
-  margin: 0 0 .8rem;
-  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  margin: .75rem 0 .8rem;
+  font-size: clamp(1.42rem, 2.5vw, 1.96rem);
   font-weight: 900;
   line-height: 1.55;
 }
 .article-hero-summary {
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.15rem;
   color: var(--fg-secondary);
-  font-size: .96rem;
+  font-size: .95rem;
 }
 .article-meta-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .85rem 1.25rem;
-  padding-top: 1rem;
+  gap: .8rem 1.25rem;
+  padding-top: .95rem;
   border-top: 1px solid var(--border);
   font-size: .84rem;
   color: var(--fg-muted);
   font-weight: 500;
 }
+.article-meta-bar i { color: var(--primary); margin-left: .3rem; }
 .author-badge {
   display: inline-flex;
   align-items: center;
@@ -1002,61 +933,54 @@ body {
   font-weight: 700;
 }
 .author-avatar {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: var(--brand-gradient);
+  background: linear-gradient(135deg, #6c22d9 0%, #007799 100%);
   color: #ffffff;
   display: grid;
   place-items: center;
-  font-size: .78rem;
+  font-size: .76rem;
   font-weight: 800;
-}
-
-.article-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
-  gap: 2rem;
-  align-items: start;
 }
 
 .article-main {
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-xl);
-  padding: 2.3rem 2.5rem;
+  padding: 2.2rem 2.4rem;
   box-shadow: var(--shadow-sm);
   min-width: 0;
 }
 .article {
   max-width: 760px;
   margin: 0 auto;
-  font-size: 1.02rem;
-  line-height: 2.25;
+  font-size: 1.01rem;
+  line-height: 2.22;
 }
 .article > h1:first-child { display: none; }
 .article h2 {
-  margin: 2.6rem 0 1rem;
+  margin: 2.5rem 0 1rem;
   padding-bottom: .5rem;
   border-bottom: 2px solid var(--border);
-  font-size: 1.46rem;
+  font-size: 1.44rem;
   font-weight: 900;
   line-height: 1.55;
-  scroll-margin-top: 96px;
+  scroll-margin-top: 102px;
 }
 .article h3 {
-  margin: 1.8rem 0 .7rem;
-  font-size: 1.15rem;
+  margin: 1.75rem 0 .7rem;
+  font-size: 1.14rem;
   font-weight: 800;
   color: var(--primary);
-  scroll-margin-top: 96px;
+  scroll-margin-top: 102px;
 }
-.article p { margin: 0 0 1.45rem; }
-.article ul, .article ol { padding-right: 1.5rem; margin: 0 0 1.45rem; }
-.article li { margin: .45rem 0; }
+.article p { margin: 0 0 1.4rem; }
+.article ul, .article ol { padding-right: 1.5rem; margin: 0 0 1.4rem; }
+.article li { margin: .42rem 0; }
 .article a { color: var(--link); text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
 .article a:hover { color: var(--cyan-deep); }
-.article hr { border: 0; border-top: 1.5px solid var(--border); margin: 2.2rem 0; }
+.article hr { border: 0; border-top: 1.5px solid var(--border); margin: 2.2rem 0; opacity: 1; }
 
 .article code {
   font-family: 'JetBrains Mono', Consolas, monospace;
@@ -1065,11 +989,11 @@ body {
   font-size: .86em;
   background: var(--inline-code-bg);
   color: var(--inline-code-fg);
-  padding: .15rem .42rem;
+  padding: .14rem .42rem;
   border-radius: 7px;
   font-weight: 500;
 }
-.code-wrap { position: relative; margin: 1.5rem 0; }
+.code-wrap { position: relative; margin: 1.45rem 0; }
 .article pre {
   direction: ltr;
   text-align: left;
@@ -1080,7 +1004,7 @@ body {
   overflow-x: auto;
   line-height: 1.75;
   margin: 0;
-  border: 1px solid rgba(129, 54, 229, 0.25);
+  border: 1px solid rgba(129, 54, 229, 0.28);
 }
 .article pre code {
   background: transparent;
@@ -1093,11 +1017,11 @@ body {
   position: absolute;
   top: .65rem;
   right: .65rem;
-  background: rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .11);
   color: #f1f5f9;
-  border: 1px solid rgba(255, 255, 255, .2);
+  border: 1px solid rgba(255, 255, 255, .22);
   border-radius: 8px;
-  padding: .24rem .65rem;
+  padding: .22rem .65rem;
   font-size: .75rem;
   font-family: inherit;
   font-weight: 600;
@@ -1111,22 +1035,22 @@ body {
   background: var(--surface-soft);
   border: 1.5px solid var(--border-strong);
   border-radius: 16px;
-  padding: 1.25rem;
-  margin: 1.6rem 0;
+  padding: 1.2rem;
+  margin: 1.55rem 0;
   overflow-x: auto;
 }
 
-.table-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: 14px; border: 1px solid var(--border-strong); }
-.article table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.8; }
-.article th, .article td { border-bottom: 1px solid var(--border); padding: .7rem .95rem; text-align: right; }
+.table-wrap { overflow-x: auto; margin: 1.45rem 0; border-radius: 14px; border: 1px solid var(--border-strong); }
+.article table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.8; margin: 0; }
+.article th, .article td { border-bottom: 1px solid var(--border); padding: .68rem .92rem; text-align: right; }
 .article th { background: var(--surface-tint); font-weight: 800; color: var(--fg); }
 .article tr:last-child td { border-bottom: 0; }
 .article tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-soft) 55%, transparent); }
 
 .article blockquote {
-  margin: 1.6rem 0;
+  margin: 1.55rem 0;
   padding: 1rem 1.3rem;
-  border-right: 4px solid var(--primary);
+  border-right: 4px solid var(--primary-bright);
   background: var(--surface-tint);
   border-radius: 14px;
   color: var(--fg);
@@ -1139,9 +1063,8 @@ body {
   border-radius: 16px;
   padding: 1rem 1.3rem;
   margin: 1.3rem 0;
-  transition: border-color .15s, background .15s;
 }
-.article details[open] { border-color: var(--primary); background: var(--surface); box-shadow: var(--shadow-sm); }
+.article details[open] { border-color: var(--primary-bright); background: var(--surface); box-shadow: var(--shadow-sm); }
 .article summary {
   cursor: pointer;
   font-weight: 800;
@@ -1162,33 +1085,34 @@ body {
 .article summary::after { content: "▾"; font-size: 1rem; color: var(--fg-muted); }
 .article details[open] summary::after { content: "▴"; }
 
-/* ================= Sticky Left Sidebar ================= */
+/* ================= Sticky Sidebar ================= */
 .article-aside {
   position: sticky;
-  top: 94px;
+  top: 102px;
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.1rem;
 }
 .side-card {
   background: var(--surface);
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  padding: 1.2rem 1.25rem;
+  padding: 1.18rem 1.22rem;
   box-shadow: var(--shadow-sm);
 }
 .side-card.tinted {
   background: linear-gradient(145deg, var(--surface-tint), var(--surface-cyan));
   border-color: var(--primary-border);
 }
-.side-card h3 {
-  margin: 0 0 .85rem;
-  font-size: .96rem;
+.side-card h2.side-heading {
+  margin: 0 0 .82rem;
+  font-size: .95rem;
   font-weight: 800;
   display: flex;
   align-items: center;
-  gap: .45rem;
+  gap: .5rem;
 }
+.side-card h2.side-heading i { color: var(--primary); }
 .toc-list {
   list-style: none;
   margin: 0;
@@ -1200,7 +1124,7 @@ body {
 .toc-list li a {
   display: block;
   padding: .34rem .85rem .34rem .3rem;
-  font-size: .85rem;
+  font-size: .84rem;
   color: var(--fg-muted);
   text-decoration: none;
   line-height: 1.6;
@@ -1249,12 +1173,13 @@ body {
   font-family: inherit;
   font-size: .84rem;
 }
-.share-row {
-  display: flex;
-  gap: .5rem;
-}
+.share-row { display: flex; gap: .5rem; }
 .share-row button {
   flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
   padding: .5rem .7rem;
   border-radius: 10px;
   border: 1.5px solid var(--border-strong);
@@ -1267,7 +1192,6 @@ body {
 }
 .share-row button:hover { border-color: var(--primary); background: var(--surface-tint); color: var(--primary); }
 
-/* Pager */
 .pager {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1288,7 +1212,7 @@ body {
   font-size: .92rem;
   transition: border-color .15s, background .15s;
 }
-.pager a:hover { border-color: var(--primary); background: var(--surface-tint); }
+.pager a:hover { border-color: var(--primary); background: var(--surface-tint); color: var(--primary); }
 .pager small { display: block; color: var(--fg-muted); font-size: .78rem; font-weight: 500; margin-bottom: .2rem; }
 .pager .next { text-align: left; }
 
@@ -1316,7 +1240,7 @@ body {
 .search-box input {
   width: 100%;
   padding: .8rem 1rem;
-  border: 2px solid var(--primary);
+  border: 2px solid var(--primary-bright);
   border-radius: 14px;
   background: var(--bg);
   color: var(--fg);
@@ -1342,52 +1266,32 @@ body {
 .search-results strong { display: block; font-size: .95rem; }
 .search-results small { color: var(--fg-muted); font-size: .82rem; }
 
-/* ================= Footer with Violet-Cyan Signature Bar ================= */
+/* ================= Footer ================= */
 .site-footer {
   position: relative;
   background: linear-gradient(180deg, rgba(243,236,255,0.22), rgba(243,236,255,0.68) 55%, rgba(232,251,255,0.3));
   border-top: 1px solid var(--border-strong);
-  padding: 4rem 1.5rem 2.2rem;
+  padding: 4rem 0 2.2rem;
 }
 .site-footer::after {
   content: "";
   display: block;
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  bottom: 0; left: 0; right: 0;
   height: 8px;
   background: var(--brand-gradient);
 }
 [data-theme="dark"] .site-footer {
   background: linear-gradient(180deg, rgba(27,17,56,0.35), rgba(27,17,56,0.85) 55%, rgba(19,11,41,0.7));
 }
-.footer-grid {
-  max-width: 1240px;
-  margin: 0 auto 2.5rem;
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 2.5rem;
-}
-.footer-col h4 {
-  margin: 0 0 .9rem;
-  font-size: 1rem;
-  font-weight: 800;
-}
-.footer-col p {
-  margin: .75rem 0 0;
-  font-size: .9rem;
-  color: var(--fg-secondary);
-  line-height: 2;
-  max-width: 480px;
-}
+.footer-col h3.footer-heading { margin: 0 0 .9rem; font-size: 1rem; font-weight: 800; }
+.footer-col p { margin: .75rem 0 0; font-size: .9rem; color: var(--fg-secondary); line-height: 2; max-width: 480px; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; }
 .footer-col li { margin: .45rem 0; }
 .footer-col a { color: var(--fg-secondary); text-decoration: none; font-size: .9rem; font-weight: 500; }
 .footer-col a:hover { color: var(--primary); }
 .footer-bottom {
-  max-width: 1240px;
-  margin: 0 auto;
+  margin-top: 2.2rem;
   padding-top: 1.4rem;
   border-top: 1px solid var(--border-strong);
   display: flex;
@@ -1408,33 +1312,26 @@ body {
   border: 1px solid rgba(129, 54, 229, 0.4);
 }
 .social-pill a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
   color: #ffffff;
   text-decoration: none;
   font-size: .8rem;
   font-weight: 700;
-  padding: .2rem .6rem;
+  padding: .22rem .65rem;
   border-radius: 999px;
 }
 .social-pill a:hover { background: var(--brand-gradient); color: #ffffff; }
 
-/* ================= Responsive ================= */
-@media (max-width: 1080px) {
-  .hero-split, .capstone-card, .article-grid, .article-hero { grid-template-columns: 1fr; }
-  .course-grid, .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .article-aside { position: static; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-}
-@media (max-width: 720px) {
-  .site-header { height: 78px; }
-  .read-progress { top: 78px; }
-  .brand-logo-img { height: 48px; }
-  .brand { font-size: 1.12rem; gap: .6rem; }
+/* Mobile menu & responsive tweaks */
+@media (max-width: 991.98px) {
+  .article-aside { position: static; margin-top: 1.5rem; }
   .main-nav {
     display: none;
     position: absolute;
-    top: 78px;
-    right: 0;
-    left: 0;
+    top: 88px;
+    right: 0; left: 0;
     background: var(--surface);
     border-bottom: 2px solid var(--border-strong);
     padding: 1rem 1.5rem;
@@ -1443,10 +1340,14 @@ body {
     box-shadow: var(--shadow-card);
   }
   .main-nav.open { display: flex; }
-  .mobile-toggle { display: grid; }
-  .header-cta { display: none; }
-  .course-grid, .lesson-grid, .footer-grid, .pager { grid-template-columns: 1fr; }
-  .article-main, .article-hero { padding: 1.35rem 1.15rem; }
+}
+@media (max-width: 767.98px) {
+  .site-header { min-height: 78px; }
+  .read-progress, .main-nav { top: 78px; }
+  .brand-logo-img { height: 48px; width: 40px; }
+  .brand { font-size: 1.14rem; gap: .6rem; }
+  .article-main, .article-hero, .capstone-card { padding: 1.35rem 1.15rem; }
+  .pager { grid-template-columns: 1fr; }
 }
 """
 
@@ -1468,13 +1369,15 @@ JS_CONTENT = r"""(() => {
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
 
-  // Theme toggle
+  // Theme toggle (Font Awesome sun / moon)
   const themeBtn = document.getElementById('themeToggle');
   const syncThemeIcon = () => {
     if (!themeBtn) return;
     const isDark = root.getAttribute('data-theme') === 'dark';
-    themeBtn.textContent = isDark ? '☀️' : '🌙';
-    themeBtn.setAttribute('aria-label', isDark ? 'حالت روشن' : 'حالت تیره');
+    themeBtn.innerHTML = isDark
+      ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
+      : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+    themeBtn.setAttribute('aria-label', isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تیره');
   };
   syncThemeIcon();
   if (themeBtn) {
@@ -1495,15 +1398,15 @@ JS_CONTENT = r"""(() => {
 
   // Homepage Domain filter pills
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const lessonCards = document.querySelectorAll('.lesson-card[data-domain]');
+  const lessonCols = document.querySelectorAll('.lesson-col[data-domain]');
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const target = btn.dataset.filter;
-      lessonCards.forEach(card => {
-        const show = target === 'all' || (card.dataset.domain || '').includes(target);
-        card.style.display = show ? '' : 'none';
+      lessonCols.forEach(col => {
+        const show = target === 'all' || (col.dataset.domain || '').includes(target);
+        col.style.display = show ? '' : 'none';
       });
     });
   });
@@ -1545,7 +1448,7 @@ JS_CONTENT = r"""(() => {
             tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
           }
         });
-      }, { rootMargin: '-90px 0px -70% 0px' });
+      }, { rootMargin: '-95px 0px -70% 0px' });
       headings.forEach(h => obs.observe(h));
     }
   }
@@ -1556,8 +1459,10 @@ JS_CONTENT = r"""(() => {
     copyLinkBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(window.location.href);
-        copyLinkBtn.textContent = 'لینک کپی شد ✓';
-        setTimeout(() => (copyLinkBtn.textContent = '🔗 کپی لینک'), 1600);
+        copyLinkBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> کپی شد';
+        setTimeout(() => {
+          copyLinkBtn.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i> کپی لینک';
+        }, 1600);
       } catch {}
     });
   }
@@ -1570,14 +1475,42 @@ JS_CONTENT = r"""(() => {
     w.appendChild(t);
   });
 
-  // Convert fenced ```mermaid into <div class="mermaid">
-  document.querySelectorAll('.article pre > code.language-mermaid').forEach(code => {
-    const pre = code.parentElement;
-    const div = document.createElement('div');
-    div.className = 'mermaid';
-    div.textContent = code.textContent;
-    pre.replaceWith(div);
-  });
+  // Convert fenced ```mermaid into <div class="mermaid"> and lazy-load local Mermaid JS
+  const mermaidCodes = document.querySelectorAll('.article pre > code.language-mermaid');
+  if (mermaidCodes.length > 0) {
+    const divs = [];
+    mermaidCodes.forEach(code => {
+      const pre = code.parentElement;
+      const div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = code.textContent;
+      pre.replaceWith(div);
+      divs.push(div);
+    });
+    let mermaidLoaded = false;
+    const loadMermaid = () => {
+      if (mermaidLoaded) return;
+      mermaidLoaded = true;
+      const s = document.createElement('script');
+      s.src = '/assets/vendor/mermaid/mermaid.min.js';
+      s.defer = true;
+      s.onload = () => {
+        if (window.mermaid) {
+          const dark = root.getAttribute('data-theme') === 'dark';
+          window.mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default' });
+          window.mermaid.run({ nodes: divs });
+        }
+      };
+      document.body.appendChild(s);
+    };
+    const mObs = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
+        mObs.disconnect();
+        loadMermaid();
+      }
+    }, { rootMargin: '300px' });
+    divs.forEach(d => mObs.observe(d));
+  }
 
   // Add copy buttons to code blocks
   document.querySelectorAll('.article pre').forEach(pre => {
@@ -1588,12 +1521,14 @@ JS_CONTENT = r"""(() => {
     const b = document.createElement('button');
     b.className = 'copy-btn';
     b.type = 'button';
-    b.textContent = 'کپی کد';
+    b.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i> کپی کد';
     b.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(pre.innerText);
-        b.textContent = 'کپی شد ✓';
-        setTimeout(() => (b.textContent = 'کپی کد'), 1400);
+        b.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> کپی شد';
+        setTimeout(() => {
+          b.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i> کپی کد';
+        }, 1400);
       } catch {}
     });
     wrap.appendChild(b);
@@ -1712,11 +1647,19 @@ def convert_markdown(body: str, src_path: Path, src_to_href: dict[Path, str]) ->
     return rendered
 
 
-def find_cover_path(slug: str) -> str:
-    for ext in ("jpg", "jpeg", "png", "webp"):
-        if (COVERS_DIR / f"{slug}.{ext}").exists():
-            return f"/assets/covers/{slug}.{ext}"
-    return "/assets/covers/novatech-capstone-lab.jpg"
+def find_cover_paths(slug: str) -> dict[str, str]:
+    base = slug if (COVERS_DIR / f"{slug}.jpg").exists() else "novatech-capstone-lab"
+    webp = f"/assets/covers/{base}.webp" if (COVERS_DIR / f"{base}.webp").exists() else f"/assets/covers/{base}.jpg"
+    thumb = (
+        f"/assets/covers/thumbs/{base}.webp"
+        if (COVERS_DIR / "thumbs" / f"{base}.webp").exists()
+        else webp
+    )
+    return {
+        "jpg": f"/assets/covers/{base}.jpg",
+        "webp": webp,
+        "thumb": thumb,
+    }
 
 
 def collect_pages(folder: Path, url_prefix: str) -> list[dict[str, Any]]:
@@ -1730,6 +1673,7 @@ def collect_pages(folder: Path, url_prefix: str) -> list[dict[str, Any]]:
         meta, body = parse_frontmatter(raw)
         title = meta.get("title") or extract_title(body, p.stem)
         clean_path = f"/{url_prefix}/{p.stem}/"
+        covers = find_cover_paths(p.stem)
         pages.append(
             {
                 "src": p,
@@ -1739,7 +1683,9 @@ def collect_pages(folder: Path, url_prefix: str) -> list[dict[str, Any]]:
                 "out_rel": f"{url_prefix}/{p.stem}/index.html",
                 "href": clean_path,
                 "canonical": f"{SITE_URL}{clean_path}",
-                "cover": find_cover_path(p.stem),
+                "cover_jpg": covers["jpg"],
+                "cover_webp": covers["webp"],
+                "cover_thumb": covers["thumb"],
                 "title": title,
                 "domain": meta.get("domain", "CompTIA Network+"),
                 "summary": meta.get("summary", SITE_TAGLINE),
@@ -1762,31 +1708,39 @@ def render_shell(
     search_json: str,
     json_ld_objects: list[dict[str, Any]],
     og_image_path: str = "/assets/covers/novatech-capstone-lab.jpg",
+    lcp_preload_webp: str = "",
+    lcp_preload_srcset: str = "",
+    lcp_preload_sizes: str = "",
     active_nav: str = "",
     og_type: str = "website",
-    keywords: str = "CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech",
-    include_mermaid: bool = False,
+    keywords: str = "CompTIA Network+, N10-009, FreeIPA, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech",
     include_math: bool = False,
     noindex: bool = False,
 ) -> str:
-    mermaid_tag = ""
-    if include_mermaid:
-        mermaid_tag = (
-            '<script type="module">'
-            "import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';"
-            "const dark = document.documentElement.getAttribute('data-theme') === 'dark';"
-            "mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'default' });"
-            "</script>"
-        )
+    # Non-render-blocking local KaTeX only on pages containing formulas
     math_head = ""
     math_script = ""
     if include_math:
-        math_head = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">'
+        math_head = (
+            '<link rel="stylesheet" href="/assets/vendor/katex/katex.min.css" media="print" onload="this.media=\'all\'">\n'
+            '  <noscript><link rel="stylesheet" href="/assets/vendor/katex/katex.min.css"></noscript>'
+        )
         math_script = (
-            '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>'
-            '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" '
+            '<script defer src="/assets/vendor/katex/katex.min.js"></script>\n'
+            '  <script defer src="/assets/vendor/katex/auto-render.min.js" '
             """onload="renderMathInElement(document.querySelector('.article'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],ignoredTags:['script','noscript','style','textarea','pre','code']});"></script>"""
         )
+
+    if lcp_preload_webp and lcp_preload_srcset and lcp_preload_sizes:
+        lcp_link = (
+            f'<link rel="preload" as="image" href="{html.escape(lcp_preload_webp)}" '
+            f'imagesrcset="{html.escape(lcp_preload_srcset)}" '
+            f'imagesizes="{html.escape(lcp_preload_sizes)}" type="image/webp" fetchpriority="high">'
+        )
+    elif lcp_preload_webp:
+        lcp_link = f'<link rel="preload" as="image" href="{html.escape(lcp_preload_webp)}" type="image/webp" fetchpriority="high">'
+    else:
+        lcp_link = ""
 
     robots_val = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"
     og_image = f"{SITE_URL}{og_image_path}"
@@ -1794,6 +1748,7 @@ def render_shell(
         f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
         for obj in json_ld_objects
     )
+    logo_src = "/assets/logo.webp" if (ASSETS_OUT / "logo.webp").exists() else "/assets/logo.png"
 
     def nav_cls(key: str) -> str:
         return ' class="active"' if active_nav == key else ""
@@ -1813,8 +1768,10 @@ def render_shell(
   <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} RSS" href="{SITE_URL}/feed.xml">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Preload critical local variable Persian font & LCP hero image (Zero external CDN) -->
+  <link rel="preload" href="/assets/vendor/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  {lcp_link}
 
   <!-- Open Graph / Social SEO -->
   <meta property="og:type" content="{og_type}">
@@ -1824,6 +1781,8 @@ def render_shell(
   <meta property="og:description" content="{html.escape(description)}">
   <meta property="og:url" content="{html.escape(canonical_url)}">
   <meta property="og:image" content="{og_image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -1831,16 +1790,22 @@ def render_shell(
   <meta name="twitter:description" content="{html.escape(description)}">
   <meta name="twitter:image" content="{og_image}">
 
+  <!-- Local Bootstrap 5.3 RTL + Local Font Awesome 6 (non-blocking) + Theme CSS -->
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css"></noscript>
   <link rel="stylesheet" href="/assets/style.css">
   {math_head}
   {ld_scripts}
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">پرش به محتوای اصلی</a>
+
   <header id="siteHeader" class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="/" aria-label="{SITE_NAME}">
+    <div class="container-xxl d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
+      <a class="brand" href="/" aria-label="{SITE_NAME} — صفحه‌ی اصلی">
         <span class="brand-logo-wrap">
-          <img class="brand-logo-img" src="/assets/logo.png" alt="لوگوی {SITE_NAME}" width="48" height="58">
+          <img class="brand-logo-img" src="{logo_src}" alt="لوگوی {SITE_NAME}" width="46" height="56" decoding="async">
         </span>
         <span>
           {SITE_NAME}
@@ -1848,70 +1813,81 @@ def render_shell(
         </span>
       </a>
       <nav id="mainNav" class="main-nav" aria-label="منوی اصلی">
-        <a{nav_cls('home')} href="/">خانه</a>
-        <a{nav_cls('network-plus')} href="/courses/network-plus/00-roadmap-and-scenario/">دوره‌ی +Network</a>
-        <a{nav_cls('labs')} href="/courses/labs/novatech-capstone-lab/">پروژه‌ی NovaTech</a>
-        <a{nav_cls('blog')} href="/#blog">مقالات تخصصی</a>
-        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">گیت‌هاب</a>
+        <a{nav_cls('home')} href="/"><i class="fa-solid fa-house" aria-hidden="true"></i> خانه</a>
+        <a{nav_cls('network-plus')} href="/courses/network-plus/00-roadmap-and-scenario/"><i class="fa-solid fa-network-wired" aria-hidden="true"></i> دوره‌ی +Network</a>
+        <a{nav_cls('labs')} href="/courses/labs/novatech-capstone-lab/"><i class="fa-solid fa-flask" aria-hidden="true"></i> پروژه‌ی NovaTech</a>
+        <a{nav_cls('blog')} href="/#blog"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> مقالات تخصصی</a>
+        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> گیت‌هاب</a>
       </nav>
       <div class="header-actions">
-        <button id="openSearch" class="icon-btn" type="button" title="جستجو (Ctrl+K)" aria-label="جستجو در سایت">🔍</button>
-        <button id="themeToggle" class="icon-btn" type="button" title="تغییر تم" aria-label="تغییر تم">🌙</button>
-        <a class="btn btn-dark header-cta" href="/courses/network-plus/00-roadmap-and-scenario/">شروع رایگان دوره</a>
-        <button id="mobileToggle" class="icon-btn mobile-toggle" type="button" aria-label="باز کردن منو">☰</button>
+        <button id="openSearch" class="icon-btn" type="button" title="جستجو (Ctrl+K)" aria-label="جستجو در سایت">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" title="تغییر تم" aria-label="تغییر به حالت تیره">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <a class="btn-nt btn-nt-dark d-none d-md-inline-flex" href="/courses/network-plus/00-roadmap-and-scenario/">
+          <i class="fa-solid fa-rocket" aria-hidden="true"></i> شروع رایگان دوره
+        </a>
+        <button id="mobileToggle" class="icon-btn d-lg-none" type="button" aria-label="باز کردن منوی موبایل">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
   </header>
   <div id="readProgress" class="read-progress" aria-hidden="true"></div>
 
-  <div class="ambient-wrap">
+  <div id="mainContent" class="ambient-wrap">
     {body_html}
   </div>
 
   <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <a class="brand" href="/">
-          <span class="brand-logo-wrap">
-            <img class="footer-logo-img" src="/assets/logo.png" alt="لوگوی {SITE_NAME}" width="56" height="68">
-          </span>
-          <span>
-            {SITE_NAME}
-            <span class="brand-sub">{SITE_DOMAIN}</span>
-          </span>
-        </a>
-        <p>
-          آکادمی شخصی و وبلاگ فنی مسیر مهندسی شبکه، لینوکس و DevOps. تمام مقالات بر پایه‌ی جزوات واقعی،
-          سرفصل‌های استاندارد جهانی (CompTIA Network+ N10-009) و یک سناریوی عملی یکپارچه نوشته شده‌اند تا یادگیری
-          عمیق، کاربردی و رایگان در دسترس همه باشد.
-        </p>
+    <div class="container-xxl px-3 px-md-4">
+      <div class="row g-4">
+        <div class="col-12 col-lg-6 footer-col">
+          <a class="brand" href="/">
+            <span class="brand-logo-wrap">
+              <img class="footer-logo-img" src="{logo_src}" alt="لوگوی {SITE_NAME}" width="56" height="68" loading="lazy" decoding="async">
+            </span>
+            <span>
+              {SITE_NAME}
+              <span class="brand-sub">{SITE_DOMAIN}</span>
+            </span>
+          </a>
+          <p>
+            آکادمی شخصی و وبلاگ فنی مسیر مهندسی شبکه، لینوکس و DevOps. تمام مقالات بر پایه‌ی جزوات واقعی،
+            سرفصل‌های استاندارد جهانی (CompTIA Network+ N10-009 و مستندات رسمی لینوکس/FreeIPA) و یک سناریوی عملی یکپارچه
+            نوشته شده‌اند تا یادگیری عمیق، کاربردی و رایگان در دسترس همه باشد.
+          </p>
+        </div>
+        <div class="col-6 col-lg-3 footer-col">
+          <h3 class="footer-heading">دوره‌های آموزشی</h3>
+          <ul>
+            <li><a href="/courses/network-plus/00-roadmap-and-scenario/">دوره‌ی جامع CompTIA Network+</a></li>
+            <li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی NovaTech</a></li>
+            <li><a href="/#courses">دوره‌ی لینوکس LPIC-1 (به‌زودی)</a></li>
+            <li><a href="/#courses">دوره‌ی مهندسی DevOps (به‌زودی)</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3 footer-col">
+          <h3 class="footer-heading">دسترسی سریع</h3>
+          <ul>
+            <li><a href="/blog/freeipa-complete-guide/">راهنمای جامع FreeIPA در لینوکس</a></li>
+            <li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">آموزش سابنتینگ و VLSM</a></li>
+            <li><a href="/courses/network-plus/06-switching-and-vlans/">سوییچینگ، VLAN و Trunking</a></li>
+            <li><a href="/courses/network-plus/10-network-security-and-vpn/">امنیت شبکه، فایروال و VPN</a></li>
+            <li><a href="/sitemap.xml">نقشه‌ی سایت (Sitemap)</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <h4>دوره‌های آموزشی</h4>
-        <ul>
-          <li><a href="/courses/network-plus/00-roadmap-and-scenario/">دوره‌ی جامع CompTIA Network+</a></li>
-          <li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی NovaTech</a></li>
-          <li><a href="/#courses">دوره‌ی لینوکس LPIC-1 (به‌زودی)</a></li>
-          <li><a href="/#courses">دوره‌ی مهندسی DevOps (به‌زودی)</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>دسترسی سریع</h4>
-        <ul>
-          <li><a href="/blog/freeipa-complete-guide/">راهنمای جامع FreeIPA در لینوکس</a></li>
-          <li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">آموزش سابنتینگ و VLSM</a></li>
-          <li><a href="/courses/network-plus/06-switching-and-vlans/">سوییچینگ، VLAN و Trunking</a></li>
-          <li><a href="/courses/network-plus/10-network-security-and-vpn/">امنیت شبکه، فایروال و VPN</a></li>
-          <li><a href="/sitemap.xml">نقشه‌ی سایت (Sitemap)</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© ۲۰۲۵–۲۰۲۶ {SITE_NAME} ({SITE_DOMAIN}) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
-      <div class="social-pill">
-        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
-        <a href="/feed.xml">RSS</a>
-        <a href="/sitemap.xml">Sitemap</a>
+
+      <div class="footer-bottom">
+        <span>© ۲۰۲۵–۲۰۲۶ {SITE_NAME} ({SITE_DOMAIN}) — منتشرشده با افتخار برای جامعه‌ی مهندسی فارسی</span>
+        <div class="social-pill">
+          <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+          <a href="/feed.xml"><i class="fa-solid fa-rss" aria-hidden="true"></i> RSS</a>
+          <a href="/sitemap.xml"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> Sitemap</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -1919,14 +1895,15 @@ def render_shell(
   <!-- Instant Global Search Modal -->
   <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-label="جستجو در مقالات">
     <div class="search-box">
-      <input id="globalSearchInput" type="search" placeholder="جستجو در عنوان و مباحث (مثلاً VLSM، OSPF، VLAN، DNS…)" autocomplete="off">
+      <label for="globalSearchInput" class="visually-hidden">جستجو در مقالات</label>
+      <input id="globalSearchInput" type="search" placeholder="جستجو در عنوان و مباحث (مثلاً FreeIPA، VLSM، OSPF، VLAN، DNS…)" autocomplete="off">
       <ul id="globalSearchResults" class="search-results"></ul>
     </div>
   </div>
 
   <script>window.__NT_SEARCH__ = {search_json};</script>
-  <script src="/assets/app.js"></script>
-  {mermaid_tag}
+  <script defer src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script defer src="/assets/app.js"></script>
   {math_script}
 </body>
 </html>
@@ -2043,26 +2020,26 @@ def build_site() -> int:
             b_idx = blog_pages.index(page)
             prev_link = (
                 f'<a href="{blog_pages[b_idx - 1]["href"]}">'
-                f'<small>← مقاله‌ی قبلی</small>{html.escape(blog_pages[b_idx - 1]["title"])}</a>'
+                f'<small><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> مقاله‌ی قبلی</small>{html.escape(blog_pages[b_idx - 1]["title"])}</a>'
                 if b_idx > 0
-                else '<a href="/"><small>← بازگشت</small>صفحه‌ی اصلی نعیم تک</a>'
+                else '<a href="/"><small><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> بازگشت</small>صفحه‌ی اصلی نعیم تک</a>'
             )
             next_link = (
                 f'<a class="next" href="{blog_pages[b_idx + 1]["href"]}">'
-                f'<small>مقاله‌ی بعدی →</small>{html.escape(blog_pages[b_idx + 1]["title"])}</a>'
+                f'<small>مقاله‌ی بعدی <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></small>{html.escape(blog_pages[b_idx + 1]["title"])}</a>'
                 if b_idx + 1 < len(blog_pages)
-                else '<a class="next" href="/courses/network-plus/00-roadmap-and-scenario/"><small>دوره‌ی کامل →</small>شروع دوره‌ی CompTIA Network+</a>'
+                else '<a class="next" href="/courses/network-plus/00-roadmap-and-scenario/"><small>دوره‌ی کامل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></small>شروع دوره‌ی CompTIA Network+</a>'
             )
         else:
             prev_link = (
                 f'<a href="{all_course_pages[idx - 1]["href"]}">'
-                f'<small>← فصل قبلی</small>{html.escape(all_course_pages[idx - 1]["title"])}</a>'
+                f'<small><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> فصل قبلی</small>{html.escape(all_course_pages[idx - 1]["title"])}</a>'
                 if idx > 0
                 else "<div></div>"
             )
             next_link = (
                 f'<a class="next" href="{all_course_pages[idx + 1]["href"]}">'
-                f'<small>فصل بعدی →</small>{html.escape(all_course_pages[idx + 1]["title"])}</a>'
+                f'<small>فصل بعدی <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></small>{html.escape(all_course_pages[idx + 1]["title"])}</a>'
                 if idx + 1 < len(all_course_pages)
                 else "<div></div>"
             )
@@ -2070,25 +2047,30 @@ def build_site() -> int:
         if is_blog:
             section_label = "مقالات تخصصی"
             section_url = "/#blog"
-            sidebar_list_title = "✨ مقالات تخصصی"
+            sidebar_list_title = '<i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> مقالات تخصصی'
             active_nav_key = "blog"
         elif is_lab:
             section_label = "لابراتوار یکپارچه"
             section_url = "/courses/labs/novatech-capstone-lab/"
-            sidebar_list_title = "📚 سرفصل‌های دوره‌ی +Network"
+            sidebar_list_title = '<i class="fa-solid fa-book-open" aria-hidden="true"></i> سرفصل‌های دوره‌ی +Network'
             active_nav_key = "labs"
         else:
             section_label = "دوره‌ی CompTIA Network+"
             section_url = "/courses/network-plus/00-roadmap-and-scenario/"
-            sidebar_list_title = "📚 سرفصل‌های دوره‌ی +Network"
+            sidebar_list_title = '<i class="fa-solid fa-book-open" aria-hidden="true"></i> سرفصل‌های دوره‌ی +Network'
             active_nav_key = "network-plus"
-        notes_meta = f'<span>📓 {html.escape(page["notes_ref"])}</span>' if page["notes_ref"] else ""
+
+        notes_meta = (
+            f'<span><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {html.escape(page["notes_ref"])}</span>'
+            if page["notes_ref"]
+            else ""
+        )
         content_html = convert_markdown(page["body"], page["src"], src_to_href)
 
         body_html = f"""
-  <div class="article-shell">
+  <div class="container-xxl main-container px-3 px-md-4">
     <nav class="breadcrumbs" aria-label="مسیر صفحه">
-      <a href="/">خانه</a>
+      <a href="/"><i class="fa-solid fa-house" aria-hidden="true"></i> خانه</a>
       <span>/</span>
       <a href="{section_url}">{section_label}</a>
       <span>/</span>
@@ -2096,60 +2078,71 @@ def build_site() -> int:
     </nav>
 
     <header class="article-hero">
-      <div>
-        <div class="article-hero-top">
-          <span class="domain-chip">{html.escape(page["domain"])}</span>
-          <span class="badge-free">رایگان • فارسی</span>
+      <div class="row g-4 align-items-center">
+        <div class="col-12 col-lg-7">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="domain-chip"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> {html.escape(page["domain"])}</span>
+            <span class="badge-free">رایگان • فارسی</span>
+          </div>
+          <h1>{html.escape(page["title"])}</h1>
+          <p class="article-hero-summary">{html.escape(page["summary"])}</p>
+          <div class="article-meta-bar">
+            <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: {AUTHOR_NAME}</span>
+            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> زمان مطالعه: {page["minutes"]} دقیقه</span>
+            {notes_meta}
+            <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> {TODAY_ISO}</span>
+          </div>
         </div>
-        <h1>{html.escape(page["title"])}</h1>
-        <p class="article-hero-summary">{html.escape(page["summary"])}</p>
-        <div class="article-meta-bar">
-          <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: {AUTHOR_NAME}</span>
-          <span>⏱ زمان مطالعه: {page["minutes"]} دقیقه</span>
-          {notes_meta}
-          <span>🗓 {TODAY_ISO}</span>
+        <div class="col-12 col-lg-5">
+          <div class="article-hero-cover">
+            <img src="{page["cover_webp"]}" srcset="{page["cover_thumb"]} 600w, {page["cover_webp"]} 1200w" sizes="(max-width: 991px) 94vw, 480px" alt="تصویر کاور {html.escape(page["title"])}" width="1200" height="675" fetchpriority="high" decoding="async">
+          </div>
         </div>
-      </div>
-      <div class="article-hero-cover">
-        <img src="{page["cover"]}" alt="تصویر کاور {html.escape(page["title"])}" loading="eager">
       </div>
     </header>
 
-    <div class="article-grid">
-      <main class="article-main">
-        <article class="article">
-          {content_html}
-        </article>
-        <nav class="pager" aria-label="ناوبری بین فصل‌ها">{prev_link}{next_link}</nav>
-      </main>
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-8">
+        <main class="article-main">
+          <article class="article">
+            {content_html}
+          </article>
+          <nav class="pager" aria-label="ناوبری بین فصل‌ها">{prev_link}{next_link}</nav>
+        </main>
+      </div>
 
-      <aside class="article-aside" aria-label="فهرست و دسترسی سریع">
-        <div class="side-card tinted">
-          <h3>🏢 پروژه‌ی یکپارچه‌ی NovaTech</h3>
-          <p style="margin:0 0 .85rem;font-size:.86rem;color:var(--fg-secondary);line-height:1.85">
-            تمام مباحث این فصل بخشی از شبکه‌ی واقعی شرکت نوا تک است.
-          </p>
-          <a class="btn btn-dark" style="width:100%;font-size:.86rem;padding:.52rem" href="/courses/labs/novatech-capstone-lab/">مشاهده‌ی لابراتوار کامل ←</a>
-        </div>
-
-        <div class="side-card">
-          <h3>📑 در این مقاله می‌خوانید</h3>
-          <ul id="tocList" class="toc-list"></ul>
-        </div>
-
-        <div class="side-card">
-          <h3>{sidebar_list_title}</h3>
-          <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر…" autocomplete="off">
-          <ul id="syllabusList" class="syllabus-list">{"".join(syl_items)}</ul>
-        </div>
-
-        <div class="side-card">
-          <div class="share-row">
-            <button id="copyLinkBtn" type="button">🔗 کپی لینک</button>
-            <button type="button" onclick="window.scrollTo({{top:0,behavior:'smooth'}})">⬆️ بالا</button>
+      <div class="col-12 col-lg-4">
+        <aside class="article-aside" aria-label="فهرست و دسترسی سریع">
+          <div class="side-card tinted">
+            <h2 class="side-heading"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> پروژه‌ی یکپارچه‌ی NovaTech</h2>
+            <p style="margin:0 0 .85rem;font-size:.86rem;color:var(--fg-secondary);line-height:1.85">
+              تمام مباحث این بخش روی شبکه‌ی واقعی شرکت نوا تک پیاده‌سازی می‌شود.
+            </p>
+            <a class="btn-nt btn-nt-dark w-100" style="font-size:.86rem;padding:.52rem" href="/courses/labs/novatech-capstone-lab/">
+              مشاهده‌ی لابراتوار کامل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
           </div>
-        </div>
-      </aside>
+
+          <div class="side-card">
+            <h2 class="side-heading"><i class="fa-solid fa-list-ul" aria-hidden="true"></i> در این مقاله می‌خوانید</h2>
+            <ul id="tocList" class="toc-list"></ul>
+          </div>
+
+          <div class="side-card">
+            <h2 class="side-heading">{sidebar_list_title}</h2>
+            <label for="sideSearch" class="visually-hidden">فیلتر فهرست</label>
+            <input id="sideSearch" class="side-search" type="search" placeholder="فیلتر سریع…" autocomplete="off">
+            <ul id="syllabusList" class="syllabus-list">{"".join(syl_items)}</ul>
+          </div>
+
+          <div class="side-card">
+            <div class="share-row">
+              <button id="copyLinkBtn" type="button"><i class="fa-solid fa-link" aria-hidden="true"></i> کپی لینک</button>
+              <button type="button" onclick="window.scrollTo({{top:0,behavior:'smooth'}})"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> بالا</button>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
   </div>
 """
@@ -2164,7 +2157,7 @@ def build_site() -> int:
                 "datePublished": TODAY_ISO,
                 "dateModified": TODAY_ISO,
                 "timeRequired": f"PT{page['minutes']}M",
-                "image": f"{SITE_URL}{page['cover']}",
+                "image": f"{SITE_URL}{page['cover_jpg']}",
                 "mainEntityOfPage": {"@type": "WebPage", "@id": page["canonical"]},
                 "author": {"@type": "Person", "name": AUTHOR_NAME, "url": SITE_URL},
                 "publisher": {
@@ -2172,11 +2165,6 @@ def build_site() -> int:
                     "name": SITE_NAME,
                     "url": SITE_URL,
                     "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/logo.png"},
-                },
-                "isPartOf": {
-                    "@type": "Course",
-                    "name": "دوره‌ی جامع CompTIA Network+ (N10-009)",
-                    "url": f"{SITE_URL}/courses/network-plus/00-roadmap-and-scenario/",
                 },
             },
             {
@@ -2188,12 +2176,18 @@ def build_site() -> int:
                         "@type": "ListItem",
                         "position": 2,
                         "name": section_label,
-                        "item": f"{SITE_URL}{section_url}",
+                        "item": f"{SITE_URL}/" if is_blog else f"{SITE_URL}{section_url}",
                     },
                     {"@type": "ListItem", "position": 3, "name": page["title"], "item": page["canonical"]},
                 ],
             },
         ]
+        if not is_blog:
+            json_ld[0]["isPartOf"] = {
+                "@type": "Course",
+                "name": "دوره‌ی جامع CompTIA Network+ (N10-009)",
+                "url": f"{SITE_URL}/courses/network-plus/00-roadmap-and-scenario/",
+            }
         faq_pairs = extract_faq_pairs(page["body"])
         if faq_pairs:
             json_ld.append(
@@ -2219,10 +2213,12 @@ def build_site() -> int:
             body_html=body_html,
             search_json=search_payload(),
             json_ld_objects=json_ld,
-            og_image_path=page["cover"],
+            og_image_path=page["cover_jpg"],
+            lcp_preload_webp=page["cover_webp"],
+            lcp_preload_srcset=f'{page["cover_thumb"]} 600w, {page["cover_webp"]} 1200w',
+            lcp_preload_sizes="(max-width: 991px) 94vw, 480px",
             active_nav=active_nav_key,
             og_type="article",
-            include_mermaid=page["has_mermaid"],
             include_math=page["has_math"],
         )
         out_path.write_text(full_html, encoding="utf-8")
@@ -2234,70 +2230,85 @@ def build_site() -> int:
         is_active = c["status"] == "active" and bool(net_pages)
         badge = f'<span class="badge-free">{c["price_label"]}</span>' if is_active else f'<span class="badge-soon">{c["price_label"]}</span>'
         cta = (
-            f'<a class="btn btn-dark course-cta" href="{net_pages[0]["href"]}">مشاهده و شروع دوره ←</a>'
+            f'<a class="btn-nt btn-nt-dark w-100 mt-1" href="{net_pages[0]["href"]}">مشاهده و شروع دوره <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>'
             if is_active
-            else '<span class="btn btn-outline course-cta" style="opacity:.65;cursor:default">در حال تدوین</span>'
+            else '<span class="btn-nt btn-nt-outline w-100 mt-1" style="opacity:.65;cursor:default"><i class="fa-regular fa-hourglass-half" aria-hidden="true"></i> در حال تدوین</span>'
         )
         meta_count = f"{len(net_pages)} فصل + لابراتوار" if is_active else "به‌زودی"
-        banner_inner = (
-            f'<img src="{c["cover"]}" alt="{html.escape(c["title"])}" loading="lazy">'
-            if c.get("cover")
-            else f'<div class="course-emblem">{c["icon"]}</div>'
-        )
+        if c["cover_slug"]:
+            cp = find_cover_paths(c["cover_slug"])
+            banner_inner = (
+                f'<img src="{cp["thumb"]}" srcset="{cp["thumb"]} 600w, {cp["webp"]} 1200w" '
+                f'sizes="(max-width: 767px) 92vw, 390px" alt="{html.escape(c["title"])}" '
+                f'width="600" height="338" loading="lazy" decoding="async">'
+            )
+        else:
+            banner_inner = f'<div class="course-emblem"><i class="{c["fa_icon"]}" aria-hidden="true"></i></div>'
+
         course_cards.append(
-            f'<article class="course-card" style="--card-accent:{c["accent"]}">'
-            f'  <div class="course-banner">{banner_inner}</div>'
-            f'  <div class="course-body">'
-            f'    <div class="course-title-row"><h3>{html.escape(c["title"])}</h3>{badge}</div>'
-            f'    <p class="course-desc">{html.escape(c["desc"])}</p>'
-            f'    <div class="course-meta-row">'
-            f'      <span>📊 {c["level"]}</span>'
-            f'      <span>📘 {meta_count}</span>'
-            f'      <span>📝 {c["format"]}</span>'
+            f'<div class="col-12 col-md-6 col-lg-4">'
+            f'  <article class="course-card" style="--card-accent:{c["accent"]}">'
+            f'    <div class="course-banner">{banner_inner}</div>'
+            f'    <div class="course-body">'
+            f'      <div class="course-title-row"><h3>{html.escape(c["title"])}</h3>{badge}</div>'
+            f'      <p class="course-desc">{html.escape(c["desc"])}</p>'
+            f'      <div class="course-meta-row">'
+            f'        <span><i class="fa-solid fa-signal" aria-hidden="true"></i>{c["level"]}</span>'
+            f'        <span><i class="fa-solid fa-book-open" aria-hidden="true"></i>{meta_count}</span>'
+            f'        <span><i class="fa-solid fa-laptop-code" aria-hidden="true"></i>{c["format"]}</span>'
+            f'      </div>'
+            f'      {cta}'
             f'    </div>'
-            f'    {cta}'
-            f'  </div>'
-            f'</article>'
+            f'  </article>'
+            f'</div>'
         )
 
     lesson_cards = []
     for p in all_course_pages:
         lesson_cards.append(
-            f'<a class="lesson-card" href="{p["href"]}" data-domain="{html.escape(p["domain"])}">'
-            f'  <div class="lesson-thumb">'
-            f'    <img src="{p["cover"]}" alt="تصویر {html.escape(p["title"])}" loading="lazy">'
-            f'    <span class="lesson-num-badge">{html.escape(p["num"])}</span>'
-            f'  </div>'
-            f'  <div class="lesson-info">'
-            f'    <span class="lesson-domain">{html.escape(p["domain"])}</span>'
-            f'    <h3>{html.escape(p["title"])}</h3>'
-            f'    <p>{html.escape(p["summary"])}</p>'
-            f'    <div class="lesson-foot">'
-            f'      <span>⏱ حدود {p["minutes"]} دقیقه</span>'
-            f'      <span style="color:var(--primary)">مطالعه‌ی فصل ←</span>'
+            f'<div class="col-12 col-md-6 col-lg-4 lesson-col" data-domain="{html.escape(p["domain"])}">'
+            f'  <a class="lesson-card" href="{p["href"]}">'
+            f'    <div class="lesson-thumb">'
+            f'      <img src="{p["cover_thumb"]}" srcset="{p["cover_thumb"]} 600w, {p["cover_webp"]} 1200w" '
+            f'           sizes="(max-width: 767px) 92vw, (max-width: 991px) 46vw, 380px" '
+            f'           alt="تصویر {html.escape(p["title"])}" width="600" height="338" loading="lazy" decoding="async">'
+            f'      <span class="lesson-num-badge">{html.escape(p["num"])}</span>'
             f'    </div>'
-            f'  </div>'
-            f'</a>'
+            f'    <div class="lesson-info">'
+            f'      <span class="lesson-domain">{html.escape(p["domain"])}</span>'
+            f'      <h3>{html.escape(p["title"])}</h3>'
+            f'      <p>{html.escape(p["summary"])}</p>'
+            f'      <div class="lesson-foot">'
+            f'        <span><i class="fa-regular fa-clock" aria-hidden="true"></i> حدود {p["minutes"]} دقیقه</span>'
+            f'        <span style="color:var(--primary)">مطالعه‌ی فصل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span>'
+            f'      </div>'
+            f'    </div>'
+            f'  </a>'
+            f'</div>'
         )
 
     blog_cards = []
     for p in blog_pages:
         blog_cards.append(
-            f'<a class="lesson-card" href="{p["href"]}">'
-            f'  <div class="lesson-thumb">'
-            f'    <img src="{p["cover"]}" alt="تصویر {html.escape(p["title"])}" loading="lazy">'
-            f'    <span class="lesson-num-badge">✨ مقاله‌ی ویژه</span>'
-            f'  </div>'
-            f'  <div class="lesson-info">'
-            f'    <span class="lesson-domain">{html.escape(p["domain"])}</span>'
-            f'    <h3>{html.escape(p["title"])}</h3>'
-            f'    <p>{html.escape(p["summary"])}</p>'
-            f'    <div class="lesson-foot">'
-            f'      <span>⏱ حدود {p["minutes"]} دقیقه</span>'
-            f'      <span style="color:var(--primary)">مطالعه‌ی مقاله ←</span>'
+            f'<div class="col-12 col-md-6 col-lg-4">'
+            f'  <a class="lesson-card" href="{p["href"]}">'
+            f'    <div class="lesson-thumb">'
+            f'      <img src="{p["cover_thumb"]}" srcset="{p["cover_thumb"]} 600w, {p["cover_webp"]} 1200w" '
+            f'           sizes="(max-width: 767px) 92vw, 380px" '
+            f'           alt="تصویر {html.escape(p["title"])}" width="600" height="338" loading="lazy" decoding="async">'
+            f'      <span class="lesson-num-badge"><i class="fa-solid fa-star" aria-hidden="true"></i> مقاله‌ی ویژه</span>'
             f'    </div>'
-            f'  </div>'
-            f'</a>'
+            f'    <div class="lesson-info">'
+            f'      <span class="lesson-domain">{html.escape(p["domain"])}</span>'
+            f'      <h3>{html.escape(p["title"])}</h3>'
+            f'      <p>{html.escape(p["summary"])}</p>'
+            f'      <div class="lesson-foot">'
+            f'        <span><i class="fa-regular fa-clock" aria-hidden="true"></i> حدود {p["minutes"]} دقیقه</span>'
+            f'        <span style="color:var(--primary)">مطالعه‌ی مقاله <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span>'
+            f'      </div>'
+            f'    </div>'
+            f'  </a>'
+            f'</div>'
         )
 
     blog_section_html = ""
@@ -2307,53 +2318,59 @@ def build_site() -> int:
       <div class="section-head">
         <div class="section-head-center"><h2>مقالات تخصصی و یادداشت‌های ویژه</h2></div>
       </div>
-      <div class="lesson-grid">{"".join(blog_cards)}</div>
+      <div class="row g-4">{"".join(blog_cards)}</div>
     </section>
 """
 
     first_href = net_pages[0]["href"] if net_pages else "/"
     lab_href = lab_pages[0]["href"] if lab_pages else first_href
+    hero_covers = find_cover_paths("novatech-capstone-lab")
+    logo_src = "/assets/logo.webp" if (ASSETS_OUT / "logo.webp").exists() else "/assets/logo.png"
 
     home_body = f"""
-  <main class="container">
-    <section class="hero-split">
-      <div>
-        <span class="hero-pill">🛡️ آکادمی شخصی مهندسی زیرساخت • {SITE_DOMAIN}</span>
-        <h1 class="hero-title">یادگیری <mark>شبکه، لینوکس و DevOps</mark> از صفرِ مطلق تا پروژه‌ی سازمانی</h1>
-        <p class="hero-desc">
-          به‌جای مقالات پراکنده و تئوری خشک، اینجا تمام جزوات دست‌نویس من بر پایه‌ی استاندارد جهانی
-          <strong>CompTIA Network+ (N10-009)</strong> تکمیل شده و با مثال، تمرین و لابراتوار در قالب
-          طراحی شبکه‌ی واقعی شرکت <strong>نوا تک (NovaTech)</strong> یکپارچه شده‌اند.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="{first_href}">شروع رایگان دوره‌ی +Network</a>
-          <a class="btn btn-outline" href="{lab_href}">🧪 مشاهده‌ی پروژه‌ی NovaTech</a>
+  <main class="container-xxl main-container px-3 px-md-4">
+    <section class="hero-box">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-12 col-lg-7">
+          <span class="hero-pill"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> آکادمی شخصی مهندسی زیرساخت • {SITE_DOMAIN}</span>
+          <h1 class="hero-title">یادگیری <mark>شبکه، لینوکس و DevOps</mark> از صفرِ مطلق تا پروژه‌ی سازمانی</h1>
+          <p class="hero-desc">
+            به‌جای مقالات پراکنده و تئوری خشک، اینجا تمام جزوات دست‌نویس من بر پایه‌ی استاندارد جهانی
+            <strong>CompTIA Network+ (N10-009)</strong> و مستندات رسمی لینوکس تکمیل شده و با مثال، تمرین و لابراتوار در قالب
+            طراحی شبکه‌ی واقعی شرکت <strong>نوا تک (NovaTech)</strong> یکپارچه شده‌اند.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a class="btn-nt btn-nt-primary" href="{first_href}"><i class="fa-solid fa-play" aria-hidden="true"></i> شروع رایگان دوره‌ی +Network</a>
+            <a class="btn-nt btn-nt-outline" href="{lab_href}"><i class="fa-solid fa-flask" aria-hidden="true"></i> مشاهده‌ی پروژه‌ی NovaTech</a>
+          </div>
+          <div class="d-flex flex-wrap gap-4 pt-3" style="border-top:1px solid var(--border)">
+            <div class="d-flex align-items-center gap-2 stat-item">
+              <div class="stat-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
+              <div><strong>{len(net_pages)} فصل کامل + لابراتوار</strong><span>پوشش ۱۰۰٪ دامنه‌های N10-009</span></div>
+            </div>
+            <div class="d-flex align-items-center gap-2 stat-item">
+              <div class="stat-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></div>
+              <div><strong>~{total_minutes} دقیقه آموزش جامع</strong><span>همراه با تمرین، Wireshark و Packet Tracer</span></div>
+            </div>
+            <div class="d-flex align-items-center gap-2 stat-item">
+              <div class="stat-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></div>
+              <div><strong>۱۰۰٪ رایگان و فارسی</strong><span>متن‌باز و میزبانی کاملاً لوکال</span></div>
+            </div>
+          </div>
         </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <div class="stat-icon">📘</div>
-            <div><strong>{len(net_pages)} فصل کامل + لابراتوار</strong><span>پوشش ۱۰۰٪ دامنه‌های N10-009</span></div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-icon">⏱</div>
-            <div><strong>~{total_minutes} دقیقه آموزش جامع</strong><span>همراه با تمرین، Wireshark و Packet Tracer</span></div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-icon">🎯</div>
-            <div><strong>۱۰۰٪ رایگان و فارسی</strong><span>متن‌باز و به‌روزرسانی مستمر</span></div>
-          </div>
-        </div>
-      </div>
 
-      <div class="hero-visual">
-        <span class="hero-floating-tag">
-          <img src="/assets/logo.png" alt="">
-          <span>CompTIA Network+ N10-009</span>
-        </span>
-        <img src="/assets/covers/novatech-capstone-lab.jpg" alt="معماری شبکه‌ی سازمانی شرکت NovaTech در نعیم تک" loading="eager">
-        <div class="hero-caption">
-          <span>سناریوی یکپارچه‌ی کل دوره: <strong>شرکت NovaTech (تهران + شیراز)</strong></span>
-          <span class="dot">● 7 VLANs · OSPF · VPN</span>
+        <div class="col-12 col-lg-5">
+          <div class="hero-visual">
+            <span class="hero-floating-tag">
+              <img src="{logo_src}" alt="" width="18" height="22" decoding="async">
+              <span>CompTIA Network+ N10-009</span>
+            </span>
+            <img class="hero-cover-img" src="{hero_covers["webp"]}" srcset="{hero_covers["thumb"]} 600w, {hero_covers["webp"]} 1200w" sizes="(max-width: 991px) 94vw, 520px" alt="معماری شبکه‌ی سازمانی شرکت NovaTech در نعیم تک" width="1200" height="675" fetchpriority="high" decoding="async">
+            <div class="hero-caption">
+              <span>سناریوی یکپارچه‌ی کل دوره: <strong>شرکت NovaTech (تهران + شیراز)</strong></span>
+              <span class="dot"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 7 VLANs · OSPF · VPN</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2361,44 +2378,52 @@ def build_site() -> int:
     <section id="courses">
       <div class="section-head">
         <div class="section-head-center"><h2>مسیر و دوره‌های آموزشی</h2></div>
-        <a class="btn btn-outline" href="{first_href}">نقشه‌ی راه کامل ←</a>
+        <a class="btn-nt btn-nt-outline" href="{first_href}">نقشه‌ی راه کامل <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
       </div>
-      <div class="course-grid">{"".join(course_cards)}</div>
+      <div class="row g-4">{"".join(course_cards)}</div>
     </section>
+
+    {blog_section_html}
 
     <section id="capstone">
       <div class="section-head">
         <div class="section-head-center"><h2>سناریوی یکپارچه‌ی واقعی: شرکت نوا تک (NovaTech)</h2></div>
       </div>
       <div class="capstone-card">
-        <div>
-          <span class="domain-chip">🧪 پروژه‌ی محورِ تمام دوره‌ها</span>
-          <h3>یک شبکه‌ی شرکتی ۳ طبقه + شعبه‌ی شیراز؛ ساخته‌شده فصل‌به‌فصل!</h3>
-          <p>
-            از فصل اول تا فصل دوازدهم، هر مفهومی که می‌خوانید مستقیم روی شبکه‌ی شرکت NovaTech پیاده‌سازی می‌شود:
-            از سابنتینگ VLSM و کابل‌کشی MDF/IDF گرفته تا LACP، RSTP، Inter-VLAN، OSPF، NAT Overload،
-            ایزوله‌سازی Guest با ACL، تونل Site-to-Site VPN و ۵ سناریوی عیب‌یابی واقعی در Packet Tracer.
-          </p>
-          <div class="chip-list">
-            <span class="chip">VLSM &amp; IPv6</span>
-            <span class="chip">VLAN 802.1Q</span>
-            <span class="chip">LACP &amp; RSTP</span>
-            <span class="chip">OSPF Area 0</span>
-            <span class="chip">NAT / DMZ</span>
-            <span class="chip">DHCP Relay</span>
-            <span class="chip">ACL &amp; IPsec</span>
-            <span class="chip">Syslog / SNMPv3</span>
+        <div class="row g-4 align-items-center">
+          <div class="col-12 col-lg-7">
+            <span class="domain-chip"><i class="fa-solid fa-flask" aria-hidden="true"></i> پروژه‌ی محورِ تمام دوره‌ها</span>
+            <h3>یک شبکه‌ی شرکتی ۳ طبقه + شعبه‌ی شیراز؛ ساخته‌شده فصل‌به‌فصل!</h3>
+            <p class="mb-3" style="color:var(--fg-secondary);font-size:.95rem">
+              از فصل اول تا فصل دوازدهم، هر مفهومی که می‌خوانید مستقیم روی شبکه‌ی شرکت NovaTech پیاده‌سازی می‌شود:
+              از سابنتینگ VLSM و کابل‌کشی MDF/IDF گرفته تا LACP، RSTP، Inter-VLAN، OSPF، NAT Overload،
+              ایزوله‌سازی Guest با ACL، تونل Site-to-Site VPN، سرور هویت FreeIPA و ۵ سناریوی عیب‌یابی واقعی.
+            </p>
+            <div class="chip-list">
+              <span class="chip">VLSM &amp; IPv6</span>
+              <span class="chip">VLAN 802.1Q</span>
+              <span class="chip">LACP &amp; RSTP</span>
+              <span class="chip">OSPF Area 0</span>
+              <span class="chip">NAT / DMZ</span>
+              <span class="chip">DHCP Relay</span>
+              <span class="chip">ACL &amp; IPsec</span>
+              <span class="chip">FreeIPA &amp; Syslog</span>
+            </div>
+            <a class="btn-nt btn-nt-primary" href="{lab_href}">
+              <i class="fa-solid fa-terminal" aria-hidden="true"></i> باز کردن لابراتوار و کانفیگ کامل Cisco IOS
+            </a>
           </div>
-          <a class="btn btn-primary" href="{lab_href}">باز کردن لابراتوار و کانفیگ کامل Cisco IOS ←</a>
-        </div>
-        <div class="capstone-panel">
-          <div><span class="k">HQ-Core#</span> show ip route ospf</div>
-          <div><span class="g">O*E2</span> 0.0.0.0/0 via 172.16.0.1</div>
-          <div><span class="g">O   </span> 10.10.2.32/28 [110/2] DMZ</div>
-          <div style="margin-top:.6rem"><span class="k">SW-F1#</span> show interfaces trunk</div>
-          <div>Po1  on  802.1q  trunking  <span class="g">99</span></div>
-          <div>Allowed: 10,20,30,60,99</div>
-          <div style="margin-top:.6rem"><span class="k">Status:</span> <span class="g">ALL 7 VLANS ONLINE ✓</span></div>
+          <div class="col-12 col-lg-5">
+            <div class="capstone-panel">
+              <div><span class="k">HQ-Core#</span> show ip route ospf</div>
+              <div><span class="g">O*E2</span> 0.0.0.0/0 via 172.16.0.1</div>
+              <div><span class="g">O   </span> 10.10.2.32/28 [110/2] DMZ</div>
+              <div style="margin-top:.6rem"><span class="k">SW-F1#</span> show interfaces trunk</div>
+              <div>Po1  on  802.1q  trunking  <span class="g">99</span></div>
+              <div>Allowed: 10,20,30,60,99</div>
+              <div style="margin-top:.6rem"><span class="k">Status:</span> <span class="g">ALL 7 VLANS ONLINE ✓</span></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -2407,18 +2432,17 @@ def build_site() -> int:
       <div class="section-head">
         <div class="section-head-center"><h2>سرفصل‌ها و مقالات دوره‌ی CompTIA Network+</h2></div>
       </div>
-      <div class="filter-bar" role="tablist" aria-label="فیلتر بر اساس دامنه‌ی CompTIA">
+      <div class="filter-bar" aria-label="فیلتر بر اساس دامنه‌ی CompTIA">
         <button class="filter-btn active" type="button" data-filter="all">همه‌ی فصل‌ها ({len(all_course_pages)})</button>
         <button class="filter-btn" type="button" data-filter="Domain 1">Domain 1 • مفاهیم (23%)</button>
         <button class="filter-btn" type="button" data-filter="Domain 2">Domain 2 • پیاده‌سازی (20%)</button>
         <button class="filter-btn" type="button" data-filter="Domain 3">Domain 3 • عملیات (19%)</button>
         <button class="filter-btn" type="button" data-filter="Domain 4">Domain 4 • امنیت (14%)</button>
         <button class="filter-btn" type="button" data-filter="Domain 5">Domain 5 • عیب‌یابی (24%)</button>
-        <button class="filter-btn" type="button" data-filter="Capstone">🧪 لابراتوار نهایی</button>
+        <button class="filter-btn" type="button" data-filter="Capstone">لابراتوار نهایی</button>
       </div>
-      <div class="lesson-grid">{"".join(lesson_cards)}</div>
+      <div class="row g-4">{"".join(lesson_cards)}</div>
     </section>
-    {blog_section_html}
   </main>
 """
 
@@ -2463,7 +2487,10 @@ def build_site() -> int:
             body_html=home_body,
             search_json=search_payload(),
             json_ld_objects=home_ld,
-            og_image_path="/assets/covers/novatech-capstone-lab.jpg",
+            og_image_path=hero_covers["jpg"],
+            lcp_preload_webp=hero_covers["webp"],
+            lcp_preload_srcset=f'{hero_covers["thumb"]} 600w, {hero_covers["webp"]} 1200w',
+            lcp_preload_sizes="(max-width: 991px) 94vw, 520px",
             active_nav="home",
             og_type="website",
         ),
@@ -2471,13 +2498,12 @@ def build_site() -> int:
     )
     built += 1
 
-    # 404 Page
     not_found_body = """
-  <main class="container" style="text-align:center;padding:6rem 1.5rem">
-    <span class="hero-pill">خطای ۴۰۴</span>
-    <h1 class="hero-title" style="margin-top:1rem">صفحه‌ای که دنبالش بودید پیدا نشد</h1>
-    <p class="hero-desc" style="margin:0 auto 2rem">آدرس را بررسی کنید یا از کلید جستجو (Ctrl+K) برای یافتن فصل مورد نظر استفاده کنید.</p>
-    <a class="btn btn-primary" href="/">بازگشت به صفحه‌ی اصلی</a>
+  <main class="container-xxl main-container text-center py-5 px-3">
+    <span class="hero-pill"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> خطای ۴۰۴</span>
+    <h1 class="hero-title mt-3">صفحه‌ای که دنبالش بودید پیدا نشد</h1>
+    <p class="hero-desc mx-auto mb-4" style="max-width:540px">آدرس را بررسی کنید یا از کلید جستجو (Ctrl+K) برای یافتن فصل مورد نظر استفاده کنید.</p>
+    <a class="btn-nt btn-nt-primary" href="/"><i class="fa-solid fa-house" aria-hidden="true"></i> بازگشت به صفحه‌ی اصلی</a>
   </main>
 """
     (ROOT / "404.html").write_text(
@@ -2496,7 +2522,7 @@ def build_site() -> int:
     built += 1
 
     write_seo_files(sitemap_urls, all_pages)
-    print(f"Built {built} HTML page(s) + sitemap.xml ({len(sitemap_urls)} URLs) + feed.xml + robots.txt")
+    print(f"Built {built} HTML page(s) + sitemap.xml ({len(sitemap_urls)} URLs) + feed.xml + robots.txt (100% Local Assets)")
     return built
 
 

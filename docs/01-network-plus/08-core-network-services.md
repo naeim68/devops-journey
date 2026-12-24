@@ -66,7 +66,7 @@ ipconfig /renew
 | **`PTR`** | جستجوی معکوس (**Reverse DNS**: از IP به نام؛ حیاتی برای سرورهای ایمیل) | `153.108.199.185.in-addr.arpa → web01` |
 | **`NS`** | نام سرورهای DNS اصلی دامنه | `ns1.cloudflare.com` |
 | **`SOA`** | شناسنامه‌ی Zone (شماره سریال، زمان کش/TTL، ایمیل ادمین) | متادیتای ابتدای Zone |
-| **`SRV`** | مشخص کردن میزبان و پورت یک سرویس خاص (Active Directory و VoIP) | `_ldap._tcp.novatech.local → dc01:389` |
+| **`SRV`** | مشخص کردن میزبان و پورت یک سرویس خاص (Active Directory، [FreeIPA](../blog/freeipa-complete-guide.md) و VoIP) | `_ldap._tcp.corp.novatech.ir → ipa01:389` |
 
 ### امنیت DNS
 - **DNSSEC:** امضای دیجیتال پاسخ‌های DNS تا مهاجم نتواند پاسخ جعلی بدهد (**DNS Poisoning**).
@@ -124,7 +124,7 @@ arp -d *
 
 1. دو سرور `10.10.1.40` (اصلی) و `10.10.1.41` (پشتیبان) در **`VLAN 40`** سرویس‌های **DNS + DHCP + NTP** را ارائه می‌دهند (حالت Active/Standby برای تحمل خطا).
 2. روی `HQ-Core` در تمام VLANهای کاربری (`10, 20, 30, 60`) دستور `ip helper-address 10.10.1.40` تنظیم می‌شود.
-3. برای **Guest Wi-Fi (`VLAN 60`)** زمان اجاره‌ی DHCP برابر **۲ ساعت** و DNS برابر `1.1.1.1` است تا مهمان‌ها به دامنه‌ی داخلی (`corp.novatech.local`) دسترسی نداشته باشند (**Split-Horizon DNS**).
+3. برای **Guest Wi-Fi (`VLAN 60`)** زمان اجاره‌ی DHCP برابر **۲ ساعت** و DNS برابر `1.1.1.1` است تا مهمان‌ها به دامنه‌ی داخلی (`corp.novatech.ir`) دسترسی نداشته باشند (**Split-Horizon DNS**). *(نکته‌ی استاندارد RFC 6762: برای دامنه‌ی داخلی شرکت‌ها از زیردامنه‌ی واقعی مثل `corp.novatech.ir` به جای `.local` استفاده کنید، چون پسوند `.local` مخصوص سرویس mDNS است و در لینوکس/مک و FreeIPA تداخل ایجاد می‌کند!)*
 
 ---
 

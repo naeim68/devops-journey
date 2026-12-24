@@ -16,13 +16,15 @@
   window.addEventListener('scroll', onScrollHeader, { passive: true });
   onScrollHeader();
 
-  // Theme toggle
+  // Theme toggle (Font Awesome sun / moon)
   const themeBtn = document.getElementById('themeToggle');
   const syncThemeIcon = () => {
     if (!themeBtn) return;
     const isDark = root.getAttribute('data-theme') === 'dark';
-    themeBtn.textContent = isDark ? '☀️' : '🌙';
-    themeBtn.setAttribute('aria-label', isDark ? 'حالت روشن' : 'حالت تیره');
+    themeBtn.innerHTML = isDark
+      ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
+      : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
+    themeBtn.setAttribute('aria-label', isDark ? 'تغییر به حالت روشن' : 'تغییر به حالت تیره');
   };
   syncThemeIcon();
   if (themeBtn) {
@@ -43,15 +45,15 @@
 
   // Homepage Domain filter pills
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const lessonCards = document.querySelectorAll('.lesson-card[data-domain]');
+  const lessonCols = document.querySelectorAll('.lesson-col[data-domain]');
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const target = btn.dataset.filter;
-      lessonCards.forEach(card => {
-        const show = target === 'all' || (card.dataset.domain || '').includes(target);
-        card.style.display = show ? '' : 'none';
+      lessonCols.forEach(col => {
+        const show = target === 'all' || (col.dataset.domain || '').includes(target);
+        col.style.display = show ? '' : 'none';
       });
     });
   });
@@ -93,7 +95,7 @@
             tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
           }
         });
-      }, { rootMargin: '-90px 0px -70% 0px' });
+      }, { rootMargin: '-95px 0px -70% 0px' });
       headings.forEach(h => obs.observe(h));
     }
   }
@@ -104,8 +106,10 @@
     copyLinkBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(window.location.href);
-        copyLinkBtn.textContent = 'لینک کپی شد ✓';
-        setTimeout(() => (copyLinkBtn.textContent = '🔗 کپی لینک'), 1600);
+        copyLinkBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> کپی شد';
+        setTimeout(() => {
+          copyLinkBtn.innerHTML = '<i class="fa-solid fa-link" aria-hidden="true"></i> کپی لینک';
+        }, 1600);
       } catch {}
     });
   }
@@ -118,14 +122,42 @@
     w.appendChild(t);
   });
 
-  // Convert fenced ```mermaid into <div class="mermaid">
-  document.querySelectorAll('.article pre > code.language-mermaid').forEach(code => {
-    const pre = code.parentElement;
-    const div = document.createElement('div');
-    div.className = 'mermaid';
-    div.textContent = code.textContent;
-    pre.replaceWith(div);
-  });
+  // Convert fenced ```mermaid into <div class="mermaid"> and lazy-load local Mermaid JS
+  const mermaidCodes = document.querySelectorAll('.article pre > code.language-mermaid');
+  if (mermaidCodes.length > 0) {
+    const divs = [];
+    mermaidCodes.forEach(code => {
+      const pre = code.parentElement;
+      const div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = code.textContent;
+      pre.replaceWith(div);
+      divs.push(div);
+    });
+    let mermaidLoaded = false;
+    const loadMermaid = () => {
+      if (mermaidLoaded) return;
+      mermaidLoaded = true;
+      const s = document.createElement('script');
+      s.src = '/assets/vendor/mermaid/mermaid.min.js';
+      s.defer = true;
+      s.onload = () => {
+        if (window.mermaid) {
+          const dark = root.getAttribute('data-theme') === 'dark';
+          window.mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default' });
+          window.mermaid.run({ nodes: divs });
+        }
+      };
+      document.body.appendChild(s);
+    };
+    const mObs = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) {
+        mObs.disconnect();
+        loadMermaid();
+      }
+    }, { rootMargin: '300px' });
+    divs.forEach(d => mObs.observe(d));
+  }
 
   // Add copy buttons to code blocks
   document.querySelectorAll('.article pre').forEach(pre => {
@@ -136,12 +168,14 @@
     const b = document.createElement('button');
     b.className = 'copy-btn';
     b.type = 'button';
-    b.textContent = 'کپی کد';
+    b.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i> کپی کد';
     b.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(pre.innerText);
-        b.textContent = 'کپی شد ✓';
-        setTimeout(() => (b.textContent = 'کپی کد'), 1400);
+        b.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> کپی شد';
+        setTimeout(() => {
+          b.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i> کپی کد';
+        }, 1400);
       } catch {}
     });
     wrap.appendChild(b);

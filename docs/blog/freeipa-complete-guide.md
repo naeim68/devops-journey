@@ -71,8 +71,8 @@ flowchart TB
 | *(اختیاری)* **135، 445، 1024–1300** | TCP | فقط در صورت نیاز به **Active Directory Trust** |
 
 ```bash
-# باز کردن پورت‌های رسمی FreeIPA در Rocky Linux / RHEL / AlmaLinux / Fedora:
-sudo firewall-cmd --permanent --add-service={freeipa-ldap,freeipa-ldaps,dns,ntp}
+# باز کردن یکجای تمام پورت‌های رسمی FreeIPA 4.x (وب، LDAP/S، Kerberos، kpasswd) + DNS و NTP:
+sudo firewall-cmd --permanent --add-service={freeipa-4,dns,ntp}
 sudo firewall-cmd --reload
 ```
 
@@ -209,7 +209,11 @@ sudo ipa-getcert request \
 ### ۲) دسترس‌پذیری بالا: Multi-Master Replica (حذف Single Point of Failure)
 در شبکه‌ی واقعی **هرگز فقط یک سرور FreeIPA نداشته باشید**! FreeIPA از معماری **Multi-Master** پشتیبانی می‌کند؛ یعنی هر دو سرور `ipa01` و `ipa02` هم‌زمان خواندن و نوشتن انجام می‌دهند و تغییرات را لحظه‌ای همگام می‌کنند:
 ```bash
-# روی سرور دوم (ipa02.corp.novatech.ir) پس از نصب freeipa-server و عضو کردن به‌عنوان کلاینت:
+# گام اول روی سرور دوم (ipa02.corp.novatech.ir): نصب بسته‌ها و عضو کردن به عنوان کلاینت
+sudo dnf install -y freeipa-server freeipa-server-dns
+sudo ipa-client-install --mkhomedir
+
+# گام دوم: ارتقای سرور دوم به Multi-Master Replica (شامل CA و DNS)
 sudo ipa-replica-install --setup-ca --setup-dns --forwarder=1.1.1.1
 ```
 
@@ -266,8 +270,8 @@ ipa trust-add --type=ad ad.novatech.ir --admin=Administrator --password
 **تفاوت FreeIPA با Active Directory چیست؟**
 Active Directory محصول تجاری مایکروسافت و محور شبکه‌های ویندوزی (با Group Policy برای ویندوز) است؛ **FreeIPA** معادل رایگان و متن‌باز آن برای دنیای لینوکس/یونیکس است که مدیریت متمرکز SSH، Sudo، HBAC، SELinux و گواهی‌های TLS را بومی پشتیبانی می‌کند و می‌تواند با AD نیز Trust برقرار کند.
 
-**آیا می‌توانم FreeIPA را روی یک ماشین مجازی کوچک (VirtualBox / KVM) برای تمرین نصب کنم؟**
-بله! یک ماشین مجازی **Rocky Linux 9** با حداقل **۲ گیگابایت رم** (پیشنهاد ۴ گیگابایت) و ۲ هسته CPU برای سرور FreeIPA و یک ماشین مجازی سبک (۱ گیگابایت رم) برای کلاینت کاملاً کافی است.
+**آیا می‌توانم FreeIPA را روی یک ماشین مجازی کوچک (VirtualBox / KVM) یا کانتینر برای تمرین نصب کنم؟**
+بله! یک ماشین مجازی **Rocky Linux 9** با حداقل **۲ گیگابایت رم** (پیشنهاد ۴ گیگابایت) برای سرور FreeIPA و یک ماشین مجازی سبک (۱ گیگابایت رم) برای کلاینت کافی است. همچنین ایمیج رسمی کانتینری `quay.io/freeipa/freeipa-server:rocky-9` برای تست سریع با Podman/Docker منتشر شده است.
 
 **اگر سرور FreeIPA موقتاً خاموش شود، کاربران لینوکس دیگر نمی‌توانند لاگین کنند؟**
 خیر؛ سرویس **SSSD** روی کلاینت‌ها اطلاعات احراز هویت را امن کش (Cache) می‌کند، بنابراین کاربرانی که قبلاً روی آن سرور وارد شده‌اند همچنان می‌توانند به صورت Offline لاگین کنند تا سرور برگردد.

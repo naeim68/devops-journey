@@ -124,7 +124,7 @@ interface port-channel 1
 exit
 
 ! --- امنیت دسترسی SSH و ارسال Syslog ---
-ip domain-name novatech.local
+ip domain-name corp.novatech.ir
 username netadmin privilege 15 secret NovaTech@2026!
 crypto key generate rsa modulus 2048
 ip ssh version 2
@@ -210,6 +210,22 @@ ip access-list extended ISOLATE_GUEST
  deny   ip 10.10.0.64 0.0.0.63 172.16.0.0 0.0.0.3
  permit ip 10.10.0.64 0.0.0.63 any
 exit
+
+! --- تجمیع لینک (LACP) و Trunk 802.1Q به سمت سوییچ طبقات (نمونه برای SW-F1 روی Gi0/1-2) ---
+! نکته مهم در سوییچ لایه ۳ سیسکو (3560/3650): قبل از switchport mode trunk حتماً encapsulation dot1q بزنید!
+interface range gigabitEthernet 0/1 - 2
+ switchport trunk encapsulation dot1q
+ channel-group 1 mode active
+ no shutdown
+exit
+interface port-channel 1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,60,99
+exit
+! (برای SW-F2 روی Gi0/3-4 با channel-group 2 و برای SW-F3 روی Gi0/5-6 با channel-group 3 تکرار شود)
 
 ! --- پورت روت‌شده به سمت روتر مرزی HQ-R1 ---
 interface gigabitEthernet 0/24
@@ -305,6 +321,27 @@ write memory
 3. **خرابی ۳:** روی `HQ-R1` دستور `no default-information originate` را در OSPF بزنید. چرا ارتباط بین VLANها سالم می‌ماند اما اینترنت قطع می‌شود؟
 4. **خرابی ۴:** سطر `permit` و `deny` را در `ISOLATE_GUEST` جابه‌جا کنید. چه ریسک امنیتی ایجاد می‌شود؟
 5. **خرابی ۵:** یک دستگاه سوم را به پورت `Fa0/1` (که `port-security maximum 2` دارد) وصل کنید و خروجی `show port-security interface fa0/1` را بررسی کنید.
+
+<details>
+<summary>نمایش پاسخ و تحلیل ۵ چالش عیب‌یابی</summary>
+
+1. چون `DHCP Discover` یک پیام Broadcast است، بدون `ip helper-address` از `VLAN 20` به سرور DHCP در `VLAN 40` نمی‌رسد و کلاینت جدید آدرس **APIPA (`169.254.x.x`)** می‌گیرد.
+2. ارتباط سیستم‌های مالی (`VLAN 30`) در طبقه‌ی ۱ با گیت‌وی (`10.10.1.1` روی `HQ-Core`) و اینترنت کاملاً قطع می‌شود، در حالی که وای‌فای مهمان (`VLAN 60`) روی همان سوییچ سالم است! با `show interfaces trunk` بلافاصله نبود `30` دیده می‌شود.
+3. سوییچ `HQ-Core` همچنان تمام سابنت‌های مستقیم خودش (`VLAN 10..60`) را در جدول مسیریابی دارد پس ارتباط داخلی برقرار است؛ اما مسیر پیش‌فرض `0.0.0.0/0` از جدول OSPF حذف می‌شود و بسته‌های اینترنتی Drop می‌شوند.
+4. چون ACL با اولین تطابق (**First Match**) متوقف می‌شود، قرار گرفتن `permit ip 10.10.0.64 0.0.0.63 any` در سطر اول باعث می‌شود مهمان‌ها به تمام سرورهای داخلی و سیستم‌های مالی دسترسی کامل پیدا کنند!
+5. در حالت `violation restrict`، فریم‌های دستگاه سوم Drop می‌شوند، شمارنده‌ی `SecurityViolation` در `show port-security interface fa0/1` بالا می‌رود و پیام هشدار Syslog/SNMP ارسال می‌شود، اما خود پورت برای دو دستگاه مجاز اول روشن می‌ماند (برخلاف حالت پیش‌فرض `shutdown` که کل پورت را `err-disabled` می‌کند).
+
+</details>
+
+---
+
+## ❓ پرسش‌های متداول لابراتوار NovaTech
+
+**چرا روی سوییچ لایه ۳ در Packet Tracer دستور `switchport mode trunk` خطای Auto encapsulation می‌دهد؟**
+سوییچ‌های لایه‌ی ۳ سیسکو (مثل مدل‌های `3560` و `3650`) در سیستم‌عامل خود هم ISL قدیمی و هم 802.1Q را می‌شناسند و حالت پیش‌فرضشان `Auto` است؛ بنابراین قبل از `switchport mode trunk` باید صریحاً دستور `switchport trunk encapsulation dot1q` را وارد کنید.
+
+**چطور می‌توانم بخش سرورهای لینوکسی این لابراتوار را واقعی اجرا کنم؟**
+بخش سوییچینگ و مسیریابی را در **Cisco Packet Tracer** و سرورهای `VLAN 40` (مثل مدیریت هویت با [FreeIPA](../../docs/blog/freeipa-complete-guide.md)، DNS و مانیتورینگ) را در ماشین‌های مجازی VirtualBox / KVM یا کانتینرهای Docker اجرا کنید.
 
 ---
 

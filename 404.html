@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>صفحه پیدا نشد (404) | نعیم تک</title>
   <meta name="description" content="صفحه‌ی مورد نظر در نعیم تک پیدا نشد.">
-  <meta name="keywords" content="CompTIA Network+, N10-009, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
+  <meta name="keywords" content="CompTIA Network+, N10-009, FreeIPA, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#8136e5">
@@ -13,8 +13,10 @@
   <link rel="alternate" type="application/rss+xml" title="نعیم تک RSS" href="https://naeim-tech.ir/feed.xml">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Preload critical local variable Persian font & LCP hero image (Zero external CDN) -->
+  <link rel="preload" href="/assets/vendor/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  
 
   <!-- Open Graph / Social SEO -->
   <meta property="og:type" content="website">
@@ -24,6 +26,8 @@
   <meta property="og:description" content="صفحه‌ی مورد نظر در نعیم تک پیدا نشد.">
   <meta property="og:url" content="https://naeim-tech.ir/404.html">
   <meta property="og:image" content="https://naeim-tech.ir/assets/covers/novatech-capstone-lab.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
@@ -31,16 +35,22 @@
   <meta name="twitter:description" content="صفحه‌ی مورد نظر در نعیم تک پیدا نشد.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/covers/novatech-capstone-lab.jpg">
 
+  <!-- Local Bootstrap 5.3 RTL + Local Font Awesome 6 (non-blocking) + Theme CSS -->
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css"></noscript>
   <link rel="stylesheet" href="/assets/style.css">
   
   
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">پرش به محتوای اصلی</a>
+
   <header id="siteHeader" class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="/" aria-label="نعیم تک">
+    <div class="container-xxl d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
+      <a class="brand" href="/" aria-label="نعیم تک — صفحه‌ی اصلی">
         <span class="brand-logo-wrap">
-          <img class="brand-logo-img" src="/assets/logo.png" alt="لوگوی نعیم تک" width="48" height="58">
+          <img class="brand-logo-img" src="/assets/logo.webp" alt="لوگوی نعیم تک" width="46" height="56" decoding="async">
         </span>
         <span>
           نعیم تک
@@ -48,77 +58,88 @@
         </span>
       </a>
       <nav id="mainNav" class="main-nav" aria-label="منوی اصلی">
-        <a href="/">خانه</a>
-        <a href="/courses/network-plus/00-roadmap-and-scenario/">دوره‌ی +Network</a>
-        <a href="/courses/labs/novatech-capstone-lab/">پروژه‌ی NovaTech</a>
-        <a href="/#blog">مقالات تخصصی</a>
-        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">گیت‌هاب</a>
+        <a href="/"><i class="fa-solid fa-house" aria-hidden="true"></i> خانه</a>
+        <a href="/courses/network-plus/00-roadmap-and-scenario/"><i class="fa-solid fa-network-wired" aria-hidden="true"></i> دوره‌ی +Network</a>
+        <a href="/courses/labs/novatech-capstone-lab/"><i class="fa-solid fa-flask" aria-hidden="true"></i> پروژه‌ی NovaTech</a>
+        <a href="/#blog"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> مقالات تخصصی</a>
+        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> گیت‌هاب</a>
       </nav>
       <div class="header-actions">
-        <button id="openSearch" class="icon-btn" type="button" title="جستجو (Ctrl+K)" aria-label="جستجو در سایت">🔍</button>
-        <button id="themeToggle" class="icon-btn" type="button" title="تغییر تم" aria-label="تغییر تم">🌙</button>
-        <a class="btn btn-dark header-cta" href="/courses/network-plus/00-roadmap-and-scenario/">شروع رایگان دوره</a>
-        <button id="mobileToggle" class="icon-btn mobile-toggle" type="button" aria-label="باز کردن منو">☰</button>
+        <button id="openSearch" class="icon-btn" type="button" title="جستجو (Ctrl+K)" aria-label="جستجو در سایت">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+        <button id="themeToggle" class="icon-btn" type="button" title="تغییر تم" aria-label="تغییر به حالت تیره">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <a class="btn-nt btn-nt-dark d-none d-md-inline-flex" href="/courses/network-plus/00-roadmap-and-scenario/">
+          <i class="fa-solid fa-rocket" aria-hidden="true"></i> شروع رایگان دوره
+        </a>
+        <button id="mobileToggle" class="icon-btn d-lg-none" type="button" aria-label="باز کردن منوی موبایل">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
       </div>
     </div>
   </header>
   <div id="readProgress" class="read-progress" aria-hidden="true"></div>
 
-  <div class="ambient-wrap">
+  <div id="mainContent" class="ambient-wrap">
     
-  <main class="container" style="text-align:center;padding:6rem 1.5rem">
-    <span class="hero-pill">خطای ۴۰۴</span>
-    <h1 class="hero-title" style="margin-top:1rem">صفحه‌ای که دنبالش بودید پیدا نشد</h1>
-    <p class="hero-desc" style="margin:0 auto 2rem">آدرس را بررسی کنید یا از کلید جستجو (Ctrl+K) برای یافتن فصل مورد نظر استفاده کنید.</p>
-    <a class="btn btn-primary" href="/">بازگشت به صفحه‌ی اصلی</a>
+  <main class="container-xxl main-container text-center py-5 px-3">
+    <span class="hero-pill"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> خطای ۴۰۴</span>
+    <h1 class="hero-title mt-3">صفحه‌ای که دنبالش بودید پیدا نشد</h1>
+    <p class="hero-desc mx-auto mb-4" style="max-width:540px">آدرس را بررسی کنید یا از کلید جستجو (Ctrl+K) برای یافتن فصل مورد نظر استفاده کنید.</p>
+    <a class="btn-nt btn-nt-primary" href="/"><i class="fa-solid fa-house" aria-hidden="true"></i> بازگشت به صفحه‌ی اصلی</a>
   </main>
 
   </div>
 
   <footer class="site-footer">
-    <div class="footer-grid">
-      <div class="footer-col">
-        <a class="brand" href="/">
-          <span class="brand-logo-wrap">
-            <img class="footer-logo-img" src="/assets/logo.png" alt="لوگوی نعیم تک" width="56" height="68">
-          </span>
-          <span>
-            نعیم تک
-            <span class="brand-sub">naeim-tech.ir</span>
-          </span>
-        </a>
-        <p>
-          آکادمی شخصی و وبلاگ فنی مسیر مهندسی شبکه، لینوکس و DevOps. تمام مقالات بر پایه‌ی جزوات واقعی،
-          سرفصل‌های استاندارد جهانی (CompTIA Network+ N10-009) و یک سناریوی عملی یکپارچه نوشته شده‌اند تا یادگیری
-          عمیق، کاربردی و رایگان در دسترس همه باشد.
-        </p>
+    <div class="container-xxl px-3 px-md-4">
+      <div class="row g-4">
+        <div class="col-12 col-lg-6 footer-col">
+          <a class="brand" href="/">
+            <span class="brand-logo-wrap">
+              <img class="footer-logo-img" src="/assets/logo.webp" alt="لوگوی نعیم تک" width="56" height="68" loading="lazy" decoding="async">
+            </span>
+            <span>
+              نعیم تک
+              <span class="brand-sub">naeim-tech.ir</span>
+            </span>
+          </a>
+          <p>
+            آکادمی شخصی و وبلاگ فنی مسیر مهندسی شبکه، لینوکس و DevOps. تمام مقالات بر پایه‌ی جزوات واقعی،
+            سرفصل‌های استاندارد جهانی (CompTIA Network+ N10-009 و مستندات رسمی لینوکس/FreeIPA) و یک سناریوی عملی یکپارچه
+            نوشته شده‌اند تا یادگیری عمیق، کاربردی و رایگان در دسترس همه باشد.
+          </p>
+        </div>
+        <div class="col-6 col-lg-3 footer-col">
+          <h3 class="footer-heading">دوره‌های آموزشی</h3>
+          <ul>
+            <li><a href="/courses/network-plus/00-roadmap-and-scenario/">دوره‌ی جامع CompTIA Network+</a></li>
+            <li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی NovaTech</a></li>
+            <li><a href="/#courses">دوره‌ی لینوکس LPIC-1 (به‌زودی)</a></li>
+            <li><a href="/#courses">دوره‌ی مهندسی DevOps (به‌زودی)</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3 footer-col">
+          <h3 class="footer-heading">دسترسی سریع</h3>
+          <ul>
+            <li><a href="/blog/freeipa-complete-guide/">راهنمای جامع FreeIPA در لینوکس</a></li>
+            <li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">آموزش سابنتینگ و VLSM</a></li>
+            <li><a href="/courses/network-plus/06-switching-and-vlans/">سوییچینگ، VLAN و Trunking</a></li>
+            <li><a href="/courses/network-plus/10-network-security-and-vpn/">امنیت شبکه، فایروال و VPN</a></li>
+            <li><a href="/sitemap.xml">نقشه‌ی سایت (Sitemap)</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <h4>دوره‌های آموزشی</h4>
-        <ul>
-          <li><a href="/courses/network-plus/00-roadmap-and-scenario/">دوره‌ی جامع CompTIA Network+</a></li>
-          <li><a href="/courses/labs/novatech-capstone-lab/">لابراتوار یکپارچه‌ی NovaTech</a></li>
-          <li><a href="/#courses">دوره‌ی لینوکس LPIC-1 (به‌زودی)</a></li>
-          <li><a href="/#courses">دوره‌ی مهندسی DevOps (به‌زودی)</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>دسترسی سریع</h4>
-        <ul>
-          <li><a href="/blog/freeipa-complete-guide/">راهنمای جامع FreeIPA در لینوکس</a></li>
-          <li><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/">آموزش سابنتینگ و VLSM</a></li>
-          <li><a href="/courses/network-plus/06-switching-and-vlans/">سوییچینگ، VLAN و Trunking</a></li>
-          <li><a href="/courses/network-plus/10-network-security-and-vpn/">امنیت شبکه، فایروال و VPN</a></li>
-          <li><a href="/sitemap.xml">نقشه‌ی سایت (Sitemap)</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© ۲۰۲۵–۲۰۲۶ نعیم تک (naeim-tech.ir) — منتشرشده با عشق برای جامعه‌ی مهندسی فارسی</span>
-      <div class="social-pill">
-        <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener">GitHub</a>
-        <a href="/feed.xml">RSS</a>
-        <a href="/sitemap.xml">Sitemap</a>
+
+      <div class="footer-bottom">
+        <span>© ۲۰۲۵–۲۰۲۶ نعیم تک (naeim-tech.ir) — منتشرشده با افتخار برای جامعه‌ی مهندسی فارسی</span>
+        <div class="social-pill">
+          <a href="https://github.com/naeim68/devops-journey" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+          <a href="/feed.xml"><i class="fa-solid fa-rss" aria-hidden="true"></i> RSS</a>
+          <a href="/sitemap.xml"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> Sitemap</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -126,14 +147,15 @@
   <!-- Instant Global Search Modal -->
   <div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-label="جستجو در مقالات">
     <div class="search-box">
-      <input id="globalSearchInput" type="search" placeholder="جستجو در عنوان و مباحث (مثلاً VLSM، OSPF، VLAN، DNS…)" autocomplete="off">
+      <label for="globalSearchInput" class="visually-hidden">جستجو در مقالات</label>
+      <input id="globalSearchInput" type="search" placeholder="جستجو در عنوان و مباحث (مثلاً FreeIPA، VLSM، OSPF، VLAN، DNS…)" autocomplete="off">
       <ul id="globalSearchResults" class="search-results"></ul>
     </div>
   </div>
 
   <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}, {"title": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "summary": "آموزش کامل FreeIPA بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM) برای مبتدی‌ها: معماری ۶ جز اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، پورت‌های فایروال، نصب سرور و کلاینت روی شبکه‌ی NovaTech، HBAC، Sudo متمرکز، کلید SSH و 2FA، Replica و Active Directory Trust.", "domain": "مقالات تخصصی • Linux & IAM", "url": "/blog/freeipa-complete-guide/"}];</script>
-  <script src="/assets/app.js"></script>
-  
+  <script defer src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script defer src="/assets/app.js"></script>
   
 </body>
 </html>
