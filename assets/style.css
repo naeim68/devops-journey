@@ -5,6 +5,78 @@
    ========================================================================== */
 
 @font-face {
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-UltraLight.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSans-UltraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-Light.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSans-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-Regular.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-Medium.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-Bold.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSans-Bold.ttf') format('truetype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-Black.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSans-Black.ttf') format('truetype');
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansFaNum';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSansFaNum-Regular.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSansFaNum-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansFaNum';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSansFaNum-Bold.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSansFaNum-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Vazirmatn';
   src: url('/assets/vendor/fonts/Vazirmatn-Variable.woff2') format('woff2');
   font-weight: 100 900;
@@ -61,7 +133,7 @@
   --radius-xl: 26px;
   --radius-lg: 20px;
   --radius-md: 14px;
-  --bs-body-font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+  --bs-body-font-family: 'IRANSans', 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
   --bs-body-bg: var(--bg);
   --bs-body-color: var(--fg);
 }
@@ -98,13 +170,17 @@
 
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+  font-family: 'IRANSans', 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
   background: var(--bg);
   color: var(--fg);
   line-height: 2;
   font-size: 16px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+.fa-num {
+  font-family: 'IRANSansFaNum', 'IRANSans', Tahoma, sans-serif;
 }
 
 /* Reserve icon box before async Font Awesome CSS swaps in (Zero CLS) */
@@ -620,7 +696,7 @@ i[class*="fa-"] {
   border-radius: 999px;
   font-size: .8rem;
   font-weight: 700;
-  font-family: 'JetBrains Mono', 'Vazirmatn', sans-serif;
+  font-family: 'JetBrains Mono', 'IRANSans', 'Vazirmatn', sans-serif;
 }
 .capstone-panel {
   background: #130829;

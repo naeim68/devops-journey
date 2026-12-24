@@ -36,7 +36,7 @@
 
 ## ⚡ معماری فنی و بهینه‌سازی سرعت (100% Self-Hosted)
 
-- **صفر وابستگی به CDN خارجی:** تمام کتابخانه‌ها در `assets/vendor/` داخل همین مخزن میزبانی شده‌اند (Bootstrap 5.3.3 RTL، Font Awesome 6.5.2 Free، فونت متغیر Vazirmatn و JetBrains Mono، KaTeX و Mermaid با بارگذاری تنبل).
+- **صفر وابستگی به CDN خارجی:** تمام کتابخانه‌ها در `assets/vendor/` داخل همین مخزن میزبانی شده‌اند (Bootstrap 5.3.3 RTL، Font Awesome 6.5.2 Free، فونت‌های محلی **IRANSans 5** در ۶ وزن WOFF2/TTF به‌همراه نسخه‌ی FaNum و JetBrains Mono، KaTeX و پیش‌رندر برداری دیاگرام‌های Mermaid).
 - **تصاویر WebP ریسپانسیو و `CLS = 0`:** نسخه‌های ۶۰۰ پیکسلی (`assets/covers/thumbs/*.webp`) و ۱۲۰۰ پیکسلی (`assets/covers/*.webp`) با `srcset`، ابعاد صریح و `fetchpriority="high"` برای بهینه‌سازی Core Web Vitals و Google PageSpeed Insights.
 
 ## 🛠️ ساخت و پیش‌نمایش محلی وبلاگ

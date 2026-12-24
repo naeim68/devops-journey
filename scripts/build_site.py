@@ -1,7 +1,7 @@
 """Static blog & course platform generator for naeim-tech.ir.
 
 100% Self-Hosted (Zero external CDNs) + Google PageSpeed Insights Optimized:
-  - Local Vazirmatn Variable & JetBrains Mono (.woff2, font-display: swap, preloaded)
+  - Local IRANSans 5 (6 weights in .woff2 + .ttf + FaNum) & JetBrains Mono (font-display: swap, preloaded)
   - Local Bootstrap 5.3.3 RTL responsive grid & utilities
   - Local Font Awesome 6.5.2 Free icons (all UI icons vector crisp)
   - Local KaTeX (non-blocking print->all CSS + deferred JS) & lazy-loaded local Mermaid
@@ -100,6 +100,78 @@ CSS_CONTENT = r"""/* ===========================================================
    ========================================================================== */
 
 @font-face {
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-UltraLight.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSans-UltraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-Light.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSans-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-Regular.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-Medium.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-Bold.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSans-Bold.ttf') format('truetype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-Black.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSans-Black.ttf') format('truetype');
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansFaNum';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSansFaNum-Regular.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSansFaNum-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IRANSansFaNum';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSansFaNum-Bold.woff2') format('woff2'),
+       url('/assets/vendor/fonts/iransans/ttf/IRANSansFaNum-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Vazirmatn';
   src: url('/assets/vendor/fonts/Vazirmatn-Variable.woff2') format('woff2');
   font-weight: 100 900;
@@ -156,7 +228,7 @@ CSS_CONTENT = r"""/* ===========================================================
   --radius-xl: 26px;
   --radius-lg: 20px;
   --radius-md: 14px;
-  --bs-body-font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+  --bs-body-font-family: 'IRANSans', 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
   --bs-body-bg: var(--bg);
   --bs-body-color: var(--fg);
 }
@@ -193,13 +265,17 @@ CSS_CONTENT = r"""/* ===========================================================
 
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+  font-family: 'IRANSans', 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
   background: var(--bg);
   color: var(--fg);
   line-height: 2;
   font-size: 16px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+.fa-num {
+  font-family: 'IRANSansFaNum', 'IRANSans', Tahoma, sans-serif;
 }
 
 /* Reserve icon box before async Font Awesome CSS swaps in (Zero CLS) */
@@ -715,7 +791,7 @@ i[class*="fa-"] {
   border-radius: 999px;
   font-size: .8rem;
   font-weight: 700;
-  font-family: 'JetBrains Mono', 'Vazirmatn', sans-serif;
+  font-family: 'JetBrains Mono', 'IRANSans', 'Vazirmatn', sans-serif;
 }
 .capstone-panel {
   background: #130829;
@@ -1679,11 +1755,16 @@ def ensure_mermaid_svgs(pages: list[dict[str, Any]]) -> None:
 <meta charset="utf-8">
 <style>
 @font-face {{
-  font-family: 'Vazirmatn';
-  src: url('/assets/vendor/fonts/Vazirmatn-Variable.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-Regular.woff2') format('woff2');
+  font-weight: 400;
 }}
-body {{ font-family: 'Vazirmatn', Tahoma, sans-serif; line-height: 1.55; margin: 0; padding: 20px; }}
+@font-face {{
+  font-family: 'IRANSans';
+  src: url('/assets/vendor/fonts/iransans/woff2/IRANSans-Bold.woff2') format('woff2');
+  font-weight: 600 700;
+}}
+body {{ font-family: 'IRANSans', Tahoma, sans-serif; line-height: 1.55; margin: 0; padding: 20px; }}
 </style>
 </head>
 <body>
@@ -1694,7 +1775,7 @@ window.mermaid.initialize({{
   startOnLoad: false,
   theme: 'base',
   themeVariables: {{
-    fontFamily: "'Vazirmatn', 'JetBrains Mono', Tahoma, sans-serif",
+    fontFamily: "'IRANSans', 'JetBrains Mono', Tahoma, sans-serif",
     primaryColor: '#f3ecff',
     primaryTextColor: '#130829',
     primaryBorderColor: '#8136e5',
@@ -1922,8 +2003,9 @@ def render_shell(
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/logo.png">
 
-  <!-- Preload critical local variable Persian font & LCP hero image (Zero external CDN) -->
-  <link rel="preload" href="/assets/vendor/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Preload critical local IRANSans Persian fonts & LCP hero image (Zero external CDN) -->
+  <link rel="preload" href="/assets/vendor/fonts/iransans/woff2/IRANSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/vendor/fonts/iransans/woff2/IRANSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
   {lcp_link}
 
   <!-- Open Graph / Social SEO -->
