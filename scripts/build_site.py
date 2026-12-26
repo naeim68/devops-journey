@@ -1794,12 +1794,20 @@ window.mermaid.initialize({{
   const items = {payload_json};
   const out = document.getElementById('out');
   for (const [h, code] of Object.entries(items)) {{
-    const {{ svg }} = await window.mermaid.render('m_' + h, code);
-    const wrap = document.createElement('div');
-    wrap.className = 'm-done';
-    wrap.setAttribute('data-hash', h);
-    wrap.innerHTML = svg;
-    out.appendChild(wrap);
+    try {{
+      const {{ svg }} = await window.mermaid.render('m_' + h, code);
+      const wrap = document.createElement('div');
+      wrap.className = 'm-done';
+      wrap.setAttribute('data-hash', h);
+      wrap.innerHTML = svg;
+      out.appendChild(wrap);
+    }} catch (err) {{
+      const eDiv = document.createElement('div');
+      eDiv.className = 'm-err';
+      eDiv.setAttribute('data-hash', h);
+      eDiv.textContent = String(err && err.message ? err.message : err);
+      out.appendChild(eDiv);
+    }}
   }}
   document.body.setAttribute('data-done', '1');
 }})();
@@ -1827,11 +1835,11 @@ window.mermaid.initialize({{
             "--disable-gpu",
             "--no-sandbox",
             "--window-size=1400,2000",
-            "--virtual-time-budget=10000",
+            "--virtual-time-budget=25000",
             "--dump-dom",
             f"http://127.0.0.1:{port}/assets/diagrams/_render_batch.html",
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=45)
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
         dom = res.stdout
         saved = 0
         for m in re.finditer(r'<div class="m-done" data-hash="([0-9a-f]+)">\s*(<svg\b[\s\S]*?</svg>)\s*</div>', dom):
@@ -1839,6 +1847,8 @@ window.mermaid.initialize({{
             if "viewBox=" in svg:
                 (DIAGRAMS_DIR / f"{h}.svg").write_text(svg, encoding="utf-8")
                 saved += 1
+        for em in re.finditer(r'<div class="m-err" data-hash="([0-9a-f]+)">([\s\S]*?)</div>', dom):
+            print(f"[MERMAID SYNTAX ERROR] hash={em.group(1)}: {html.unescape(em.group(2))[:300]}")
         print(f"Pre-rendered {saved}/{len(needed)} Mermaid diagram(s) to static SVG (0 KB client JS needed).")
     finally:
         httpd.shutdown()

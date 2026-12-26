@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ | دوره‌ی CompTIA Network+ — نعیم تک</title>
-  <meta name="description" content="آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.">
+  <meta name="description" content="کالبدشکافی عمیق Domain 3 از CompTIA N10-009 (۱۹٪ آزمون) با مثال‌های ملموس اتاق سرور: معماری بدون قطعی با FHRP (VRRP/HSRP) و Load Balancing، درک شهودی RPO در برابر RTO، قانون بکاپ ۳-۲-۱ در برابر باج‌افزار، تشریح کامل SNMPv3، Syslog/SIEM و NetFlow، مدیریت تغییر با برنامه Rollback و پیاده‌سازی در NovaTech.">
   <meta name="keywords" content="CompTIA Network+, N10-009, FreeIPA, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -24,7 +24,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
   <meta property="og:title" content="فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta property="og:description" content="آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.">
+  <meta property="og:description" content="کالبدشکافی عمیق Domain 3 از CompTIA N10-009 (۱۹٪ آزمون) با مثال‌های ملموس اتاق سرور: معماری بدون قطعی با FHRP (VRRP/HSRP) و Load Balancing، درک شهودی RPO در برابر RTO، قانون بکاپ ۳-۲-۱ در برابر باج‌افزار، تشریح کامل SNMPv3، Syslog/SIEM و NetFlow، مدیریت تغییر با برنامه Rollback و پیاده‌سازی در NovaTech.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/11-network-operations-and-monitoring/">
   <meta property="og:image" content="https://naeim-tech.ir/assets/covers/11-network-operations-and-monitoring.jpg">
   <meta property="og:image:width" content="1200">
@@ -33,7 +33,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta name="twitter:description" content="آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.">
+  <meta name="twitter:description" content="کالبدشکافی عمیق Domain 3 از CompTIA N10-009 (۱۹٪ آزمون) با مثال‌های ملموس اتاق سرور: معماری بدون قطعی با FHRP (VRRP/HSRP) و Load Balancing، درک شهودی RPO در برابر RTO، قانون بکاپ ۳-۲-۱ در برابر باج‌افزار، تشریح کامل SNMPv3، Syslog/SIEM و NetFlow، مدیریت تغییر با برنامه Rollback و پیاده‌سازی در NovaTech.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/covers/11-network-operations-and-monitoring.jpg">
 
   <!-- Local Bootstrap 5.3 RTL + Local Font Awesome 6 (non-blocking) + Theme CSS -->
@@ -42,9 +42,9 @@
   <noscript><link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css"></noscript>
   <link rel="stylesheet" href="/assets/style.css">
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "description": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "inLanguage": "fa", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "timeRequired": "PT8M", "image": "https://naeim-tech.ir/assets/covers/11-network-operations-and-monitoring.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/11-network-operations-and-monitoring/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir", "logo": {"@type": "ImageObject", "url": "https://naeim-tech.ir/assets/logo.png"}}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "description": "کالبدشکافی عمیق Domain 3 از CompTIA N10-009 (۱۹٪ آزمون) با مثال‌های ملموس اتاق سرور: معماری بدون قطعی با FHRP (VRRP/HSRP) و Load Balancing، درک شهودی RPO در برابر RTO، قانون بکاپ ۳-۲-۱ در برابر باج‌افزار، تشریح کامل SNMPv3، Syslog/SIEM و NetFlow، مدیریت تغییر با برنامه Rollback و پیاده‌سازی در NovaTech.", "inLanguage": "fa", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "timeRequired": "PT28M", "image": "https://naeim-tech.ir/assets/covers/11-network-operations-and-monitoring.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/11-network-operations-and-monitoring/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir", "logo": {"@type": "ImageObject", "url": "https://naeim-tech.ir/assets/logo.png"}}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "item": "https://naeim-tech.ir/courses/network-plus/11-network-operations-and-monitoring/"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "آیا باید سطح `Debug (7)` را همیشه در Syslog روشن بگذاریم؟", "acceptedAnswer": {"@type": "Answer", "text": "خیر! سطح Debug حجم عظیمی از لاگ تولید می‌کند که هم CPU روتر را درگیر می‌کند و هم دیسک سرور لاگ را سریع پر می‌کند؛ فقط موقتاً هنگام عیب‌یابی یک مشکل خاص روشنش کنید و بلافاصله ببندید."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "چرا نباید سطح لاگ `Debug (7)` را همیشه روی روترها و سوییچ‌ها روشن بگذاریم؟", "acceptedAnswer": {"@type": "Answer", "text": "سطح Debug به ازای تک‌تک بسته‌ها یا رویدادهای ریز پردازنده گزارش متنی تولید می‌کند؛ روشن ماندن دائمی آن در ترافیک واقعی می‌تواند مصرف CPU روتر را تا ۱۰۰٪ بالا ببرد، شبکه را کند کند و دیسک سرور لاگ را پر نماید. فقط در لحظه‌ی عیب‌یابی هدفمند روشن و بلافاصله با undebug all خاموش می‌شود."}}, {"@type": "Question", "name": "تفاوت VRRP و HSRP در محیط‌های واقعی چیست و کدام را انتخاب کنیم؟", "acceptedAnswer": {"@type": "Answer", "text": "هر دو یک هدف (ایجاد Default Gateway مجازی بدون قطعی) را دنبال می‌کنند؛ HSRP انحصاری تجهیزات سیسکو است، اما VRRP استاندارد باز جهانی (IEEE/IETF) است. اگر در شبکه‌ی شما ترکیبی از برندها (مثلاً روتر سیسکو در کنار فایروال فورتی‌گیت یا میکروتیک یا سرور لینوکس با keepalived) وجود دارد، حتماً از VRRP استفاده کنید."}}, {"@type": "Question", "name": "چرا گفتیم RAID جایگزین Backup نیست؟", "acceptedAnswer": {"@type": "Answer", "text": "آرایه‌ی RAID فقط از شما در برابر سوختن فیزیکی هارد دیسک محافظت می‌کند تا سرور متوقف نشود (High Availability). اگر ادمین به اشتباه پوشه‌ای را پاک کند، باج‌افزار فایل‌ها را رمزگذاری کند یا باگ نرم‌افزاری دیتابیس را خراب نماید، RAID همان خرابی را در کسری از میلی‌ثانیه روی همه‌ی دیسک‌های آینه تکرار می‌کند! فقط یک Backup مستقل و نسخه‌بندی‌شده (Off-site/Offline) داده را برمی‌گرداند."}}, {"@type": "Question", "name": "آیا می‌توان پورت مانیتورینگ SNMP و صفحه‌ی وب مدیریتی سوییچ‌ها را روی همان VLAN کارمندان عادی باز گذاشت؟", "acceptedAnswer": {"@type": "Answer", "text": "هرگز! تمام رابط‌های مدیریتی (SSH، HTTPS، SNMPv3 و Syslog) باید صرفاً روی یک Management VLAN ایزوله (مانند VLAN 99 در NovaTech) یا شبکه‌ی Out-of-Band (OOB) فعال باشند و دسترسی به آن‌ها با ACL فقط به IP سیستم مدیران شبکه و سرور مانیتورینگ محدود شود."}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent">پرش به محتوای اصلی</a>
@@ -104,12 +104,12 @@
             <span class="badge-free">رایگان • فارسی</span>
           </div>
           <h1>فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</h1>
-          <p class="article-hero-summary">آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.</p>
+          <p class="article-hero-summary">کالبدشکافی عمیق Domain 3 از CompTIA N10-009 (۱۹٪ آزمون) با مثال‌های ملموس اتاق سرور: معماری بدون قطعی با FHRP (VRRP/HSRP) و Load Balancing، درک شهودی RPO در برابر RTO، قانون بکاپ ۳-۲-۱ در برابر باج‌افزار، تشریح کامل SNMPv3، Syslog/SIEM و NetFlow، مدیریت تغییر با برنامه Rollback و پیاده‌سازی در NovaTech.</p>
           <div class="article-meta-bar">
             <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> زمان مطالعه: 8 دقیقه</span>
-            <span><i class="fa-solid fa-file-lines" aria-hidden="true"></i> تکمیل Load Balancing و Fault Tolerance از جزوه‌ی 01 + پوشش کامل Domain 3 از N10-009</span>
-            <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-24</span>
+            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> زمان مطالعه: 28 دقیقه</span>
+            <span><i class="fa-solid fa-file-lines" aria-hidden="true"></i> تکمیل عمیق Load Balancing و Fault Tolerance از جزوه‌ی 01 + پوشش ۱۰۰٪ Domain 3 از N10-009</span>
+            <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-26</span>
           </div>
         </div>
         <div class="col-12 col-lg-5">
@@ -125,231 +125,467 @@
         <main class="article-main">
           <article class="article">
             <h1 id="فصل-۱۱-عملیات-شبکه-دسترسپذیری-بالا-ha-مستندسازی-و-مانیتورینگ">فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ</h1>
-<p>راه‌اندازی شبکه روز اول فقط شروع داستان است؛ هنر واقعی یک مهندس شبکه و DevOps این است که شبکه <strong>همیشه پایدار بماند</strong> و <strong>قبل از اینکه کاربران متوجه قطعی شوند، سیستم مانیتورینگ به شما هشدار دهد</strong>. این فصل دقیقاً <strong>۱۹٪ آزمون CompTIA Network+ (N10-009)</strong> را پوشش می‌دهد.</p>
+<p>راه‌اندازی یک شبکه و دیدن اولین <code>ping</code> موفق، تازه <strong>۱۰ درصد ماجراست</strong>؛ ۹۰ درصد اعتبار یک مهندس شبکه و DevOps در این خلاصه می‌شود که:</p>
+<ol>
+<li>اگر ساعت ۳ بامداد پاور یک سوییچ سوخت یا فیبر یکی از ISPها با بیل مکانیکی شهرداری قطع شد، <strong>هیچ کاربری روحش هم خبردار نشود</strong> و سرویس سرپا بماند (<strong>High Availability</strong>).</li>
+<li>قبل از اینکه تلفن مدیرعامل زنگ بخورد و بگوید «سایت کند شده!»، سیستم مانیتورینگ روی تلگرام یا ایمیل تیم فنی هشدار داده باشد و شما ریشه‌ی مشکل را در نمودارها دیده باشید (<strong>Proactive Monitoring</strong>).</li>
+</ol>
+<p>این فصل دقیقاً <strong>۱۹٪ از کل آزمون CompTIA Network+ (N10-009)</strong> (دامنه‌ی سوم: <em>Network Operations</em>) و بخش بزرگی از مصاحبه‌های استخدامی کارشناس شبکه، NOC و SRE/DevOps را پوشش می‌دهد.</p>
 <hr />
-<h2 id="۱۱۱-دسترسپذیری-بالا-high-availability-و-حذف-نقاط-شکست-واحد-spof">۱۱.۱ دسترس‌پذیری بالا (High Availability) و حذف نقاط شکست واحد (SPOF)</h2>
-<p>هر قطعه‌ای که اگر خراب شود کل سیستم می‌خوابد، یک <strong>SPOF (Single Point of Failure)</strong> است. در هر لایه راهکار استاندارد خودش را داریم:</p>
+<h2 id="۱۱۱-دسترسپذیری-بالا-high-availability-و-شکار-نقاط-شکست-واحد-spof">۱۱.۱ دسترس‌پذیری بالا (High Availability) و شکار نقاط شکست واحد (SPOF)</h2>
+<h3 id="مثال-ملموس-تاکسی-تکموتوره-در-برابر-هواپیمای-مسافربری">مثال ملموس: تاکسی تک‌موتوره در برابر هواپیمای مسافربری!</h3>
+<p>اگر تسمه‌تایم یک خودروی سواری وسط جاده پاره شود، خودرو همان لحظه کنار جاده متوقف می‌شود؛ به این قطعه در مهندسی سیستم <strong>نقطه‌ی شکست واحد یا SPOF (Single Point of Failure)</strong> می‌گویند: <em>هر قطعه‌ای که خرابی تنهای آن، کل سرویس را از کار بیندازد.</em></p>
+<p>اما یک هواپیمای مسافربری چطور طراحی می‌شود؟ دو موتور مستقل دارد (حتی با یک موتور هم فرود می‌آید)، دو خلبان دارد، سه مدار هیدرولیک مجزا دارد و کامپیوتر پرواز چندگانه دارد. طراحی شبکه‌ی سازمانی با دسترس‌پذیری بالا (<strong>HA</strong>) دقیقاً یعنی <strong>پیدا کردن تک‌تک SPOFها از لایه‌ی برق و کابل تا لایه‌ی روتر و اپلیکیشن و گذاشتن جایگزین خودکار (Failover) برای آن‌ها</strong>.</p>
 <table>
 <thead>
 <tr>
-<th>لایه</th>
-<th>نقطه‌ی شکست (SPOF)</th>
-<th>راه‌حل دسترس‌پذیری بالا (HA)</th>
+<th>لایه‌ی زیرساخت</th>
+<th>نقطه‌ی شکست واحد (SPOF)</th>
+<th>راهکار مهندسی High Availability</th>
+<th>دام رایج در اتاق سرور واقعی!</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><strong>برق و تغذیه</strong></td>
+<td>سوختن پاور سرور یا قطع برق شهر</td>
+<td>پاور دوگانه (<strong>Redundant PSU</strong>) + دو دستگاه <strong>UPS</strong> مجزا + ژنراتور دیزلی</td>
+<td>وصل کردن هر دو کابل برق سرور به <strong>یک سه‌راهی یا یک UPS واحد</strong>! (با سوختن همان UPS هر دو پاور خاموش می‌شوند)</td>
+</tr>
+<tr>
 <td><strong>کابل و کارت شبکه</strong></td>
-<td>قطع شدن یک کابل/پورت</td>
-<td><strong>LACP (802.3ad)</strong> در سوییچ + <strong>NIC Teaming / Bonding</strong> در سرور</td>
+<td>قطع شدن کابل یا سوختن پورت</td>
+<td><strong>LACP (<code>802.3ad</code>)</strong> بین سوییچ‌ها + <strong>NIC Bonding / Teaming</strong> روی سرور به دو سوییچ مجزا</td>
+<td>زدن هر دو کابل Bond سرور به <strong>یک سوییچ واحد</strong> (اگر آن سوییچ ریستارت شود سرور قطع می‌شود)</td>
 </tr>
 <tr>
 <td><strong>Default Gateway</strong></td>
-<td>سوختن روتر یا Core Switch اصلی</td>
-<td><strong>FHRP (First Hop Redundancy Protocol):</strong> <strong>VRRP</strong> (استاندارد باز) یا <strong>HSRP</strong> (سیسکو) — دو روتر یک <strong>Virtual IP (VIP)</strong> مشترک می‌سازند؛ اگر روتر اول افتاد، روتر دوم ظرف چند ثانیه همان VIP را برمی‌دارد بدون اینکه کلاینت‌ها بفهمند!</td>
+<td>سوختن روتر یا سوییچ لایه ۳ اصلی</td>
+<td>پروتکل‌های <strong>FHRP</strong> (<strong>VRRP</strong> یا <strong>HSRP</strong>) با یک IP مجازی مشترک (<strong>VIP</strong>)</td>
+<td>تنظیم دستی IP روتر اول به عنوان Gateway روی کامپیوترها بدون VIP</td>
 </tr>
 <tr>
-<td><strong>سرورها و اپلیکیشن</strong></td>
-<td>کرش کردن یک وب‌سرور</td>
-<td><strong>Load Balancer</strong> (مثل HAProxy / Nginx) در حالت <strong>Active-Active</strong> (توزیع بار هم‌زمان) یا <strong>Active-Passive</strong> (آماده‌باش)</td>
+<td><strong>اینترنت و WAN</strong></td>
+<td>قطعی لینک فیبر یا BGP شرکت ISP</td>
+<td><strong>Dual-ISP</strong> از دو مسیر فیزیکی و دو اپراتور کاملاً متفاوت (+ لینک پشتیبان 5G/LTE)</td>
+<td>خرید دو لینک اینترنت از دو شرکت که هر دو از <strong>یک حوضچه‌ی فیبر مخابراتی</strong> وارد ساختمان شده‌اند!</td>
 </tr>
 <tr>
-<td><strong>خط اینترنت (WAN)</strong></td>
-<td>قطعی ISP</td>
-<td><strong>Dual-ISP</strong> با Failover خودکار (+ مودم 5G پشتیبان)</td>
+<td><strong>سرور و اپلیکیشن</strong></td>
+<td>کرش کردن وب‌سرور یا پر شدن رم</td>
+<td><strong>Load Balancer</strong> (مثل HAProxy، Nginx یا F5) جلوی چندین سرور بک‌اند</td>
+<td>نداشتن <strong>Health Check</strong> واقعی یا ذخیره کردن Session کاربر فقط روی دیسک محلی یکی از وب‌سرورها</td>
 </tr>
 <tr>
-<td><strong>برق</strong></td>
-<td>قطعی برق شهر</td>
-<td>منبع تغذیه‌ی دوگانه روی سرور/سوییچ + <strong>UPS</strong> + ژنراتور</td>
+<td><strong>دیسک و ذخیره‌سازی</strong></td>
+<td>سوختن هارد یا کارت کنترلر</td>
+<td>آرایه‌ی <strong>RAID</strong> (مثل RAID 1 / RAID 10) + اتصال دوگانه <strong>Multipath I/O</strong> به SAN</td>
+<td>اشتباه گرفتن RAID به جای بکاپ! (اگر <code>DROP TABLE</code> بزنید، RAID در همان میلی‌ثانیه جدول را از هر دو هارد پاک می‌کند!)</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="۱۱۲-شاخصهای-sla-بازیابی-بحران-rto-rpo-و-سایتهای-dr">۱۱.۲ شاخص‌های SLA، بازیابی بحران (RTO / RPO) و سایت‌های DR</h2>
-<h3 id="جدول-نههای-دسترسپذیری-sla-uptime">جدول «نُه‌های دسترس‌پذیری» (SLA Uptime)</h3>
-<p>وقتی شرکتی تعهد <strong>SLA</strong> می‌دهد، دقیقاً یعنی در طول یک سال چقدر مجاز به قطعی است:</p>
-<table>
-<thead>
-<tr>
-<th>سطح SLA</th>
-<th style="text-align: right;">حداکثر قطعی مجاز در <strong>یک سال</strong></th>
-<th style="text-align: right;">حداکثر قطعی مجاز در <strong>یک ماه</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong><code>99%</code></strong> (Two Nines)</td>
-<td style="text-align: right;">~۳.۶۵ روز</td>
-<td style="text-align: right;">~۷.۳ ساعت</td>
-</tr>
-<tr>
-<td><strong><code>99.9%</code></strong> (Three Nines)</td>
-<td style="text-align: right;"><strong>~۸.۷۶ ساعت</strong></td>
-<td style="text-align: right;">~۴۳.۸ دقیقه</td>
-</tr>
-<tr>
-<td><strong><code>99.99%</code></strong> (Four Nines)</td>
-<td style="text-align: right;"><strong>~۵۲.۶ دقیقه</strong></td>
-<td style="text-align: right;">~۴.۴ دقیقه</td>
-</tr>
-<tr>
-<td><strong><code>99.999%</code></strong> (Five Nines — حیاتی)</td>
-<td style="text-align: right;"><strong>~۵.۲۶ دقیقه</strong></td>
-<td style="text-align: right;">~۲۶ ثانیه</td>
-</tr>
-</tbody>
-</table>
-<h3 id="۴-مخفف-طلایی-آزمون-همیشه-با-هم-میآیند">۴ مخفف طلایی آزمون (همیشه با هم می‌آیند!)</h3>
+<h3 id="کالبدشکافی-عمیق-fhrp-vrrp-و-hsrp-معمای-default-gateway-سوخته">کالبدشکافی عمیق FHRP (<code>VRRP</code> و <code>HSRP</code>): معمای Default Gateway سوخته!</h3>
+<p>بیایید یک مشکل بسیار مهم را با هم کالبدشکافی کنیم. فرض کنید برای احتیاط <strong>دو روتر</strong> در شرکت خریده‌اید:</p>
 <ul>
-<li><strong>RTO (Recovery Time Objective):</strong> حداکثر <strong>زمانی</strong> که مجازیم سرویس قطع بماند تا دوباره بالا بیاید.</li>
-<li><strong>RPO (Recovery Point Objective):</strong> حداکثر <strong>داده‌ای</strong> (بر حسب زمان) که حاضریم از دست بدهیم (بکاپ ساعتی ⟹ <code>RPO = 1 ساعت</code>).</li>
-<li><strong>MTBF (Mean Time Between Failures):</strong> میانگین عمر کارکرد سالم بین دو خرابی (هر چه <strong>بیشتر</strong>، بهتر).</li>
-<li><strong>MTTR (Mean Time To Repair):</strong> میانگین زمان تعمیر پس از خرابی (هر چه <strong>کمتر</strong>، بهتر).</li>
+<li>روتر اول (<code>R1</code>): با آدرس <code>10.10.0.2</code></li>
+<li>روتر دوم (<code>R2</code>): با آدرس <code>10.10.0.3</code></li>
 </ul>
-<h3 id="سایتهای-جایگزین-بحران-disaster-recovery-sites">سایت‌های جایگزین بحران (Disaster Recovery Sites)</h3>
-<ul>
-<li><strong>Cold Site:</strong> فقط یک اتاق با برق و کولر (ارزان‌ترین؛ راه‌اندازی چند روز تا چند هفته).</li>
-<li><strong>Warm Site:</strong> رک و سرورها نصب‌اند اما داده باید از بکاپ بازیابی شود (چند ساعت).</li>
-<li><strong>Hot Site:</strong> آینه‌ی زنده و هم‌زمان دیتاسنتر اصلی (گران‌ترین؛ RTO نزدیک به صفر).</li>
-</ul>
-<hr />
-<h2 id="۱۱۳-مستندسازی-مدیریت-تغییر-change-management-و-چرخهی-عمر">۱۱.۳ مستندسازی، مدیریت تغییر (Change Management) و چرخه‌ی عمر</h2>
-<p>اگر فردا مهندس شبکه به مرخصی برود، آیا نفر بعدی می‌داند کدام کابل به کدام VLAN رفته؟ بدون مستندات نه!</p>
+<p>حالا روی کامپیوتر ۵۰ کارمند واحد مهندسی، فیلد <strong>Default Gateway</strong> فقط <strong>یک عدد</strong> قبول می‌کند! اگر <code>10.10.0.2</code> را ست کنید و ساعت ۱۰ صبح <code>R1</code> بسوزد، چه اتفاقی می‌افتد؟ اینترنت کل ۵۰ کارمند قطع می‌شود؛ چون کامپیوترها اصلاً روحشان خبر ندارد که <code>10.10.0.3</code> هم در شبکه هست!</p>
+<p><strong>راه‌حل هوشمندانه (First Hop Redundancy Protocols — FHRP):</strong>
+دو روتر <code>R1</code> و <code>R2</code> با هم تیم می‌شوند و یک <strong>روتر خیالی (مجازی)</strong> با آدرس مشترک <strong><code>10.10.0.1</code> (Virtual IP — VIP)</strong> و یک آدرس MAC مجازی مشخص می‌سازند. ما روی تمام کامپیوترها و در DHCP، گیت‌وی را همان <strong><code>10.10.0.1</code></strong> معرفی می‌کنیم:</p>
 <ol>
-<li><strong>دیاگرام منطقی (Logical):</strong> VLANها، IPها، سابنت‌ها، OSPF و قوانین فایروال.</li>
-<li><strong>دیاگرام فیزیکی و نقشه‌ی رک (Physical / Rack Diagram):</strong> شماره‌ی پورت‌های Patch Panel، مسیر کابل‌ها و چیدمان <code>U</code>های رک.</li>
-<li><strong>IPAM (IP Address Management):</strong> ابزار متمرکز مدیریت IP و VLAN مثل <strong>NetBox</strong> (به‌جای فایل اکسل قدیمی).</li>
-<li><strong>SOP (Standard Operating Procedure):</strong> دستورالعمل دقیق و گام‌به‌گام کارهای تکراری.</li>
-<li><strong>Change Management:</strong> هر تغییر حساس (آپدیت فایروال، تغییر مسیر) باید در <strong>پنجره‌ی نگهداری (Maintenance Window)</strong>، با <strong>برنامه‌ی بازگشت (Rollback Plan)</strong> و تست قبلی انجام شود.</li>
-<li><strong>Lifecycle Management:</strong> پیگیری تاریخ <strong>EoL (End of Life)</strong> و <strong>EoS (End of Support)</strong> تجهیزات تا دستگاه بدون آپدیت امنیتی در شبکه باقی نماند.</li>
+<li>در وضعیت عادی، <code>R1</code> (که Priority بالاتری دارد، مثلاً <code>110</code> در برابر <code>100</code>) نقش <strong>Active / Master</strong> را بر عهده می‌گیرد و به بسته‌های <code>10.10.0.1</code> جواب می‌دهد.</li>
+<li><code>R1</code> هر <strong>۱ ثانیه</strong> (در VRRP) یک پیام ضربان قلب (<strong>Heartbeat / Hello</strong>) به صورت Multicast می‌فرستد: <em>«من زنده‌ام!»</em></li>
+<li><code>R2</code> در حالت <strong>Standby / Backup</strong> ساکت نشسته و گوش می‌دهد.</li>
+<li>لحظه‌ای که <code>R1</code> بسوزد، بعد از حدود <strong>۳ ثانیه</strong> نشنیدن صدای قلب <code>R1</code>، روتر <code>R2</code> بلافاصله IP مجازی <code>10.10.0.1</code> و همان <strong>MAC مجازی</strong> را تصاحب می‌کند و یک Gratuitous ARP به سوییچ‌ها می‌فرستد تا جدول MAC سوییچ‌ها پورت جدید را یاد بگیرد.</li>
+<li><strong>نتیجه:</strong> کامپیوتر کارمند وسط دانلود یا تماس ویدیویی حتی متوجه سوختن روتر اصلی نمی‌شود!</li>
 </ol>
-<hr />
-<h2 id="۱۱۴-مانیتورینگ-baseline-snmpv3-syslog-و-netflow">۱۱.۴ مانیتورینگ، Baseline، SNMPv3، Syslog و NetFlow</h2>
-<p>قبل از هر چیز باید وضعیت عادی شبکه را در طول یک هفته‌ی معمولی اندازه بگیرید (<strong>Baseline</strong>)؛ مثلاً بدانید مصرف عادی CPU روتر ۱۵٪ و پهنای باند ۲۰٪ است. آن‌وقت اگر ناگهان CPU شد ۸۵٪، فوری می‌فهمید اتفاق غیرعادی افتاده!</p>
 <table>
 <thead>
 <tr>
-<th>ابزار / پروتکل</th>
-<th>پورت</th>
-<th>کارکرد دقیق</th>
+<th>ویژگی</th>
+<th><strong>HSRP</strong> (Hot Standby Router Protocol)</th>
+<th><strong>VRRP</strong> (Virtual Router Redundancy Protocol)</th>
+<th><strong>GLBP</strong> (Gateway Load Balancing Protocol)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>SNMPv3</strong></td>
-<td>UDP <code>161</code> (پرس‌وجو) / <code>162</code> (هشدار Trap)</td>
-<td>خواندن آمار سخت‌افزار (CPU، RAM، ترافیک هر پورت، دما) با کمک <strong>MIB</strong> و <strong>OID</strong>. <em>(حتماً <strong>SNMPv3</strong> با احراز هویت و رمزنگاری — نه v1/v2c متنی!)</em></td>
+<td><strong>مالکیت استاندارد</strong></td>
+<td>انحصاری سیسکو (Cisco Proprietary)</td>
+<td><strong>استاندارد باز جهانی (RFC 5798)</strong> — کار بین سیسکو، میکروتیک، لینوکس و فورتی‌گیت</td>
+<td>انحصاری سیسکو</td>
 </tr>
 <tr>
-<td><strong>Syslog</strong></td>
-<td>UDP <code>514</code> / TLS <code>6514</code></td>
-<td>جمع‌آوری متمرکز تمام لاگ‌ها و خطاهای تجهیزات در یک سرور مرکزی / SIEM</td>
+<td><strong>اصطلاح نقش‌ها</strong></td>
+<td><code>Active</code> و <code>Standby</code></td>
+<td><code>Master</code> و <code>Backup</code></td>
+<td><code>AVG</code> و چند <code>AVF</code></td>
 </tr>
 <tr>
-<td><strong>NetFlow / sFlow / IPFIX</strong></td>
-<td>UDP <code>2055</code> / <code>6343</code></td>
-<td>آمار جریان ترافیک (کدام IP و کدام پورت چقدر پهنای باند مصرف کرده — <strong>Top Talkers</strong>)</td>
+<td><strong>آدرس Multicast</strong></td>
+<td><code>224.0.0.2</code> (v1) / <code>224.0.0.102</code> (v2)</td>
+<td><strong><code>224.0.0.18</code></strong></td>
+<td><code>224.0.0.102</code></td>
 </tr>
 <tr>
-<td><strong>Port Mirroring (SPAN) / TAP</strong></td>
-<td>—</td>
-<td>کپی کردن کل بسته‌های یک پورت سوییچ برای تحلیل دقیق در Wireshark یا ارسال به IDS</td>
+<td><strong>رفتار ترافیک</strong></td>
+<td>Active-Passive (یکی کار می‌کند، یکی آماده است)</td>
+<td>Active-Passive</td>
+<td><strong>Active-Active</strong> (توزیع بار هم‌زمان روی هر دو روتر!)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="خواندن-یک-پیام-واقعی-syslog-و-۸-سطح-شدت-آن">خواندن یک پیام واقعی Syslog و ۸ سطح شدت آن</h3>
-<p>نمونه‌ی یک لاگ واقعی از سوییچ <code>SW-F1</code> شرکت NovaTech:</p>
-<pre><code class="language-text">Dec 22 14:15:02 SW-F1 %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down
-                 │       │  │   │
-                 │       │  │   └── توضیح رخداد (لینک Gi0/1 قطع شد!)
-                 │       │  └────── سطح شدت: 3 = Error
-                 │       └───────── بخش تولیدکننده (Facility: LINK)
-                 └───────────────── نام دستگاه (Hostname)
+<hr />
+<h3 id="کالبدشکافی-load-balancing-و-تفاوت-active-active-با-active-passive">کالبدشکافی Load Balancing و تفاوت Active-Active با Active-Passive</h3>
+<p>وقتی روزانه ۱۰۰ هزار کاربر وارد سایت فروشگاهی می‌شوند، یک وب‌سرور به‌تنهایی زیر بار له می‌شود. جلوی ۳ وب‌سرور یک <strong>Load Balancer</strong> (مثل <code>HAProxy</code> یا <code>Nginx</code> یا <code>AWS ALB</code>) می‌گذاریم:</p>
+<ul>
+<li><strong>مدل Active-Active:</strong> هر ۳ سرور هم‌زمان ترافیک دریافت می‌کنند (بهره‌گیری ۱۰۰٪ از سخت‌افزار؛ اگر یکی بیفتد، بارش بین ۲ سرور دیگر تقسیم می‌شود).</li>
+<li><strong>مدل Active-Passive (Failover):</strong> سرور اول کار می‌کند و سرور دوم مثل چرخ زاپاس منتظر است تا فقط در لحظه‌ی سقوط سرور اول وارد مدار شود (معمولاً برای دیتابیس‌های سنتی که نوشتن هم‌زمان روی دو نود پیچیده است).</li>
+</ul>
+<p><strong>الگوریتم‌های توزیع بار و دام معروف سبد خرید!</strong>
+- <strong>Round Robin:</strong> نوبتی؛ نفر اول به سرور ۱، نفر دوم به سرور ۲، نفر سوم به سرور ۳. (مناسب وقتی سرورها قدرت یکسان دارند).
+- <strong>Least Connections:</strong> هوشمندتر؛ درخواست جدید را به سروری می‌فرستد که در همین لحظه <strong>کمترین اتصال باز</strong> را دارد (عالی برای درخواست‌های سنگین و طولانی).
+- <strong>Sticky Sessions (Session Persistence / IP Hash):</strong> تصور کنید کاربر کالایی را به سبد خرید اضافه می‌کند و این سبد در حافظه‌ی RAM وب‌سرور ۱ ذخیره می‌شود. اگر کلیک بعدی او («پرداخت») با Round Robin بیفتد روی وب‌سرور ۲، سبد خریدش ناپدید می‌شود! یا باید Sessionها را در یک حافظه‌ی مرکزی مثل <strong>Redis</strong> نگه داشت (روش مدرن Cloud-Native)، یا روی Load Balancer قابلیت <strong>Sticky Session</strong> (با کوکی یا هش IP) را روشن کرد تا یک کاربر به همان سرور قبلی هدایت شود.
+- <strong>Health Checks:</strong> لودبالانسر هر چند ثانیه آدرس <code>/healthz</code> هر سرور را چک می‌کند؛ اگر وب‌سرور ۲ خطای <code>500</code> بدهد، خودکار از چرخه خارج می‌شود تا هیچ مشتری‌ای صفحه‌ی خطا نبیند.</p>
+<hr />
+<h2 id="۱۱۲-ریاضیات-sla-درک-شهودی-rpo-در-برابر-rto-و-معماری-بکاپ-ضد-باجافزار">۱۱.۲ ریاضیات SLA، درک شهودی <code>RPO</code> در برابر <code>RTO</code> و معماری بکاپ ضد باج‌افزار</h2>
+<h3 id="۱-جدول-نههای-طلایی-در-قرارداد-sla-service-level-agreement">۱) جدول «نُه‌های طلایی» در قرارداد SLA (Service Level Agreement)</h3>
+<p>وقتی یک دیتاسنتر یا تیم زیرساخت در قرارداد رسمی <strong>SLA</strong> متعهد به آپتایم مشخصی می‌شود، هر یک رقم <code>9</code> بعد از ممیز دنیای متفاوتی از معماری و هزینه است:</p>
+<table>
+<thead>
+<tr>
+<th>سطح تعهد SLA</th>
+<th style="text-align: right;">مجموع قطعی مجاز در <strong>یک سال کامل</strong></th>
+<th style="text-align: right;">مجموع قطعی مجاز در <strong>یک ماه</strong></th>
+<th>چه معماری‌ای برای رسیدن به آن لازم است؟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>99%</code></strong> (دو نُه)</td>
+<td style="text-align: right;"><strong>۳ روز و ۱۵ ساعت و ۳۹ دقیقه</strong></td>
+<td style="text-align: right;">~۷ ساعت و ۱۸ دقیقه</td>
+<td>تک‌سرور معمولی با بکاپ شبانه و UPS ساده</td>
+</tr>
+<tr>
+<td><strong><code>99.9%</code></strong> (سه نُه)</td>
+<td style="text-align: right;"><strong>۸ ساعت و ۴۵ دقیقه</strong></td>
+<td style="text-align: right;">~۴۳ دقیقه و ۴۹ ثانیه</td>
+<td>لینک اینترنت دوگانه، VRRP، مانیتورینگ ۲۴ ساعته و قطعات یدکی آماده</td>
+</tr>
+<tr>
+<td><strong><code>99.99%</code></strong> (چهار نُه)</td>
+<td style="text-align: right;"><strong>۵۲ دقیقه و ۳۵ ثانیه</strong></td>
+<td style="text-align: right;"><strong>~۴ دقیقه و ۲۳ ثانیه</strong></td>
+<td>حذف تمام SPOFها، کلاستر Active-Active، Failover کاملاً خودکار بدون دخالت انسان</td>
+</tr>
+<tr>
+<td><strong><code>99.999%</code></strong> (پنج نُه)</td>
+<td style="text-align: right;"><strong>فقط ۵ دقیقه و ۱۵ ثانیه در کل سال!</strong></td>
+<td style="text-align: right;"><strong>~۲۶ ثانیه!</strong></td>
+<td>دو دیتاسنتر مجزای جغرافیایی هم‌زمان فعال (Multi-Region Active-Active) مثل بانکداری متمرکز و اورژانس</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="۲-تفکیک-ابدی-۴-شاخص-حیاتی-rpo-rto-mtbf-و-mttr">۲) تفکیک ابدی ۴ شاخص حیاتی: <code>RPO</code>، <code>RTO</code>، <code>MTBF</code> و <code>MTTR</code></h3>
+<p>بسیاری از داوطلبان در آزمون یا مصاحبه <strong>RPO</strong> و <strong>RTO</strong> را با هم قاطی می‌کنند. با این <strong>داستان ساعت ۱۴:۰۰ سه‌شنبه</strong> دیگر تا آخر عمر اشتباه نخواهید کرد:</p>
+<blockquote>
+<p><strong>داستان واقعی اتاق سرور:</strong>
+شرکت شما هر روز ظهر ساعت <strong><code>12:00</code></strong> و شب ساعت <code>24:00</code> از دیتابیس مالی بکاپ می‌گیرد.
+روز سه‌شنبه ساعت <strong><code>14:00</code></strong> کنترلر استوریج آتش می‌گیرد و کل دیتابیس نابود می‌شود!
+تیم فنی بلافاصله استوریج زاپاس را روشن می‌کند، بکاپ ساعت <code>12:00</code> را روی آن برمی‌گرداند و ساعت <strong><code>15:30</code></strong> سایت مالی دوباره آنلاین می‌شود.</p>
+<ul>
+<li><strong>سوال اول (نگاه به گذشته و داده — <code>RPO</code>):</strong> فاکتورهایی که مشتریان بین ساعت <code>12:00</code> تا <code>14:00</code> ثبت کرده بودند چه شد؟ <strong>۲ ساعت اطلاعات برای همیشه سوخت!</strong> اگر مدیرعامل گفته بود <em>«ما حداکثر تحمل سوختن ۱۵ دقیقه تراکنش را داریم»</em>، یعنی <strong><code>RPO = 15 دقیقه</code></strong> بوده و بکاپ ۱۲ ساعته شکست خورده است! (برای <code>RPO = 15m</code> باید هر ۱۵ دقیقه بکاپ لاگ تراکنش یا Replication می‌داشتید).</li>
+<li><strong>سوال دوم (نگاه به آینده و زمان خاموشی — <code>RTO</code>):</strong> سایت از ساعت <code>14:00</code> تا <code>15:30</code> پایین بود (<strong>۱ ساعت و ۳۰ دقیقه خاموشی</strong>). اگر مدیرعامل گفته بود <em>«سایت حداکثر باید ظرف ۲ ساعت بالا بیاید»</em>، یعنی <strong><code>RTO = 2 ساعت</code></strong> بوده و تیم فنی در ۱.۵ ساعت موفق شده است!</li>
+</ul>
+</blockquote>
+<ul>
+<li><strong><code>MTBF</code> (Mean Time Between Failures):</strong> میانگین فاصله‌ی زمانی بین دو خرابی یک قطعه (معیار <strong>کیفیت و دوام</strong> قطعه؛ مثلاً پاور سرور صنعتی با <code>MTBF = 200,000 ساعت</code>). هر چه <strong>بزرگ‌تر</strong> باشد بهتر است.</li>
+<li><strong><code>MTTR</code> (Mean Time To Repair / Recovery):</strong> میانگین زمانی که از لحظه‌ی وقوع خرابی طول می‌کشد تا عیب پیدا، تعمیر و سرویس بازگردانده شود. با داشتن مانیتورینگ دقیق، مستندات تمیز و قطعه‌ی یدکی در انبار، <code>MTTR</code> به حداقل می‌رسد.</li>
+</ul>
+<hr />
+<h3 id="۳-استراتژیهای-بکاپ-full-incremental-differential-و-قانون-3-2-1">۳) استراتژی‌های بکاپ (<code>Full</code> / <code>Incremental</code> / <code>Differential</code>) و قانون <code>3-2-1</code></h3>
+<p>فرض کنید یک‌شنبه شب ۱۰۰ گیگابایت داده دارید و هر روز ۱۰ گیگابایت فایل جدید تولید می‌شود:</p>
+<table>
+<thead>
+<tr>
+<th>نوع بکاپ</th>
+<th>چه چیزی را ذخیره می‌کند؟</th>
+<th>سرعت بکاپ‌گیری شبانه</th>
+<th>سرعت بازیابی (Restore) در روز حادثه</th>
+<th>چند فایل برای بازیابی چهارشنبه لازم است؟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Full Backup</strong></td>
+<td>کل ۱۰۰٪ داده‌ها، هر شب از اول</td>
+<td>کندترین (حجم بسیار زیاد)</td>
+<td><strong>سریع‌ترین!</strong></td>
+<td>فقط <strong>۱ فایل</strong> (آخرین Full)</td>
+</tr>
+<tr>
+<td><strong>Incremental</strong></td>
+<td>فقط تغییرات نسبت به <strong>آخرین بکاپ از هر نوع</strong> (دیروز)</td>
+<td><strong>سریع‌ترین و کم‌حجم‌ترین</strong></td>
+<td>کندتر و حساس به زنجیره</td>
+<td><strong>همه‌ی تکه فایل‌ها!</strong> (Full یک‌شنبه + دوشنبه + سه‌شنبه + چهارشنبه — اگر بکاپ سه‌شنبه خراب باشد زنجیره می‌شکند!)</td>
+</tr>
+<tr>
+<td><strong>Differential</strong></td>
+<td>کل تغییرات تجمعی از زمان <strong>آخرین Full Backup</strong> (یک‌شنبه)</td>
+<td>متوسط (هر شب کمی بزرگ‌تر می‌شود)</td>
+<td>سریع و مطمئن</td>
+<td>فقط <strong>۲ فایل</strong> (Full یک‌شنبه + آخرین Differential چهارشنبه)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>قانون طلایی <code>3-2-1</code> در برابر باج‌افزارها (Ransomware):</strong>
+در حملات واقعی باج‌افزاری، مهاجم بعد از نفوذ به شبکه اول سراغ سرور بکاپ متصل به شبکه می‌رود و بکاپ‌ها را پاک یا رمزگذاری می‌کند! استاندارد جهانی می‌گوید:</p>
+<ul>
+<li><strong><code>3</code> نسخه از داده‌ها داشته باشید</strong> (۱ نسخه‌ی اصلی + ۲ نسخه‌ی بکاپ).</li>
+<li>روی <strong><code>2</code> نوع رسانه‌ی ذخیره‌سازی متفاوت</strong> (مثلاً دیسک استوریج SAN + نوار مغناطیسی Tape یا Object Storage ابری با قفل تغییرناپذیری <code>Immutable Object Lock</code>).</li>
+<li>حداقل <strong><code>1</code> نسخه خارج از سایت اصلی و آفلاین (<code>Off-site / Air-Gapped</code>)</strong> باشد تا حتی با آتش‌سوزی ساختمان یا باج‌افزار در کل شبکه، آن نسخه دست‌نخورده بماند!</li>
+</ul>
+</blockquote>
+<h3 id="۴-سایتهای-جایگزین-بحران-disaster-recovery-sites">۴) سایت‌های جایگزین بحران (Disaster Recovery Sites)</h3>
+<table>
+<thead>
+<tr>
+<th>نوع سایت DR</th>
+<th>چه تجهیزاتی از قبل آماده است؟</th>
+<th>هزینه نگهداری</th>
+<th>زمان راه‌اندازی (<code>RTO</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cold Site</strong></td>
+<td>فقط یک سالن اجاره‌ای با برق، کولر و رک خالی (بدون سرور و دیتا)</td>
+<td>بسیار ارزان</td>
+<td>چند روز تا چند هفته</td>
+</tr>
+<tr>
+<td><strong>Warm Site</strong></td>
+<td>سرورها، سوییچ‌ها و لینک اینترنت نصب هستند؛ اما در لحظه‌ی بحران باید آخرین بکاپ روی سرورها Restore شود</td>
+<td>متوسط</td>
+<td>چند ساعت</td>
+</tr>
+<tr>
+<td><strong>Hot Site</strong></td>
+<td>یک دیتاسنتر دوم کاملاً روشن که داده‌ها به‌صورت لحظه‌ای (Synchronous/Async Replication) روی آن کپی می‌شوند</td>
+<td>بسیار گران</td>
+<td>چند ثانیه تا چند دقیقه</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="۱۱۳-کالبدشکافی-عمیق-مانیتورینگ-شبکه-snmpv3-syslog-siem-و-netflow">۱۱.۳ کالبدشکافی عمیق مانیتورینگ شبکه: <code>SNMPv3</code>، <code>Syslog / SIEM</code> و <code>NetFlow</code></h2>
+<p>اولین قدم قبل از نصب هر داشبورد مانیتورینگی، ثبت <strong>خط پایه یا Network Baseline</strong> است.
+<strong>مثال ملموس:</strong> اگر دکتری نداند فشار خون و ضربان قلب عادی یک فرد چقدر است، نمی‌تواند تشخیص دهد الان تب دارد یا خیر! وقتی در یک هفته‌ی کاری عادی اندازه‌گیری کنید که مصرف CPU روتر مرکزی بین ۱۲٪ تا ۲۰٪، ترافیک اینترنت صبح‌ها ۱۸۰ مگابیت و پینگ بین تهران و شیراز ۱۸ میلی‌ثانیه است، همین اعداد می‌شوند <strong>Baseline</strong> شما. حالا اگر سه‌شنبه ساعت ۱۱ صبح مصرف CPU ناگهان به ۷۸٪ بپرد، سیستم مانیتورینگ انحراف از Baseline را فوری تشخیص می‌دهد!</p>
+<h3 id="مقایسه-ملموس-۳-ستون-مانیتورینگ-با-قبض-و-سیستم-تلفن">مقایسه ملموس ۳ ستون مانیتورینگ با «قبض و سیستم تلفن»!</h3>
+<p>برای اینکه تفاوت <strong>SNMP</strong>، <strong>NetFlow</strong> و <strong>Packet Capture (SPAN/Wireshark)</strong> برای همیشه در ذهنتان حک شود، شبکه را مثل سیستم تلفن شرکت تصور کنید:</p>
+<ul>
+<li><strong><code>SNMP</code></strong> مثل <strong>کنتور کلی و سنسور سلامت مرکز تلفن</strong> است: می‌گوید <em>«در حال حاضر ۹۵٪ ظرفیت خطوط پر است، دمای دستگاه ۶۲ درجه است و پورت شماره ۴ قطع شده»</em> — اما نمی‌گوید <strong>کدام داخلی دارد با چه شماره‌ای حرف می‌زند!</strong></li>
+<li><strong><code>NetFlow / IPFIX / sFlow</code></strong> مثل <strong>پرینت ریز مکالمات مخابرات</strong> است: دقیقاً می‌گوید <em>«داخلی <code>10.10.0.44</code> با IP بیرونی <code>185.143.x.x</code> روی پورت <code>443</code> به مدت ۲۲ دقیقه ۴۸ گیگابایت دیتا رد و بدل کرد»</em> (<strong>Top Talkers</strong>) — اما <strong>صدای داخل مکالمه (محتوای بسته‌ها) را ضبط نمی‌کند</strong>، پس حجم بسیار کمی دارد!</li>
+<li><strong><code>Port Mirroring (SPAN) / Network TAP + Wireshark</code></strong> مثل <strong>ضبط کامل صدای مکالمه ثانیه‌به‌ثانیه</strong> است: تک‌تک بایت‌های هدر و Payload بسته‌ها را کپی می‌کند؛ فوق‌العاده دقیق برای عیب‌یابی عمیق یا سیستم تشخیص نفوذ (<strong>IDS</strong>)، اما بسیار پرحجم!</li>
+</ul>
+<hr />
+<h3 id="۱-کالبدشکافی-snmp-simple-network-management-protocol">۱) کالبدشکافی <code>SNMP</code> (Simple Network Management Protocol)</h3>
+<p>در معماری SNMP سه بازیگر اصلی داریم:</p>
+<ol>
+<li><strong>NMS / SNMP Manager:</strong> سرور مرکزی مانیتورینگ شما (مثل <strong>Zabbix</strong>، <strong>Prometheus + <code>snmp_exporter</code></strong>، <strong>PRTG</strong> یا <strong>LibreNMS</strong>).</li>
+<li><strong>SNMP Agent:</strong> سرویس کوچکی که داخل سیستم‌عامل سوییچ سیسکو، روتر میکروتیک، فایروال، پرینتر شبکه یا سرور لینوکس روشن است.</li>
+<li><strong>MIB و OID (Management Information Base &amp; Object Identifier):</strong> یک درخت سلسله‌مراتبی جهانی که در آن هر متغیر سخت‌افزاری یک آدرس عددی یکتا دارد؛ مثلاً:
+   - <code>1.3.6.1.2.1.1.3.0</code> (<code>sysUpTime</code>): مدت‌زمان روشن بودن سوییچ از آخرین ریستارت!
+   - <code>1.3.6.1.2.1.2.2.1.10</code>: تعداد کل بایت‌های ورودی روی هر پورت شبکه!</li>
+</ol>
+<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="sequence" role="graphics-document document" viewBox="-50 -10 922.5 519" style="max-width: 922.5px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="m_14e915d26ad1"><g><rect class="actor actor-bottom" ry="3" rx="3" name="SW" height="65" width="239" stroke="#666" fill="#eaeaea" y="433" x="340"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="465.5" x="459.5"><tspan dy="-8" x="459.5">⚡ سوییچ شبکه (SNMP Agent)</tspan></text><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="465.5" x="459.5"><tspan dy="8" x="459.5">HQ-Core (10.10.2.18)</tspan></text></g><g><rect class="actor actor-bottom" ry="3" rx="3" name="NMS" height="65" width="203" stroke="#666" fill="#eaeaea" y="433" x="0"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="465.5" x="101.5"><tspan dy="-8" x="101.5">🖥️ سرور مانیتورینگ (NMS)</tspan></text><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="465.5" x="101.5"><tspan dy="8" x="101.5">Zabbix / Prometheus</tspan></text></g><g><line stroke="#999" stroke-width="0.5px" class="200" y2="433" x2="459.5" y1="5" x1="459.5" id="actor15"></line><g id="root-15"><rect class="actor actor-top" ry="3" rx="3" name="SW" height="65" width="239" stroke="#666" fill="#eaeaea" y="0" x="340"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="32.5" x="459.5"><tspan dy="-8" x="459.5">⚡ سوییچ شبکه (SNMP Agent)</tspan></text><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="32.5" x="459.5"><tspan dy="8" x="459.5">HQ-Core (10.10.2.18)</tspan></text></g></g><g><line stroke="#999" stroke-width="0.5px" class="200" y2="433" x2="101.5" y1="5" x1="101.5" id="actor14"></line><g id="root-14"><rect class="actor actor-top" ry="3" rx="3" name="NMS" height="65" width="203" stroke="#666" fill="#eaeaea" y="0" x="0"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="32.5" x="101.5"><tspan dy="-8" x="101.5">🖥️ سرور مانیتورینگ (NMS)</tspan></text><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="32.5" x="101.5"><tspan dy="8" x="101.5">Zabbix / Prometheus</tspan></text></g></g><style>#m_14e915d26ad1{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#m_14e915d26ad1 .error-icon{fill:#faf8ff;}#m_14e915d26ad1 .error-text{fill:#050700;stroke:#050700;}#m_14e915d26ad1 .edge-thickness-normal{stroke-width:2px;}#m_14e915d26ad1 .edge-thickness-thick{stroke-width:3.5px;}#m_14e915d26ad1 .edge-pattern-solid{stroke-dasharray:0;}#m_14e915d26ad1 .edge-pattern-dashed{stroke-dasharray:3;}#m_14e915d26ad1 .edge-pattern-dotted{stroke-dasharray:2;}#m_14e915d26ad1 .marker{fill:#6c24cf;stroke:#6c24cf;}#m_14e915d26ad1 .marker.cross{stroke:#6c24cf;}#m_14e915d26ad1 svg{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#m_14e915d26ad1 .actor{stroke:#8136e5;fill:#f3ecff;}#m_14e915d26ad1 text.actor&gt;tspan{fill:#130829;stroke:none;}#m_14e915d26ad1 .actor-line{stroke:grey;}#m_14e915d26ad1 .messageLine0{stroke-width:1.5;stroke-dasharray:none;stroke:#130829;}#m_14e915d26ad1 .messageLine1{stroke-width:1.5;stroke-dasharray:2,2;stroke:#130829;}#m_14e915d26ad1 #arrowhead path{fill:#130829;stroke:#130829;}#m_14e915d26ad1 .sequenceNumber{fill:#93db30;}#m_14e915d26ad1 #sequencenumber{fill:#130829;}#m_14e915d26ad1 #crosshead path{fill:#130829;stroke:#130829;}#m_14e915d26ad1 .messageText{fill:#130829;stroke:none;}#m_14e915d26ad1 .labelBox{stroke:#8136e5;fill:#f3ecff;}#m_14e915d26ad1 .labelText,#m_14e915d26ad1 .labelText&gt;tspan{fill:#130829;stroke:none;}#m_14e915d26ad1 .loopText,#m_14e915d26ad1 .loopText&gt;tspan{fill:#130829;stroke:none;}#m_14e915d26ad1 .loopLine{stroke-width:2px;stroke-dasharray:2,2;stroke:#8136e5;fill:#8136e5;}#m_14e915d26ad1 .note{stroke:hsl(52.6829268293, 60%, 73.9215686275%);fill:#fff5ad;}#m_14e915d26ad1 .noteText,#m_14e915d26ad1 .noteText&gt;tspan{fill:#333;stroke:none;}#m_14e915d26ad1 .activation0{fill:#e8fbff;stroke:hsl(190.4347826087, 100%, 85.4901960784%);}#m_14e915d26ad1 .activation1{fill:#e8fbff;stroke:hsl(190.4347826087, 100%, 85.4901960784%);}#m_14e915d26ad1 .activation2{fill:#e8fbff;stroke:hsl(190.4347826087, 100%, 85.4901960784%);}#m_14e915d26ad1 .actorPopupMenu{position:absolute;}#m_14e915d26ad1 .actorPopupMenuPanel{position:absolute;fill:#f3ecff;box-shadow:0px 8px 16px 0px rgba(0,0,0,0.2);filter:drop-shadow(3px 5px 2px rgb(0 0 0 / 0.4));}#m_14e915d26ad1 .actor-man line{stroke:#8136e5;fill:#f3ecff;}#m_14e915d26ad1 .actor-man circle,#m_14e915d26ad1 line{stroke:#8136e5;fill:#f3ecff;stroke-width:2px;}#m_14e915d26ad1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g></g><defs><symbol height="24" width="24" id="computer"><path d="M2 2v13h20v-13h-20zm18 11h-16v-9h16v9zm-10.228 6l.466-1h3.524l.467 1h-4.457zm14.228 3h-24l2-6h2.104l-1.33 4h18.45l-1.297-4h2.073l2 6zm-5-10h-14v-7h14v7z" transform="scale(.5)"></path></symbol></defs><defs><symbol clip-rule="evenodd" fill-rule="evenodd" id="database"><path d="M12.258.001l.256.004.255.005.253.008.251.01.249.012.247.015.246.016.242.019.241.02.239.023.236.024.233.027.231.028.229.031.225.032.223.034.22.036.217.038.214.04.211.041.208.043.205.045.201.046.198.048.194.05.191.051.187.053.183.054.18.056.175.057.172.059.168.06.163.061.16.063.155.064.15.066.074.033.073.033.071.034.07.034.069.035.068.035.067.035.066.035.064.036.064.036.062.036.06.036.06.037.058.037.058.037.055.038.055.038.053.038.052.038.051.039.05.039.048.039.047.039.045.04.044.04.043.04.041.04.04.041.039.041.037.041.036.041.034.041.033.042.032.042.03.042.029.042.027.042.026.043.024.043.023.043.021.043.02.043.018.044.017.043.015.044.013.044.012.044.011.045.009.044.007.045.006.045.004.045.002.045.001.045v17l-.001.045-.002.045-.004.045-.006.045-.007.045-.009.044-.011.045-.012.044-.013.044-.015.044-.017.043-.018.044-.02.043-.021.043-.023.043-.024.043-.026.043-.027.042-.029.042-.03.042-.032.042-.033.042-.034.041-.036.041-.037.041-.039.041-.04.041-.041.04-.043.04-.044.04-.045.04-.047.039-.048.039-.05.039-.051.039-.052.038-.053.038-.055.038-.055.038-.058.037-.058.037-.06.037-.06.036-.062.036-.064.036-.064.036-.066.035-.067.035-.068.035-.069.035-.07.034-.071.034-.073.033-.074.033-.15.066-.155.064-.16.063-.163.061-.168.06-.172.059-.175.057-.18.056-.183.054-.187.053-.191.051-.194.05-.198.048-.201.046-.205.045-.208.043-.211.041-.214.04-.217.038-.22.036-.223.034-.225.032-.229.031-.231.028-.233.027-.236.024-.239.023-.241.02-.242.019-.246.016-.247.015-.249.012-.251.01-.253.008-.255.005-.256.004-.258.001-.258-.001-.256-.004-.255-.005-.253-.008-.251-.01-.249-.012-.247-.015-.245-.016-.243-.019-.241-.02-.238-.023-.236-.024-.234-.027-.231-.028-.228-.031-.226-.032-.223-.034-.22-.036-.217-.038-.214-.04-.211-.041-.208-.043-.204-.045-.201-.046-.198-.048-.195-.05-.19-.051-.187-.053-.184-.054-.179-.056-.176-.057-.172-.059-.167-.06-.164-.061-.159-.063-.155-.064-.151-.066-.074-.033-.072-.033-.072-.034-.07-.034-.069-.035-.068-.035-.067-.035-.066-.035-.064-.036-.063-.036-.062-.036-.061-.036-.06-.037-.058-.037-.057-.037-.056-.038-.055-.038-.053-.038-.052-.038-.051-.039-.049-.039-.049-.039-.046-.039-.046-.04-.044-.04-.043-.04-.041-.04-.04-.041-.039-.041-.037-.041-.036-.041-.034-.041-.033-.042-.032-.042-.03-.042-.029-.042-.027-.042-.026-.043-.024-.043-.023-.043-.021-.043-.02-.043-.018-.044-.017-.043-.015-.044-.013-.044-.012-.044-.011-.045-.009-.044-.007-.045-.006-.045-.004-.045-.002-.045-.001-.045v-17l.001-.045.002-.045.004-.045.006-.045.007-.045.009-.044.011-.045.012-.044.013-.044.015-.044.017-.043.018-.044.02-.043.021-.043.023-.043.024-.043.026-.043.027-.042.029-.042.03-.042.032-.042.033-.042.034-.041.036-.041.037-.041.039-.041.04-.041.041-.04.043-.04.044-.04.046-.04.046-.039.049-.039.049-.039.051-.039.052-.038.053-.038.055-.038.056-.038.057-.037.058-.037.06-.037.061-.036.062-.036.063-.036.064-.036.066-.035.067-.035.068-.035.069-.035.07-.034.072-.034.072-.033.074-.033.151-.066.155-.064.159-.063.164-.061.167-.06.172-.059.176-.057.179-.056.184-.054.187-.053.19-.051.195-.05.198-.048.201-.046.204-.045.208-.043.211-.041.214-.04.217-.038.22-.036.223-.034.226-.032.228-.031.231-.028.234-.027.236-.024.238-.023.241-.02.243-.019.245-.016.247-.015.249-.012.251-.01.253-.008.255-.005.256-.004.258-.001.258.001zm-9.258 20.499v.01l.001.021.003.021.004.022.005.021.006.022.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.023.018.024.019.024.021.024.022.025.023.024.024.025.052.049.056.05.061.051.066.051.07.051.075.051.079.052.084.052.088.052.092.052.097.052.102.051.105.052.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.048.144.049.147.047.152.047.155.047.16.045.163.045.167.043.171.043.176.041.178.041.183.039.187.039.19.037.194.035.197.035.202.033.204.031.209.03.212.029.216.027.219.025.222.024.226.021.23.02.233.018.236.016.24.015.243.012.246.01.249.008.253.005.256.004.259.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.021.224-.024.22-.026.216-.027.212-.028.21-.031.205-.031.202-.034.198-.034.194-.036.191-.037.187-.039.183-.04.179-.04.175-.042.172-.043.168-.044.163-.045.16-.046.155-.046.152-.047.148-.048.143-.049.139-.049.136-.05.131-.05.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.053.083-.051.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.05.023-.024.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.023.01-.022.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.127l-.077.055-.08.053-.083.054-.085.053-.087.052-.09.052-.093.051-.095.05-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.045-.118.044-.12.043-.122.042-.124.042-.126.041-.128.04-.13.04-.132.038-.134.038-.135.037-.138.037-.139.035-.142.035-.143.034-.144.033-.147.032-.148.031-.15.03-.151.03-.153.029-.154.027-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.01-.179.008-.179.008-.181.006-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.006-.179-.008-.179-.008-.178-.01-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.027-.153-.029-.151-.03-.15-.03-.148-.031-.146-.032-.145-.033-.143-.034-.141-.035-.14-.035-.137-.037-.136-.037-.134-.038-.132-.038-.13-.04-.128-.04-.126-.041-.124-.042-.122-.042-.12-.044-.117-.043-.116-.045-.113-.045-.112-.046-.109-.047-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.05-.093-.052-.09-.051-.087-.052-.085-.053-.083-.054-.08-.054-.077-.054v4.127zm0-5.654v.011l.001.021.003.021.004.021.005.022.006.022.007.022.009.022.01.022.011.023.012.023.013.023.015.024.016.023.017.024.018.024.019.024.021.024.022.024.023.025.024.024.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.052.11.051.114.051.119.052.123.05.127.051.131.05.135.049.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.044.171.042.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.022.23.02.233.018.236.016.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.012.241-.015.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.048.139-.05.136-.049.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.051.051-.049.023-.025.023-.024.021-.025.02-.024.019-.024.018-.024.017-.024.015-.023.014-.023.013-.024.012-.022.01-.023.01-.023.008-.022.006-.022.006-.022.004-.021.004-.022.001-.021.001-.021v-4.139l-.077.054-.08.054-.083.054-.085.052-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.044-.118.044-.12.044-.122.042-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.035-.143.033-.144.033-.147.033-.148.031-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.009-.179.009-.179.007-.181.007-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.007-.179-.007-.179-.009-.178-.009-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.031-.146-.033-.145-.033-.143-.033-.141-.035-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.04-.126-.041-.124-.042-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.051-.093-.051-.09-.051-.087-.053-.085-.052-.083-.054-.08-.054-.077-.054v4.139zm0-5.666v.011l.001.02.003.022.004.021.005.022.006.021.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.024.018.023.019.024.021.025.022.024.023.024.024.025.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.051.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.043.171.043.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.021.23.02.233.018.236.017.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.013.241-.014.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.049.139-.049.136-.049.131-.051.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.049.023-.025.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.022.01-.023.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.153l-.077.054-.08.054-.083.053-.085.053-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.048-.105.048-.106.048-.109.046-.111.046-.114.046-.115.044-.118.044-.12.043-.122.043-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.034-.143.034-.144.033-.147.032-.148.032-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.024-.161.024-.162.023-.163.023-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.01-.178.01-.179.009-.179.007-.181.006-.182.006-.182.004-.184.003-.184.001-.185.001-.185-.001-.184-.001-.184-.003-.182-.004-.182-.006-.181-.006-.179-.007-.179-.009-.178-.01-.176-.01-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.023-.162-.023-.161-.024-.159-.024-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.032-.146-.032-.145-.033-.143-.034-.141-.034-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.041-.126-.041-.124-.041-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.048-.105-.048-.102-.048-.1-.05-.097-.049-.095-.051-.093-.051-.09-.052-.087-.052-.085-.053-.083-.053-.08-.054-.077-.054v4.153zm8.74-8.179l-.257.004-.254.005-.25.008-.247.011-.244.012-.241.014-.237.016-.233.018-.231.021-.226.022-.224.023-.22.026-.216.027-.212.028-.21.031-.205.032-.202.033-.198.034-.194.036-.191.038-.187.038-.183.04-.179.041-.175.042-.172.043-.168.043-.163.045-.16.046-.155.046-.152.048-.148.048-.143.048-.139.049-.136.05-.131.05-.126.051-.123.051-.118.051-.114.052-.11.052-.106.052-.101.052-.096.052-.092.052-.088.052-.083.052-.079.052-.074.051-.07.052-.065.051-.06.05-.056.05-.051.05-.023.025-.023.024-.021.024-.02.025-.019.024-.018.024-.017.023-.015.024-.014.023-.013.023-.012.023-.01.023-.01.022-.008.022-.006.023-.006.021-.004.022-.004.021-.001.021-.001.021.001.021.001.021.004.021.004.022.006.021.006.023.008.022.01.022.01.023.012.023.013.023.014.023.015.024.017.023.018.024.019.024.02.025.021.024.023.024.023.025.051.05.056.05.06.05.065.051.07.052.074.051.079.052.083.052.088.052.092.052.096.052.101.052.106.052.11.052.114.052.118.051.123.051.126.051.131.05.136.05.139.049.143.048.148.048.152.048.155.046.16.046.163.045.168.043.172.043.175.042.179.041.183.04.187.038.191.038.194.036.198.034.202.033.205.032.21.031.212.028.216.027.22.026.224.023.226.022.231.021.233.018.237.016.241.014.244.012.247.011.25.008.254.005.257.004.26.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.022.224-.023.22-.026.216-.027.212-.028.21-.031.205-.032.202-.033.198-.034.194-.036.191-.038.187-.038.183-.04.179-.041.175-.042.172-.043.168-.043.163-.045.16-.046.155-.046.152-.048.148-.048.143-.048.139-.049.136-.05.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.05.051-.05.023-.025.023-.024.021-.024.02-.025.019-.024.018-.024.017-.023.015-.024.014-.023.013-.023.012-.023.01-.023.01-.022.008-.022.006-.023.006-.021.004-.022.004-.021.001-.021.001-.021-.001-.021-.001-.021-.004-.021-.004-.022-.006-.021-.006-.023-.008-.022-.01-.022-.01-.023-.012-.023-.013-.023-.014-.023-.015-.024-.017-.023-.018-.024-.019-.024-.02-.025-.021-.024-.023-.024-.023-.025-.051-.05-.056-.05-.06-.05-.065-.051-.07-.052-.074-.051-.079-.052-.083-.052-.088-.052-.092-.052-.096-.052-.101-.052-.106-.052-.11-.052-.114-.052-.118-.051-.123-.051-.126-.051-.131-.05-.136-.05-.139-.049-.143-.048-.148-.048-.152-.048-.155-.046-.16-.046-.163-.045-.168-.043-.172-.043-.175-.042-.179-.041-.183-.04-.187-.038-.191-.038-.194-.036-.198-.034-.202-.033-.205-.032-.21-.031-.212-.028-.216-.027-.22-.026-.224-.023-.226-.022-.231-.021-.233-.018-.237-.016-.241-.014-.244-.012-.247-.011-.25-.008-.254-.005-.257-.004-.26-.001-.26.001z" transform="scale(.5)"></path></symbol></defs><defs><symbol height="24" width="24" id="clock"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0-2c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.848 12.459c.202.038.202.333.001.372-1.907.361-6.045 1.111-6.547 1.111-.719 0-1.301-.582-1.301-1.301 0-.512.77-5.447 1.125-7.445.034-.192.312-.181.343.014l.985 6.238 5.394 1.011z" transform="scale(.5)"></path></symbol></defs><defs><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="7.9" id="arrowhead"><path d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><defs><marker refY="4.5" refX="4" orient="auto" markerHeight="8" markerWidth="15" id="crosshead"><path style="stroke-dasharray: 0, 0;" d="M 1,2 L 6,7 M 6,2 L 1,7" stroke-width="1pt" stroke="#000000" fill="none"></path></marker></defs><defs><marker orient="auto" markerHeight="28" markerWidth="20" refY="7" refX="15.5" id="filled-head"><path d="M 18,7 L9,13 L14,7 L9,1 Z"></path></marker></defs><defs><marker orient="auto" markerHeight="40" markerWidth="60" refY="15" refX="15" id="sequencenumber"><circle r="6" cy="15" cx="15"></circle></marker></defs><g><rect class="note" ry="0" rx="0" height="39" width="408" stroke="#666" fill="#EDF2AE" y="75" x="76.5"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="80" x="281"><tspan x="281">۱. پایش دوره‌ای (Polling) — هر ۶۰ ثانیه روی پورت UDP 161</tspan></text></g><g><rect class="note" ry="0" rx="0" height="39" width="408" stroke="#666" fill="#EDF2AE" y="258" x="76.5"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="263" x="281"><tspan x="281">۲. هشدار اضطراری لحظه‌ای (Trap / Inform) — پورت UDP 162</tspan></text></g><g><rect class="note" ry="0" rx="0" height="39" width="338" stroke="#666" fill="#EDF2AE" y="307" x="484.5"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="312" x="654"><tspan x="654">🔥 ساعت ۰۳:۱۴ بامداد فن شماره ۲ می‌سوزد!</tspan></text></g><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="129" x="279">SNMPv3 GET (authPriv: SHA + AES)</text><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="148" x="279">درخواست CPU، دما و ترافیک پورت‌ها</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="181" x2="455.5" y1="181" x1="102.5"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="196" x="282">SNMPv3 RESPONSE</text><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="215" x="282">CPU=14%, Temp=41C, Gi0/1=420 Mbps</text><line style="stroke-dasharray: 3, 3; fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine1" y2="248" x2="105.5" y1="248" x1="458.5"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="361" x="282">SNMPv3 TRAP (UDP 162)</text><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="380" x="282">هشدار فوری: Fan-2 Failed!</text><line style="stroke-dasharray: 3, 3; fill: none;" marker-end="url(#filled-head)" stroke="none" stroke-width="2" class="messageLine1" y2="413" x2="105.5" y1="413" x1="458.5"></line></svg></div>
+<ul>
+<li><strong>تفاوت <code>Trap</code> و <code>Inform</code> در پورت <code>UDP 162</code>:</strong> پیام <code>SNMP Trap</code> مثل فرستادن پیامک بدون رسید تحویل است (روی UDP می‌فرستد و مطمئن نمی‌شود سرور مانیتورینگ دریافتش کرد یا نه)؛ اما <strong><code>SNMP Inform</code></strong> از سرور مانیتورینگ <strong>رسید تایید (ACK)</strong> می‌خواهد و اگر نرسد دوباره ارسال می‌کند!</li>
+<li><strong>هشدار امنیتی حیاتی (<code>SNMPv1/v2c</code> در برابر <code>SNMPv3</code>):</strong>
+  نسخه‌های قدیمی <code>v1</code> و <code>v2c</code> هیچ رمزنگاری‌ای ندارند و فقط از یک کلمه‌ی عبور متنی به نام <strong>Community String</strong> استفاده می‌کنند که روی بسیاری از تجهیزات به‌طور پیش‌فرض <code>public</code> (خواندنی) و <code>private</code> (نوشتنی!) است. اگر مهاجمی به رشته‌ی <code>Read-Write</code> دست پیدا کند می‌تواند کل کانفیگ روتر را دانلود یا تغییر دهد! در محیط واقعی و آزمون CompTIA <strong>فقط و فقط از <code>SNMPv3</code> در سطح <code>authPriv</code></strong> (احراز هویت با SHA + رمزنگاری کامل بسته با AES) استفاده کنید.</li>
+</ul>
+<p>نمونه‌ی اجرای واقعی پرس‌وجوی <code>SNMPv3</code> از سرور مانیتورینگ لینوکسی:</p>
+<pre><code class="language-bash">snmpwalk -v3 -l authPriv -u novatech_mon \
+  -a SHA -A &quot;AuthStrongPass!2026&quot; \
+  -x AES -X &quot;PrivEncryptKey!2026&quot; \
+  10.10.2.18 sysUpTime.0
+# خروجی:
+# DISMAN-EVENT-MIB::sysUpTimeInstance = Timeticks: (124568900) 14 days, 10:01:29.00
 </code></pre>
+<hr />
+<h3 id="۲-کالبدشکافی-syslog-و-شکار-مهاجم-در-siem">۲) کالبدشکافی <code>Syslog</code> و شکار مهاجم در <code>SIEM</code></h3>
+<p>اگر هکری به یک سوییچ یا سرور نفوذ کند، اولین کاری که می‌کند پاک کردن لاگ‌های محلی همان دستگاه است تا ردپایش را از بین ببرد! به همین دلیل تمام تجهیزات شبکه باید در همان ثانیه لاگ‌هایشان را روی شبکه (پورت استاندارد <strong><code>UDP 514</code></strong> یا نسخه‌ی امن رمزنگاری‌شده با گواهی <strong><code>TCP/TLS 6514</code></strong>) به یک سرور متمرکز <strong>Syslog / SIEM</strong> بفرستند.</p>
+<p>تشریح دقیق یک پیام واقعی Syslog در تجهیزات شبکه:</p>
+<pre><code class="language-text">Dec 24 14:15:02 SW-F1 %PORT_SECURITY-2-PSECURE_VIOLATION: Security violation occurred, caused by MAC 0050.7966.6805 on port GigabitEthernet0/12.
+  │               │          │       │         │
+  │               │          │       │         └── نام دقیق رخداد (Mnemonic) و شرح کامل ماجرا
+  │               │          │       └──────────── کد شدت (Severity = 2 یعنی Critical!)
+  │               │          └──────────────────── زیرسیستم تولیدکننده (Facility: PORT_SECURITY)
+  │               └─────────────────────────────── نام دستگاه ارسال‌کننده
+  └─────────────────────────────────────────────── زمان دقیق (وابسته به همگام بودن NTP!)
+</code></pre>
+<p><strong>۸ سطح شدت Syslog (از <code>0</code> بحرانی‌ترین تا <code>7</code> جزئی‌ترین):</strong>
+برای حفظ کردن سریع به ترتیب از <code>0</code> تا <code>7</code> در آزمون، جمله‌ی معروف زیر را به خاطر بسپارید:</p>
+<blockquote>
+<p><strong>E</strong>very <strong>A</strong>wesome <strong>C</strong>isco <strong>E</strong>ngineer <strong>W</strong>ill <strong>N</strong>eed <strong>I</strong>cecream <strong>D</strong>aily!</p>
+</blockquote>
 <table>
 <thead>
 <tr>
 <th style="text-align: right;">کد</th>
-<th>سطح (Severity)</th>
-<th>مثال</th>
+<th>نام سطح (Severity)</th>
+<th style="text-align: center;">حرف اول</th>
+<th>معنای عملیاتی در اتاق سرور</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;"><strong>0</strong></td>
-<td>Emergency</td>
-<td>سیستم کاملاً از کار افتاده</td>
+<td style="text-align: right;"><strong><code>0</code></strong></td>
+<td><strong>Emergency</strong></td>
+<td style="text-align: center;"><strong>E</strong></td>
+<td>سیستم کاملاً غیرقابل‌استفاده شده است (سقوط کامل هسته یا کرنل پنیک)</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>1</strong></td>
-<td>Alert</td>
-<td>اقدام فوری لازم است</td>
+<td style="text-align: right;"><strong><code>1</code></strong></td>
+<td><strong>Alert</strong></td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td>اقدام فوری انسانی در همین ثانیه لازم است (آتش‌سوزی دمای شاسی یا خرابی هر دو پاور)</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>2</strong></td>
-<td>Critical</td>
-<td>خرابی سخت‌افزاری بحرانی</td>
+<td style="text-align: right;"><strong><code>2</code></strong></td>
+<td><strong>Critical</strong></td>
+<td style="text-align: center;"><strong>C</strong></td>
+<td>شرایط بحرانی سخت‌افزاری یا امنیتی (تخلف Port Security، کمبود حافظه <code>MALLOCFAIL</code>)</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>3</strong></td>
-<td>Error</td>
-<td>قطع شدن اینترفیس مهم (مثال بالا)</td>
+<td style="text-align: right;"><strong><code>3</code></strong></td>
+<td><strong>Error</strong></td>
+<td style="text-align: center;"><strong>E</strong></td>
+<td>خطای اجرایی یا قطع شدن اینترفیس شبکه (<code>%LINK-3-UPDOWN</code>)</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>4</strong></td>
-<td>Warning</td>
-<td>پر شدن ۸۵٪ دیسک یا نزدیک شدن به سقف ترافیک</td>
+<td style="text-align: right;"><strong><code>4</code></strong></td>
+<td><strong>Warning</strong></td>
+<td style="text-align: center;"><strong>W</strong></td>
+<td>هشدار پیشگیرانه قبل از وقوع قطعی (پر شدن ۸۵٪ دیسک، نوسان پورت یا خطای CRC بالا)</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>5</strong></td>
-<td>Notice</td>
-<td>رخداد عادی اما مهم (بالا آمدن پورت کاربر)</td>
+<td style="text-align: right;"><strong><code>5</code></strong></td>
+<td><strong>Notice</strong></td>
+<td style="text-align: center;"><strong>N</strong></td>
+<td>رخداد نرمال اما مهم مدیریتی (تغییر کانفیگ توسط ادمین یا بالا آمدن همسایگی OSPF)</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>6</strong></td>
-<td>Informational</td>
-<td>ورود موفق ادمین با SSH</td>
+<td style="text-align: right;"><strong><code>6</code></strong></td>
+<td><strong>Informational</strong></td>
+<td style="text-align: center;"><strong>I</strong></td>
+<td>پیام‌های اطلاعی روزمره (لاگین موفق کاربر یا درخواست‌های عادی سرویس)</td>
 </tr>
 <tr>
-<td style="text-align: right;"><strong>7</strong></td>
-<td>Debug</td>
-<td>خروجی بسیار ریز برای عیب‌یابی لحظه‌ای (در تولید خاموش!)</td>
+<td style="text-align: right;"><strong><code>7</code></strong></td>
+<td><strong>Debug</strong></td>
+<td style="text-align: center;"><strong>D</strong></td>
+<td>جزئیات ریز بسته‌به‌بسته برای عیب‌یابی موقت <strong>(در محیط پروداکشن همیشه خاموش باشد!)</strong></td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li><strong>نقش <code>SIEM</code> (Security Information and Event Management):</strong> ابزاری مثل Wazuh، Splunk یا Elastic SIEM لاگ‌های فایروال، سوییچ، ویندوز و لینوکس را کنار هم می‌گذارد (<strong>Log Correlation</strong>). مثلاً اگر در عرض ۳۰ ثانیه ۲۰ لاگین ناموفق روی فایروال دیده شود، بلافاصله یک لاگین موفق روی وب‌سرور DMZ ثبت گردد و ۱۰ ثانیه بعد از وب‌سرور DMZ اسکن پورت به سمت <code>VLAN 40</code> شروع شود، SIEM این سه تکه پازل را به هم وصل کرده و آژیر حمله‌ی نفوذ را به صدا درمی‌آورد!</li>
+</ul>
 <hr />
-<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
-<p>در <strong><code>VLAN 40</code></strong> سرور مانیتورینگ <code>SRV-MON-01</code> (<code>10.10.1.45</code>) را قرار می‌دهیم:</p>
+<h2 id="۱۱۴-مستندسازی-مهندسی-مدیریت-تغییر-change-management-و-چرخهی-عمر">۱۱.۴ مستندسازی مهندسی، مدیریت تغییر (<code>Change Management</code>) و چرخه‌ی عمر</h2>
+<h3 id="۱-مستنداتی-که-هر-شبکهی-استاندارد-باید-داشته-باشد">۱) مستنداتی که هر شبکه‌ی استاندارد باید داشته باشد</h3>
+<ul>
+<li><strong>دیاگرام منطقی (Logical Topology):</strong> نمایش لایه ۳ و لایه ۲ منطقی؛ شامل VLANها، رنج سابنت‌ها، IP گیت‌وی‌ها، نواحی OSPF، تونل‌های VPN و مرزهای فایروال.</li>
+<li><strong>دیاگرام فیزیکی و نقشه‌ی نمای رک (Physical &amp; Rack Elevation Diagram):</strong> محل دقیق قرارگیری هر سرور و سوییچ در واحدهای رک (<strong><code>1U</code> تا <code>42U</code></strong> که همیشه از <strong>پایین به بالا</strong> شماره‌گذاری می‌شوند؛ سنگین‌ترین تجهیزات مثل UPS همیشه در پایین‌ترین Uهای رک بسته می‌شوند تا مرکز ثقل رک پایین بماند و واژگون نشود!) به همراه نقشه‌ی کابل‌کشی و شماره‌گذاری پچ‌پنل‌ها (<strong>Wiring Schematic</strong>).</li>
+<li><strong>سامانه‌ی متمرکز <code>IPAM</code> (IP Address Management):</strong> خداحافظی با فایل‌های اکسل آشفته‌ای که دو ادمین هم‌زمان یک IP تکراری را به دو سرور مختلف می‌دهند! ابزارهای متن‌بازی مثل <strong>NetBox</strong> یا <strong>phpIPAM</strong> منبع حقیقت واحد (<strong>Single Source of Truth</strong>) برای تمام سابنت‌ها، VLANها، رک‌ها و IPهای رزرو شده هستند (و حتی می‌توانند مستقیم با اسکریپت‌های Ansible صحبت کنند).</li>
+<li><strong>اسناد عملیاتی و حقوقی کلیدی:</strong></li>
+<li><strong>SOP (Standard Operating Procedure) / Runbook:</strong> دستورالعمل گام‌به‌گام و بدون ابهام برای کارهای تکرارشونده (مثلاً چک‌لیست ۱۲ مرحله‌ای افزودن یک سوییچ جدید یا قطع دسترسی کارمند خروجی).</li>
+<li><strong>NDA (Non-Disclosure Agreement):</strong> قرارداد منع افشای اطلاعات محرمانه (قبل از اینکه نقشه‌ی IPها و فایروال شرکت را به پیمانکار بیرونی بدهید، حتماً باید NDA امضا شود!).</li>
+<li><strong>MSA / SOW:</strong> قرارداد کلان خدمات (<code>Master Service Agreement</code>) و شرح دقیق حدود پروژه و تحویل‌دادنی‌ها (<code>Statement of Work</code>).</li>
+</ul>
+<hr />
+<h3 id="۲-مدیریت-تغییر-change-management-داستان-واقعی-فاجعهی-ساعت-۱۱-صبح-چهارشنبه">۲) مدیریت تغییر (<code>Change Management</code>): داستان واقعی فاجعه‌ی ساعت ۱۱ صبح چهارشنبه!</h3>
+<blockquote>
+<p><strong>تجربه‌ی واقعی اتاق سرور:</strong>
+مهندس جوانی ساعت ۱۱ صبح چهارشنبه (اوج ترافیک خرید مشتریان!) تصمیم می‌گیرد یک خط قانون ACL روی روتر مرزی اضافه کند تا پورت مشکوکی را ببندد. بدون هماهنگی و بدون بکاپ وارد SSH روتر می‌شود و به اشتباه قبل از قانون <code>permit</code>، یک قانون مسدودکننده می‌زند؛ در همان ثانیه <strong>هم ارتباط SSH خودش با روتر قطع می‌شود و هم اینترنت کل شرکت و سایت فروشگاهی می‌خوابد!</strong> روتر در دیتاسنتر دیگری در ۴۰ کیلومتری شهر است و ۲ ساعت طلایی طول می‌کشد تا کسی با کابل کنسول بالای سر روتر برسد!</p>
+</blockquote>
+<p>در یک سازمان حرفه‌ای، هر تغییر زیرساختی از چرخه‌ی رسمی <strong>Change Management</strong> عبور می‌کند:</p>
 <ol>
-<li>تمام سوییچ‌ها و روترها لاگ‌های سطح <code>Warning (4)</code> و بحرانی‌تر را به <code>10.10.1.45:514</code> می‌فرستند.</li>
-<li>وضعیت پورت‌ها و ترافیک LACP با <strong>SNMPv3</strong> پایش می‌شود (و در دوره‌ی DevOps با Prometheus/Grafana داشبوردش را می‌سازیم).</li>
-<li>کانفیگ تجهیزات هر شب خودکار بکاپ‌گیری شده و در Git ذخیره می‌شود.</li>
-<li>طرح توسعه‌ی پایداری NovaTech: جفت Core/Router با <strong>VRRP</strong> و دو خط ISP با هدف <strong>SLA 99.9%</strong> و <strong>RTO زیر ۱۵ دقیقه</strong>.</li>
+<li><strong>ثبت درخواست تغییر (<code>RFC</code>) و تایید کمیته‌ی تغییر (<code>CAB</code>):</strong> شرح دقیق تغییر، دلیل فنی، ارزیابی ریسک و سرویس‌های تحت تأثیر.</li>
+<li><strong>زمان‌بندی در پنجره‌ی نگهداری (<code>Maintenance Window</code>):</strong> اجرای تغییرات حساس در کم‌ترافیک‌ترین ساعت (مثلاً بامداد جمعه ساعت ۰۲:۰۰ تا ۰۴:۰۰) با اطلاع‌رسانی قبلی.</li>
+<li><strong>بکاپ‌گیری قبل از تغییر و داشتن برنامه‌ی بازگشت (<code>Rollback Plan</code>):</strong> قبل از زدن حتی یک دستور، باید دقیقاً مکتوب کرده باشید: <em>«اگر بعد از ۱۵ دقیقه تست، سرویس اختلال داشت، با چه دستوراتی در کمتر از ۳ دقیقه همه چیز را به حالت قبل برمی‌گردانیم؟»</em>
+   <em>(ترفند طلایی مهندسان سیسکو هنگام کار از راه دور: قبل از تغییر خطرناک ACL یا Routing، دستور <code>reload in 10</code> می‌زنند؛ اگر ارتباط SSH شما قطع شد، روتر بعد از ۱۰ دقیقه خودکار ریستارت می‌شود و کانفیگ ذخیره‌نشده‌ی خراب پاک شده و ارتباطتان برمی‌گردد! و اگر همه چیز سالم بود با <code>reload cancel</code> تایمر را لغو و سپس <code>write memory</code> می‌کنید!)</em></li>
+<li><strong>تست پس از اجرا و به‌روزرسانی مستندات:</strong> ثبت کانفیگ نهایی در مخزن Git / سیستم مدیریت پیکربندی تا پدیده‌ی <strong>Configuration Drift</strong> (تفاوت بین مستندات و وضعیت واقعی دستگاه‌ها) رخ ندهد.</li>
 </ol>
+<h3 id="۳-مدیریت-چرخهی-عمر-eol-eos-و-پچینگ">۳) مدیریت چرخه‌ی عمر (<code>EoL</code> / <code>EoS</code>) و پچینگ</h3>
+<p>هر سوییچ، فایروال و سیستم‌عاملی دو تاریخ مهم در چرخه‌ی عمر خود دارد:</p>
+<ul>
+<li><strong>EoS (End of Sale):</strong> تاریخی که سازنده دیگر آن مدل را نمی‌فروشد، اما هنوز برایش آپدیت امنیتی منتشر می‌کند.</li>
+<li><strong>EoL / EoSL (End of Life / End of Support Life):</strong> تاریخی که سازنده <strong>هیچ وصله‌ی امنیتی (Security Patch)</strong> جدیدی برای آن منتشر نمی‌کند! نگه داشتن فایروال یا روتر EoL در لبه‌ی اینترنت یک بمب ساعتی امنیتی است و باید پیش از رسیدن به این تاریخ در بودجه‌ی نوسازی شرکت جایگزین شود.</li>
+</ul>
 <hr />
-<h2 id="تمرینهای-فصل-۱۱">📝 تمرین‌های فصل ۱۱</h2>
-<p><strong>تمرین ۱:</strong> مدیر مالی NovaTech می‌گوید: «اگر سرور مالی بسوزد، باید حداکثر ظرف ۲ ساعت سیستم برگردد و نباید بیش از ۳۰ دقیقه از تراکنش‌ها از بین برود.» مقادیر <strong>RTO</strong> و <strong>RPO</strong> چیست؟</p>
-<p><strong>تمرین ۲:</strong> چرا استفاده از <strong>SNMPv2c</strong> با رشته‌ی پیش‌فرض <code>public</code> و <code>private</code> خطرناک است و جایگزین استاندارد کدام است؟</p>
-<p><strong>تمرین ۳:</strong> ساعت ۳ بعدازظهر کل اینترنت شرکت کند شده و می‌خواهید سریع بفهمید کدام IP بیشترین پهنای باند را مصرف می‌کند (بدون ذخیره کردن محتوای فایل‌ها). کدام ابزار را باز می‌کنید؟</p>
-<p><strong>تمرین ۴:</strong> یک شرکت می‌خواهد برای سرورهای حیاتی‌اش دو روتر در لبه‌ی شبکه بگذارد طوری که اگر روتر ۱ سوخت، بدون تغییر Default Gateway روی سیستم کارمندان، روتر ۲ فوری جایگزین شود. کدام پروتکل این کار را می‌کند؟</p>
-<p><strong>تمرین ۵:</strong> در پیام Syslog زیر، سطح شدت (Severity) چیست و کدام دستگاه مشکل داشته است؟
-<code>Dec 22 09:04:11 HQ-R1 %SYS-2-MALLOCFAIL: Memory allocation failed</code></p>
+<h2 id="۱۱۵-پیادهسازی-عملیات-و-مانیتورینگ-روی-شبکهی-شرکت-novatech">۱۱.۵ 🏢 پیاده‌سازی عملیات و مانیتورینگ روی شبکه‌ی شرکت NovaTech</h2>
+<p>در معماری <strong>NovaTech</strong>، در <strong><code>VLAN 40</code> (<code>10.10.1.32/27</code>)</strong> سرور مانیتورینگ مرکزی <code>SRV-MON-01</code> با آدرس <code>10.10.1.45</code> را مستقر می‌کنیم و روی سوییچ مرکزی <code>HQ-Core</code> (<code>10.10.2.18</code> در <code>VLAN 99</code>) تنظیمات عملیاتی استاندارد را اعمال می‌کنیم:</p>
+<pre><code class="language-cisco">! 1. همگام‌سازی ساعت با سرور NTP داخلی (حیاتی برای معتبر بودن زمان لاگ‌ها در SIEM)
+HQ-Core(config)# ntp server 10.10.1.40
+HQ-Core(config)# service timestamps log datetime msec localtime show-timezone
+
+! 2. ارسال لاگ‌های سطح Warning (4) و بحرانی‌تر (0 تا 4) به سرور مرکزی Syslog
+HQ-Core(config)# logging host 10.10.1.45
+HQ-Core(config)# logging trap warnings
+HQ-Core(config)# logging source-interface Vlan99
+
+! 3. پیکربندی امن SNMPv3 در بالاترین سطح امنیتی (authPriv: SHA + AES-128)
+HQ-Core(config)# snmp-server group NOVATECH-MON v3 priv
+HQ-Core(config)# snmp-server user mon_agent NOVATECH-MON v3 auth sha AuthPass!2026 priv aes 128 EncKey!2026
+HQ-Core(config)# snmp-server host 10.10.1.45 version 3 priv mon_agent
+HQ-Core(config)# snmp-server enable traps link cisco-xcvr envmon
+</code></pre>
+<ul>
+<li><strong>چرا <code>logging trap warnings</code> گذاشتیم؟</strong> چون سطح <code>warnings</code> معادل کد <code>4</code> است و به سوییچ می‌گوید تمام رخدادهای سطح <code>0</code>، <code>1</code>، <code>2</code>، <code>3</code> و <code>4</code> را به سرور مرکزی بفرستد، بدون اینکه شبکه و دیسک را با میلیون‌ها پیام <code>Debug (7)</code> خفه کند!</li>
+<li><strong>چرا <code>logging source-interface Vlan99</code> زدیم؟</strong> تا تمام لاگ‌های ارسالی از سوییچ همیشه با IP مدیریتی ثابت سوییچ (<code>10.10.2.18</code>) در SIEM ثبت شوند، حتی اگر از اینترفیس دیگری مسیریابی شوند.</li>
+</ul>
+<hr />
+<h2 id="تمرینهای-سناریومحور-فصل-۱۱">📝 تمرین‌های سناریومحور فصل ۱۱</h2>
+<p><strong>تمرین ۱:</strong> ساعت ۱۶:۰۰ یک باج‌افزار فایل‌سرور واحد مهندسی را رمزگذاری می‌کند. آخرین بکاپ سالم آفلاین مربوط به ساعت ۰۸:۰۰ صبح همان روز است. تیم زیرساخت سرور را پاک‌سازی کرده و بکاپ ۰۸:۰۰ را بازگردانی می‌کند و فایل‌سرور ساعت ۱۸:۳۰ دوباره در دسترس قرار می‌گیرد. مقادیر واقعی محقق‌شده برای <strong>RPO</strong> و <strong>RTO</strong> در این حادثه چقدر بوده است؟</p>
+<p><strong>تمرین ۲:</strong> شرکت برای پایداری سرور مالی، دو پاور مستقل روی سرور نصب کرده و هر دو پاور را به یک دستگاه UPS قوی در پایین رک وصل کرده است. آیا هنوز نقطه‌ی شکست واحد (<strong>SPOF</strong>) در مسیر برق وجود دارد؟ راهکار اصولی چیست؟</p>
+<p><strong>تمرین ۳:</strong> در قرارداد SLA یک سرویس ابری تعهد آپتایم <strong><code>99.99%</code></strong> درج شده است. اگر این سرویس در ماه جاری در مجموع ۲۵ دقیقه قطع بوده باشد، آیا ارائه‌دهنده به تعهد SLA خود عمل کرده است؟</p>
+<p><strong>تمرین ۴:</strong> ساعت ۱۱ صبح لینک اینترنت ۱ گیگابیتی شرکت ۱۰۰٪ اشباع شده است. مدیر شبکه در داشبورد SNMP می‌بیند پورت WAN روتر پر است، اما نمی‌داند کدام کامپیوتر داخلی و کدام مقصد اینترنتی باعث این مصرف شده‌اند. چه پروتکلی باید روی روتر فعال باشد تا بدون ضبط کل محتوای بسته‌ها، ظرف ۱۰ ثانیه مقصر (Top Talker) پیدا شود؟</p>
+<p><strong>تمرین ۵:</strong> پیام زیر در سرور مرکزی لاگ ثبت شده است:
+<code>Dec 24 09:04:11 HQ-R1 %SYS-2-MALLOCFAIL: Memory allocation of 65536 bytes failed</code>
+نام دستگاه، زیرسیستم (Facility)، عدد و نام سطح شدت (Severity) این پیام را مشخص کنید.</p>
+<p><strong>تمرین ۶:</strong> مهندسی می‌خواهد از راه دور (از طریق SSH) قوانین فایروال روتر شعبه‌ی شیراز را تغییر دهد. در چارچوب <strong>Change Management</strong> چه اقداماتی قبل از اعمال تغییر الزامی است؟</p>
+<p><strong>تمرین ۷:</strong> تفاوت عملیاتی بین <strong>Incremental Backup</strong> و <strong>Differential Backup</strong> هنگام بازیابی اضطراری در روز چهارشنبه (با فرض گرفتن Full Backup در روز شنبه) چیست؟</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
 <ol>
-<li><strong>RTO = 2 ساعت</strong> (حداکثر زمان قطعی) و <strong>RPO = 30 دقیقه</strong> (حداکثر داده‌ی قابل چشم‌پوشی — پس نیاز به بکاپ/تکرار هر ۳۰ دقیقه داریم).</li>
-<li>زیرا SNMPv1/v2c بدون رمزنگاری است و رشته‌ی Community مثل رمز متنی روی شبکه قابل شنود است (و با دسترسی <code>rw</code> مهاجم می‌تواند کانفیگ روتر را عوض کند!). جایگزین استاندارد <strong>SNMPv3 (<code>authPriv</code>)</strong> است.</li>
-<li><strong>NetFlow / sFlow</strong> — دقیقاً گزارش Top Talkers (مبدأ، مقصد، پورت و حجم مصرفی) را با کمترین سربار می‌دهد.</li>
-<li>یک پروتکل <strong>FHRP</strong> مثل <strong>VRRP</strong> (استاندارد باز) یا <strong>HSRP</strong> (سیسکو) با تعریف یک <strong>Virtual IP (VIP)</strong> به عنوان Gateway.</li>
-<li>دستگاه <strong><code>HQ-R1</code></strong> و کد شدت <strong><code>2</code> (Critical)</strong> یعنی خطای بحرانی کمبود حافظه!</li>
+<li>مقدار محقق‌شده‌ی <strong><code>RPO = 8 ساعت</code></strong> است (فایل‌های تولیدشده بین ساعت ۰۸:۰۰ تا ۱۶:۰۰ از دست رفته‌اند) و مقدار محقق‌شده‌ی <strong><code>RTO = 2 ساعت و 30 دقیقه</code></strong> است (مدت‌زمان از دسترس خارج بودن سرویس از ۱۶:۰۰ تا ۱۸:۳۰).</li>
+<li><strong>بله!</strong> خود آن تک‌دستگاه UPS یک <strong>SPOF</strong> است؛ اگر برد داخلی آن UPS بسوزد، برق هر دو پاور سرور هم‌زمان قطع می‌شود. راهکار استاندارد دیتاسنتری این است که پاور اول سرور به <code>PDU-A / UPS-A</code> و پاور دوم سرور به مدار کاملاً مستقل <code>PDU-B / UPS-B</code> (یا برق شهر محافظت‌شده‌ی مجزا) متصل شود.</li>
+<li><strong>خیر، نقض SLA رخ داده است!</strong> آپتایم <code>99.99%</code> حداکثر اجازه‌ی حدود <strong>۴ دقیقه و ۲۳ ثانیه</strong> قطعی در ماه (و ۵۲.۶ دقیقه در کل سال) را می‌دهد؛ قطعی ۲۵ دقیقه‌ای بیش از ۵ برابر سقف مجاز ماهانه است.</li>
+<li>پروتکل <strong><code>NetFlow</code> (یا استاندارد باز <code>IPFIX</code> / <code>sFlow</code>)</strong>؛ زیرا خلاصه‌ی نشست‌های ترافیکی (IP مبدأ، IP مقصد، پورت، پروتکل و حجم بایت مصرفی) را ثبت می‌کند و بلافاصله جدول <strong>Top Talkers</strong> را نمایش می‌دهد.</li>
+<li>دستگاه ارسال‌کننده: <strong><code>HQ-R1</code></strong> | بخش تولیدکننده (Facility): <strong><code>SYS</code></strong> (سیستم‌عامل روتر) | سطح شدت: کد <strong><code>2</code> (<code>Critical</code>)</strong> که نشان‌دهنده‌ی بحران کمبود حافظه‌ی RAM در روتر است و نیاز به بررسی فوری دارد.</li>
+<li>ثبت تغییر و دریافت تاییدیه، انتخاب ساعت غیرکاری (<strong>Maintenance Window</strong>)، گرفتن <strong>بکاپ کامل از کانفیگ فعلی</strong> قبل از شروع، داشتن <strong>Rollback Plan</strong> دقیق (از جمله تنظیم تایمر بازگشت خودکار مانند <code>reload in 10</code>) و اجرای تست‌های صحت ارتباط پس از اعمال تغییر.</li>
+<li>در روش <strong>Incremental</strong> برای بازیابی چهارشنبه باید ابتدا <code>Full</code> شنبه و سپس <strong>تک‌تک</strong> فایل‌های یک‌شنبه، دوشنبه، سه‌شنبه و چهارشنبه به ترتیب بازگردانی شوند (۵ مرحله و حساس به سالم بودن تک‌تک روزها)؛ اما در روش <strong>Differential</strong> فقط <strong>۲ فایل</strong> لازم است: <code>Full</code> شنبه + آخرین فایل <code>Differential</code> چهارشنبه (بازیابی بسیار سریع‌تر و مطمئن‌تر).</li>
 </ol>
 </details>
 <hr />
 <h2 id="پرسشهای-متداول-فصل-۱۱">❓ پرسش‌های متداول فصل ۱۱</h2>
-<p><strong>آیا باید سطح <code>Debug (7)</code> را همیشه در Syslog روشن بگذاریم؟</strong>
-خیر! سطح Debug حجم عظیمی از لاگ تولید می‌کند که هم CPU روتر را درگیر می‌کند و هم دیسک سرور لاگ را سریع پر می‌کند؛ فقط موقتاً هنگام عیب‌یابی یک مشکل خاص روشنش کنید و بلافاصله ببندید.</p>
-<p>حالا می‌رسیم به بزرگ‌ترین دامنه‌ی آزمون (۲۴٪) و مهم‌ترین مهارت روزمره‌ی هر مهندس شبکه: <strong><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></strong>!</p>
+<p><strong>چرا نباید سطح لاگ <code>Debug (7)</code> را همیشه روی روترها و سوییچ‌ها روشن بگذاریم؟</strong>
+سطح <code>Debug</code> به ازای تک‌تک بسته‌ها یا رویدادهای ریز پردازنده گزارش متنی تولید می‌کند؛ روشن ماندن دائمی آن در ترافیک واقعی می‌تواند مصرف CPU روتر را تا ۱۰۰٪ بالا ببرد، شبکه را کند کند و دیسک سرور لاگ را پر نماید. فقط در لحظه‌ی عیب‌یابی هدفمند روشن و بلافاصله با <code>undebug all</code> خاموش می‌شود.</p>
+<p><strong>تفاوت VRRP و HSRP در محیط‌های واقعی چیست و کدام را انتخاب کنیم؟</strong>
+هر دو یک هدف (ایجاد Default Gateway مجازی بدون قطعی) را دنبال می‌کنند؛ <strong>HSRP</strong> انحصاری تجهیزات سیسکو است، اما <strong>VRRP</strong> استاندارد باز جهانی (IEEE/IETF) است. اگر در شبکه‌ی شما ترکیبی از برندها (مثلاً روتر سیسکو در کنار فایروال فورتی‌گیت یا میکروتیک یا سرور لینوکس با <code>keepalived</code>) وجود دارد، حتماً از <strong>VRRP</strong> استفاده کنید.</p>
+<p><strong>چرا گفتیم RAID جایگزین Backup نیست؟</strong>
+آرایه‌ی RAID فقط از شما در برابر <strong>سوختن فیزیکی هارد دیسک</strong> محافظت می‌کند تا سرور متوقف نشود (High Availability). اگر ادمین به اشتباه پوشه‌ای را پاک کند، باج‌افزار فایل‌ها را رمزگذاری کند یا باگ نرم‌افزاری دیتابیس را خراب نماید، RAID همان خرابی را در کسری از میلی‌ثانیه روی همه‌ی دیسک‌های آینه تکرار می‌کند! فقط یک <strong>Backup مستقل و نسخه‌بندی‌شده (Off-site/Offline)</strong> داده را برمی‌گرداند.</p>
+<p><strong>آیا می‌توان پورت مانیتورینگ SNMP و صفحه‌ی وب مدیریتی سوییچ‌ها را روی همان VLAN کارمندان عادی باز گذاشت؟</strong>
+هرگز! تمام رابط‌های مدیریتی (<code>SSH</code>، <code>HTTPS</code>، <code>SNMPv3</code> و <code>Syslog</code>) باید صرفاً روی یک <strong>Management VLAN ایزوله</strong> (مانند <code>VLAN 99</code> در NovaTech) یا شبکه‌ی <strong>Out-of-Band (OOB)</strong> فعال باشند و دسترسی به آن‌ها با ACL فقط به IP سیستم مدیران شبکه و سرور مانیتورینگ محدود شود.</p>
+<p>حالا که ساختن، امن‌سازی و پایش ۲۴ ساعته‌ی یک شبکه‌ی سازمانی را یاد گرفتیم، نوبت بزرگ‌ترین دامنه‌ی آزمون (۲۴٪) و جذاب‌ترین مهارت یک مهندس واقعی است: <strong><a href="/courses/network-plus/12-network-troubleshooting/">فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارهای عملی و دفترچه‌ی حل ۸ معمای واقعی اتاق سرور</a></strong>!</p>
           </article>
           <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/10-network-security-and-vpn/"><small><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> فصل قبلی</small>فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی</a><a class="next" href="/courses/network-plus/12-network-troubleshooting/"><small>فصل بعدی <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></small>فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا</a></nav>
         </main>
@@ -452,7 +688,7 @@
     </div>
   </div>
 
-  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}, {"title": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "summary": "آموزش کاملاً مستقل و گام‌به‌گام FreeIPA از صفرِ صفر بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM): معماری ۶ جزء اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، راه‌اندازی لابراتوار ۲ ماشین مجازی، مدیریت کاربران و کلید SSH، قوانین HBAC و Sudo متمرکز، 2FA، گواهی خودکار TLS، Replica و اتصال به Active Directory.", "domain": "مقالات تخصصی • Linux & IAM", "url": "/blog/freeipa-complete-guide/"}];</script>
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: داستان ملموس سفر یک پیام در اینترنت، راه‌اندازی آزمایشگاه رایگان (Wireshark و Packet Tracer)، کالبدشکافی ipconfig و ip a، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق با مثال‌های ملموس: کالبدشکافی مودم خانگی (SOHO)، تفاوت Device/Node/Host، Unicast تا Anycast، مقایسه‌ی عمیق SAN با NAS، توپولوژی فیزیکی در برابر منطقی، معماری دیتاسنتر Spine-Leaf و مقایسه‌ی رستورانی Client-Server با Peer-to-Peer.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک عمیق ۷ لایه‌ی OSI و مدل TCP/IP با سفر میلی‌ثانیه‌به‌میلی‌ثانیه‌ی بسته، راز تغییر MAC در برابر ثبات IP، کالبدشکافی کامل TCP (Handshake، Windowing، FIN/RST)، راز اجرای HTTP/3 و QUIC روی UDP، داستان پورت‌های کلیدی و تحلیل واقعی خروجی ss، netstat و tcpdump/Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش عمیق و ملموس لایه‌ی ۱ از صفر تا دیتاسنتر: فیزیک تابیده شدن کابل‌های مسی، شیلدینگ و ایمنی Plenum، رنگ‌بندی 568A/568B، محاسبه‌ی عملی بودجه‌ی PoE، فیبر نوری SMF/MMF، تفاوت حیاتی کانکتورهای آبی UPC و سبز APC، طراحی اتاق سرور (Hot/Cold Aisle، UPS و ژنراتور) و ابزارهای عیب‌یابی میدانی.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین آموزش سابنتینگ بدون ترس از ریاضی: مدل ذهنی ۸ چراغ برای مبنای دودویی، تکنیک جادویی Block Size در ۱۰ ثانیه با مثال‌های گام‌به‌گام، طراحی VLSM با تشبیه برش کیک و نمایش فاجعه‌ی Overlap، آدرس‌های RFC 1918 و APIPA، جدول ترجمه‌ی بسته به بسته‌ی NAT/PAT و راز CGNAT در اینترنت اپراتورهای ایران.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "آموزش عمیق و ملموس IPv6 بدون ترس از آدرس‌های طولانی: چرایی پایان IPv4 و درک عظمت ۲ به توان ۱۲۸، حذف Broadcast و NAT، قوانین دقیق خلاصه‌نویسی با مثال‌های چالشی، تشبیه‌های ملموس برای GUA/ULA/Link-Local/Solicited-Node Multicast، کالبدشکافی پروتکل NDP، پرچم‌های M و O در SLAAC/DHCPv6، تحلیل خروجی واقعی لینوکس و معماری گذار Dual-Stack و NAT64.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "کالبدشکافی عمیق لایه ۲ از صفر تا دیتاسنتر: طرز فکر واقعی سوییچ و جدول MAC/CAM گام‌به‌گام، تفاوت Collision/Broadcast Domain، مفهوم MTU و Jumbo Frames، معماری VLAN و تگ ۴ بایتی 802.1Q، Voice VLAN و امنیت Native VLAN، داستان طوفان برادکست و الگوریتم STP/RSTP، تجمیع لینک LACP، شنود مجاز با SPAN و لابراتوار عملی Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "کالبدشکافی عمیق مسیریابی لایه ۳ از صفر تا دیتاسنتر: سفر گام‌به‌گام بسته (تغییر MAC و کاهش TTL در برابر ثبات IP)، طرز فکر روتر در میکروثانیه (Longest Prefix Match، فاصله اداری AD و Metric)، مقایسه عمیق Router-on-a-Stick و گلوگاه Hairpinning با سوییچ لایه ۳ (SVI)، مسیر ایستای شناور (Floating Static)، کالبدشکافی RIP، OSPF (از LSA و Dijkstra تا حالت‌های همسایگی، DR/BDR و passive-interface) و BGP، تحمل خطای گیت‌وی با FHRP (HSRP/VRRP) و لابراتوار عملی Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "کالبدشکافی عمیق ۴ ستون نامرئی شبکه: تحلیل بسته‌به‌بسته DORA در DHCP (چرایی Broadcast بودن Request، تایمرهای T1/T2، مکانیزم DHCP Relay و داستان واقعی Rogue DHCP + DHCP Snooping)، سفر کامل باز شدن دامنه در DNS (تفاوت Recursive و Iterative، کالبدشکافی ۹ رکورد از A و محدودیت CNAME روی @ تا امنیت ایمیل با SPF/DKIM/DMARC، معماری Split-Horizon، امنیت DNSSEC/DoH/DoT و تحلیل خروجی واقعی dig +trace)، همگام‌سازی زمان با NTP Stratum و ۴ فاجعه ۵ دقیقه اختلاف ساعت، و پروتکل ARP (از Gratuitous ARP و Proxy ARP تا حمله ARP Spoofing و دفاع DAI).", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از فیزیک امواج تا شبکه‌های سازمانی (802.11n تا Wi-Fi 7، فیزیک باندهای 2.4/5/6 GHz، راز کانال‌های 1/6/11، OFDMA، WLC/CAPWAP، WPA3 و 802.1X) به همراه مجازی‌سازی، معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN، IaC و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش عمیق امنیت شبکه از صفر تا پیاده‌سازی سازمانی: مثلث CIA و دفاع در عمق، AAA (تفاوت دقیق RADIUS و TACACS+ و MFA)، رمزنگاری متقارن و نامتقارن، کالبدشکافی گام‌به‌گام PKI و TLS Handshake، حملات لایه ۲ تا ۷ و سخت‌سازی دقیق سوییچ، معماری فایروال/IDS/IPS/DMZ و تونل‌های IPsec (IKEv2) و WireGuard.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "کالبدشکافی عمیق Domain 3 از CompTIA N10-009 (۱۹٪ آزمون) با مثال‌های ملموس اتاق سرور: معماری بدون قطعی با FHRP (VRRP/HSRP) و Load Balancing، درک شهودی RPO در برابر RTO، قانون بکاپ ۳-۲-۱ در برابر باج‌افزار، تشریح کامل SNMPv3، Syslog/SIEM و NetFlow، مدیریت تغییر با برنامه Rollback و پیاده‌سازی در NovaTech.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل و عمیق بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): روایت واقعی متدولوژی ۷ گام عیب‌یابی از دقیقه ۰ تا ۲۰ بحران، کالبدشکافی ابزارهای سخت‌افزاری (Certifier، فاکس و هوند، OTDR، توان‌سنج نوری) و خوانش حرفه‌ای خروجی دستورات خط فرمان، ۸ فیلتر طلایی Wireshark، دفترچه‌ی طلایی ۸ معمای واقعی اتاق سرور (از تله‌ی MTU Blackhole تا OSPF Exstart و err-disabled) و پرونده‌های عملی NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد در Cisco Packet Tracer و GNS3: چیدمان تجهیزات و کابل‌کشی، توپولوژی سه لایه و جدول IPAM/VLSM، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS همراه با کالبدشکافی خط‌به‌خط مهندسی («چرا این دستور را زدیم و اگر حذف شود چه چیزی خراب می‌شود؟»)، پیکربندی شعبه شیراز و سرورهای اتاق سرور، نمونه خروجی‌های سالم دستورات show و ۵ چالش عیب‌یابی عملی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}, {"title": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "summary": "مرجع کامل، عمیق و ۱۰۰٪ مستقل FreeIPA (Red Hat IdM) از صفرِ صفر: کالبدشکافی درخت LDAP در برابر SQL، داستان ملموس احراز هویت بدون رمز Kerberos (TGT و Service Ticket)، پشت‌پرده‌ی اتصال NSS/PAM/SSSD در لینوکس، راه‌اندازی عملی سرور و کلاینت، کلیدهای SSH، سیاست رمز عبور، 2FA، قوانین HBAC و Sudo، حساب‌های سرویس و Keytab، پوشه خانگی مشترک با NFS و Autofs، گواهی خودکار TLS، افزونگی Multi-Master Replica، اتصال به Active Directory و استراتژی Backup & Restore.", "domain": "مقالات تخصصی • Linux & IAM", "url": "/blog/freeipa-complete-guide/"}];</script>
   <script defer src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script defer src="/assets/app.js"></script>
   

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل | دوره‌ی CompTIA Network+ — نعیم تک</title>
-  <meta name="description" content="راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.">
+  <meta name="description" content="آموزش عمیق و ملموس IPv6 بدون ترس از آدرس‌های طولانی: چرایی پایان IPv4 و درک عظمت ۲ به توان ۱۲۸، حذف Broadcast و NAT، قوانین دقیق خلاصه‌نویسی با مثال‌های چالشی، تشبیه‌های ملموس برای GUA/ULA/Link-Local/Solicited-Node Multicast، کالبدشکافی پروتکل NDP، پرچم‌های M و O در SLAAC/DHCPv6، تحلیل خروجی واقعی لینوکس و معماری گذار Dual-Stack و NAT64.">
   <meta name="keywords" content="CompTIA Network+, N10-009, FreeIPA, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -24,7 +24,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
   <meta property="og:title" content="فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta property="og:description" content="راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.">
+  <meta property="og:description" content="آموزش عمیق و ملموس IPv6 بدون ترس از آدرس‌های طولانی: چرایی پایان IPv4 و درک عظمت ۲ به توان ۱۲۸، حذف Broadcast و NAT، قوانین دقیق خلاصه‌نویسی با مثال‌های چالشی، تشبیه‌های ملموس برای GUA/ULA/Link-Local/Solicited-Node Multicast، کالبدشکافی پروتکل NDP، پرچم‌های M و O در SLAAC/DHCPv6، تحلیل خروجی واقعی لینوکس و معماری گذار Dual-Stack و NAT64.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/05-ipv6-addressing/">
   <meta property="og:image" content="https://naeim-tech.ir/assets/covers/05-ipv6-addressing.jpg">
   <meta property="og:image:width" content="1200">
@@ -33,7 +33,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta name="twitter:description" content="راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.">
+  <meta name="twitter:description" content="آموزش عمیق و ملموس IPv6 بدون ترس از آدرس‌های طولانی: چرایی پایان IPv4 و درک عظمت ۲ به توان ۱۲۸، حذف Broadcast و NAT، قوانین دقیق خلاصه‌نویسی با مثال‌های چالشی، تشبیه‌های ملموس برای GUA/ULA/Link-Local/Solicited-Node Multicast، کالبدشکافی پروتکل NDP، پرچم‌های M و O در SLAAC/DHCPv6، تحلیل خروجی واقعی لینوکس و معماری گذار Dual-Stack و NAT64.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/covers/05-ipv6-addressing.jpg">
 
   <!-- Local Bootstrap 5.3 RTL + Local Font Awesome 6 (non-blocking) + Theme CSS -->
@@ -43,9 +43,9 @@
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="/assets/vendor/katex/katex.min.css"></noscript>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "description": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "inLanguage": "fa", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "timeRequired": "PT8M", "image": "https://naeim-tech.ir/assets/covers/05-ipv6-addressing.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/05-ipv6-addressing/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir", "logo": {"@type": "ImageObject", "url": "https://naeim-tech.ir/assets/logo.png"}}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "description": "آموزش عمیق و ملموس IPv6 بدون ترس از آدرس‌های طولانی: چرایی پایان IPv4 و درک عظمت ۲ به توان ۱۲۸، حذف Broadcast و NAT، قوانین دقیق خلاصه‌نویسی با مثال‌های چالشی، تشبیه‌های ملموس برای GUA/ULA/Link-Local/Solicited-Node Multicast، کالبدشکافی پروتکل NDP، پرچم‌های M و O در SLAAC/DHCPv6، تحلیل خروجی واقعی لینوکس و معماری گذار Dual-Stack و NAT64.", "inLanguage": "fa", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "timeRequired": "PT39M", "image": "https://naeim-tech.ir/assets/covers/05-ipv6-addressing.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/05-ipv6-addressing/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir", "logo": {"@type": "ImageObject", "url": "https://naeim-tech.ir/assets/logo.png"}}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "item": "https://naeim-tech.ir/courses/network-plus/05-ipv6-addressing/"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "آیا با وجود IPv6 دیگر نیازی به یادگیری IPv4 نیست؟", "acceptedAnswer": {"@type": "Answer", "text": "خیر! تا سال‌ها اینترنت و شبکه‌های شرکتی به‌صورت Dual-Stack کار می‌کنند و تقریباً تمام شبکه‌های داخلی (به‌ویژه در ایران و Docker/Kubernetes) هنوز به IPv4 وابسته‌اند؛ پس تسلط بر هر دو ضروری است."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "چرا در ফایروال IPv6 هرگز نباید پروتکل `ICMPv6` را مثل `ICMP` قدیمی کامل ببندیم؟", "acceptedAnswer": {"@type": "Answer", "text": "در IPv4 بعضی ادمین‌ها عادت داشتند کل پروتکل ICMP را در فایروال ببندند تا کسی نتواند سرورشان را ping کند و شبکه هم به کارش ادامه می‌داد. اما اگر در IPv6 کل ICMPv6 را مسدود کنید، کل شبکه‌ی شما درجا قطع و فلج می‌شود! چون در IPv6 حیاتی‌ترین مکانیزم‌های پایه — شامل پیدا کردن مک‌آدرس همسایه‌ها (NS/NA به جای ARP)، پیدا کردن روتر و پیشوند شبکه (RS/RA)، تشخیص تکراری نبودن آدرس (DAD) و تشخیص حداکثر اندازه‌ی بسته در مسیر (Packet Too Big برای Path MTU Discovery) — همگی پیام‌های ICMPv6 هستند! استاندارد امنیتی (RFC 4890) می‌گوید پیام‌های ضروری ICMPv6 باید باز بمانند."}}, {"@type": "Question", "name": "چرا سیستم‌عامل Android از `Stateful DHCPv6` پشتیبانی نمی‌کند؟", "acceptedAnswer": {"@type": "Answer", "text": "تیم مهندسی شبکه در گوگل/اندروید اعتقاد فلسفی سفت‌وسختی به معماری اصیل IPv6 یعنی SLAAC (که به هر دستگاه اجازه می‌دهد خودش چندین آدرس تصادفی Privacy بسازد و حتی به کانتینرها یا هات‌اسپات زیرمجموعه‌اش آدرس بدهد) دارد و سال‌هاست از اضافه کردن کلاینت Stateful DHCPv6 خودداری کرده است. به همین دلیل در هر شبکه‌ی Wi-Fi که گوشی‌های اندرویدی به آن وصل می‌شوند (مثل شبکه‌ی مهمان یا BYOD شرکت‌ها)، حتماً باید SLAAC به همراه گزینه‌ی اعلام DNS در پیام روتر (RDNSS) فعال باشد!"}}, {"@type": "Question", "name": "در فایل‌های لاگ Nginx یا برنامه‌های Node.js/Go روی لینوکس، گاهی آدرس کاربران IPv4 به شکل عجیب `::ffff:192.168.1.25` ثبت می‌شود؛ این چیست؟", "acceptedAnswer": {"@type": "Answer", "text": "به این فرمت IPv4-Mapped IPv6 Address می‌گویند! در سیستم‌عامل لینوکس وقتی یک برنامه‌ی مدرن سوکت شبکه باز می‌کند تا روی هر دو پروتکل گوش بدهد (مثلاً listen [::]:80)، کرنل لینوکس برای سادگی برنامه‌نویس فقط یک سوکت یکپارچه‌ی IPv6 باز می‌کند و وقتی یک مشتری قدیمی با IPv4 وصل می‌شود، آدرس ۳۲ بیتی او را پشت پیشوند ::ffff: نمایش می‌دهد تا برنامه بداند این یک اتصال IPv4 بوده است."}}, {"@type": "Question", "name": "آیا با وجود IPv6 دیگر نیازی به یادگیری عمیق IPv4 و سابنتینگ فصل ۴ نداریم؟", "acceptedAnswer": {"@type": "Answer", "text": "قطعاً هنوز به هر دو نیاز کامل دارید! امروز بیش از ۴۵٪ ترافیک جهانی گوگل روی IPv6 است و دیتاسنترهای کلود بزرگ (AWS، Azure، GCP و Hetzner) بابت هر IPv4 عمومی هزینه‌ی ماهانه می‌گیرند در حالی که IPv6 را رایگان می‌دهند؛ اما هم‌زمان بخش عظیمی از شبکه‌های داخلی شرکت‌ها، زیرساخت‌های بانکی، ISPها و شبکه‌های پیش‌فرض کانتینرها در Docker و Kubernetes همچنان بر پایه‌ی IPv4 یا Dual-Stack می‌چرخند. یک مهندس تمام‌عیار کسی است که به هر دو زبان مسلط باشد!"}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent">پرش به محتوای اصلی</a>
@@ -105,12 +105,12 @@
             <span class="badge-free">رایگان • فارسی</span>
           </div>
           <h1>فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</h1>
-          <p class="article-hero-summary">راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.</p>
+          <p class="article-hero-summary">آموزش عمیق و ملموس IPv6 بدون ترس از آدرس‌های طولانی: چرایی پایان IPv4 و درک عظمت ۲ به توان ۱۲۸، حذف Broadcast و NAT، قوانین دقیق خلاصه‌نویسی با مثال‌های چالشی، تشبیه‌های ملموس برای GUA/ULA/Link-Local/Solicited-Node Multicast، کالبدشکافی پروتکل NDP، پرچم‌های M و O در SLAAC/DHCPv6، تحلیل خروجی واقعی لینوکس و معماری گذار Dual-Stack و NAT64.</p>
           <div class="article-meta-bar">
             <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> زمان مطالعه: 8 دقیقه</span>
-            <span><i class="fa-solid fa-file-lines" aria-hidden="true"></i> جزوه‌ی جلسات ۷ و ۸ (فایل‌های 05 و 08) + راهنمای مبنای ۱۶ و EUI-64 برای مبتدی‌ها</span>
-            <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-24</span>
+            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> زمان مطالعه: 39 دقیقه</span>
+            <span><i class="fa-solid fa-file-lines" aria-hidden="true"></i> جزوه‌ی جلسات ۷ و ۸ (فایل‌های 05 و 08) + راهنمای عمیق NDP، SLAAC/DHCPv6، تحلیل خروجی لینوکس و معماری NovaTech</span>
+            <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-26</span>
           </div>
         </div>
         <div class="col-12 col-lg-5">
@@ -126,35 +126,59 @@
         <main class="article-main">
           <article class="article">
             <h1 id="فصل-۵-آدرسدهی-و-معماری-ipv6-از-صفر-تا-عمل">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</h1>
-<p>خیلی‌ها از ظاهر طولانی IPv6 می‌ترسند، اما واقعیت این است که <strong>IPv6 از IPv4 خیلی ساده‌تر است!</strong> دیگر نه خبری از Subnet Mask عجیب‌وغریب دسیمال است، نه نیازی به NAT، و نه شلوغی Broadcast.</p>
+<p>اولین بار که یک دانشجوی شبکه آدرسی شبیه <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code> را می‌بیند، ناخودآگاه عقب می‌کشد و با خودش می‌گوید: <em>«من به زور چهار تا عدد IPv4 را حفظ می‌کردم، حالا چطور با این هیولای ۳۲ حرفی کار کنم؟!»</em></p>
+<p>اما یک حقیقت شیرین وجود دارد که هر مهندس شبکه‌ای پس از کار واقعی با <strong>IPv6</strong> به آن اعتراف می‌کند: <strong>معماری و سابنتینگ در IPv6 ده برابر تمیزتر، منطقی‌تر و راحت‌تر از IPv4 است!</strong> دیگر نیازی نیست در ذهن خودتان ۲۲۴ را از ۲۵۶ کم کنید تا Block Size درآورید (چون تقریباً تمام شبکه‌های دنیا استاندارد <code>/64</code> هستند!)، دیگر خبری از طوفان‌های شلوغ Broadcast نیست، دیگر گرفتار پورت‌فورواردینگ و دیوار کلافه‌کننده‌ی CGNAT مخابرات نمی‌شوید، و حتی بدون نصب یک سرور DHCP هم کامپیوترها در یک چشم به هم زدن صاحب آدرس معتبر می‌شوند. بیایید این معماری مدرن را از ریشه و با مثال‌های کاملاً ملموس یاد بگیریم.</p>
 <hr />
-<h2 id="۵۱-پیشنیاز-۱-دقیقهای-مبنای-۱۶-hexadecimal-چیست">۵.۱ پیش‌نیاز ۱ دقیقه‌ای: مبنای ۱۶ (Hexadecimal) چیست؟</h2>
-<p>در مبنای ۱۰ (دسیمال) فقط ۱۰ رقم (<code>0</code> تا <code>9</code>) داریم. در مبنای ۱۶ (<strong>هگزادسیمال</strong>) ۱۶ رقم داریم: <code>0</code> تا <code>9</code> و بعد حروف <code>A</code> تا <code>F</code> (بزرگ یا کوچک فرقی ندارد):</p>
+<h2 id="۵۱-داستان-تولد-ipv6-چرا-ipv4-کم-آمد-و-2128-واقعا-چقدر-بزرگ-است">۵.۱ داستان تولد IPv6: چرا IPv4 کم آمد و $2^{128}$ واقعاً چقدر بزرگ است؟</h2>
+<p>وقتی وینت سرف و باب کان در اواخر دهه‌ی ۱۹۷۰ و سال ۱۹۸۱ پروتکل <strong>IPv4</strong> را با آدرس‌های ۳۲ بیتی ($2^{32} \approx 4.3$ میلیارد آدرس) نهایی کردند، اینترنت یک شبکه‌ی دانشگاهی و تحقیقاتی بود و کل کامپیوترهای کره زمین به چند هزار دستگاه هم نمی‌رسید. در آن روزگار هیچ‌کس تصور نمی‌کرد روزی برسد که هر انسان یک گوشی هوشمند در جیبش، یک لپ‌تاپ روی میزش، یک ساعت هوشمند روی مچش، یک تلویزیون اینترنتی در اتاقش و ده‌ها کانتینر و ماشین مجازی در دیتاسنترهای ابری داشته باشد!</p>
+<p>در اوایل دهه‌ی ۱۹۹۰ مهندسان سازمان <strong>IETF</strong> زنگ خطر را شنیدند: با آن سرعت رشد، IPv4 تا چند سال بعد تمام می‌شد. همان زمان فناوری‌های موقتی مثل CIDR و NAT را اختراع کردند تا زمان بخرند، و هم‌زمان کار روی نسل بعدی اینترنت (<strong>IPng — IP Next Generation</strong>) را کلید زدند که در سال ۱۹۹۸ به نام رسمی <strong>IPv6</strong> معرفی شد.</p>
+<blockquote>
+<p>[!NOTE]
+<strong>راستی، چه بلایی سر <code>IPv5</code> آمد؟ چرا مستقیم از ۴ پریدند روی ۶؟</strong>
+برخلاف شایعات اینترنتی، <code>IPv5</code> یک پروژه‌ی مخفی شکست‌خورده نبود! در اواخر دهه‌ی ۱۹۷۰ پروتکل آزمایشی متفاوتی برای استریم صوت و تصویر بلادرنگ به نام <strong>Internet Stream Protocol (<code>ST</code>)</strong> طراحی شده بود که در فیلد ۴ بیتی نسخه‌ی هدر بسته، عدد <strong><code>5</code></strong> به آن اختصاص یافته بود. این پروتکل هرگز عمومی نشد، اما چون عدد <code>5</code> در استاندارد هدر IP رسماً رزرو شده بود، مهندسان برای جلوگیری از تداخل در روترها، نسل جدید IP را نسخه‌ی <strong><code>6</code></strong> نام‌گذاری کردند!</p>
+</blockquote>
+<h3 id="درک-ملموس-عظمت-2128-تفاوت-تصاعد-نمایی-با-ضرب-ساده">درک ملموس عظمت $2^{128}$ (تفاوت تصاعد نمایی با ضرب ساده!)</h3>
+<p>بزرگ‌ترین خطای ذهنی مبتدی‌ها این است که فکر می‌کنند: <em>«IPv4 سی‌ودو بیت بود و IPv6 صدوبیست‌وهشت بیت است؛ چون ۱۲۸ چهار برابر ۳۲ است، پس تعداد آدرس‌ها ۴ برابر شده!»</em> <strong>نه!</strong> در دنیای باینری، اضافه شدن <strong>هر ۱ بیت</strong>، کل آدرس‌های دنیا را <strong>۲ برابر</strong> می‌کند! یعنی ۳۳ بیت می‌شود ۸.۶ میلیارد، ۳۴ بیت می‌شود ۱۷.۲ میلیارد... و ۱۲۸ بیت یعنی <strong>$2^{96}$ برابر بزرگ‌تر از کل اینترنت IPv4</strong>! عدد کامل آن این است:
+$$2^{128} \approx 3.4 \times 10^{38} = 340,282,366,920,938,463,463,374,607,431,768,211,456$$</p>
+<p>مغز انسان نمی‌تواند ۳۴۰ آندسیلیون را تصور کند؛ پس بیایید با یک مقایسه‌ی فیزیکی ملموس ببینیم این عدد یعنی چقدر:
+زمین‌شناسان تخمین می‌زنند مجموع تمام <strong>دانه‌های شن</strong> در کل سواحل، کویرها و بستر اقیانوس‌های سیاره‌ی زمین حدود $7.5 \times 10^{18}$ دانه است. اگر فضای آدرس IPv6 را بر تعداد کل دانه‌های شن روی زمین تقسیم کنیم، <strong>به ازای تک‌تک دانه‌های شن روی کره زمین، بیش از ۴۵ میلیارد میلیارد (<code>45,000,000,000,000,000,000</code>) آدرس IPv6 می‌رسد!</strong> به بیان دیگر، اگر از امروز تا یک میلیارد سال دیگر در هر ثانیه یک تریلیون آدرس IP مصرف کنیم، هنوز حتی یک‌میلیاردم فضای IPv6 هم پر نشده است!</p>
+<h3 id="سه-انقلاب-معماری-در-ipv6-فقط-طولانی-شدن-آدرس-نیست">سه انقلاب معماری در IPv6 (فقط طولانی شدن آدرس نیست!)</h3>
+<p>طراحان IPv6 فقط تعداد بیت‌ها را زیاد نکردند؛ آن‌ها ۲۰ سال تجربه‌ی تلخ کار با IPv4 را مرور کردند و <strong>۳ بارِ اضافی و دست‌وپاگیر IPv4 را برای همیشه دور ریختند</strong>:</p>
+<ol>
+<li><strong>حذف کامل Broadcast (خداحافظی با فریاد زدن در سالن!):</strong> در IPv4 پروتکل‌هایی مثل ARP، DHCP و NetBIOS مدام بسته‌های Broadcast می‌فرستادند و CPU تک‌تک کامپیوترها و گوشی‌های متصل به وای‌فای را مجبور به بیدار شدن و پردازش بسته می‌کردند. در <strong>IPv6 مفهومی به نام Broadcast اصلاً وجود ندارد!</strong> جای آن را ارسال دقیق و هدفمند <strong>Multicast</strong> گرفته است.</li>
+<li><strong>حذف نیاز به NAT و CGNAT (بازگشت معماری اصیل End-to-End):</strong> چون به هر خانه در دنیا نه یک IP، بلکه یک پیشوند کامل <code>/56</code> یا <code>/64</code> (با میلیاردها میلیارد ظرفیت!) داده می‌شود، دیگر نیازی به NAT، جداول سنگین ترجمه‌ی پورت در روتر مخابرات و دردسرهای Port Forwarding نیست. هر سرور یا دستگاهی می‌تواند آدرس مستقیم جهانی داشته باشد (و وظیفه‌ی مسدود کردن دسترسی‌های ناخواسته از اینترنت را <strong>فایروال Stateful</strong> روی روتر انجام می‌دهد، نه NAT!).</li>
+<li><strong>ساده‌سازی هدر به ۴۰ بایت ثابت و حذف Fragmentation در روترهای میانی:</strong> هدر IPv4 پر از فیلدهای قدیمی و متغیر (۱۲ تا ۱۴ فیلد) بود و روتر در هر قدم مجبور بود <code>Header Checksum</code> را دوباره حساب کند و اگر بسته‌ای برای لینک بعدی بزرگ بود، خودش بسته را تکه‌تکه (<code>Fragment</code>) کند که CPU روترها را می‌بلعید. در IPv6 هدر به یک قالب فوق‌العاده تمیز و ثابتِ <strong>۴۰ بایتی (فقط ۸ فیلد)</strong> کاهش یافت، <code>Checksum</code> از لایه ۳ حذف شد (چون هم لایه ۲ اترنت با FCS و هم لایه ۴ TCP/UDP خودشان خطایابی کامل دارند!) و <strong>روترهای میانی دیگر هرگز بسته را تکهتکه نمی‌کنند</strong>؛ اگر بسته‌ای از <code>MTU</code> لینک بزرگ‌تر باشد، روتر پیام ICMPv6 <code>Packet Too Big</code> به فرستنده می‌دهد تا خودِ فرستنده اندازه‌ی بسته را تنظیم کند (<strong>Path MTU Discovery</strong>).</li>
+</ol>
+<hr />
+<h2 id="۵۲-مبنای-۱۶-hexadecimal-ساختار-۸-بلاکی-و-دو-قانون-طلایی-خلاصهنویسی">۵.۲ مبنای ۱۶ (Hexadecimal)، ساختار ۸ بلاکی و دو قانون طلایی خلاصه‌نویسی</h2>
+<p>چرا IPv6 را مثل IPv4 با اعداد دسیمال و نقطه ننوشتند؟ چون اگر ۱۲۸ بیت را ۸ بیت به ۸ بیت دسیمال می‌نوشتیم، یک رشته‌ی ۱۶ تایی خسته‌کننده مثل <code>32.1.13.184.0.0.0.0.0.0.0.0.0.20.0.1</code> می‌شد! برای کوتاه و خوانا شدن آدرس، مهندسان سراغ <strong>مبنای ۱۶ (Hexadecimal)</strong> رفتند.</p>
+<h3 id="پیشنیاز-۱-دقیقهای-الفبای-مبنای-۱۶">پیش‌نیاز ۱ دقیقه‌ای: الفبای مبنای ۱۶</h3>
+<p>در مبنای ۱۰ ده رقم (<code>0</code> تا <code>9</code>) داریم. در مبنای ۱۶، شانزده نماد داریم: از <code>0</code> تا <code>9</code> دقیقاً مثل همیشه است، و برای اعداد ۱۰ تا ۱۵ به ترتیب از ۶ حرف اول انگلیسی یعنی <strong><code>a, b, c, d, e, f</code></strong> استفاده می‌کنیم (طبق استاندارد RFC 5952 نوشتن با حروف کوچک مثل <code>db8</code> رسمی‌تر و توصیه‌شده است، هرچند <code>DB8</code> هم همان معنی را می‌دهد):</p>
 <table>
 <thead>
 <tr>
-<th>هگزادسیمال</th>
-<th style="text-align: right;">0</th>
-<th style="text-align: right;">1</th>
-<th style="text-align: right;">2</th>
-<th style="text-align: right;">3</th>
-<th style="text-align: right;">4</th>
-<th style="text-align: right;">5</th>
-<th style="text-align: right;">6</th>
-<th style="text-align: right;">7</th>
-<th style="text-align: right;">8</th>
-<th style="text-align: right;">9</th>
-<th style="text-align: right;"><strong>A</strong></th>
-<th style="text-align: right;"><strong>B</strong></th>
-<th style="text-align: right;"><strong>C</strong></th>
-<th style="text-align: right;"><strong>D</strong></th>
-<th style="text-align: right;"><strong>E</strong></th>
-<th style="text-align: right;"><strong>F</strong></th>
+<th>رقم هگزادسیمال</th>
+<th style="text-align: right;"><code>0</code></th>
+<th style="text-align: right;"><code>1</code></th>
+<th style="text-align: right;"><code>2</code></th>
+<th style="text-align: right;"><code>3</code></th>
+<th style="text-align: right;"><code>4</code></th>
+<th style="text-align: right;"><code>5</code></th>
+<th style="text-align: right;"><code>6</code></th>
+<th style="text-align: right;"><code>7</code></th>
+<th style="text-align: right;"><code>8</code></th>
+<th style="text-align: right;"><code>9</code></th>
+<th style="text-align: right;"><strong><code>a</code></strong></th>
+<th style="text-align: right;"><strong><code>b</code></strong></th>
+<th style="text-align: right;"><strong><code>c</code></strong></th>
+<th style="text-align: right;"><strong><code>d</code></strong></th>
+<th style="text-align: right;"><strong><code>e</code></strong></th>
+<th style="text-align: right;"><strong><code>f</code></strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>دسیمال</strong></td>
+<td><strong>ارزش دسیمال</strong></td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">2</td>
@@ -165,15 +189,15 @@
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">9</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">14</td>
-<td style="text-align: right;">15</td>
+<td style="text-align: right;"><strong>10</strong></td>
+<td style="text-align: right;"><strong>11</strong></td>
+<td style="text-align: right;"><strong>12</strong></td>
+<td style="text-align: right;"><strong>13</strong></td>
+<td style="text-align: right;"><strong>14</strong></td>
+<td style="text-align: right;"><strong>15</strong></td>
 </tr>
 <tr>
-<td><strong>۴ بیت دودویی</strong></td>
+<td><strong>معادل ۴ بیت باینری</strong></td>
 <td style="text-align: right;"><code>0000</code></td>
 <td style="text-align: right;"><code>0001</code></td>
 <td style="text-align: right;"><code>0010</code></td>
@@ -193,164 +217,439 @@
 </tr>
 </tbody>
 </table>
+<p>این رابطه را مثل نام خودتان به خاطر بسپارید:</p>
+<ul>
+<li>هر <strong>۱ رقم هگزادسیمال</strong> = دقیقاً <strong>۴ بیت</strong> باینری (مثلاً <code>f</code> = <code>1111</code> و <code>0</code> = <code>0000</code>).</li>
+<li>هر <strong>بلاک ۴ رقمی (Hextet / Quartet)</strong> = $4 \times 4 = \mathbf{16}$ <strong>بیت</strong>.</li>
+<li>یک آدرس کامل IPv6 از <strong>۸ بلاک ۱۶ بیتی</strong> تشکیل شده که با علامت دونقطه (<code>:</code>) از هم جدا می‌شوند ($8 \times 16 = \mathbf{128}$ <strong>بیت</strong>!):</li>
+</ul>
+<pre><code class="language-text">  2001 : 0db8 : 0000 : 0000 : 0000 : 0000 : 0014 : 0001
+ |____| |____| |____| |____| |____| |____| |____| |____|
+ 16-bit 16-bit 16-bit 16-bit 16-bit 16-bit 16-bit 16-bit  (جمعاً 8 بلاک = 128 بیت)
+</code></pre>
+<h3 id="دو-قانون-استاندارد-خلاصهنویسی-ipv6-rfc-5952-تلههای-امتحانی">دو قانون استاندارد خلاصه‌نویسی IPv6 (<code>RFC 5952</code>) + تله‌های امتحانی!</h3>
+<p>از آنجا که فضای IPv6 بسیار وسیع است، در اغلب آدرس‌های واقعی انبوهی از رقم‌های <code>0</code> کنار هم دیده می‌شوند. استاندارد جهانی به ما اجازه می‌دهد با <strong>۲ قانون ساده</strong> آدرس‌های طولانی را فوق‌العاده کوتاه و خوش‌دست کنیم:</p>
+<h4 id="قانون-۱-حذف-صفرهای-ابتدایی-سمت-چپ-leading-zeros-در-داخل-هر-بلاک">قانون ۱ — حذف صفرهای ابتداییِ سمت چپ (<code>Leading Zeros</code>) در داخل هر بلاک:</h4>
+<p>درست همان‌طور که در ریاضی روزمره به جای نوشتن پلاک <code>0014</code> می‌نویسیم <code>14</code>، در هر بلاک ۴ رقمی هم می‌توانید تمام صفرهای <strong>سمت چپ</strong> را پاک کنید (و اگر کل بلاک <code>0000</code> بود، در این مرحله یک <code>0</code> تکی از آن باقی می‌ماند):</p>
+<ul>
+<li><code>0db8</code> ⟶ <strong><code>db8</code></strong></li>
+<li><code>0014</code> ⟶ <strong><code>14</code></strong></li>
+<li><code>0001</code> ⟶ <strong><code>1</code></strong></li>
+<li><code>0000</code> ⟶ <strong><code>0</code></strong></li>
+<li><code>0a00</code> ⟶ <strong><code>a00</code></strong> <em>(صفر چپ حذف شد، اما دو صفر سمت راست باید بمانند!)</em></li>
+</ul>
 <blockquote>
-<p><strong>نکته‌ی طلایی:</strong> هر <strong>یک رقم هگزادسیمال</strong> دقیقاً برابر <strong>۴ بیت</strong> است!</p>
+<p>[!CAUTION]
+<strong>اشتباه مرگبار مبتدی‌ها:</strong> هرگز صفرهای سمت راست (<code>Trailing Zeros</code>) را حذف نکنید! همان‌طور که در پولِ تومان حذف صفر سمت راستِ <code>1000</code> تومان آن را تبدیل به <code>1</code> تومان می‌کند، در هگزادسیمال هم <code>0a00</code> برابر <code>2560</code> است ولی اگر صفرهای راستش را پاک کنید و بنویسید <code>a</code>، عدد را تبدیل به <code>10</code> کرده‌اید که یک آدرس کاملاً متفاوت است!</p>
 </blockquote>
-<hr />
-<h2 id="۵۲-ساختار-۱۲۸-بیتی-ipv6-و-دو-قانون-خلاصهنویسی">۵.۲ ساختار ۱۲۸ بیتی IPv6 و دو قانون خلاصه‌نویسی</h2>
-<p>یک آدرس <strong>IPv6</strong> دقیقاً <strong>۱۲۸ بیت</strong> است ($2^{128} \approx 3.4 \times 10^{38}$ — یعنی آن‌قدر زیاد که به هر دانه شن روی زمین میلیون‌ها IP می‌رسد!).</p>
+<h4 id="قانون-۲-جایگزینی-طولانیترین-زنجیرهی-بلاکهای-تمام-صفر-با-فقط-یکبار">قانون ۲ — جایگزینی طولانی‌ترین زنجیره‌ی بلاک‌های تمام-صفر با <code>::</code> (فقط یک‌بار!):</h4>
+<p>اگر دو یا چند بلاکِ تماماً صفر (<code>:0:0:...</code>) پشت‌سرهم قرار گرفته باشند، می‌توانید کل آن زنجیره را حذف کرده و فقط یک علامت دو-دونقطه (<strong><code>::</code></strong>) بگذارید!</p>
 <ul>
-<li>به <strong>۸ بلاک (Hextet) ۱۶ بیتی</strong> تقسیم می‌شود (هر بلاک = ۴ رقم هگزادسیمال) و با دونقطه (<code>:</code>) جدا می‌شوند:
-  <code>2001:0db8:0000:0000:0000:0000:0014:0001</code></li>
+<li>مثال روی آدرس بالا:</li>
+<li>کامل: <code>2001:0db8:0000:0000:0000:0000:0014:0001</code></li>
+<li>پس از قانون ۱: <code>2001:db8:0:0:0:0:14:1</code></li>
+<li>پس از قانون ۲: <strong><code>2001:db8::14:1</code></strong> (چقدر کوتاه و زیبا شد!)</li>
 </ul>
-<h3 id="دو-قانون-استاندارد-خلاصهنویسی-rfc-5952">دو قانون استاندارد خلاصه‌نویسی (RFC 5952)</h3>
+<h4 id="سه-ظرافت-طلایی-استاندارد-rfc-5952-سؤالات-قطعی-آزمون-و-مصاحبه">سه ظرافت طلایی استاندارد <code>RFC 5952</code> (سؤالات قطعی آزمون و مصاحبه!)</h4>
 <ol>
-<li><strong>قانون ۱ — حذف صفرهای سمت چپ (Leading Zeros) در هر بلاک:</strong>
-   - <code>0db8</code> ⟶ <code>db8</code> | <code>0014</code> ⟶ <code>14</code> | <code>0000</code> ⟶ <code>0</code>
-   - ⚠️ <strong>هشدار مبتدی‌ها:</strong> هرگز صفرهای سمت راست (انتهایی) را حذف نکنید! <code>0010</code> می‌شود <code>10</code>، نه <code>1</code>!</li>
-<li><strong>قانون ۲ — تبدیل طولانی‌ترین رشته‌ی متوالی از بلاک‌های صفر به <code>::</code> (فقط یک‌بار در کل آدرس!):</strong>
-   - <code>2001:db8:0:0:0:0:14:1</code> ⟶ <strong><code>2001:db8::14:1</code></strong>
-   - اگر دو گروه صفر با طول برابر داشتید، اولی از سمت چپ به <code>::</code> تبدیل می‌شود.</li>
+<li><strong>چرا فقط یک‌بار در کل آدرس اجازه‌ی استفاده از <code>::</code> را داریم؟</strong>
+   تصور کنید کسی به شما آدرس غلطِ <code>2001::db8::1</code> را بدهد! شما ۳ بلاک می‌بینید (<code>2001</code>، <code>db8</code>، <code>1</code>) و می‌دانید یک آدرس IPv6 باید ۸ بلاک باشد، پس ۵ بلاکِ <code>0000</code> حذف شده است. اما آیا <code>::</code> اولی نماینده‌ی ۱ بلاک صفر است و دومی ۴ بلاک؟ یا اولی ۲ بلاک و دومی ۳ بلاک؟ یا اولی ۴ بلاک و دومی ۱ بلاک؟ <strong>کامپیوتر به ابهام ریاضی می‌خورد و نمی‌تواند آدرس ۱۲۸ بیتی اصلی را بازسازی کند!</strong> به همین دلیل نوشتن دو تا <code>::</code> در یک آدرس خطای نحوی (<code>Syntax Error</code>) است و اگر دو تکه صفر جداگانه در آدرس داشتید، <strong>طولانی‌ترین زنجیره</strong> را تبدیل به <code>::</code> می‌کنید و زنجیره‌ی کوتاه‌تر را به شکل <code>:0:0:</code> نگه می‌دارید.</li>
+<li><strong>اگر دو زنجیره‌ی صفرِ جداگانه دقیقاً هم‌طول بودند چه؟</strong>
+   مثلاً در <code>2001:0db8:0000:0000:00a0:0000:0000:0005</code> هم در بلاک ۳-۴ دو تا صفر داریم و هم در بلاک ۶-۷ دو تا صفر داریم! طبق قانون استاندارد <code>RFC 5952</code>، در حالت تساوی <strong>همیشه زنجیره‌ی اول از سمت چپ</strong> به <code>::</code> تبدیل می‌شود: <strong><code>2001:db8::a0:0:0:5</code></strong>.</li>
+<li><strong>اگر فقط یک بلاک تکی <code>0000</code> وسط آدرس بود چه؟</strong>
+   مثلاً در <code>2001:0db8:0000:1111:2222:3333:4444:5555</code> فقط یک بلاک صفر تکی داریم. طبق استاندارد رسمی <code>RFC 5952</code>، علامت <code>::</code> برای یک بلاک صفر تکی به کار نمی‌رود و فرم استاندارد آن <strong><code>2001:db8:0:1111:2222:3333:4444:5555</code></strong> است!</li>
 </ol>
-<h3 id="چطور-یک-آدرس-خلاصهشده-را-دوباره-کامل-expand-کنیم">چطور یک آدرس خلاصه‌شده را دوباره کامل (Expand) کنیم؟</h3>
-<p>بشمارید چند بلاک می‌بینید؛ کمبودش تا <strong>۸ بلاک</strong> دقیقاً تعداد <code>0000</code>هایی است که داخل <code>::</code> پنهان شده‌اند!</p>
-<ul>
-<li>مثال: <code>fd00:1010:20::1</code> دارای ۴ بلاک قابل مشاهده است ← پس <code>::</code> برابر ۴ بلاک <code>0000</code> است:
-  <code>fd00:1010:0020:0000:0000:0000:0000:0001</code></li>
-</ul>
-<hr />
-<h2 id="۵۳-پیشوند-64-و-انواع-آدرس-در-ipv6">۵.۳ پیشوند <code>/64</code> و انواع آدرس در IPv6</h2>
-<p>در IPv6 تقریباً تمام شبکه‌های محلی (LAN) پیشوند استاندارد <strong><code>/64</code></strong> دارند:</p>
-<ul>
-<li><strong>۶۴ بیت اول (۴ بلاک اول):</strong> شناسه‌ی شبکه (<strong>Network Prefix</strong> — در Global Unicast شامل <code>48</code> بیت Global Routing Prefix + <strong><code>16</code> بیت Subnet ID</strong>).</li>
-<li><strong>۶۴ بیت دوم (۴ بلاک آخر):</strong> شناسه‌ی دستگاه (<strong>Interface ID</strong>).</li>
-</ul>
+<h3 id="۴-مثال-تمرینی-سریع-خلاصهسازی-و-باز-کردن-دوباره-expand">۴ مثال تمرینی سریع (خلاصه‌سازی و باز کردن دوباره / Expand)</h3>
 <table>
 <thead>
 <tr>
-<th>نوع آدرس</th>
-<th>پیشوند</th>
-<th>معادل IPv4</th>
-<th>ویژگی کلیدی</th>
+<th>آدرس اصلی (یا خلاصه‌شده)</th>
+<th>عملیات</th>
+<th>نتیجه‌ی استاندارد و توضیح فنی</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Global Unicast (GUA)</strong></td>
-<td><code>2000::/3</code> (معمولاً با <code>2</code> یا <code>3</code> شروع می‌شود)</td>
+<td><code>fe80:0000:0000:0000:0250:56ff:fe12:3400</code></td>
+<td>خلاصه‌سازی</td>
+<td><strong><code>fe80::250:56ff:fe12:3400</code></strong> (سه بلاک صفر به <code>::</code> تبدیل شد؛ دو صفر آخرِ <code>3400</code> حفظ شد!)</td>
+</tr>
+<tr>
+<td><code>0000:0000:0000:0000:0000:0000:0000:0001</code></td>
+<td>خلاصه‌سازی</td>
+<td><strong><code>::1</code></strong> (هفت بلاک اول صفر است ⟵ آدرس معروف Loopback در IPv6!)</td>
+</tr>
+<tr>
+<td><code>0000:0000:0000:0000:0000:0000:0000:0000</code></td>
+<td>خلاصه‌سازی</td>
+<td><strong><code>::</code></strong> (هر هشت بلاک صفر است ⟵ آدرس Unspecified معادل <code>0.0.0.0</code>)</td>
+</tr>
+<tr>
+<td><code>fd00:1010:50::35</code></td>
+<td>باز کردن (<code>Expand</code>)</td>
+<td>۴ بلاک می‌بینیم (<code>fd00</code>، <code>1010</code>، <code>50</code>، <code>35</code>)؛ تا ۸ بلاک <strong>۴ بلاک کم داریم</strong> ⟵ <strong><code>fd00:1010:0050:0000:0000:0000:0000:0035</code></strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="۵۳-قانون-پیشوند-64-و-کالبدشکافی-انواع-آدرس-ipv6-با-تشبیههای-ملموس">۵.۳ قانون پیشوند <code>/64</code> و کالبدشکافی انواع آدرس IPv6 با تشبیه‌های ملموس</h2>
+<p>در فصل ۴ دیدیم که در IPv4 مدام سرِ <code>/26</code>، <code>/27</code> و <code>/28</code> چانه می‌زدیم تا آدرس کم نیاوریم. اما در IPv6 آن‌قدر آدرس زیاد است که یک استاندارد جهانی واحد برای تقریباً تمام شبکه‌های محلی (LAN / VLAN / Wi-Fi) تعریف شده است: <strong>همیشه پیشوند <code>/64</code> است!</strong> یعنی آدرس ۱۲۸ بیتی دقیقاً از وسط به دو نیمه‌ی ۶۴ بیتی تقسیم می‌شود:</p>
+<pre><code class="language-text">|&lt;-------------- 64 bits: Network Prefix -------------&gt;|&lt;--- 64 bits: Interface ID ---&gt;|
+|&lt;-- 48 bits: Global Routing Prefix --&gt;|&lt;16b: SubnetID&gt;|                               |
+       2001 : 0db8 : 85a3              :     0020      :   0250 : 56ff : fe12 : 3456
+</code></pre>
+<p>ببینید چقدر لذت‌بخش است: وقتی یک سرویس‌دهنده‌ی اینترنت (ISP) به شرکت شما یک بلوک استاندارد <strong><code>/48</code></strong> می‌دهد، بلاک چهارم آدرس (۱۶ بیت کامل = ۴ رقم هگزادسیمال از <code>0000</code> تا <code>ffff</code>) یکجا مال شماست تا با آن <strong><code>Subnet ID</code></strong> بسازید! می‌دانید با ۱۶ بیت چند زیرشبکه (VLAN) می‌توانید بسازید؟ $2^{16} = \mathbf{65,536}$ <strong>زیرشبکه‌ی مجزا</strong>، که هر کدام از آن ۶۵ هزار زیرشبکه خودش ظرفیت $2^{64}$ (۱۸ میلیارد میلیارد!) دستگاه را دارد! و بهترین بخش ماجرا؟ می‌توانید شماره‌ی VLAN را عیناً در بلاک چهارم بنویسید (<code>VLAN 10</code> بشود <code>:10::/64</code>، <code>VLAN 20</code> بشود <code>:20::/64</code>) بدون هیچ جمع و تفریق دودویی!</p>
+<p><em>(نکته‌ی ظریف دیتاسنتری: تنها جایی که در IPv6 معمولاً به جای <code>/64</code> از پیشوند باریک <strong><code>/126</code></strong> یا <strong><code>/127</code></strong> طبق RFC 6164 استفاده می‌کنند، لینک‌های نقطه‌به‌نقطه‌ی دو نفره بین دو روتر است — مثل لینک WAN تهران و شیراز در NovaTech یعنی <code>fd00:1010:ff00::/126</code> — تا مهاجم نتواند با ارسال بسته به میلیاردها آدرس خالی وسط لینک، جدول Neighbor کش روتر را پر کند!)</em></p>
+<h3 id="چرا-کارت-شبکهی-من-در-ipv6-همزمان-چند-آدرس-مختلف-دارد">چرا کارت شبکه‌ی من در IPv6 هم‌زمان چند آدرس مختلف دارد؟!</h3>
+<p>در IPv4 عادت داشتیم هر کارت شبکه فقط یک IP داشته باشد. اما در IPv6 کاملاً طبیعی و ضروری است که یک کارت شبکه هم‌زمان ۲، ۳ یا ۴ آدرس IPv6 مختلف با نقش‌های متفاوت داشته باشد! بیایید انواع آدرس‌های IPv6 را با تشبیه‌های واقعی روزمره برای همیشه یاد بگیریم:</p>
+<h4 id="۱-آدرس-global-unicast-gua-پیشوند-20003-شروع-با-رقم-2-یا-3">۱. آدرس <code>Global Unicast (GUA)</code> — پیشوند <code>2000::/3</code> (شروع با رقم <code>2</code> یا <code>3</code>)</h4>
+<ul>
+<li><strong>تشبیه ملموس:</strong> <strong>شماره موبایل بین‌المللی شما (<code>+98-912-...</code>)!</strong></li>
+<li>هر کجای کره زمین کسی این شماره را بگیرد، مستقیم به گوشی یا سرور شما زنگ می‌خورد. این آدرس معادل <strong>Public IP</strong> در IPv4 است و در کل اینترنت جهانی یکتا و قابل مسیریابی است. از آنجا که فعلاً بلوک <code>2000::/3</code> آزاد شده، تقریباً هر آدرس اینترنتی واقعی IPv6 که در دنیا می‌بینید (مثل سرورهای گوگل <code>2a00:1450:...</code> یا کلودفلر <code>2606:4700:...</code>) با رقم <strong><code>2</code></strong> یا <strong><code>3</code></strong> شروع می‌شود.</li>
+</ul>
+<h4 id="۲-آدرس-unique-local-ula-پیشوند-fc007-در-عمل-همیشه-fd008">۲. آدرس <code>Unique Local (ULA)</code> — پیشوند <code>fc00::/7</code> (در عمل همیشه <code>fd00::/8</code>)</h4>
+<ul>
+<li><strong>تشبیه ملموس:</strong> <strong>شماره تلفن داخلی سانترال شرکت (مثلاً داخلی <code>2040</code>)!</strong></li>
+<li>داخل تمام ساختمان‌ها، طبقات و شعبه‌های شرکت (مثلاً بین دفتر تهران و شعبه‌ی شیراز NovaTech از طریق تونل VPN) کاملاً مسیریابی می‌شود و همه به آن زنگ می‌زنند، اما از مخابرات بیرون کسی نمی‌تواند مستقیم داخلی <code>2040</code> شما را بگیرد و در اینترنت عمومی روت نمی‌شود! این آدرس معادل مدرن <strong>Private IP (<code>RFC 1918</code>)</strong> است.</li>
+<li><strong>برتری بزرگ ULA نسبت به <code>192.168.1.x</code>:</strong> طبق استاندارد <code>RFC 4193</code>، بعد از <code>fd</code> باید ۴۰ بیت عدد تصادفی (<code>Global ID</code>) بگذارید (مثلاً <code>fd8a:4c21:9b00::/48</code>). این باعث می‌شود اگر فردا شرکت شما یک شرکت دیگر را بخرد و بخواهید شبکه‌ی دو شرکت را با VPN به هم وصل کنید، برخلاف IPv4 (که هر دو شرکت <code>192.168.1.0/24</code> گذاشته بودند و شبکه فلج می‌شد!) احتمال تصادم آدرس‌های دو شرکت عملاً نزدیک به صفر باشد!</li>
+</ul>
+<h4 id="۳-آدرس-link-local-lla-پیشوند-fe8010-در-عمل-fe8064">۳. آدرس <code>Link-Local (LLA)</code> — پیشوند <code>fe80::/10</code> (در عمل <code>fe80::/64</code>)</h4>
+<ul>
+<li><strong>تشبیه ملموس:</strong> <strong>صحبت کردن رو-در-رو با همکارتان در داخل یک اتاق دربسته!</strong></li>
+<li>صدای شما را تمام کسانی که داخل همین اتاق (همان VLAN / سوییچ لایه ۲) نشسته‌اند واضح می‌شنوند، اما <strong>صدای شما هرگز از درِ اتاق (روتر) به اتاق بغلی عبور نمی‌کند!</strong></li>
+<li><strong>چرا در خروجی <code>ip a</code> یا <code>ipconfig</code> همیشه یک آدرس <code>fe80::...</code> می‌بینیم؟</strong> در IPv4 آدرس APIPA (<code>169.254.x.x</code>) نشانه‌ی خرابی و نرسیدن به DHCP بود؛ <strong>اما در IPv6 داشتن آدرس Link-Local روی تک‌تک اینترفیس‌های فعال کاملاً اجباری و حیاتی است!</strong> حتی اگر سرور شما ۱۰ تا آدرس جهانی GUA هم داشته باشد، باز هم آدرس <code>fe80::</code> خودش را حفظ می‌کند.</li>
+<li><strong>راز شگفت‌انگیز مهندسی که مبتدی‌ها را شوکه می‌کند:</strong> اگر روی کامپیوتر خودتان جدول مسیریابی IPv6 را باز کنید، می‌بینید آدرس <strong>Default Gateway</strong> شما اصلاً یک IP جهانی نیست، بلکه آدرس <strong><code>fe80::...</code> پورت روتر</strong> است! حتی پروتکل‌های مسیریابی حرفه‌ای مثل <strong>OSPFv3</strong> و <strong>BGP</strong> هم جدولشان را روی همین آدرس <code>fe80::</code> همسایه می‌بندند! چرا؟ چون برای اینکه شما بسته را به دستِ روترِ داخل اتاق خودتان بدهید، فقط کافی است او را در همین اتاق صدا بزنید؛ این کار باعث می‌شود اگر فردا ISP پیشوند جهانی شرکت را عوض کند، ارتباط با Default Gateway هیچ لحظه‌ای قطع نشود!</li>
+<li><strong>نکته‌ی عملی <code>Zone ID</code> (<code>%eth0</code>):</strong> چون هم کارت شبکه‌ی کابلی شما (<code>eth0</code>) و هم کارت وای‌فای شما (<code>wlan0</code>) هر دو در شبکه‌ی<code>fe80::/64</code> قرار دارند، اگر بنویسید <code>ping fe80::1</code>، سیستم‌عامل گیج می‌شود که از درِ کدام اتاق صدا بزند! به همین دلیل برای پینگ گرفتن به آدرس Link-Local باید نام کارت شبکه را با علامت درصد ته آن بچسبانید: در لینوکس <code>ping fe80::1%eth0</code> و در ویندوز مثلاً <code>ping fe80::1%12</code>.</li>
+</ul>
+<h4 id="۴-آدرس-multicast-ff008-و-جادوی-solicited-node-multicast-خداحافظ-arp-پرسرصدا">۴. آدرس <code>Multicast</code> (<code>ff00::/8</code>) و جادوی <code>Solicited-Node Multicast</code> (خداحافظ ARP پرسرصدا!)</h4>
+<p>گفتیم در IPv6 دیگر Broadcast نداریم. به جای آن هر آدرسی که با <strong><code>ff</code></strong> شروع شود یک گروه Multicast است:</p>
+<ul>
+<li><strong><code>ff02::1</code> (گروه همه‌ی گره‌ها — All Nodes در همین لینک):</strong> معادل کنترل‌شده‌ی برادکست محلی؛ همه‌ی کامپیوترها و روترهای داخل همان VLAN به آن گوش می‌دهند.</li>
+<li><strong><code>ff02::2</code> (گروه همه‌ی روترها — All Routers در همین لینک):</strong> هیچ کامپیوتر عادی‌ای عضو این گروه نیست! فقط روترهای حاضر در این VLAN به آن گوش می‌دهند. وقتی لپ‌تاپ شما روشن می‌شود، به جای مزاحمت برای ۲۰۰ کارمند دیگر، مستقیم رو به <code>ff02::2</code> می‌گوید: <em>«روتر عزیز، پیشوند شبکه چیست؟»</em></li>
+<li><strong>شاهکار مهندسی <code>Solicited-Node Multicast</code> (<code>ff02::1:ffXX:XXXX</code>):</strong>
+  بیایید ببینیم چطور IPv6 بدون ARPِ پرسرصدا، مک‌آدرس همسایه را پیدا می‌کند! در IPv4 وقتی کامپیوتر علی دنبال مک‌آدرس کامپیوتر سارا بود، یک فریم ARP Broadcast به همه‌ی ۲۰۰ کامپیوتر داخل VLAN می‌فرستاد و ۱۹۹ کامپیوتر بی‌گناه مجبور بودند بسته را تا CPU ببرند و دور بریزند!
+  در IPv6 قانون بسیار هوشمندانه‌ای وضع شد: هر دستگاهی به‌محض اینکه یک آدرس Unicast می‌گیرد (مثلاً سارا آدرس <code>fd00:1010:20::abcd:1234</code> را گرفته)، <strong>۶ رقم هگز آخر (۲۴ بیت آخر)</strong> آدرسش یعنی <strong><code>cd:1234</code></strong> را برمی‌دارد، به انتهای پیشوند ثابت <code>ff02::1:ff</code> می‌چسباند و عضو صندوق پستی اختصاصی <strong><code>ff02::1:ffcd:1234</code></strong> می‌شود (که مک‌آدرس لایه ۲ متناظر خودش <code>33:33:ff:cd:12:34</code> را در فیلتر سخت‌افزاری کارت شبکه‌ی سارا ثبت می‌کند).
+  حالا وقتی علی می‌خواهد به سارا (<code>fd00:1010:20::abcd:1234</code>) بسته بفرستد و مک‌آدرس سارا را ندارد، علی هم ۶ رقم آخر IP سارا را نگاه می‌کند و فقط درِ صندوق <strong><code>ff02::1:ffcd:1234</code></strong> را می‌زند! کارت شبکه‌ی ۱۹۹ کارمند دیگر در همان لایه‌ی سخت‌افزاری می‌بینند عضو این صندوق نیستند و اصلاً CPU کامپیوتر یا گوشی‌شان را بیدار نمی‌کنند؛ فقط کارت شبکه‌ی سارا بیدار می‌شود و مک‌آدرسش را جواب می‌دهد!</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>نوع آدرس IPv6</th>
+<th>پیشوند استاندارد</th>
+<th>محدوده‌ی عبور از روتر؟</th>
+<th>معادل مفهومی در IPv4</th>
+<th>مثال واقعی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Global Unicast (<code>GUA</code>)</strong></td>
+<td><code>2000::/3</code></td>
+<td>بله (در کل اینترنت جهانی)</td>
 <td>Public IP</td>
-<td>یکتا و قابل مسیریابی در کل اینترنت</td>
+<td><code>2001:db8:1010:20::10/64</code></td>
 </tr>
 <tr>
-<td><strong>Unique Local (ULA)</strong></td>
-<td><code>fc00::/7</code> (در عمل <strong><code>fd00::/8</code></strong>)</td>
+<td><strong>Unique Local (<code>ULA</code>)</strong></td>
+<td><code>fc00::/7</code> (<code>fd00::/8</code>)</td>
+<td>بله (فقط داخل سازمان/VPN)</td>
 <td>Private IP (RFC 1918)</td>
-<td>مخصوص شبکه‌های داخلی شرکت‌ها؛ در اینترنت روت نمی‌شود</td>
+<td><code>fd00:1010:20::10/64</code></td>
 </tr>
 <tr>
-<td><strong>Link-Local</strong></td>
-<td><strong><code>fe80::/10</code></strong></td>
-<td>شبیه APIPA (<code>169.254/16</code>)</td>
-<td>روی <strong>هر اینترفیس فعال IPv6 اجباری</strong> و خودکار ساخته می‌شود؛ از روتر عبور نمی‌کند و برای کشف همسایه و Gateway حیاتی است</td>
-</tr>
-<tr>
-<td><strong>Loopback</strong></td>
-<td><strong><code>::1/128</code></strong></td>
-<td><code>127.0.0.1</code></td>
-<td>تست پشته‌ی IPv6 خود سیستم (<code>ping ::1</code>)</td>
-</tr>
-<tr>
-<td><strong>Unspecified</strong></td>
-<td><strong><code>::/128</code></strong></td>
-<td><code>0.0.0.0</code></td>
-<td>یعنی هنوز IP ندارد (و <code>::/0</code> برابر Default Route است)</td>
+<td><strong>Link-Local (<code>LLA</code>)</strong></td>
+<td><code>fe80::/10</code></td>
+<td><strong>خیر! هرگز از روتر رد نمی‌شود</strong></td>
+<td>شبیه APIPA اما اجباری و حیاتی</td>
+<td><code>fe80::250:56ff:fe12:3456/64</code></td>
 </tr>
 <tr>
 <td><strong>Multicast</strong></td>
-<td><strong><code>ff00::/8</code></strong></td>
-<td><code>224.0.0.0/4</code></td>
-<td>جایگزین کامل Broadcast (<code>ff02::1</code> همه‌ی نودها، <code>ff02::2</code> همه‌ی روترها)</td>
+<td><code>ff00::/8</code></td>
+<td>بسته به رقم چهارم (<code>ff02</code> محلی است)</td>
+<td>Multicast + جایگزین Broadcast</td>
+<td><code>ff02::1</code>، <code>ff02::2</code></td>
 </tr>
 <tr>
-<td><strong>Anycast</strong></td>
-<td>از فضای Unicast</td>
-<td>Anycast</td>
-<td>یک آدرس روی چند سرور؛ بسته به نزدیک‌ترین سرور تحویل داده می‌شود</td>
+<td><strong>Loopback</strong></td>
+<td><code>::1/128</code></td>
+<td>خیر (فقط داخل کرنل خود سیستم)</td>
+<td><code>127.0.0.1</code></td>
+<td><code>ping ::1</code></td>
+</tr>
+<tr>
+<td><strong>Unspecified / Default</strong></td>
+<td><code>::/128</code> و <code>::/0</code></td>
+<td>—</td>
+<td><code>0.0.0.0</code> و <code>0.0.0.0/0</code></td>
+<td>مسیر پیش‌فرض اینترنت <code>::/0</code></td>
+</tr>
+<tr>
+<td><strong>IPv4-Mapped</strong></td>
+<td><code>::ffff:0:0/96</code></td>
+<td>نمایش داخلی سوکت‌های دوگانه</td>
+<td>نمایش IPv4 در لاگ سرورهای IPv6</td>
+<td><code>::ffff:10.10.0.10</code> در لاگ Nginx</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="۵۴-پروتکل-ndp-محاسبهی-eui-64-و-رقابت-slaac-با-dhcpv6-پرچمهای-m-و-o">۵.۴ پروتکل <code>NDP</code>، محاسبه‌ی <code>EUI-64</code> و رقابت <code>SLAAC</code> با <code>DHCPv6</code> (پرچم‌های <code>M</code> و <code>O</code>)</h2>
+<p>در IPv4 مجموعه‌ای از پروتکل‌های تکه‌پاره داشتیم: ARP برای پیدا کردن مک‌آدرس، ICMP برای پینگ و خطا، و DHCP برای گرفتن IP و Gateway. در IPv6 یک پروتکل فوق‌العاده یکپارچه و تمیز روی بستر <strong>ICMPv6</strong> به نام <strong>NDP (Neighbor Discovery Protocol)</strong> ساخته شد که ۵ کار حیاتی را یک‌تنه انجام می‌دهد: پیدا کردن روتر، یاد گرفتن پیشوند <code>/64</code>، پیدا کردن مک‌آدرس همسایه‌ها (به جای ARP)، بررسی زنده بودن همسایه، و چک کردن تکراری نبودن آدرس (<strong><code>DAD</code> — Duplicate Address Detection</strong>)!</p>
+<h3 id="۱-چهار-پیام-طلایی-ndp-که-باید-مثل-داستان-فیلم-بشناسید">۱) چهار پیام طلایی NDP که باید مثل داستان فیلم بشناسید</h3>
+<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="sequence" role="graphics-document document" viewBox="-225 -10 1458.5 537" style="max-width: 1458.5px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="m_24b9ff07fa03"><g><rect class="actor actor-bottom" ry="3" rx="3" name="Srv" height="65" width="221" stroke="#666" fill="#eaeaea" y="451" x="962.5"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="483.5" x="1073"><tspan dy="-8" x="1073">"سرور یا همکار در همان VLAN</tspan></text><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="483.5" x="1073"><tspan dy="8" x="1073">(fd00:1010:20::50)"</tspan></text></g><g><rect class="actor actor-bottom" ry="3" rx="3" name="R" height="65" width="244" stroke="#666" fill="#eaeaea" y="451" x="668.5"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="483.5" x="790.5"><tspan dy="-8" x="790.5">"روتر شبکه (HQ-Core)</tspan></text><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="483.5" x="790.5"><tspan dy="8" x="790.5">(fe80::1 | fd00:1010:20::1/64)"</tspan></text></g><g><rect class="actor actor-bottom" ry="3" rx="3" name="PC" height="65" width="173" stroke="#666" fill="#eaeaea" y="451" x="0"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="483.5" x="86.5"><tspan dy="-8" x="86.5">"لپ‌تاپ تازه روشن‌شده</tspan></text><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="483.5" x="86.5"><tspan dy="8" x="86.5">(fe80::a1b2)"</tspan></text></g><g><line stroke="#999" stroke-width="0.5px" class="200" y2="451" x2="1073" y1="5" x1="1073" id="actor4"></line><g id="root-4"><rect class="actor actor-top" ry="3" rx="3" name="Srv" height="65" width="221" stroke="#666" fill="#eaeaea" y="0" x="962.5"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="32.5" x="1073"><tspan dy="-8" x="1073">"سرور یا همکار در همان VLAN</tspan></text><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="32.5" x="1073"><tspan dy="8" x="1073">(fd00:1010:20::50)"</tspan></text></g></g><g><line stroke="#999" stroke-width="0.5px" class="200" y2="451" x2="790.5" y1="5" x1="790.5" id="actor3"></line><g id="root-3"><rect class="actor actor-top" ry="3" rx="3" name="R" height="65" width="244" stroke="#666" fill="#eaeaea" y="0" x="668.5"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="32.5" x="790.5"><tspan dy="-8" x="790.5">"روتر شبکه (HQ-Core)</tspan></text><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="32.5" x="790.5"><tspan dy="8" x="790.5">(fe80::1 | fd00:1010:20::1/64)"</tspan></text></g></g><g><line stroke="#999" stroke-width="0.5px" class="200" y2="451" x2="86.5" y1="5" x1="86.5" id="actor2"></line><g id="root-2"><rect class="actor actor-top" ry="3" rx="3" name="PC" height="65" width="173" stroke="#666" fill="#eaeaea" y="0" x="0"></rect><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="32.5" x="86.5"><tspan dy="-8" x="86.5">"لپ‌تاپ تازه روشن‌شده</tspan></text><text style="text-anchor: middle; font-size: 16px; font-weight: 400;" class="actor" alignment-baseline="central" dominant-baseline="central" y="32.5" x="86.5"><tspan dy="8" x="86.5">(fe80::a1b2)"</tspan></text></g></g><style>#m_24b9ff07fa03{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#m_24b9ff07fa03 .error-icon{fill:#faf8ff;}#m_24b9ff07fa03 .error-text{fill:#050700;stroke:#050700;}#m_24b9ff07fa03 .edge-thickness-normal{stroke-width:2px;}#m_24b9ff07fa03 .edge-thickness-thick{stroke-width:3.5px;}#m_24b9ff07fa03 .edge-pattern-solid{stroke-dasharray:0;}#m_24b9ff07fa03 .edge-pattern-dashed{stroke-dasharray:3;}#m_24b9ff07fa03 .edge-pattern-dotted{stroke-dasharray:2;}#m_24b9ff07fa03 .marker{fill:#6c24cf;stroke:#6c24cf;}#m_24b9ff07fa03 .marker.cross{stroke:#6c24cf;}#m_24b9ff07fa03 svg{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#m_24b9ff07fa03 .actor{stroke:#8136e5;fill:#f3ecff;}#m_24b9ff07fa03 text.actor&gt;tspan{fill:#130829;stroke:none;}#m_24b9ff07fa03 .actor-line{stroke:grey;}#m_24b9ff07fa03 .messageLine0{stroke-width:1.5;stroke-dasharray:none;stroke:#130829;}#m_24b9ff07fa03 .messageLine1{stroke-width:1.5;stroke-dasharray:2,2;stroke:#130829;}#m_24b9ff07fa03 #arrowhead path{fill:#130829;stroke:#130829;}#m_24b9ff07fa03 .sequenceNumber{fill:#93db30;}#m_24b9ff07fa03 #sequencenumber{fill:#130829;}#m_24b9ff07fa03 #crosshead path{fill:#130829;stroke:#130829;}#m_24b9ff07fa03 .messageText{fill:#130829;stroke:none;}#m_24b9ff07fa03 .labelBox{stroke:#8136e5;fill:#f3ecff;}#m_24b9ff07fa03 .labelText,#m_24b9ff07fa03 .labelText&gt;tspan{fill:#130829;stroke:none;}#m_24b9ff07fa03 .loopText,#m_24b9ff07fa03 .loopText&gt;tspan{fill:#130829;stroke:none;}#m_24b9ff07fa03 .loopLine{stroke-width:2px;stroke-dasharray:2,2;stroke:#8136e5;fill:#8136e5;}#m_24b9ff07fa03 .note{stroke:hsl(52.6829268293, 60%, 73.9215686275%);fill:#fff5ad;}#m_24b9ff07fa03 .noteText,#m_24b9ff07fa03 .noteText&gt;tspan{fill:#333;stroke:none;}#m_24b9ff07fa03 .activation0{fill:#e8fbff;stroke:hsl(190.4347826087, 100%, 85.4901960784%);}#m_24b9ff07fa03 .activation1{fill:#e8fbff;stroke:hsl(190.4347826087, 100%, 85.4901960784%);}#m_24b9ff07fa03 .activation2{fill:#e8fbff;stroke:hsl(190.4347826087, 100%, 85.4901960784%);}#m_24b9ff07fa03 .actorPopupMenu{position:absolute;}#m_24b9ff07fa03 .actorPopupMenuPanel{position:absolute;fill:#f3ecff;box-shadow:0px 8px 16px 0px rgba(0,0,0,0.2);filter:drop-shadow(3px 5px 2px rgb(0 0 0 / 0.4));}#m_24b9ff07fa03 .actor-man line{stroke:#8136e5;fill:#f3ecff;}#m_24b9ff07fa03 .actor-man circle,#m_24b9ff07fa03 line{stroke:#8136e5;fill:#f3ecff;stroke-width:2px;}#m_24b9ff07fa03 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g></g><defs><symbol height="24" width="24" id="computer"><path d="M2 2v13h20v-13h-20zm18 11h-16v-9h16v9zm-10.228 6l.466-1h3.524l.467 1h-4.457zm14.228 3h-24l2-6h2.104l-1.33 4h18.45l-1.297-4h2.073l2 6zm-5-10h-14v-7h14v7z" transform="scale(.5)"></path></symbol></defs><defs><symbol clip-rule="evenodd" fill-rule="evenodd" id="database"><path d="M12.258.001l.256.004.255.005.253.008.251.01.249.012.247.015.246.016.242.019.241.02.239.023.236.024.233.027.231.028.229.031.225.032.223.034.22.036.217.038.214.04.211.041.208.043.205.045.201.046.198.048.194.05.191.051.187.053.183.054.18.056.175.057.172.059.168.06.163.061.16.063.155.064.15.066.074.033.073.033.071.034.07.034.069.035.068.035.067.035.066.035.064.036.064.036.062.036.06.036.06.037.058.037.058.037.055.038.055.038.053.038.052.038.051.039.05.039.048.039.047.039.045.04.044.04.043.04.041.04.04.041.039.041.037.041.036.041.034.041.033.042.032.042.03.042.029.042.027.042.026.043.024.043.023.043.021.043.02.043.018.044.017.043.015.044.013.044.012.044.011.045.009.044.007.045.006.045.004.045.002.045.001.045v17l-.001.045-.002.045-.004.045-.006.045-.007.045-.009.044-.011.045-.012.044-.013.044-.015.044-.017.043-.018.044-.02.043-.021.043-.023.043-.024.043-.026.043-.027.042-.029.042-.03.042-.032.042-.033.042-.034.041-.036.041-.037.041-.039.041-.04.041-.041.04-.043.04-.044.04-.045.04-.047.039-.048.039-.05.039-.051.039-.052.038-.053.038-.055.038-.055.038-.058.037-.058.037-.06.037-.06.036-.062.036-.064.036-.064.036-.066.035-.067.035-.068.035-.069.035-.07.034-.071.034-.073.033-.074.033-.15.066-.155.064-.16.063-.163.061-.168.06-.172.059-.175.057-.18.056-.183.054-.187.053-.191.051-.194.05-.198.048-.201.046-.205.045-.208.043-.211.041-.214.04-.217.038-.22.036-.223.034-.225.032-.229.031-.231.028-.233.027-.236.024-.239.023-.241.02-.242.019-.246.016-.247.015-.249.012-.251.01-.253.008-.255.005-.256.004-.258.001-.258-.001-.256-.004-.255-.005-.253-.008-.251-.01-.249-.012-.247-.015-.245-.016-.243-.019-.241-.02-.238-.023-.236-.024-.234-.027-.231-.028-.228-.031-.226-.032-.223-.034-.22-.036-.217-.038-.214-.04-.211-.041-.208-.043-.204-.045-.201-.046-.198-.048-.195-.05-.19-.051-.187-.053-.184-.054-.179-.056-.176-.057-.172-.059-.167-.06-.164-.061-.159-.063-.155-.064-.151-.066-.074-.033-.072-.033-.072-.034-.07-.034-.069-.035-.068-.035-.067-.035-.066-.035-.064-.036-.063-.036-.062-.036-.061-.036-.06-.037-.058-.037-.057-.037-.056-.038-.055-.038-.053-.038-.052-.038-.051-.039-.049-.039-.049-.039-.046-.039-.046-.04-.044-.04-.043-.04-.041-.04-.04-.041-.039-.041-.037-.041-.036-.041-.034-.041-.033-.042-.032-.042-.03-.042-.029-.042-.027-.042-.026-.043-.024-.043-.023-.043-.021-.043-.02-.043-.018-.044-.017-.043-.015-.044-.013-.044-.012-.044-.011-.045-.009-.044-.007-.045-.006-.045-.004-.045-.002-.045-.001-.045v-17l.001-.045.002-.045.004-.045.006-.045.007-.045.009-.044.011-.045.012-.044.013-.044.015-.044.017-.043.018-.044.02-.043.021-.043.023-.043.024-.043.026-.043.027-.042.029-.042.03-.042.032-.042.033-.042.034-.041.036-.041.037-.041.039-.041.04-.041.041-.04.043-.04.044-.04.046-.04.046-.039.049-.039.049-.039.051-.039.052-.038.053-.038.055-.038.056-.038.057-.037.058-.037.06-.037.061-.036.062-.036.063-.036.064-.036.066-.035.067-.035.068-.035.069-.035.07-.034.072-.034.072-.033.074-.033.151-.066.155-.064.159-.063.164-.061.167-.06.172-.059.176-.057.179-.056.184-.054.187-.053.19-.051.195-.05.198-.048.201-.046.204-.045.208-.043.211-.041.214-.04.217-.038.22-.036.223-.034.226-.032.228-.031.231-.028.234-.027.236-.024.238-.023.241-.02.243-.019.245-.016.247-.015.249-.012.251-.01.253-.008.255-.005.256-.004.258-.001.258.001zm-9.258 20.499v.01l.001.021.003.021.004.022.005.021.006.022.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.023.018.024.019.024.021.024.022.025.023.024.024.025.052.049.056.05.061.051.066.051.07.051.075.051.079.052.084.052.088.052.092.052.097.052.102.051.105.052.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.048.144.049.147.047.152.047.155.047.16.045.163.045.167.043.171.043.176.041.178.041.183.039.187.039.19.037.194.035.197.035.202.033.204.031.209.03.212.029.216.027.219.025.222.024.226.021.23.02.233.018.236.016.24.015.243.012.246.01.249.008.253.005.256.004.259.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.021.224-.024.22-.026.216-.027.212-.028.21-.031.205-.031.202-.034.198-.034.194-.036.191-.037.187-.039.183-.04.179-.04.175-.042.172-.043.168-.044.163-.045.16-.046.155-.046.152-.047.148-.048.143-.049.139-.049.136-.05.131-.05.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.053.083-.051.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.05.023-.024.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.023.01-.022.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.127l-.077.055-.08.053-.083.054-.085.053-.087.052-.09.052-.093.051-.095.05-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.045-.118.044-.12.043-.122.042-.124.042-.126.041-.128.04-.13.04-.132.038-.134.038-.135.037-.138.037-.139.035-.142.035-.143.034-.144.033-.147.032-.148.031-.15.03-.151.03-.153.029-.154.027-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.01-.179.008-.179.008-.181.006-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.006-.179-.008-.179-.008-.178-.01-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.027-.153-.029-.151-.03-.15-.03-.148-.031-.146-.032-.145-.033-.143-.034-.141-.035-.14-.035-.137-.037-.136-.037-.134-.038-.132-.038-.13-.04-.128-.04-.126-.041-.124-.042-.122-.042-.12-.044-.117-.043-.116-.045-.113-.045-.112-.046-.109-.047-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.05-.093-.052-.09-.051-.087-.052-.085-.053-.083-.054-.08-.054-.077-.054v4.127zm0-5.654v.011l.001.021.003.021.004.021.005.022.006.022.007.022.009.022.01.022.011.023.012.023.013.023.015.024.016.023.017.024.018.024.019.024.021.024.022.024.023.025.024.024.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.052.11.051.114.051.119.052.123.05.127.051.131.05.135.049.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.044.171.042.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.022.23.02.233.018.236.016.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.012.241-.015.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.048.139-.05.136-.049.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.051.051-.049.023-.025.023-.024.021-.025.02-.024.019-.024.018-.024.017-.024.015-.023.014-.023.013-.024.012-.022.01-.023.01-.023.008-.022.006-.022.006-.022.004-.021.004-.022.001-.021.001-.021v-4.139l-.077.054-.08.054-.083.054-.085.052-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.049-.105.048-.106.047-.109.047-.111.046-.114.045-.115.044-.118.044-.12.044-.122.042-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.035-.143.033-.144.033-.147.033-.148.031-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.025-.161.024-.162.023-.163.022-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.011-.178.009-.179.009-.179.007-.181.007-.182.005-.182.004-.184.003-.184.002h-.37l-.184-.002-.184-.003-.182-.004-.182-.005-.181-.007-.179-.007-.179-.009-.178-.009-.176-.011-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.022-.162-.023-.161-.024-.159-.025-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.031-.146-.033-.145-.033-.143-.033-.141-.035-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.04-.126-.041-.124-.042-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.047-.105-.048-.102-.049-.1-.049-.097-.05-.095-.051-.093-.051-.09-.051-.087-.053-.085-.052-.083-.054-.08-.054-.077-.054v4.139zm0-5.666v.011l.001.02.003.022.004.021.005.022.006.021.007.022.009.023.01.022.011.023.012.023.013.023.015.023.016.024.017.024.018.023.019.024.021.025.022.024.023.024.024.025.052.05.056.05.061.05.066.051.07.051.075.052.079.051.084.052.088.052.092.052.097.052.102.052.105.051.11.052.114.051.119.051.123.051.127.05.131.05.135.05.139.049.144.048.147.048.152.047.155.046.16.045.163.045.167.043.171.043.176.042.178.04.183.04.187.038.19.037.194.036.197.034.202.033.204.032.209.03.212.028.216.027.219.025.222.024.226.021.23.02.233.018.236.017.24.014.243.012.246.01.249.008.253.006.256.003.259.001.26-.001.257-.003.254-.006.25-.008.247-.01.244-.013.241-.014.237-.016.233-.018.231-.02.226-.022.224-.024.22-.025.216-.027.212-.029.21-.03.205-.032.202-.033.198-.035.194-.036.191-.037.187-.039.183-.039.179-.041.175-.042.172-.043.168-.044.163-.045.16-.045.155-.047.152-.047.148-.048.143-.049.139-.049.136-.049.131-.051.126-.05.123-.051.118-.052.114-.051.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.052.07-.051.065-.051.06-.051.056-.05.051-.049.023-.025.023-.025.021-.024.02-.024.019-.024.018-.024.017-.024.015-.023.014-.024.013-.023.012-.023.01-.022.01-.023.008-.022.006-.022.006-.022.004-.022.004-.021.001-.021.001-.021v-4.153l-.077.054-.08.054-.083.053-.085.053-.087.053-.09.051-.093.051-.095.051-.097.05-.1.049-.102.048-.105.048-.106.048-.109.046-.111.046-.114.046-.115.044-.118.044-.12.043-.122.043-.124.042-.126.041-.128.04-.13.039-.132.039-.134.038-.135.037-.138.036-.139.036-.142.034-.143.034-.144.033-.147.032-.148.032-.15.03-.151.03-.153.028-.154.028-.156.027-.158.026-.159.024-.161.024-.162.023-.163.023-.165.021-.166.02-.167.019-.169.018-.169.017-.171.016-.173.015-.173.014-.175.013-.175.012-.177.01-.178.01-.179.009-.179.007-.181.006-.182.006-.182.004-.184.003-.184.001-.185.001-.185-.001-.184-.001-.184-.003-.182-.004-.182-.006-.181-.006-.179-.007-.179-.009-.178-.01-.176-.01-.176-.012-.175-.013-.173-.014-.172-.015-.171-.016-.17-.017-.169-.018-.167-.019-.166-.02-.165-.021-.163-.023-.162-.023-.161-.024-.159-.024-.157-.026-.156-.027-.155-.028-.153-.028-.151-.03-.15-.03-.148-.032-.146-.032-.145-.033-.143-.034-.141-.034-.14-.036-.137-.036-.136-.037-.134-.038-.132-.039-.13-.039-.128-.041-.126-.041-.124-.041-.122-.043-.12-.043-.117-.044-.116-.044-.113-.046-.112-.046-.109-.046-.106-.048-.105-.048-.102-.048-.1-.05-.097-.049-.095-.051-.093-.051-.09-.052-.087-.052-.085-.053-.083-.053-.08-.054-.077-.054v4.153zm8.74-8.179l-.257.004-.254.005-.25.008-.247.011-.244.012-.241.014-.237.016-.233.018-.231.021-.226.022-.224.023-.22.026-.216.027-.212.028-.21.031-.205.032-.202.033-.198.034-.194.036-.191.038-.187.038-.183.04-.179.041-.175.042-.172.043-.168.043-.163.045-.16.046-.155.046-.152.048-.148.048-.143.048-.139.049-.136.05-.131.05-.126.051-.123.051-.118.051-.114.052-.11.052-.106.052-.101.052-.096.052-.092.052-.088.052-.083.052-.079.052-.074.051-.07.052-.065.051-.06.05-.056.05-.051.05-.023.025-.023.024-.021.024-.02.025-.019.024-.018.024-.017.023-.015.024-.014.023-.013.023-.012.023-.01.023-.01.022-.008.022-.006.023-.006.021-.004.022-.004.021-.001.021-.001.021.001.021.001.021.004.021.004.022.006.021.006.023.008.022.01.022.01.023.012.023.013.023.014.023.015.024.017.023.018.024.019.024.02.025.021.024.023.024.023.025.051.05.056.05.06.05.065.051.07.052.074.051.079.052.083.052.088.052.092.052.096.052.101.052.106.052.11.052.114.052.118.051.123.051.126.051.131.05.136.05.139.049.143.048.148.048.152.048.155.046.16.046.163.045.168.043.172.043.175.042.179.041.183.04.187.038.191.038.194.036.198.034.202.033.205.032.21.031.212.028.216.027.22.026.224.023.226.022.231.021.233.018.237.016.241.014.244.012.247.011.25.008.254.005.257.004.26.001.26-.001.257-.004.254-.005.25-.008.247-.011.244-.012.241-.014.237-.016.233-.018.231-.021.226-.022.224-.023.22-.026.216-.027.212-.028.21-.031.205-.032.202-.033.198-.034.194-.036.191-.038.187-.038.183-.04.179-.041.175-.042.172-.043.168-.043.163-.045.16-.046.155-.046.152-.048.148-.048.143-.048.139-.049.136-.05.131-.05.126-.051.123-.051.118-.051.114-.052.11-.052.106-.052.101-.052.096-.052.092-.052.088-.052.083-.052.079-.052.074-.051.07-.052.065-.051.06-.05.056-.05.051-.05.023-.025.023-.024.021-.024.02-.025.019-.024.018-.024.017-.023.015-.024.014-.023.013-.023.012-.023.01-.023.01-.022.008-.022.006-.023.006-.021.004-.022.004-.021.001-.021.001-.021-.001-.021-.001-.021-.004-.021-.004-.022-.006-.021-.006-.023-.008-.022-.01-.022-.01-.023-.012-.023-.013-.023-.014-.023-.015-.024-.017-.023-.018-.024-.019-.024-.02-.025-.021-.024-.023-.024-.023-.025-.051-.05-.056-.05-.06-.05-.065-.051-.07-.052-.074-.051-.079-.052-.083-.052-.088-.052-.092-.052-.096-.052-.101-.052-.106-.052-.11-.052-.114-.052-.118-.051-.123-.051-.126-.051-.131-.05-.136-.05-.139-.049-.143-.048-.148-.048-.152-.048-.155-.046-.16-.046-.163-.045-.168-.043-.172-.043-.175-.042-.179-.041-.183-.04-.187-.038-.191-.038-.194-.036-.198-.034-.202-.033-.205-.032-.21-.031-.212-.028-.216-.027-.22-.026-.224-.023-.226-.022-.231-.021-.233-.018-.237-.016-.241-.014-.244-.012-.247-.011-.25-.008-.254-.005-.257-.004-.26-.001-.26.001z" transform="scale(.5)"></path></symbol></defs><defs><symbol height="24" width="24" id="clock"><path d="M12 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm0-2c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm5.848 12.459c.202.038.202.333.001.372-1.907.361-6.045 1.111-6.547 1.111-.719 0-1.301-.582-1.301-1.301 0-.512.77-5.447 1.125-7.445.034-.192.312-.181.343.014l.985 6.238 5.394 1.011z" transform="scale(.5)"></path></symbol></defs><defs><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="7.9" id="arrowhead"><path d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><defs><marker refY="4.5" refX="4" orient="auto" markerHeight="8" markerWidth="15" id="crosshead"><path style="stroke-dasharray: 0, 0;" d="M 1,2 L 6,7 M 6,2 L 1,7" stroke-width="1pt" stroke="#000000" fill="none"></path></marker></defs><defs><marker orient="auto" markerHeight="28" markerWidth="20" refY="7" refX="15.5" id="filled-head"><path d="M 18,7 L9,13 L14,7 L9,1 Z"></path></marker></defs><defs><marker orient="auto" markerHeight="40" markerWidth="60" refY="15" refX="15" id="sequencenumber"><circle r="6" cy="15" cx="15"></circle></marker></defs><g><rect class="note" ry="0" rx="0" height="39" width="418" stroke="#666" fill="#EDF2AE" y="75" x="-122.5"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="80" x="87"><tspan x="87">۱. ساخت Link-Local و تست تکراری نبودن (DAD با پیام NS)</tspan></text></g><g><rect class="note" ry="0" rx="0" height="39" width="523" stroke="#666" fill="#EDF2AE" y="258" x="-175"></rect><text style="font-size: 16px; font-weight: 400;" dy="1em" class="noteText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="263" x="87"><tspan x="87">۲. ساخت خودکار IP کامل: fd00:1010:20::a1b2/64 (SLAAC) + تست DAD</tspan></text></g><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="129" x="437">RS (Router Solicitation - ICMPv6 Type 133)</text><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="148" x="437">مقصد: ff02::2 («روتری در این اتاق هست؟»)</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="181" x2="786.5" y1="181" x1="87.5"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="196" x="440">RA (Router Advertisement - ICMPv6 Type 134)</text><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="215" x="440">مقصد: ff02::1 («بله! پیشوند fd00:1010:20::/64 است، Gateway منم: fe80::1، پرچم M و O»)</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="248" x2="90.5" y1="248" x1="789.5"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="312" x="578">NS (Neighbor Solicitation - ICMPv6 Type 135)</text><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="331" x="578">مقصد: ff02::1:ff00:50 («آهای صاحب ::50، مک‌آدرست چیست؟»)</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="364" x2="1069" y1="364" x1="87.5"></line><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="379" x="581">NA (Neighbor Advertisement - ICMPv6 Type 136)</text><text style="font-size: 16px; font-weight: 400;" dy="1em" class="messageText" alignment-baseline="middle" dominant-baseline="middle" text-anchor="middle" y="398" x="581">پاسخ Unicast («منم! مک‌آدرسم 00:50:56:aa:bb:cc است»)</text><line style="fill: none;" marker-end="url(#arrowhead)" stroke="none" stroke-width="2" class="messageLine0" y2="431" x2="90.5" y1="431" x1="1072"></line></svg></div>
+<ul>
+<li><strong>جفت اول (<code>RS</code> و <code>RA</code> — گفت‌وگوی کلاینت با روتر):</strong> کلاینت با <strong>RS (<code>Type 133</code>)</strong> از گروه روترها (<code>ff02::2</code>) کمک می‌خواهد و روتر با <strong>RA (<code>Type 134</code>)</strong> (که هر چند ثانیه یک‌بار هم دوره‌ای پخش می‌کند) پیشوند <code>/64</code>، MTU لینک و آدرس خودش را اعلام می‌کند.</li>
+<li><strong>جفت دوم (<code>NS</code> و <code>NA</code> — گفت‌وگوی همسایه با همسایه به جای ARP):</strong> دستگاه با <strong>NS (<code>Type 135</code>)</strong> به صندوق Solicited-Node طرف مقابل مک‌آدرسش را می‌پرسد و طرف مقابل با <strong>NA (<code>Type 136</code>)</strong> مک‌آدرسش را تحویل می‌دهد. همچنین هر دستگاه قبل از اینکه آدرس جدیدی را روی کارت شبکه‌اش قطعی کند، یک پیام <code>NS</code> به آدرسِ جدیدِ خودش می‌فرستد (<strong>فرآیند <code>DAD</code></strong>)؛ اگر کسی <code>NA</code> جواب داد، می‌فهمد آدرس تکراری است و استفاده نمی‌کند!</li>
+</ul>
+<h3 id="۲-چطور-۶۴-بیت-دوم-آدرس-ساخته-میشود-eui-64-در-برابر-privacy-addresses">۲) چطور ۶۴ بیت دوم آدرس ساخته می‌شود؟ (<code>EUI-64</code> در برابر <code>Privacy Addresses</code>)</h3>
+<p>وقتی روتر در پیام <code>RA</code> می‌گوید: <em>«۶۴ بیت اول این خیابان <code>fd00:1010:20:0000</code> است»</em>، لپ‌تاپ شما باید ۶۴ بیت دوم (<code>Interface ID</code>) را خودش بسازد تا آدرس ۱۲۸ بیتی کامل شود. دو روش برای این کار وجود دارد:</p>
+<h4 id="روش-کلاسیک-مهندسی-و-بسیار-مهم-در-آزمون-network-modified-eui-64">روش کلاسیک مهندسی (و بسیار مهم در آزمون Network+): <code>Modified EUI-64</code></h4>
+<p>مک‌آدرس کارت شبکه <strong>۴۸ بیت</strong> (۱۲ رقم هگز) است، اما ما <strong>۶۴ بیت</strong> (۱۶ رقم هگز) لازم داریم؛ یعنی ۱۶ بیت کم داریم! الگوریتم <strong>EUI-64</strong> در ۲ قدم این ۱۶ بیت را تأمین می‌کند (روی مثال مک‌آدرس <code>00:50:56:12:34:56</code>):</p>
+<ol>
+<li><strong>قدم اول — نصف کردن از وسط و کاشتن <code>FF:FE</code>:</strong> مک‌آدرس را به دو نیمه‌ی ۲۴ بیتی تقسیم کنید و عبارت ثابت ۱۶ بیتی <strong><code>ff:fe</code></strong> را دقیقاً وسطش فرو کنید:
+   <code>0050:56</code> + <strong><code>ff:fe</code></strong> + <code>12:3456</code> ⟶ <code>0050:56ff:fe12:3456</code></li>
+<li><strong>قدم دوم — برعکس کردن بیت هفتم از سمت چپ (<code>U/L Bit Flip</code>):</strong> به دو رقم اول از چپ نگاه کنید (اینجا <code>00</code>). در باینری می‌شود <code>0000 00</code><strong><code>0</code></strong><code>0</code>. بیت هفتم (یکی مانده به آخر در بایت اول، که ارزش مکانی <strong><code>2</code></strong> دارد!) را اگر <code>0</code> است <code>1</code> کنید و اگر <code>1</code> است <code>0</code> کنید:
+   - اینجا <code>00</code> (<code>0000 0000</code>) تبدیل می‌شود به <strong><code>02</code></strong> (<code>0000 0010</code>)!
+   - <em>(ترفند ۲ ثانیه‌ای بدون باینری: به رقم دوم از چپ نگاه کنید! اگر <code>0</code> بود می‌شود <code>2</code> و برعکس؛ اگر <code>1</code> بود می‌شود <code>3</code> و برعکس؛ اگر <code>4</code> بود می‌شود <code>6</code>؛ اگر <code>8</code> بود می‌شود <code>a</code>؛ اگر <code>c</code> بود می‌شود <code>e</code> — یعنی با عدد <code>2</code> جمع یا کم می‌شود!)</em>
+   - <strong>نتیجه‌ی نهایی Interface ID:</strong> <strong><code>0250:56ff:fe12:3456</code></strong> (هر وقت وسط یک آدرس IPv6 کلمه‌ی <strong><code>ff:fe</code></strong> دیدید، درجا بفهمید با روش EUI-64 از روی مک‌آدرس ساخته شده است!).</li>
+</ol>
+<h4 id="روش-مدرن-سیستمعاملها-برای-حفظ-حریم-خصوصی-random-privacy-extensions">روش مدرن سیستم‌عامل‌ها برای حفظ حریم خصوصی: <code>Random / Privacy Extensions</code></h4>
+<p>مهندسان امنیت متوجه یک خطر بزرگ در <code>EUI-64</code> شدند: اگر لپ‌تاپ شما مک‌آدرس واقعی کارخانه‌ای‌اش را در ۶۴ بیت دوم IP جهانی‌اش (<code>GUA</code>) بگذارد، وقتی صبح در خانه هستید آدرستان به <code>...:0250:56ff:fe12:3456</code> ختم می‌شود، ظهر که می‌روید کافی‌شاپ و به وای‌فای کافه وصل می‌شوید ۶۴ بیت اول عوض می‌شود اما ۶۴ بیت دوم باز هم دقیقاً همان <code>...:0250:56ff:fe12:3456</code> است! یعنی سایت‌های تبلیغاتی و ردیاب‌ها در کل دنیا بدون نیاز به کوکی می‌توانند جابه‌جایی فیزیکی لپ‌تاپ شما را ردیابی کنند!
+به همین دلیل امروز ویندوز، لینوکس، macOS، اندروید و iOS به‌طور پیش‌فرض از استانداردهای <strong><code>RFC 7217</code> (Stable Privacy)</strong> و <strong><code>RFC 8981</code> (Temporary Privacy Addresses)</strong> استفاده می‌کنند و ۶۴ بیت دوم را به صورت <strong>تصادفی رمزنگاری‌شده</strong> تولید کرده و برای ارتباطات خروجی هر ۲۴ ساعت یک آدرس موقت (<code>Temporary</code>) جدید می‌سازند! (البته روی سرورها و روترها که آدرس ثابت می‌خواهیم، یا IP استاتیک می‌دهیم یا EUI-64 فعال است).</p>
+<h3 id="۳-سه-حالت-طلایی-پیکربندی-خودکار-slaac-در-برابر-dhcpv6-پرچمهای-m-و-o-در-پیام-ra">۳) سه حالت طلایی پیکربندی خودکار: <code>SLAAC</code> در برابر <code>DHCPv6</code> (پرچم‌های <code>M</code> و <code>O</code> در پیام <code>RA</code>!)</h3>
+<p>در IPv6 بر خلاف IPv4، همه‌چیز با دستور روتر شروع می‌شود! داخل پیام <strong><code>RA</code> (Router Advertisement)</strong> که روتر می‌فرستد، دو بیت راهنما (Flag) بسیار معروف وجود دارد: پرچم <strong><code>M</code> (<code>Managed Address Configuration</code>)</strong> و پرچم <strong><code>O</code> (<code>Other Configuration</code>)</strong>. ترکیب این دو پرچم به کلاینت دیکته می‌کند که از کدام یک از ۳ روش زیر آدرس بگیرد:</p>
+<table>
+<thead>
+<tr>
+<th>روش پیکربندی</th>
+<th>پرچم‌های داخل <code>RA</code> روتر</th>
+<th>IP و پیشوند از کجا می‌آید؟</th>
+<th>Default Gateway از کجا می‌آید؟</th>
+<th>تنظیمات DNS و دامنه‌ی شرکت از کجا می‌آید؟</th>
+<th>کاربرد واقعی در صنعت</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>۱. <code>SLAAC</code> خالص</strong> <em>(Stateless)</em></td>
+<td><strong><code>M = 0</code> ، <code>O = 0</code></strong></td>
+<td>خودِ کلاینت از روی پیشوند <code>RA</code> می‌سازد</td>
+<td>از خودِ <code>RA</code> (آدرس <code>fe80::</code> روتر!)</td>
+<td>از گزینه‌ی <code>RDNSS</code> داخل خودِ پیام <code>RA</code> روتر</td>
+<td>شبکه‌های خانگی، وای‌فای مهمان، موبایل‌ها <em>(سیستم‌عامل Android فقط از این حالت پشتیبانی می‌کند!)</em></td>
+</tr>
+<tr>
+<td><strong>۲. <code>Stateless DHCPv6</code></strong> <em>(ترکیب SLAAC + DHCPv6)</em></td>
+<td><strong><code>M = 0</code> ، <code>O = 1</code></strong></td>
+<td>خودِ کلاینت با <strong>SLAAC</strong> از روی <code>RA</code> می‌سازد</td>
+<td>از خودِ <code>RA</code> روتر</td>
+<td>کلاینت فقط برای گرفتن <strong>DNS، NTP و Domain</strong> سراغ سرور DHCPv6 می‌رود</td>
+<td>بسیار محبوب در شبکه‌های شرکتی؛ هم سبکیِ SLAAC را دارد و هم مدیریت متمرکز گزینه‌های شبکه</td>
+</tr>
+<tr>
+<td><strong>۳. <code>Stateful DHCPv6</code></strong> <em>(مشابه DHCP سنتی)</em></td>
+<td><strong><code>M = 1</code></strong> <em>(و <code>A=0</code>)</em></td>
+<td>مستقیماً از استخر سرور <strong>DHCPv6</strong> اجاره (<code>Lease</code>) می‌شود</td>
+<td><strong>همچنان از پیام <code>RA</code> روتر!</strong> <em>(نکته‌ی امتحانی حیاتی!)</em></td>
+<td>از سرور <strong>DHCPv6</strong> (طی ۴ پیام <code>Solicit, Advertise, Request, Reply</code> = <strong>SARR</strong>)</td>
+<td>بانک‌ها و سازمان‌های امنیتی که باید دقیقاً در لاگ ثبت کنند کدام IP در چه ساعتی به کدام کلاینت داده شده است</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>نکته‌ی مهم:</strong> در IPv6 دیگر <strong>Broadcast وجود ندارد</strong> (برای جلوگیری از مزاحمت برای CPU همه‌ی دستگاه‌ها) و به جای <strong>ARP</strong> قدیمی از پروتکل <strong>NDP (Neighbor Discovery Protocol)</strong> بر پایه‌ی ICMPv6 و Multicast استفاده می‌شود!</p>
+<p>[!IMPORTANT]
+<strong>تله‌ی بسیار مهم امتحانی در Stateful DHCPv6:</strong> برخلاف DHCP در IPv4 (که سرور DHCP هم IP می‌داد، هم Mask و هم Default Gateway)، در <strong>DHCPv6 سرور DHCP اصلاً گزینه‌ای برای دادن Default Gateway ندارد!</strong> حتی وقتی از Stateful DHCPv6 (<code>M=1</code>) استفاده می‌کنید، کامپیوتر کلاینت آدرس Default Gateway خودش را <strong>فقط و فقط از پیام <code>RA</code> روتر</strong> یاد می‌گیرد!</p>
 </blockquote>
 <hr />
-<h2 id="۵۴-پیکربندی-خودکار-slaac-eui-64-و-dhcpv6">۵.۴ پیکربندی خودکار (SLAAC، EUI-64 و DHCPv6)</h2>
-<p>یکی از بهترین ویژگی‌های IPv6، <strong>پیکربندی خودکار بدون نیاز به سرور DHCP</strong> است:</p>
-<ul>
-<li><strong>SLAAC (Stateless Address Autoconfiguration):</strong>
-  1. کلاینت پیام <strong>RS (Router Solicitation)</strong> می‌فرستد: <em>«روتری اینجا هست؟»</em>
-  2. روتر با پیام <strong>RA (Router Advertisement)</strong> پیشوند <code>/64</code> شبکه و آدرس Link-Local خودش (به‌عنوان Gateway) را اعلام می‌کند.
-  3. کلاینت خودش ۶۴ بیت دوم (Interface ID) را تولید کرده و بلافاصله صاحب IP می‌شود!</li>
-<li><strong>روش EUI-64 (ساختن Interface ID 64 بیتی از MAC 48 بیتی):</strong>
-  1. آدرس MAC را از وسط نصف کنید و <strong><code>FF:FE</code></strong> وسطش بگذارید:
-     <code>00:1A:2B:3C:4D:5E</code> ⟶ <code>001A:2BFF:FE3C:4D5E</code>
-  2. بیت هفتم از چپ (بیت دومِ رقم هگز دوم) را <strong>برعکس (Invert)</strong> کنید:
-     <code>00</code> (<code>0000 0000</code>) ⟶ <code>02</code> (<code>0000 0010</code>)
-  3. نتیجه: <strong><code>021a:2bff:fe3c:4d5e</code></strong> <em>(در سیستم‌عامل‌های مدرن برای حفظ حریم خصوصی، به‌جای EUI-64 از آدرس تصادفی موقت هم استفاده می‌شود).</em></li>
-<li><strong>DHCPv6:</strong> وقتی سازمان کنترل متمرکز (ثبت دقیق Leaseها، تنظیم DNS و گزینه‌های خاص) می‌خواهد، کنار SLAAC یا به‌صورت کامل (Stateful) از DHCPv6 استفاده می‌کند.</li>
-</ul>
-<hr />
-<h2 id="۵۵-روشهای-گذار-از-ipv4-به-ipv6-همزیستی-در-دنیای-واقعی">۵.۵ روش‌های گذار از IPv4 به IPv6 (همزیستی در دنیای واقعی)</h2>
+<h2 id="۵۵-کالبدشکافی-خروجی-واقعی-لینوکس-ip-6-addr-و-ip-6-route">۵.۵ کالبدشکافی خروجی واقعی لینوکس (<code>ip -6 addr</code> و <code>ip -6 route</code>)</h2>
+<p>بهترین راه برای اینکه همه‌ی مفاهیم بالا در ذهنتان از حالت تئوری خارج و صددرصد واقعی شوند، خواندن خروجی واقعی یک سرور/ورک‌استیشن لینوکس اوبونتو در واحد مهندسی شرکت <strong>NovaTech</strong> (<code>VLAN 20</code>) است. بیایید خط‌به‌خط خروجی سه دستور کلیدی لینوکس را تحلیل کنیم:</p>
+<pre><code class="language-bash"># ۱) مشاهده آدرس‌های IPv6 روی کارت شبکه eth0
+$ ip -6 addr show dev eth0
+2: eth0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 state UP qlen 1000
+    inet6 fd00:1010:20:0:94b1:7cff:fe2a:8810/64 scope global temporary dynamic
+       valid_lft 86390sec preferred_lft 14390sec
+    inet6 fd00:1010:20::10/64 scope global
+       valid_lft forever preferred_lft forever
+    inet6 fe80::250:56ff:fe12:3456/64 scope link
+       valid_lft forever preferred_lft forever
+</code></pre>
+<p>ببینید چقدر اطلاعات ارزشمند در همین ۶ خط نهفته است:</p>
 <ol>
-<li><strong>Dual-Stack (استاندارد طلایی):</strong> هر سرور، روتر و کلاینت هم‌زمان هم IPv4 و هم IPv6 دارد.</li>
-<li><strong>Tunneling:</strong> قرار دادن بسته‌ی IPv6 داخل بسته‌ی IPv4 برای عبور از مسیرهایی که هنوز فقط IPv4 هستند (مثل GRE، IPsec یا 6to4).</li>
-<li><strong>Translation (NAT64 / DNS64):</strong> ترجمه‌ی ارتباط بین کلاینت فقط-IPv6 و سرور فقط-IPv4.</li>
+<li><strong><code>inet6 fd00:1010:20::10/64 scope global</code>:</strong> آدرس ثابت (<code>forever</code>) این سیستم در شبکه‌ی داخلی ULA واحد مهندسی NovaTech تا همکاران بتوانند همیشه روی یک آدرس مشخص به آن SSH بزنند. عبارت <code>scope global</code> در لینوکس یعنی «قابل مسیریابی و عبور از روتر».</li>
+<li><strong><code>inet6 ... temporary dynamic</code>:</strong> آدرس موقت حریم خصوصی (<code>Privacy Extension</code>) با طول عمر محدود (<code>preferred_lft 14390sec</code> یعنی حدود ۴ ساعت) که سیستم‌عامل برای ارتباطات خروجی موقت ساخته است.</li>
+<li><strong><code>inet6 fe80::250:56ff:fe12:3456/64 scope link</code>:</strong> آدرس اجباری <strong>Link-Local</strong> که عبارت <strong><code>scope link</code></strong> جلویش فریاد می‌زند: <em>«من فقط در داخل همین لینک لایه ۲ معتبرم و از روتر رد نمی‌شوم!»</em></li>
 </ol>
-<hr />
-<h2 id="۵۶-آزمایش-عملی-روی-سیستم-خودتان">۵.۶ آزمایش عملی روی سیستم خودتان</h2>
-<pre><code class="language-powershell"># ویندوز: دیدن آدرس‌های IPv6 (به‌خصوص Link-Local با شروع fe80::)
-ipconfig | findstr /i &quot;IPv6&quot;
-ping ::1
+<p>حالا جدول مسیریابی (<code>Routing Table</code>) و جدول همسایگان (<code>Neighbor Cache</code> — جایگزین جدول <code>arp -a</code>) را در همان سیستم ببینیم:</p>
+<pre><code class="language-bash"># ۲) مشاهده جدول مسیریابی IPv6
+$ ip -6 route show
+fd00:1010:20::/64 dev eth0 proto kernel metric 256 pref medium
+fe80::/64 dev eth0 proto kernel metric 256 pref medium
+default via fe80::1 dev eth0 proto ra metric 100 pref medium
+
+# ۳) مشاهده جدول همسایگان NDP (جایگزین دستور قدیمی arp -a)
+$ ip -6 neigh show
+fe80::1 dev eth0 lladdr 00:1c:73:aa:bb:01 router REACHABLE
+fd00:1010:20::15 dev eth0 lladdr 00:50:56:88:99:22 STALE
+</code></pre>
+<p>به خط سوم <code>ip -6 route</code> دقت کردید؟! نوشته: <strong><code>default via fe80::1 dev eth0 proto ra</code></strong>!
+یعنی مسیر پیش‌فرض (<code>::/0</code>) از طریق پیام <code>RA</code> روتر (<code>proto ra</code>) یاد گرفته شده و بسته را به آدرس Link-Local روتر یعنی <strong><code>fe80::1</code></strong> روی کارت شبکه‌ی <code>eth0</code> تحویل می‌دهد! و در خروجی <code>ip -6 neigh</code> حتی جلوی <code>fe80::1</code> کلمه‌ی <strong><code>router</code></strong> و وضعیت زنده‌بودن <strong><code>REACHABLE</code></strong> ثبت شده است!</p>
+<h3 id="دستورات-کاربردی-تست-در-ویندوز-و-لینوکس-روی-سیستم-خودتان-امتحان-کنید">دستورات کاربردی تست در ویندوز و لینوکس (روی سیستم خودتان امتحان کنید!)</h3>
+<pre><code class="language-powershell"># در محیط PowerShell / CMD ویندوز:
+ipconfig /all | findstr /i &quot;IPv6&quot;
+ping -6 ::1
+netsh interface ipv6 show neighbors
 nslookup -type=AAAA google.com
 </code></pre>
-<pre><code class="language-bash"># لینوکس: دیدن IPv6 و پرس‌وجوی رکورد AAAA
+<pre><code class="language-bash"># در محیط ترمینال Linux:
 ip -6 addr show
-ping -6 -c 2 ::1
-dig AAAA google.com +short
+ping -6 -c 3 ::1
+ping -6 -c 2 fe80::1%eth0
+dig AAAA cloudflare.com +short
 </code></pre>
+<p><em>(یادآوری مهم DNS: در DNS، رکورد <strong><code>A</code></strong> نام دامنه را به آدرس ۳۲ بیتی IPv4 ترجمه می‌کند، و رکورد چهار حرفی <strong><code>AAAA</code> (Quad-A)</strong> نام دامنه را به آدرس ۱۲۸ بیتی — چهار برابر ۳۲ بیت! — IPv6 ترجمه می‌کند!)</em></p>
 <hr />
-<h2 id="پیادهسازی-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی روی سناریوی شرکت NovaTech</h2>
-<p>در شبکه‌ی <strong>NovaTech</strong> از روز اول با <strong>Dual-Stack</strong> طراحی کردیم تا برای آینده آماده باشد:</p>
-<ul>
-<li>بلوک داخلی اختصاصی دفتر تهران: <strong><code>fd00:1010::/48</code></strong> (نوع ULA)</li>
-<li>هر VLAN دقیقاً شماره‌ی خودش را در بلاک چهارم (Subnet ID 16 بیتی) می‌گیرد!</li>
-<li><code>VLAN 10</code> (IT): <code>fd00:1010:10::/64</code> (Gateway: <code>fd00:1010:10::1</code>)</li>
-<li><code>VLAN 20</code> (Engineering): <code>fd00:1010:20::/64</code> (Gateway: <code>fd00:1010:20::1</code>)</li>
-<li><code>VLAN 50</code> (DMZ): <code>fd00:1010:50::/64</code></li>
-</ul>
+<h2 id="۵۶-تکنیکهای-گذار-از-ipv4-به-ipv6-در-شبکههای-واقعی">۵.۶ تکنیک‌های گذار از IPv4 به IPv6 در شبکه‌های واقعی</h2>
+<p>از آنجا که نمی‌توان یک‌شبه کل اینترنت سیاره‌ی زمین را خاموش کرد و از IPv4 به IPv6 برد، تغییر نسل اینترنت یک فرآیند تدریجی چند دهه‌ای است. سه مکانیزم مهندسی برای همزیستی و ارتباط این دو دنیا وجود دارد:</p>
+<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="-7.5 -8 377.703125 1066.9375" style="max-width: 377.703125px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="m_523750b78248"><style>#m_523750b78248{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#m_523750b78248 .error-icon{fill:#faf8ff;}#m_523750b78248 .error-text{fill:#050700;stroke:#050700;}#m_523750b78248 .edge-thickness-normal{stroke-width:2px;}#m_523750b78248 .edge-thickness-thick{stroke-width:3.5px;}#m_523750b78248 .edge-pattern-solid{stroke-dasharray:0;}#m_523750b78248 .edge-pattern-dashed{stroke-dasharray:3;}#m_523750b78248 .edge-pattern-dotted{stroke-dasharray:2;}#m_523750b78248 .marker{fill:#6c24cf;stroke:#6c24cf;}#m_523750b78248 .marker.cross{stroke:#6c24cf;}#m_523750b78248 svg{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#m_523750b78248 .label{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;color:#130829;}#m_523750b78248 .cluster-label text{fill:#050700;}#m_523750b78248 .cluster-label span,#m_523750b78248 p{color:#050700;}#m_523750b78248 .label text,#m_523750b78248 span,#m_523750b78248 p{fill:#130829;color:#130829;}#m_523750b78248 .node rect,#m_523750b78248 .node circle,#m_523750b78248 .node ellipse,#m_523750b78248 .node polygon,#m_523750b78248 .node path{fill:#f3ecff;stroke:#8136e5;stroke-width:1px;}#m_523750b78248 .flowchart-label text{text-anchor:middle;}#m_523750b78248 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m_523750b78248 .node .label{text-align:center;}#m_523750b78248 .node.clickable{cursor:pointer;}#m_523750b78248 .arrowheadPath{fill:#0b0b0b;}#m_523750b78248 .edgePath .path{stroke:#6c24cf;stroke-width:2.0px;}#m_523750b78248 .flowchart-link{stroke:#6c24cf;fill:none;}#m_523750b78248 .edgeLabel{background-color:#e8fbff;text-align:center;}#m_523750b78248 .edgeLabel rect{opacity:0.5;background-color:#e8fbff;fill:#e8fbff;}#m_523750b78248 .labelBkg{background-color:rgba(232, 251, 255, 0.5);}#m_523750b78248 .cluster rect{fill:#faf8ff;stroke:hsl(257.1428571429, 60%, 88.6274509804%);stroke-width:1px;}#m_523750b78248 .cluster text{fill:#050700;}#m_523750b78248 .cluster span,#m_523750b78248 p{color:#050700;}#m_523750b78248 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:12px;background:#faf8ff;border:1px solid hsl(257.1428571429, 60%, 88.6274509804%);border-radius:2px;pointer-events:none;z-index:100;}#m_523750b78248 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#130829;}#m_523750b78248 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="6" viewBox="0 0 10 10" class="marker flowchart" id="m_523750b78248_flowchart-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart" id="m_523750b78248_flowchart-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart" id="m_523750b78248_flowchart-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart" id="m_523750b78248_flowchart-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart" id="m_523750b78248_flowchart-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart" id="m_523750b78248_flowchart-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"></g><g class="edgeLabels"></g><g class="nodes"><g transform="translate(71.4453125, -8)" class="root"><g class="clusters"><g id="TR" class="cluster default flowchart-label"><rect height="418.171875" width="228.46875" y="8" x="-4.328125" ry="0" rx="0" style=""></rect><g transform="translate(-4.328125, 8)" class="cluster-label"><foreignObject height="24.796875" width="228.46875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">۳. Translation (NAT64 + DNS64)</span></div></foreignObject></g></g></g><g class="edgePaths"><path marker-end="url(#m_523750b78248_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-N1 LE-N2" id="L-N1-N2-0" d="M109.906,97.594L109.906,105.893C109.906,114.193,109.906,130.792,109.906,146.507C109.906,162.223,109.906,177.055,109.906,184.471L109.906,191.888"></path><path marker-end="url(#m_523750b78248_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-N2 LE-N3" id="L-N2-N3-0" d="M109.906,261.781L109.906,268.014C109.906,274.247,109.906,286.714,109.906,298.296C109.906,309.879,109.906,320.579,109.906,325.928L109.906,331.278"></path></g><g class="edgeLabels"><g transform="translate(109.90625, 147.390625)" class="edgeLabel"><g transform="translate(-81.90625, -24.796875)" class="label"><foreignObject height="49.59375" width="163.8125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">مقصد سنتزشده<br>64:ff9b::93.184.216.34</span></div></foreignObject></g></g><g transform="translate(109.90625, 299.1796875)" class="edgeLabel"><g transform="translate(-58.078125, -12.3984375)" class="label"><foreignObject height="24.796875" width="116.15625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">بسته خالص IPv4</span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(109.90625, 368.875)" data-id="N3" data-node="true" id="flowchart-N3-231" class="node default default flowchart-label"><rect height="64.59375" width="100.25" y="-32.296875" x="-50.125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-42.625, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="85.25"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">سرور قدیمی<br>IPv4-Only</span></div></foreignObject></g></g><g transform="translate(109.90625, 65.296875)" data-id="N1" data-node="true" id="flowchart-N1-229" class="node default default flowchart-label"><rect height="64.59375" width="97.40625" y="-32.296875" x="-48.703125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-41.203125, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="82.40625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">کلاینت مدرن<br>IPv6-Only</span></div></foreignObject></g></g><g transform="translate(109.90625, 229.484375)" data-id="N2" data-node="true" id="flowchart-N2-230" class="node default default flowchart-label"><rect height="64.59375" width="85.59375" y="-32.296875" x="-42.796875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-35.296875, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="70.59375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">روتر مترجم<br>NAT64</span></div></foreignObject></g></g></g></g><g transform="translate(58.1953125, 460.171875)" class="root"><g class="clusters"><g id="TUN" class="cluster default flowchart-label"><rect height="418.171875" width="230.3125" y="8" x="8" ry="0" rx="0" style=""></rect><g transform="translate(17.34375, 8)" class="cluster-label"><foreignObject height="24.796875" width="211.625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">۲. Tunneling (پاکت داخل پاکت)</span></div></foreignObject></g></g></g><g class="edgePaths"><path marker-end="url(#m_523750b78248_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-T1 LE-T2" id="L-T1-T2-0" d="M123.156,97.594L123.156,105.893C123.156,114.193,123.156,130.792,123.156,146.507C123.156,162.223,123.156,177.055,123.156,184.471L123.156,191.888"></path><path marker-end="url(#m_523750b78248_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-T2 LE-T3" id="L-T2-T3-0" d="M123.156,261.781L123.156,268.014C123.156,274.247,123.156,286.714,123.156,298.296C123.156,309.879,123.156,320.579,123.156,325.928L123.156,331.278"></path></g><g class="edgeLabels"><g transform="translate(123.15625, 147.390625)" class="edgeLabel"><g transform="translate(-95.15625, -24.796875)" class="label"><foreignObject height="49.59375" width="190.3125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">کپسوله شدن بسته IPv6<br>درون هدر IPv4 (GRE / 6in4)</span></div></foreignObject></g></g><g transform="translate(123.15625, 299.1796875)" class="edgeLabel"><g transform="translate(-44.65625, -12.3984375)" class="label"><foreignObject height="24.796875" width="89.3125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">باز کردن پاکت</span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(123.15625, 368.875)" data-id="T3" data-node="true" id="flowchart-T3-228" class="node default default flowchart-label"><rect height="64.59375" width="69.328125" y="-32.296875" x="-34.6640625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-27.1640625, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="54.328125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">سایت B<br>(IPv6)</span></div></foreignObject></g></g><g transform="translate(123.15625, 65.296875)" data-id="T1" data-node="true" id="flowchart-T1-226" class="node default default flowchart-label"><rect height="64.59375" width="69.484375" y="-32.296875" x="-34.7421875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-27.2421875, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="54.484375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">سایت A<br>(IPv6)</span></div></foreignObject></g></g><g transform="translate(123.15625, 229.484375)" data-id="T2" data-node="true" id="flowchart-T2-227" class="node default default flowchart-label"><rect height="64.59375" width="114.265625" y="-32.296875" x="-57.1328125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-49.6328125, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="99.265625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">اینترنت یا WAN<br>فقط IPv4</span></div></foreignObject></g></g></g></g><g transform="translate(-7.5, 928.34375)" class="root"><g class="clusters"><g id="DS" class="cluster default flowchart-label"><rect height="114.59375" width="361.703125" y="8" x="8" ry="0" rx="0" style=""></rect><g transform="translate(79.0625, 8)" class="cluster-label"><foreignObject height="24.796875" width="219.578125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">۱. Dual-Stack (استاندارد طلایی)</span></div></foreignObject></g></g></g><g class="edgePaths"></g><g class="edgeLabels"></g><g class="nodes"><g transform="translate(188.8515625, 65.296875)" data-id="D1" data-node="true" id="flowchart-D1-225" class="node default default flowchart-label"><rect height="64.59375" width="291.703125" y="-32.296875" x="-145.8515625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-138.3515625, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="276.703125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">سرور و کلاینت هم IPv4 دارند و هم IPv6<br>انتخاب سریع‌تر با الگوریتم Happy Eyeballs</span></div></foreignObject></g></g></g></g></g></g></g></svg></div>
+<ol>
+<li><strong>Dual-Stack (پشته‌ی دوگانه — رایج‌ترین و بهترین روش امروز):</strong>
+   تمام سرورها، روترها و کلاینت‌های سازمان هم‌زمان هر دو پروتکل IPv4 و IPv6 را روی کارت شبکه‌ی خود فعال دارند. مرورگرهای مدرن (مثل Chrome و Firefox) از الگوریتم هوشمندی به نام <strong>Happy Eyeballs (<code>RFC 8305</code>)</strong> استفاده می‌کنند: وقتی سایت <code>google.com</code> را باز می‌کنید، مرورگر هم‌زمان هم رکورد <code>AAAA</code> و هم رکورد <code>A</code> را از DNS می‌پرسد؛ ابتدا تلاش می‌کند با <strong>IPv6</strong> وصل شود و اگر ظرف حدود ۲۵۰ میلی‌ثانیه پاسخی نیامد (مثلاً لینک IPv6 قطع بود)، بلافاصله و بدون اینکه کاربر کوچک‌ترین مکثی حس کند روی <strong>IPv4</strong> سوییچ می‌کند!</li>
+<li><strong>Tunneling (تونل‌زنی — عبور از پل‌های قدیمی IPv4):</strong>
+   فرض کنید دفتر مرکزی تهران و شعبه‌ی شیراز NovaTech هر دو در داخل شبکه‌ی خودشان IPv6 دارند، اما لینک مخابراتی اجاره‌ای بین دو شهر هنوز فقط از IPv4 پشتیبانی می‌کند! روتر مرزی تهران کل بسته‌ی IPv6 را مثل یک نامه داخل یک پاکت بزرگ‌ترِ IPv4 می‌گذارد (<strong>Encapsulation</strong> با پروتکل‌هایی مثل <strong><code>GRE</code></strong>، <strong><code>IPsec</code></strong> یا <strong><code>6in4 / 6to4</code></strong>)، آن را از بستر IPv4 رد می‌کند و روتر شیراز پاکت بیرونی IPv4 را پاره کرده و بسته‌ی اصلی IPv6 را تحویل شبکه‌ی داخلی شیراز می‌دهد!</li>
+<li><strong>Translation (<code>NAT64</code> و <code>DNS64</code> — مترجم هم‌زمان دو زبان متفاوت):</strong>
+   بسیاری از اپراتورهای بزرگ موبایل و دیتاسنترهای مدرن برای خلاص شدن از کمبود IPv4، شبکه‌ی داخلی خود را <strong>خالص IPv6 (<code>IPv6-Only</code>)</strong> بسته‌اند. حالا اگر کاربری در این شبکه بخواهد یک سایت قدیمی (مثلاً <code>legacy-site.ir</code>) را باز کند که فقط IPv4 دارد (<code>93.184.216.34</code>) و اصلاً رکورد <code>AAAA</code> ندارد چه می‌شود؟
+   اینجا دو سرویس دست‌به‌دست هم می‌دهند: ابتدا سرور <strong><code>DNS64</code></strong> می‌بیند سایت مقصد رکورد <code>AAAA</code> ندارد؛ پس رکورد IPv4 آن را برمی‌دارد و تهِ پیشوند استاندارد مترجم یعنی <strong><code>64:ff9b::/96</code></strong> می‌چسباند و به گوشی کاربر می‌گوید آدرس سایت <code>64:ff9b::5db8:d822</code> (معادل هگز همان IP چهار!) است. گوشی بسته را با IPv6 به این آدرس می‌فرستد؛ روتر مرزی <strong><code>NAT64</code></strong> هر بسته‌ای با شروع <code>64:ff9b::</code> را قاپیده، هدر IPv6 را به هدر IPv4 تبدیل می‌کند و از سمت سرور قدیمی جواب را گرفته و دوباره به IPv6 برمی‌گرداند!</li>
+</ol>
+<hr />
+<h2 id="پیادهسازی-کامل-معماری-dual-stack-روی-سناریوی-شرکت-novatech">🏢 پیاده‌سازی کامل معماری Dual-Stack روی سناریوی شرکت NovaTech</h2>
+<p>در شرکت <strong>NovaTech</strong> (دامنه‌ی <code>corp.novatech.ir</code>)، ما از روز اول معماری خود را به صورت <strong>Dual-Stack</strong> بنا گذاشته‌ایم تا هم امروز با سرویس‌های قدیمی سازگار باشیم و هم بدون نیاز به تغییر زیرساخت، آماده‌ی مهاجرت کامل به IPv6 باشیم.</p>
+<p>برای شبکه‌ی داخلی خصوصی بین تهران و شیراز، بلوک ULA دفتر تهران <strong><code>fd00:1010::/48</code></strong> و برای شعبه‌ی شیراز بلوک <strong><code>fd00:1020::/48</code></strong> اختصاص داده شده است. ببینید چقدر زیبا شماره‌ی هر VLAN عیناً در بلاک سوم (<code>Subnet ID</code>) نشسته است و هیچ محاسبه‌ی پیچیده‌ای ندارد:</p>
+<table>
+<thead>
+<tr>
+<th>واحد سازمانی / لینک</th>
+<th style="text-align: right;">شناسه VLAN</th>
+<th>شبکه‌ی IPv4 (VLSM فصل ۴)</th>
+<th>شبکه‌ی IPv6 استاندارد</th>
+<th>آدرس Gateway روتر/Core</th>
+<th>روش تخصیص آدرس در NovaTech</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IT &amp; DevOps</strong></td>
+<td style="text-align: right;"><code>VLAN 10</code></td>
+<td><code>10.10.2.0/28</code></td>
+<td><strong><code>fd00:1010:10::/64</code></strong></td>
+<td><code>fd00:1010:10::1</code> (و <code>fe80::10:1</code>)</td>
+<td><code>Stateful DHCPv6</code> (<code>M=1</code> برای ثبت دقیق ادمین‌ها)</td>
+</tr>
+<tr>
+<td><strong>Engineering</strong></td>
+<td style="text-align: right;"><code>VLAN 20</code></td>
+<td><code>10.10.0.0/26</code></td>
+<td><strong><code>fd00:1010:20::/64</code></strong></td>
+<td><code>fd00:1010:20::1</code> (و <code>fe80::20:1</code>)</td>
+<td><code>Stateless DHCPv6</code> (<code>M=0, O=1</code> با DNS داخلی)</td>
+</tr>
+<tr>
+<td><strong>Finance &amp; HR</strong></td>
+<td style="text-align: right;"><code>VLAN 30</code></td>
+<td><code>10.10.1.0/27</code></td>
+<td><strong><code>fd00:1010:30::/64</code></strong></td>
+<td><code>fd00:1010:30::1</code> (و <code>fe80::30:1</code>)</td>
+<td><code>Stateful DHCPv6</code> (<code>M=1</code> برای ممیزی مالی)</td>
+</tr>
+<tr>
+<td><strong>Internal Servers</strong></td>
+<td style="text-align: right;"><code>VLAN 40</code></td>
+<td><code>10.10.1.32/27</code></td>
+<td><strong><code>fd00:1010:40::/64</code></strong></td>
+<td><code>fd00:1010:40::1</code> (و <code>fe80::40:1</code>)</td>
+<td><strong>Static IPv6</strong> + ثبت رکورد <code>AAAA</code> در <code>corp.novatech.ir</code></td>
+</tr>
+<tr>
+<td><strong>DMZ (Public Services)</strong></td>
+<td style="text-align: right;"><code>VLAN 50</code></td>
+<td><code>10.10.2.32/28</code></td>
+<td><strong><code>fd00:1010:50::/64</code></strong> <em>(+ GUA عمومی)</em></td>
+<td><code>fd00:1010:50::1</code></td>
+<td><strong>Static IPv6</strong> با فایروال سخت‌گیرانه‌ی ورودی</td>
+</tr>
+<tr>
+<td><strong>Guest Wi-Fi</strong></td>
+<td style="text-align: right;"><code>VLAN 60</code></td>
+<td><code>10.10.0.64/26</code></td>
+<td><strong><code>fd00:1010:60::/64</code></strong></td>
+<td><code>fd00:1010:60::1</code></td>
+<td><strong><code>SLAAC</code> خالص</strong> (<code>M=0, O=0</code> برای سازگاری کامل با گوشی‌های Android و iOS مهمانان)</td>
+</tr>
+<tr>
+<td><strong>Management</strong></td>
+<td style="text-align: right;"><code>VLAN 99</code></td>
+<td><code>10.10.2.16/28</code></td>
+<td><strong><code>fd00:1010:99::/64</code></strong></td>
+<td><code>fd00:1010:99::1</code></td>
+<td><strong>Static IPv6</strong> روی SVI سوییچ‌ها و تجهیزات</td>
+</tr>
+<tr>
+<td><strong>لینک WAN تهران–شیراز</strong></td>
+<td style="text-align: right;">—</td>
+<td><code>172.16.0.0/30</code></td>
+<td><strong><code>fd00:1010:ff00::/126</code></strong></td>
+<td><code>::1</code> (تهران) ↔ <code>::2</code> (شیراز)</td>
+<td>نقطه‌به‌نقطه استاتیک <code>/126</code> بین دو روتر مرزی</td>
+</tr>
+<tr>
+<td><strong>شعبه‌ی شیراز</strong></td>
+<td style="text-align: right;"><code>VLAN 110</code></td>
+<td><code>10.20.0.0/27</code></td>
+<td><strong><code>fd00:1020:10::/64</code></strong></td>
+<td><code>fd00:1020:10::1</code></td>
+<td><code>Stateless DHCPv6</code> در شبکه‌ی داخلی شیراز</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="تمرینهای-فصل-۵">📝 تمرین‌های فصل ۵</h2>
-<p><strong>تمرین ۱:</strong> آدرس <code>2001:0db8:0000:0000:00a0:0000:0000:0005</code> را به کوتاه‌ترین شکل استاندارد خلاصه کنید.</p>
-<p><strong>تمرین ۲:</strong> آدرس <code>fd00:1010:20::1</code> را کامل (Expand — ۳۲ رقم هگزادسیمال) بنویسید.</p>
-<p><strong>تمرین ۳:</strong> چرا آدرس <code>2001::db8::1</code> نامعتبر (Invalid) است؟</p>
-<p><strong>تمرین ۴:</strong> روی کارت شبکه‌ی شما آدرس <code>fe80::20c:29ff:fe4a:12bc</code> دیده می‌شود. این چه نوع آدرسی است و آیا می‌توان از دفتر تهران به شعبه‌ی شیراز با آن <code>ping</code> گرفت؟</p>
-<p><strong>تمرین ۵ (EUI-64):</strong> برای کارت شبکه‌ای با MAC <code>00:50:56:12:34:56</code> مقدار Interface ID به روش EUI-64 را محاسبه کنید.</p>
-<p><strong>تمرین ۶:</strong> برای پیدا کردن آدرس IPv6 یک سایت در DNS، کدام نوع رکورد را پرس‌وجو می‌کنیم؟</p>
+<p><strong>تمرین ۱ (خلاصه‌سازی با تله‌های RFC 5952):</strong> هر سه آدرس زیر را به کوتاه‌ترین فرم استاندارد خلاصه کنید:
+- الف) <code>2001:0db8:0000:0000:00a0:0000:0000:0500</code>
+- ب) <code>fe80:0000:0000:0000:0000:0000:0000:0001</code>
+- ج) <code>2001:0db8:0000:1111:0000:0000:0000:0200</code></p>
+<p><strong>تمرین ۲ (گسترش کامل — Expand):</strong> آدرس خلاصه‌شده‌ی سرور گیت‌لب داخلی NovaTech یعنی <strong><code>fd00:1010:40::25</code></strong> را به فرم کامل ۳۲ رقمی (۸ بلاک ۴ رقمی) بنویسید.</p>
+<p><strong>تمرین ۳ (تشخیص خطا):</strong> چرا سیستم‌عامل لینوکس هنگام وارد کردن آدرس <code>fd00::1010:40::10/64</code> خطای Syntax می‌دهد و آن را قبول نمی‌کند؟</p>
+<p><strong>تمرین ۴ (مسیریابی و انواع آدرس):</strong> همکار شما در دفتر تهران (<code>VLAN 10</code>) می‌بیند روی کارت شبکه‌ی سرورش در شعبه‌ی شیراز آدرس <code>fe80::20c:29ff:fe4a:12bc</code> ست شده است و تلاش می‌کند از تهران به آن <code>ping</code> بگیرد، اما جواب نمی‌دهد. دو اشتباه مفهومی او چیست؟</p>
+<p><strong>تمرین ۵ (محاسبه‌ی EUI-64 و Solicited-Node):</strong> یک سوییچ مدیریتی دارای مک‌آدرس <strong><code>00:50:56:ab:cd:ef</code></strong> است و در <code>VLAN 99</code> شرکت NovaTech (پیشوند <code>fd00:1010:99::/64</code>) قرار گرفته است. الف) آدرس کامل IPv6 آن را به روش <strong>EUI-64</strong> بنویسید. ب) این سوییچ برای جایگزینی ARP به کدام آدرس <strong>Solicited-Node Multicast</strong> گوش می‌دهد؟</p>
+<p><strong>تمرین ۶ (پرچم‌های RA در SLAAC و DHCPv6):</strong> مدیر شبکه‌ی NovaTech می‌خواهد در شبکه‌ی Wi-Fi مهمان (<code>VLAN 60</code>) هم گوشی‌های اندرویدی و هم آیفون‌ها بدون نیاز به هیچ سرور DHCPv6 بلافاصله آدرس و DNS بگیرند، اما در شبکه‌ی مالی (<code>VLAN 30</code>) هیچ کامپیوتری سرخود آدرس نسازد و همه‌ی آدرس‌ها از سرور DHCPv6 اجاره و لاگ شوند. پرچم‌های <code>M</code> و <code>O</code> در پیام <code>RA</code> روتر برای این دو VLAN باید چگونه تنظیم شوند؟</p>
+<p><strong>تمرین ۷ (تحلیل جدول مسیریابی):</strong> در خروجی <code>ip -6 route</code> یک سرور لینوکس نوشته شده است: <code>default via fe80::1 dev ens160</code>. اگر این سرور بخواهد به یک سایت اینترنتی با آدرس <code>2606:4700:4700::1111</code> بسته بفرستد، چطور ممکن است Default Gateway آن یک آدرس غیرقابل روت (<code>fe80::1</code>) باشد و بسته به اینترنت برسد؟!</p>
 <details>
 <summary>نمایش پاسخ تمرین‌ها</summary>
 <ol>
-<li><strong><code>2001:db8::a0:0:0:5</code></strong> (دو گروه صفر هم‌طول داریم؛ طبق RFC 5952 اولی از چپ به <code>::</code> تبدیل می‌شود؛ صفر انتهایی <code>a0</code> حفظ می‌شود!).</li>
-<li><strong><code>fd00:1010:0020:0000:0000:0000:0000:0001</code></strong> (۴ بلاک موجود ← پس <code>::</code> برابر ۴ بلاک <code>0000</code> است).</li>
-<li>زیرا <strong><code>::</code> فقط یک‌بار</strong> در کل آدرس مجاز است؛ اگر دو بار بیاید، مشخص نیست هر <code>::</code> نماینده‌ی چند بلاک صفر است.</li>
-<li>آدرس <strong>Link-Local</strong> (<code>fe80::/10</code>). <strong>خیر!</strong> Link-Local فقط در همان سگمنت محلی معتبر است و از روتر عبور نمی‌کند.</li>
-<li>نصف کردن و افزودن <code>FF:FE</code>: <code>0050:56FF:FE12:3456</code> ← برعکس کردن بیت هفتم (<code>00</code> می‌شود <code>02</code>): <strong><code>0250:56ff:fe12:3456</code></strong>.</li>
-<li>رکورد <strong><code>AAAA</code></strong> (چهار تا A — چون IPv6 چهار برابر IPv4 بیت دارد: $4 \times 32 = 128$).</li>
+<li>الف) <strong><code>2001:db8::a0:0:0:500</code></strong> (دو دنباله‌ی صفر هم‌طول ۲ بلاکی داریم؛ طبق استاندارد، اولی از چپ <code>::</code> می‌شود و صفرهای سمت راست در <code>a0</code> و <code>500</code> هرگز حذف نمی‌شوند!) — ب) <strong><code>fe80::1</code></strong> (شش بلاک صفر متوالی به <code>::</code> تبدیل شدند) — ج) <strong><code>2001:db8:0:1111::200</code></strong> (دنباله‌ی ۳ بلاکی سمت راست طولانی‌تر از تک‌بلاک سمت چپ است، پس ۳ بلاکی <code>::</code> می‌شود و تک‌بلاک به شکل <code>:0:</code> می‌ماند).</li>
+<li>در <code>fd00:1010:40::25</code> چهار بلاک قابل مشاهده داریم (<code>fd00</code>، <code>1010</code>، <code>40</code> و <code>25</code>)؛ پس $8 - 4 = 4$ بلاک <code>0000</code> داخل <code>::</code> پنهان شده است و صفرهای چپ هر بلاک هم بازگردانده می‌شوند:
+   <strong><code>fd00:1010:0040:0000:0000:0000:0000:0025</code></strong>.</li>
+<li>زیرا علامت <strong><code>::</code> دو بار</strong> در یک آدرس به کار رفته است! علامت <code>::</code> فقط یک‌بار در کل آدرس مجاز است، وگرنه سیستم‌عامل نمی‌تواند تشخیص دهد چند بلاک صفر به <code>::</code> اول و چند بلاک صفر به <code>::</code> دوم تعلق دارد.</li>
+<li>اشتباه اول (مهم‌ترین): آدرس‌های با پیشوند <code>fe80::/10</code> از نوع <strong>Link-Local</strong> هستند و دامنه اعتبارشان فقط داخل همان VLAN محلی شیراز است و <strong>هرگز توسط هیچ روتری از شیراز به تهران مسیریابی نمی‌شوند</strong> (برای ارتباط بین تهران و شیراز باید از آدرس ULA سرور در شیراز یعنی <code>fd00:1020:10::...</code> استفاده کند). اشتباه دوم: حتی در داخل همان VLAN شیراز هم برای پینگ گرفتن به یک آدرس Link-Local باید شناسه‌ی کارت شبکه (<strong>Zone ID</strong> مثل <code>%eth0</code>) مشخص شود.</li>
+<li>الف) مک‌آدرس <code>00:50:56:ab:cd:ef</code> از وسط نصف شده و <code>ff:fe</code> در مرکزش قرار می‌گیرد: <code>0050:56ff:feab:cdef</code> ⟵ بیت هفتم از چپ برعکس می‌شود (<code>00</code> تبدیل به <code>02</code> می‌شود) ⟵ Interface ID برابر <code>0250:56ff:feab:cdef</code> است و با چسبیدن به پیشوند VLAN 99 آدرس کامل می‌شود: <strong><code>fd00:1010:99:0:250:56ff:feab:cdef/64</code></strong> (چون در بلاک چهارم فقط یک صفر داریم به صورت <code>:0:</code> نوشته می‌شود).
+   ب) برای ساختن <strong>Solicited-Node Multicast</strong>، ۲۴ بیت آخر (۶ رقم هگز آخر یعنی <code>ab:cdef</code>) را به انتهای <code>ff02::1:ff</code> می‌چسبانیم: <strong><code>ff02::1:ffab:cdef</code></strong>.</li>
+<li>برای <code>VLAN 60</code> (مهمان — <strong>SLAAC خالص</strong> با RDNSS، سازگار با Android که DHCPv6 Stateful ندارد): پرچم <strong><code>M = 0</code> و <code>O = 0</code></strong> (همراه با پرچم Autonomous <code>A = 1</code>). برای <code>VLAN 30</code> (واحد مالی — <strong>Stateful DHCPv6</strong>): پرچم <strong><code>M = 1</code></strong> (و غیرفعال کردن ساخت خودکار SLAAC با <code>A = 0</code> روی پیشوند روتر).</li>
+<li>وظیفه‌ی Default Gateway فقط و فقط رساندن بسته از سرور شما به <strong>اولین روتر در همان شبکه‌ی محلی (First Hop)</strong> است! در لایه‌ی ۲، سرور فقط نیاز دارد مک‌آدرس روترِ داخل اتاق خودش را با NDP پیدا کند و بسته‌ای را که آدرس مبدأ و مقصد نهایی‌اش Global Unicast (<code>2000::/3</code>) است، تحویل مک‌آدرس روتر بدهد. آدرس <code>fe80::1</code> اصلاً داخل هدر IPv6 بسته نوشته نمی‌شود؛ فقط برای پیدا کردن مک‌آدرسِ پورت روتر استفاده می‌شود و سپس روتر بسته را با جدول مسیریابی جهانی‌اش به اینترنت می‌فرستد!</li>
 </ol>
 </details>
 <hr />
 <h2 id="پرسشهای-متداول-فصل-۵">❓ پرسش‌های متداول فصل ۵</h2>
-<p><strong>آیا با وجود IPv6 دیگر نیازی به یادگیری IPv4 نیست؟</strong>
-خیر! تا سال‌ها اینترنت و شبکه‌های شرکتی به‌صورت <strong>Dual-Stack</strong> کار می‌کنند و تقریباً تمام شبکه‌های داخلی (به‌ویژه در ایران و Docker/Kubernetes) هنوز به IPv4 وابسته‌اند؛ پس تسلط بر هر دو ضروری است.</p>
-<p>حالا وارد فاز پیاده‌سازی عملی (Domain 2) و کار با سوییچ‌ها و Packet Tracer می‌شویم: <strong><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></strong>!</p>
+<p><strong>وقتی در IPv6 دیگر NAT نداریم و هر دستگاه آدرس مستقیم جهانی (<code>GUA</code>) می‌گیرد، آیا هکرها از اینترنت می‌توانند مستقیم به لپ‌تاپ و پرینتر داخل خانه‌ی من وصل شوند؟!</strong>
+خیر، به هیچ وجه! این یکی از بزرگ‌ترین سوءتفاهم‌ها درباره‌ی IPv6 است. نبودنِ NAT به معنی نبودنِ <strong>فایروال</strong> نیست! تمام مودم‌های خانگی مدرن و فایروال‌های شرکتی به طور پیش‌فرض یک <strong>Stateful IPv6 Firewall</strong> روی پورت WAN خود فعال دارند که دقیقاً همان رفتار امنیتی آشنا را پیاده می‌کند: هر ارتباطی که از داخل خانه یا شرکت به سمت اینترنت شروع شود و پاسخ برگشتیِ همان ارتباط مجاز است، اما هر تلاش ارتباط ورودی ناخواسته از سمت اینترنت به دستگاه‌های داخلی به‌طور پیش‌فرض <code>DROP</code> می‌شود — مگر اینکه شما خودتان صراحتاً در قانون فایروال اجازه دهید پورت <code>443</code> به وب‌سرور DMZ باز باشد (بدون دردسر ترجمه‌ی آدرس و Port Forwarding!).</p>
+<p><strong>چرا در ফایروال IPv6 هرگز نباید پروتکل <code>ICMPv6</code> را مثل <code>ICMP</code> قدیمی کامل ببندیم؟</strong>
+در IPv4 بعضی ادمین‌ها عادت داشتند کل پروتکل ICMP را در فایروال ببندند تا کسی نتواند سرورشان را <code>ping</code> کند و شبکه هم به کارش ادامه می‌داد. اما اگر در <strong>IPv6</strong> کل <code>ICMPv6</code> را مسدود کنید، <strong>کل شبکه‌ی شما درجا قطع و فلج می‌شود!</strong> چون در IPv6 حیاتی‌ترین مکانیزم‌های پایه — شامل پیدا کردن مک‌آدرس همسایه‌ها (<code>NS/NA</code> به جای ARP)، پیدا کردن روتر و پیشوند شبکه (<code>RS/RA</code>)، تشخیص تکراری نبودن آدرس (<code>DAD</code>) و تشخیص حداکثر اندازه‌ی بسته در مسیر (<code>Packet Too Big</code> برای Path MTU Discovery) — همگی پیام‌های <code>ICMPv6</code> هستند! استاندارد امنیتی (<code>RFC 4890</code>) می‌گوید پیام‌های ضروری ICMPv6 باید باز بمانند.</p>
+<p><strong>چرا سیستم‌عامل Android از <code>Stateful DHCPv6</code> پشتیبانی نمی‌کند؟</strong>
+تیم مهندسی شبکه در گوگل/اندروید اعتقاد فلسفی سفت‌وسختی به معماری اصیل IPv6 یعنی <strong>SLAAC</strong> (که به هر دستگاه اجازه می‌دهد خودش چندین آدرس تصادفی Privacy بسازد و حتی به کانتینرها یا هات‌اسپات زیرمجموعه‌اش آدرس بدهد) دارد و سال‌هاست از اضافه کردن کلاینت Stateful DHCPv6 خودداری کرده است. به همین دلیل در هر شبکه‌ی Wi-Fi که گوشی‌های اندرویدی به آن وصل می‌شوند (مثل شبکه‌ی مهمان یا BYOD شرکت‌ها)، حتماً باید <strong>SLAAC</strong> به همراه گزینه‌ی اعلام DNS در پیام روتر (<strong><code>RDNSS</code></strong>) فعال باشد!</p>
+<p><strong>در فایل‌های لاگ Nginx یا برنامه‌های Node.js/Go روی لینوکس، گاهی آدرس کاربران IPv4 به شکل عجیب <code>::ffff:192.168.1.25</code> ثبت می‌شود؛ این چیست؟</strong>
+به این فرمت <strong>IPv4-Mapped IPv6 Address</strong> می‌گویند! در سیستم‌عامل لینوکس وقتی یک برنامه‌ی مدرن سوکت شبکه باز می‌کند تا روی هر دو پروتکل گوش بدهد (مثلاً <code>listen [::]:80</code>)، کرنل لینوکس برای سادگی برنامه‌نویس فقط یک سوکت یکپارچه‌ی IPv6 باز می‌کند و وقتی یک مشتری قدیمی با IPv4 وصل می‌شود، آدرس ۳۲ بیتی او را پشت پیشوند <code>::ffff:</code> نمایش می‌دهد تا برنامه بداند این یک اتصال IPv4 بوده است.</p>
+<p><strong>آیا با وجود IPv6 دیگر نیازی به یادگیری عمیق IPv4 و سابنتینگ فصل ۴ نداریم؟</strong>
+قطعاً هنوز به هر دو نیاز کامل دارید! امروز بیش از ۴۵٪ ترافیک جهانی گوگل روی IPv6 است و دیتاسنترهای کلود بزرگ (AWS، Azure، GCP و Hetzner) بابت هر IPv4 عمومی هزینه‌ی ماهانه می‌گیرند در حالی که IPv6 را رایگان می‌دهند؛ اما هم‌زمان بخش عظیمی از شبکه‌های داخلی شرکت‌ها، زیرساخت‌های بانکی، ISPها و شبکه‌های پیش‌فرض کانتینرها در Docker و Kubernetes همچنان بر پایه‌ی IPv4 یا <strong>Dual-Stack</strong> می‌چرخند. یک مهندس تمام‌عیار کسی است که به هر دو زبان مسلط باشد!</p>
+<p>حالا که لایه‌ی فیزیکی (فصل ۳) و هر دو نسل آدرس‌دهی منطقی لایه‌ی ۳ یعنی IPv4 (فصل ۴) و IPv6 (فصل ۵) را با عمق کامل مهندسی فتح کردید، وقت آن رسیده که وارد اتاق تجهیزات شبکه و شبیه‌ساز Packet Tracer شویم و کار عملی با سوییچ‌ها را آغاز کنیم: <strong><a href="/courses/network-plus/06-switching-and-vlans/">فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></strong>!</p>
           </article>
           <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/04-ipv4-subnetting-and-vlsm/"><small><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> فصل قبلی</small>فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</a><a class="next" href="/courses/network-plus/06-switching-and-vlans/"><small>فصل بعدی <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></small>فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP</a></nav>
         </main>
@@ -453,7 +752,7 @@ dig AAAA google.com +short
     </div>
   </div>
 
-  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}, {"title": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "summary": "آموزش کاملاً مستقل و گام‌به‌گام FreeIPA از صفرِ صفر بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM): معماری ۶ جزء اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، راه‌اندازی لابراتوار ۲ ماشین مجازی، مدیریت کاربران و کلید SSH، قوانین HBAC و Sudo متمرکز، 2FA، گواهی خودکار TLS، Replica و اتصال به Active Directory.", "domain": "مقالات تخصصی • Linux & IAM", "url": "/blog/freeipa-complete-guide/"}];</script>
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: داستان ملموس سفر یک پیام در اینترنت، راه‌اندازی آزمایشگاه رایگان (Wireshark و Packet Tracer)، کالبدشکافی ipconfig و ip a، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق با مثال‌های ملموس: کالبدشکافی مودم خانگی (SOHO)، تفاوت Device/Node/Host، Unicast تا Anycast، مقایسه‌ی عمیق SAN با NAS، توپولوژی فیزیکی در برابر منطقی، معماری دیتاسنتر Spine-Leaf و مقایسه‌ی رستورانی Client-Server با Peer-to-Peer.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک عمیق ۷ لایه‌ی OSI و مدل TCP/IP با سفر میلی‌ثانیه‌به‌میلی‌ثانیه‌ی بسته، راز تغییر MAC در برابر ثبات IP، کالبدشکافی کامل TCP (Handshake، Windowing، FIN/RST)، راز اجرای HTTP/3 و QUIC روی UDP، داستان پورت‌های کلیدی و تحلیل واقعی خروجی ss، netstat و tcpdump/Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش عمیق و ملموس لایه‌ی ۱ از صفر تا دیتاسنتر: فیزیک تابیده شدن کابل‌های مسی، شیلدینگ و ایمنی Plenum، رنگ‌بندی 568A/568B، محاسبه‌ی عملی بودجه‌ی PoE، فیبر نوری SMF/MMF، تفاوت حیاتی کانکتورهای آبی UPC و سبز APC، طراحی اتاق سرور (Hot/Cold Aisle، UPS و ژنراتور) و ابزارهای عیب‌یابی میدانی.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین آموزش سابنتینگ بدون ترس از ریاضی: مدل ذهنی ۸ چراغ برای مبنای دودویی، تکنیک جادویی Block Size در ۱۰ ثانیه با مثال‌های گام‌به‌گام، طراحی VLSM با تشبیه برش کیک و نمایش فاجعه‌ی Overlap، آدرس‌های RFC 1918 و APIPA، جدول ترجمه‌ی بسته به بسته‌ی NAT/PAT و راز CGNAT در اینترنت اپراتورهای ایران.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "آموزش عمیق و ملموس IPv6 بدون ترس از آدرس‌های طولانی: چرایی پایان IPv4 و درک عظمت ۲ به توان ۱۲۸، حذف Broadcast و NAT، قوانین دقیق خلاصه‌نویسی با مثال‌های چالشی، تشبیه‌های ملموس برای GUA/ULA/Link-Local/Solicited-Node Multicast، کالبدشکافی پروتکل NDP، پرچم‌های M و O در SLAAC/DHCPv6، تحلیل خروجی واقعی لینوکس و معماری گذار Dual-Stack و NAT64.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "کالبدشکافی عمیق لایه ۲ از صفر تا دیتاسنتر: طرز فکر واقعی سوییچ و جدول MAC/CAM گام‌به‌گام، تفاوت Collision/Broadcast Domain، مفهوم MTU و Jumbo Frames، معماری VLAN و تگ ۴ بایتی 802.1Q، Voice VLAN و امنیت Native VLAN، داستان طوفان برادکست و الگوریتم STP/RSTP، تجمیع لینک LACP، شنود مجاز با SPAN و لابراتوار عملی Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "کالبدشکافی عمیق مسیریابی لایه ۳ از صفر تا دیتاسنتر: سفر گام‌به‌گام بسته (تغییر MAC و کاهش TTL در برابر ثبات IP)، طرز فکر روتر در میکروثانیه (Longest Prefix Match، فاصله اداری AD و Metric)، مقایسه عمیق Router-on-a-Stick و گلوگاه Hairpinning با سوییچ لایه ۳ (SVI)، مسیر ایستای شناور (Floating Static)، کالبدشکافی RIP، OSPF (از LSA و Dijkstra تا حالت‌های همسایگی، DR/BDR و passive-interface) و BGP، تحمل خطای گیت‌وی با FHRP (HSRP/VRRP) و لابراتوار عملی Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "کالبدشکافی عمیق ۴ ستون نامرئی شبکه: تحلیل بسته‌به‌بسته DORA در DHCP (چرایی Broadcast بودن Request، تایمرهای T1/T2، مکانیزم DHCP Relay و داستان واقعی Rogue DHCP + DHCP Snooping)، سفر کامل باز شدن دامنه در DNS (تفاوت Recursive و Iterative، کالبدشکافی ۹ رکورد از A و محدودیت CNAME روی @ تا امنیت ایمیل با SPF/DKIM/DMARC، معماری Split-Horizon، امنیت DNSSEC/DoH/DoT و تحلیل خروجی واقعی dig +trace)، همگام‌سازی زمان با NTP Stratum و ۴ فاجعه ۵ دقیقه اختلاف ساعت، و پروتکل ARP (از Gratuitous ARP و Proxy ARP تا حمله ARP Spoofing و دفاع DAI).", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از فیزیک امواج تا شبکه‌های سازمانی (802.11n تا Wi-Fi 7، فیزیک باندهای 2.4/5/6 GHz، راز کانال‌های 1/6/11، OFDMA، WLC/CAPWAP، WPA3 و 802.1X) به همراه مجازی‌سازی، معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN، IaC و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش عمیق امنیت شبکه از صفر تا پیاده‌سازی سازمانی: مثلث CIA و دفاع در عمق، AAA (تفاوت دقیق RADIUS و TACACS+ و MFA)، رمزنگاری متقارن و نامتقارن، کالبدشکافی گام‌به‌گام PKI و TLS Handshake، حملات لایه ۲ تا ۷ و سخت‌سازی دقیق سوییچ، معماری فایروال/IDS/IPS/DMZ و تونل‌های IPsec (IKEv2) و WireGuard.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "کالبدشکافی عمیق Domain 3 از CompTIA N10-009 (۱۹٪ آزمون) با مثال‌های ملموس اتاق سرور: معماری بدون قطعی با FHRP (VRRP/HSRP) و Load Balancing، درک شهودی RPO در برابر RTO، قانون بکاپ ۳-۲-۱ در برابر باج‌افزار، تشریح کامل SNMPv3، Syslog/SIEM و NetFlow، مدیریت تغییر با برنامه Rollback و پیاده‌سازی در NovaTech.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل و عمیق بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): روایت واقعی متدولوژی ۷ گام عیب‌یابی از دقیقه ۰ تا ۲۰ بحران، کالبدشکافی ابزارهای سخت‌افزاری (Certifier، فاکس و هوند، OTDR، توان‌سنج نوری) و خوانش حرفه‌ای خروجی دستورات خط فرمان، ۸ فیلتر طلایی Wireshark، دفترچه‌ی طلایی ۸ معمای واقعی اتاق سرور (از تله‌ی MTU Blackhole تا OSPF Exstart و err-disabled) و پرونده‌های عملی NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد در Cisco Packet Tracer و GNS3: چیدمان تجهیزات و کابل‌کشی، توپولوژی سه لایه و جدول IPAM/VLSM، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS همراه با کالبدشکافی خط‌به‌خط مهندسی («چرا این دستور را زدیم و اگر حذف شود چه چیزی خراب می‌شود؟»)، پیکربندی شعبه شیراز و سرورهای اتاق سرور، نمونه خروجی‌های سالم دستورات show و ۵ چالش عیب‌یابی عملی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}, {"title": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "summary": "مرجع کامل، عمیق و ۱۰۰٪ مستقل FreeIPA (Red Hat IdM) از صفرِ صفر: کالبدشکافی درخت LDAP در برابر SQL، داستان ملموس احراز هویت بدون رمز Kerberos (TGT و Service Ticket)، پشت‌پرده‌ی اتصال NSS/PAM/SSSD در لینوکس، راه‌اندازی عملی سرور و کلاینت، کلیدهای SSH، سیاست رمز عبور، 2FA، قوانین HBAC و Sudo، حساب‌های سرویس و Keytab، پوشه خانگی مشترک با NFS و Autofs، گواهی خودکار TLS، افزونگی Multi-Master Replica، اتصال به Active Directory و استراتژی Backup & Restore.", "domain": "مقالات تخصصی • Linux & IAM", "url": "/blog/freeipa-complete-guide/"}];</script>
   <script defer src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script defer src="/assets/app.js"></script>
   <script defer src="/assets/vendor/katex/katex.min.js"></script>

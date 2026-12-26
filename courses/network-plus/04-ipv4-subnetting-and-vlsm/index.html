@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر | دوره‌ی CompTIA Network+ — نعیم تک</title>
-  <meta name="description" content="جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.">
+  <meta name="description" content="جامع‌ترین آموزش سابنتینگ بدون ترس از ریاضی: مدل ذهنی ۸ چراغ برای مبنای دودویی، تکنیک جادویی Block Size در ۱۰ ثانیه با مثال‌های گام‌به‌گام، طراحی VLSM با تشبیه برش کیک و نمایش فاجعه‌ی Overlap، آدرس‌های RFC 1918 و APIPA، جدول ترجمه‌ی بسته به بسته‌ی NAT/PAT و راز CGNAT در اینترنت اپراتورهای ایران.">
   <meta name="keywords" content="CompTIA Network+, N10-009, FreeIPA, آموزش شبکه, سابنتینگ, VLSM, VLAN, OSPF, لینوکس, DevOps, naeim-tech">
   <meta name="author" content="نعیم">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -24,7 +24,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta property="og:site_name" content="نعیم تک (Naeim Tech)">
   <meta property="og:title" content="فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta property="og:description" content="جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.">
+  <meta property="og:description" content="جامع‌ترین آموزش سابنتینگ بدون ترس از ریاضی: مدل ذهنی ۸ چراغ برای مبنای دودویی، تکنیک جادویی Block Size در ۱۰ ثانیه با مثال‌های گام‌به‌گام، طراحی VLSM با تشبیه برش کیک و نمایش فاجعه‌ی Overlap، آدرس‌های RFC 1918 و APIPA، جدول ترجمه‌ی بسته به بسته‌ی NAT/PAT و راز CGNAT در اینترنت اپراتورهای ایران.">
   <meta property="og:url" content="https://naeim-tech.ir/courses/network-plus/04-ipv4-subnetting-and-vlsm/">
   <meta property="og:image" content="https://naeim-tech.ir/assets/covers/04-ipv4-subnetting-and-vlsm.jpg">
   <meta property="og:image:width" content="1200">
@@ -33,7 +33,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر | دوره‌ی CompTIA Network+ — نعیم تک">
-  <meta name="twitter:description" content="جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.">
+  <meta name="twitter:description" content="جامع‌ترین آموزش سابنتینگ بدون ترس از ریاضی: مدل ذهنی ۸ چراغ برای مبنای دودویی، تکنیک جادویی Block Size در ۱۰ ثانیه با مثال‌های گام‌به‌گام، طراحی VLSM با تشبیه برش کیک و نمایش فاجعه‌ی Overlap، آدرس‌های RFC 1918 و APIPA، جدول ترجمه‌ی بسته به بسته‌ی NAT/PAT و راز CGNAT در اینترنت اپراتورهای ایران.">
   <meta name="twitter:image" content="https://naeim-tech.ir/assets/covers/04-ipv4-subnetting-and-vlsm.jpg">
 
   <!-- Local Bootstrap 5.3 RTL + Local Font Awesome 6 (non-blocking) + Theme CSS -->
@@ -43,9 +43,9 @@
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="/assets/vendor/katex/katex.min.css"></noscript>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "description": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "inLanguage": "fa", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "timeRequired": "PT15M", "image": "https://naeim-tech.ir/assets/covers/04-ipv4-subnetting-and-vlsm.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir", "logo": {"@type": "ImageObject", "url": "https://naeim-tech.ir/assets/logo.png"}}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "description": "جامع‌ترین آموزش سابنتینگ بدون ترس از ریاضی: مدل ذهنی ۸ چراغ برای مبنای دودویی، تکنیک جادویی Block Size در ۱۰ ثانیه با مثال‌های گام‌به‌گام، طراحی VLSM با تشبیه برش کیک و نمایش فاجعه‌ی Overlap، آدرس‌های RFC 1918 و APIPA، جدول ترجمه‌ی بسته به بسته‌ی NAT/PAT و راز CGNAT در اینترنت اپراتورهای ایران.", "inLanguage": "fa", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "timeRequired": "PT46M", "image": "https://naeim-tech.ir/assets/covers/04-ipv4-subnetting-and-vlsm.jpg", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://naeim-tech.ir/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, "author": {"@type": "Person", "name": "نعیم", "url": "https://naeim-tech.ir"}, "publisher": {"@type": "Organization", "name": "نعیم تک", "url": "https://naeim-tech.ir", "logo": {"@type": "ImageObject", "url": "https://naeim-tech.ir/assets/logo.png"}}, "isPartOf": {"@type": "Course", "name": "دوره‌ی جامع CompTIA Network+ (N10-009)", "url": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "خانه", "item": "https://naeim-tech.ir/"}, {"@type": "ListItem", "position": 2, "name": "دوره‌ی CompTIA Network+", "item": "https://naeim-tech.ir/courses/network-plus/00-roadmap-and-scenario/"}, {"@type": "ListItem", "position": 3, "name": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "item": "https://naeim-tech.ir/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}]}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "چرا همیشه ۲ آدرس از ظرفیت هر سابنت کم می‌شود ($2^h - 2$)؟", "acceptedAnswer": {"@type": "Answer", "text": "چون اولین آدرس (وقتی همه‌ی بیت‌های Host صفرند) به عنوان نام/شناسه‌ی شبکه (Network Number) و آخرین آدرس (وقتی همه‌ی بیت‌های Host یک‌اند) برای ارسال همگانی (Broadcast) رزرو شده و به کامپیوتر اختصاص داده نمی‌شود."}}, {"@type": "Question", "name": "چطور روی سابنتینگ واقعاً مسلط شوم؟", "acceptedAnswer": {"@type": "Answer", "text": "فقط با تمرین مداوم! روزی ۱۰ دقیقه وارد سایت رایگان subnetipv4.com شوید و با تکنیک Block Size ده سؤال حل کنید؛ بعد از ۵ روز، چشمی جواب می‌دهید!"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "چرا در فرمول محاسبه‌ی هاست همیشه عدد ۲ را کم می‌کنیم ($2^h - 2$)؟ آیا هیچ استثنایی دارد؟", "acceptedAnswer": {"@type": "Answer", "text": "در تمام سابنت‌های معمولی شبکه (از /8 تا /30) همیشه دو آدرس رزرو هستند: اولین آدرس سابنت (که همه‌ی بیت‌های هاست آن 0 هستند) به عنوان نام خودِ شبکه (Network ID) و آخرین آدرس سابنت (که همه‌ی بیت‌های هاست آن 1 هستند) برای ارسال همگانی به کل اعضای آن شبکه (Broadcast Address) استفاده می‌شوند. تنها استثنای مدرن در مهندسی مسیریابی، پیشوند /31 (255.255.255.254 طبق RFC 3021) روی لینک‌های نقطه‌به‌نقطه بین دو روتر است که چون روی یک سیم دو نفره برادکست بی‌معنی است، روترهای مدرن اجازه می‌دهند هر ۲ آدرس را روی دو سرِ لینک ست کنید تا نصف آدرس‌ها در لینک‌های WAN صرفه‌جویی شود!"}}, {"@type": "Question", "name": "اگر برای یک واحد ۳۰ کامپیوتر دارم، آیا انتخاب سابنت `/27` (که دقیقاً ۳۰ هاست می‌دهد) تصمیم درستی است؟", "acceptedAnswer": {"@type": "Answer", "text": "در سؤالات تستی امتحان که می‌گوید «کوچک‌ترین سابنت ممکن برای ۳۰ کامپیوتر»، پاسخ قطعاً /27 است؛ اما در طراحی واقعی مهندسی شرکت‌ها خیر! اولاً یکی از آن ۳۰ آدرس باید به Default Gateway (پورت روتر یا SVI سوییچ لایه ۳) اختصاص یابد، پس عملاً ۲۹ آدرس برای کامپیوترها می‌ماند! ثانیاً اگر ماه آینده حتی ۲ کارمند جدید یا یک پرینتر شبکه‌ای به آن اتاق اضافه شود، کل سابنت پر می‌شود و مجبور به تغییر آدرس‌دهی کل واحد می‌شوید! در پروژه‌های واقعی همیشه ۲۰ تا ۳۰ درصد ظرفیت رشد در نظر بگیرید (مثلاً برای ۲۵ کارمند /27 عالی است، اما برای ۳۰ کارمند /26 با ۶۲ ظرفیت انتخاب هوشمندانه‌تری است)."}}, {"@type": "Question", "name": "تفاوت NAT با فایروال چیست؟ آیا داشتن NAT روی مودم یعنی شبکه‌ی من امن است؟", "acceptedAnswer": {"@type": "Answer", "text": "خیر! اگرچه PAT به عنوان یک اثر جانبی مثبت باعث می‌شود کامپیوترهای داخلی از دید اینترنت مستقیم قابل آدرس‌دهی نباشند (چون تا وقتی کامپیوتر داخلی ارتباطی را شروع نکند، سطری در جدول ترجمه‌ی NAT وجود ندارد که ترافیک بیرونی بتواند وارد شود)، اما NAT جایگزین فایروال (Firewall) نیست! NAT هیچ کنترلی روی بدافزاری که از داخل شبکه‌ی شما به سرور فرماندهی هکر وصل می‌شود، یا حملاتی که به پورت‌های Port-Forward شده می‌خورند، یا ترافیک مخرب بین VLANهای داخلی ندارد. وظیفه‌ی NAT ترجمه‌ی آدرس است و وظیفه‌ی فایروال بازرسی امنیتی و اعمال سیاست‌های دسترسی."}}, {"@type": "Question", "name": "چرا کانتینرهای Docker روی سرور لینوکس من خودبه‌خود آدرس `172.17.0.2` می‌گیرند و چطور به اینترنت وصل می‌شوند؟", "acceptedAnswer": {"@type": "Answer", "text": "داکر هنگام نصب روی لینوکس، یک سوییچ مجازی داخلی به نام docker0 می‌سازد و از بلوک خصوصی دوم RFC 1918 یک سابنت (معمولاً 172.17.0.0/16) به آن اختصاص می‌دهد. سپس داکر به کمک قوانین فایروال لینوکس (iptables / nftables MASQUERADE) دقیقاً همان عملیات PAT (NAT Overload) را روی سرور لینوکس شما اجرا می‌کند تا کانتینرها با IP اصلی سرور بتوانند پکیج از اینترنت دانلود کنند، و وقتی شما -p 8080:80 می‌زنید، دقیقاً دارد Port Forwarding (DNAT) انجام می‌دهد!"}}, {"@type": "Question", "name": "بهترین تمرین برای اینکه سرعت سابنتینگ ذهنی‌ام زیر ۱۰ ثانیه بیاید چیست؟", "acceptedAnswer": {"@type": "Answer", "text": "فقط کافی است دو چیز را ملکه ذهن کنید: جدول ۸ چراغ (128, 64, 32, 16, 8, 4, 2, 1) و مضرب‌های ۱۶ و ۳۲! به مدت ۵ روز، روزی ۱۰ دقیقه در سایت تمرین رایگان subnetipv4.com ده سؤال را فقط با تکنیک Block Size به صورت ذهنی حل کنید؛ بعد از روز پنجم، مغز شما ناخودآگاه به‌محض دیدن /27 عدد 32 و به‌محض دیدن /28 عدد 16 را می‌بیند!"}}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#mainContent">پرش به محتوای اصلی</a>
@@ -105,12 +105,12 @@
             <span class="badge-free">رایگان • فارسی</span>
           </div>
           <h1>فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر</h1>
-          <p class="article-hero-summary">جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.</p>
+          <p class="article-hero-summary">جامع‌ترین آموزش سابنتینگ بدون ترس از ریاضی: مدل ذهنی ۸ چراغ برای مبنای دودویی، تکنیک جادویی Block Size در ۱۰ ثانیه با مثال‌های گام‌به‌گام، طراحی VLSM با تشبیه برش کیک و نمایش فاجعه‌ی Overlap، آدرس‌های RFC 1918 و APIPA، جدول ترجمه‌ی بسته به بسته‌ی NAT/PAT و راز CGNAT در اینترنت اپراتورهای ایران.</p>
           <div class="article-meta-bar">
             <span class="author-badge"><span class="author-avatar">ن</span> نویسنده: نعیم</span>
-            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> زمان مطالعه: 15 دقیقه</span>
-            <span><i class="fa-solid fa-file-lines" aria-hidden="true"></i> جزوه‌ی جلسات ۱، ۲ و ۳ (فایل‌های 01 و 02) + آموزش گام‌به‌گام سابنتینگ برای مبتدی‌ها</span>
-            <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-24</span>
+            <span><i class="fa-regular fa-clock" aria-hidden="true"></i> زمان مطالعه: 46 دقیقه</span>
+            <span><i class="fa-solid fa-file-lines" aria-hidden="true"></i> جزوه‌ی جلسات ۱، ۲ و ۳ (فایل‌های 01 و 02) + آموزش گام‌به‌گام سابنتینگ ۱۰ ثانیه‌ای، VLSM شرکت NovaTech و CGNAT</span>
+            <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> 2026-12-26</span>
           </div>
         </div>
         <div class="col-12 col-lg-5">
@@ -126,29 +126,41 @@
         <main class="article-main">
           <article class="article">
             <h1 id="فصل-۴-آدرسدهی-ipv4-مبنای-دودویی-سابنتینگ-vlsm-و-nat-از-صفر-صفر">فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، VLSM و NAT از صفرِ صفر</h1>
-<p>اگر شنیده‌اید «سابنتینگ سخت‌ترین بخش شبکه است»، خیالتان راحت باشد — این فصل طوری نوشته شده که با یک جدول ۸ ستونی ساده، <strong>در کمتر از ۱۵ ثانیه هر سؤال سابنتینگی را بدون استرس حل کنید</strong>!</p>
+<p>اگر از ده نفر که تازه وارد دنیای شبکه و DevOps شده‌اند بپرسید «ترسناک‌ترین مبحث شبکه کدام است؟»، نُه نفرشان بدون مکث می‌گویند: <strong>سابنتینگ (Subnetting)!</strong> چرا؟ چون در بسیاری از کلاس‌ها به جای آموزش منطق شهودی پشت اعداد، دانشجو را مجبور می‌کنند ۳۲ رقم صفر و یک روی کاغذ بنویسد و جمع و تفریق‌های خسته‌کننده انجام دهد.</p>
+<p>اما یک خبر فوق‌العاده برایتان داریم: مهندسان حرفه‌ای شبکه در مصاحبه‌های شغلی، آزمون بین‌المللی Network+ یا هنگام عیب‌یابی ساعت ۳ صبح پای سرور، <strong>هرگز ۳۲ بیت صفر و یک روی کاغذ نمی‌نویسند!</strong> در این فصل ابتدا با مدل تصویری <strong>«۸ چراغ روی دیوار»</strong> ذاتِ صفر و یک را در ۵ دقیقه برای همیشه می‌فهمیم، و سپس با <strong>«روش جادویی Block Size در ۱۰ ثانیه»</strong> یاد می‌گیریم چطور هر سؤال سابنتینگی را کاملاً ذهنی و بدون ماشین‌حساب حل کنیم.</p>
 <hr />
-<h2 id="۴۱-درس-پایهی-صفر-صفر-مبنای-دودویی-binary-و-تبدیل-اعداد">۴.۱ درس پایه‌ی صفرِ صفر: مبنای دودویی (Binary) و تبدیل اعداد</h2>
-<p>کامپیوترها فقط دو حالت را می‌فهمند: <strong><code>0</code></strong> (خاموش) و <strong><code>1</code></strong> (روشن). به هر خانه یک <strong>بیت (Bit)</strong> می‌گویند و به هر ۸ بیت یک <strong>بایت (Byte / Octet)</strong>.</p>
-<h3 id="جدول-جادویی-۸-بیت-این-۸-عدد-را-همیشه-جلوی-چشم-داشته-باشید">جدول جادویی ۸ بیت (این ۸ عدد را همیشه جلوی چشم داشته باشید!)</h3>
-<p>هر بیت از راست به چپ، دو برابر بیت قبلی ارزش دارد ($2^0$ تا $2^7$):</p>
+<h2 id="۴۱-مبنای-دودویی-binary-بدون-ترس-از-ریاضی-مدل-ذهنی-۸-چراغ">۴.۱ مبنای دودویی (Binary) بدون ترس از ریاضی: مدل ذهنی «۸ چراغ»</h2>
+<p>انسان‌ها در زندگی روزمره در مبنای ۱۰ (<strong>Decimal</strong>) عدد می‌شمارند چون ۱۰ انگشت دست دارند (<code>0</code> تا <code>9</code>). اما داخل تراشه‌ی کارت شبکه و سیم مسی خبری از ۱۰ حالت نیست؛ فقط دو حالت فیزیکی وجود دارد: <strong>بی‌برق (<code>0</code> = خاموش)</strong> و <strong>برق‌دار (<code>1</code> = روشن)</strong>. به هر یک از این کلیدهای تک‌وضعیتی یک <strong>بیت (Bit)</strong> و به هر بسته‌ی ۸ تایی از آن‌ها یک <strong>بایت (Byte)</strong> یا در ادبیات شبکه یک <strong>اُکتت (Octet — هشت‌تایی)</strong> می‌گویند.</p>
+<h3 id="تابلوی-جادویی-۸-چراغ-روی-دیوار">تابلوی جادویی ۸ چراغ روی دیوار</h3>
+<p>تصور کنید روی دیوار اتاقتان یک پنل کلید برق با <strong>۸ چراغ کنار هم</strong> نصب است. بالای هر چراغ از راست به چپ یک برچسب قیمت چسبانده‌ایم که هر کدام دقیقاً <strong>دو برابر قبلی</strong> است ($2^0 = 1$ تا $2^7 = 128$):</p>
 <table>
 <thead>
 <tr>
-<th>شماره بیت</th>
-<th style="text-align: right;">بیت ۸</th>
-<th style="text-align: right;">بیت ۷</th>
-<th style="text-align: right;">بیت ۶</th>
-<th style="text-align: right;">بیت ۵</th>
-<th style="text-align: right;">بیت ۴</th>
-<th style="text-align: right;">بیت ۳</th>
-<th style="text-align: right;">بیت ۲</th>
-<th style="text-align: right;">بیت ۱</th>
+<th>موقعیت چراغ</th>
+<th style="text-align: right;">چراغ ۸</th>
+<th style="text-align: right;">چراغ ۷</th>
+<th style="text-align: right;">چراغ ۶</th>
+<th style="text-align: right;">چراغ ۵</th>
+<th style="text-align: right;">چراغ ۴</th>
+<th style="text-align: right;">چراغ ۳</th>
+<th style="text-align: right;">چراغ ۲</th>
+<th style="text-align: right;">چراغ ۱</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>ارزش مکانی</strong></td>
+<td><strong>توان ریاضی</strong></td>
+<td style="text-align: right;">$2^7$</td>
+<td style="text-align: right;">$2^6$</td>
+<td style="text-align: right;">$2^5$</td>
+<td style="text-align: right;">$2^4$</td>
+<td style="text-align: right;">$2^3$</td>
+<td style="text-align: right;">$2^2$</td>
+<td style="text-align: right;">$2^1$</td>
+<td style="text-align: right;">$2^0$</td>
+</tr>
+<tr>
+<td><strong>ارزش برچسب بالای چراغ</strong></td>
 <td style="text-align: right;"><strong>128</strong></td>
 <td style="text-align: right;"><strong>64</strong></td>
 <td style="text-align: right;"><strong>32</strong></td>
@@ -160,418 +172,739 @@
 </tr>
 </tbody>
 </table>
-<p><em>(اگر هر ۸ بیت <code>1</code> باشند: $128+64+32+16+8+4+2+1 = \mathbf{255}$. اگر هر ۸ بیت <code>0</code> باشند: $\mathbf{0}$. دقیقاً به همین دلیل هر عدد در IPv4 بین <code>0</code> تا <code>255</code> است!)</em></p>
-<h3 id="روش-تبدیل-دسیمال-مبنای-۱۰-به-دودویی-مبنای-۲">روش تبدیل دسیمال (مبنای ۱۰) به دودویی (مبنای ۲)</h3>
-<p><strong>قانون ساده:</strong> از چپ به راست (از <code>128</code> به <code>1</code>) بپرسید «آیا این عدد داخل عدد من جا می‌شود؟» اگر بله، زیرش <strong><code>1</code></strong> بگذارید و از عددتان کم کنید؛ اگر نه، <strong><code>0</code></strong> بگذارید!</p>
-<p><strong>مثال ۱: تبدیل عدد <code>192</code> به دودویی</strong>
-- آیا <code>128</code> در <code>192</code> جا می‌شود؟ بله ← بیت اول <strong><code>1</code></strong> (باقی‌مانده: $192 - 128 = 64$)
-- آیا <code>64</code> در <code>64</code> جا می‌شود؟ بله ← بیت دوم <strong><code>1</code></strong> (باقی‌مانده: $64 - 64 = 0$)
-- چون باقی‌مانده صفر شد، بقیه‌ی بیت‌ها <strong><code>0</code></strong> هستند!
-- نتیجه: <code>192</code> = <strong><code>11000000</code></strong></p>
-<p><strong>مثال ۲: تبدیل عدد <code>231</code> به دودویی</strong>
-- <code>128</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>103</code>
-- <code>64</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>39</code>
-- <code>32</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>7</code>
-- <code>16</code>؟ نه (<code>0</code>) · <code>8</code>؟ نه (<code>0</code>)
-- <code>4</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>3</code> · <code>2</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>1</code> · <code>1</code>؟ بله (<code>1</code>) ← باقی‌مانده <code>0</code>
-- نتیجه: <code>231</code> = <strong><code>11100111</code></strong></p>
-<h3 id="روش-برعکس-تبدیل-دودویی-به-دسیمال">روش برعکس: تبدیل دودویی به دسیمال</h3>
-<p>فقط ارزش مکانی خانه‌هایی را که <strong><code>1</code></strong> هستند با هم جمع کنید!</p>
+<p>قانون بازی از این ساده‌تر نمی‌شود: هر چراغی که <strong>روشن (<code>1</code>)</strong> باشد، برچسب بالایش را در سبد جمع می‌ریزیم؛ هر چراغی که <strong>خاموش (<code>0</code>)</strong> باشد، هیچ ارزشی اضافه نمی‌کند!</p>
 <ul>
-<li>مثال: <code>11110000</code> ⟶ $128 + 64 + 32 + 16 = \mathbf{240}$</li>
-<li>مثال: <code>00001010</code> ⟶ $8 + 2 = \mathbf{10}$</li>
+<li><strong>اگر هر ۸ چراغ خاموش باشند (<code>00000000</code>):</strong> مجموع می‌شود <strong><code>0</code></strong>.</li>
+<li><strong>اگر هر ۸ چراغ روشن باشند (<code>11111111</code>):</strong> مجموع می‌شود $128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = \mathbf{255}$.</li>
 </ul>
+<blockquote>
+<p>[!NOTE]
+<strong>کشف بزرگ اول:</strong> حالا فهمیدید چرا در کل دنیای شبکه، هر عدد داخل یک آدرس IPv4 (مثل <code>192.168.1.254</code>) فقط و فقط می‌تواند بین <strong><code>0</code> تا <code>255</code></strong> باشد! پس وقتی در فیلم‌های هالیوودی صفحه مانیتور هکر آدرس <code>192.168.342.19</code> را نشان می‌دهد، کارگردان عمداً عدد غیرممکن بالای ۲۵۵ نوشته تا به سرور واقعی هیچ شهروندی اشاره نکند!</p>
+</blockquote>
+<h3 id="۱-تبدیل-دودویی-به-دسیمال-جمع-زدن-چراغهای-روشن">۱) تبدیل دودویی به دسیمال (جمع زدن چراغ‌های روشن!)</h3>
+<p>فقط زیر ۸ عدد جادویی (<code>128, 64, 32, 16, 8, 4, 2, 1</code>) صفر و یک‌ها را بگذارید و روشن‌ها را جمع بزنید:</p>
+<ul>
+<li><strong>مثال اول:</strong> عدد دودویی <code>11001010</code> چند می‌شود؟</li>
+<li>چراغ‌های روشن: <code>128</code> (روشن) + <code>64</code> (روشن) + <code>8</code> (روشن) + <code>2</code> (روشن) = <strong><code>202</code></strong>!</li>
+<li><strong>مثال دوم:</strong> عدد دودویی <code>00011101</code> چند می‌شود؟</li>
+<li>چراغ‌های روشن: <code>16</code> + <code>8</code> + <code>4</code> + <code>1</code> = <strong><code>29</code></strong>!</li>
+</ul>
+<h3 id="۲-تبدیل-دسیمال-به-دودویی-روش-خرید-از-چپ-به-راست">۲) تبدیل دسیمال به دودویی (روش خرید از چپ به راست!)</h3>
+<p>فرض کنید یک اسکناس عددی در جیب دارید و از چپ‌ترین چراغ (<strong><code>128</code></strong>) به سمت راست حرکت می‌کنید. از هر چراغ یک سؤال ساده بپرسید: <em>«آیا پول توی جیب من به اندازه‌ی قیمت این چراغ می‌رسد؟»</em> اگر بله، چراغ را <strong>روشن (<code>1</code>)</strong> کنید و قیمتش را از پول جیبتان کم کنید؛ اگر پولتان کمتر بود، چراغ را <strong>خاموش (<code>0</code>)</strong> بگذارید و سراغ چراغ ارزان‌تر بعدی بروید!</p>
+<ul>
+<li><strong>مثال گام‌به‌گام برای عدد <code>197</code>:</strong>
+  1. پول جیب: <code>197</code> ⟵ به چراغ <code>128</code> می‌رسد؟ <strong>بله (<code>1</code>)</strong> ⟵ باقی‌مانده جیب: $197 - 128 = 69$.
+  2. پول جیب: <code>69</code> ⟵ به چراغ <code>64</code> می‌رسد؟ <strong>بله (<code>1</code>)</strong> ⟵ باقی‌مانده جیب: $69 - 64 = 5$.
+  3. پول جیب: <code>5</code> ⟵ به <code>32</code> می‌رسد؟ <strong>نه (<code>0</code>)</strong> · به <code>16</code> می‌رسد؟ <strong>نه (<code>0</code>)</strong> · به <code>8</code> می‌رسد؟ <strong>نه (<code>0</code>)</strong>.
+  4. پول جیب: <code>5</code> ⟵ به چراغ <code>4</code> می‌رسد؟ <strong>بله (<code>1</code>)</strong> ⟵ باقی‌مانده جیب: $5 - 4 = 1$.
+  5. پول جیب: <code>1</code> ⟵ به چراغ <code>2</code> می‌رسد؟ <strong>نه (<code>0</code>)</strong>.
+  6. پول جیب: <code>1</code> ⟵ به چراغ <code>1</code> می‌رسد؟ <strong>بله (<code>1</code>)</strong> ⟵ باقی‌مانده جیب: $1 - 1 = 0$.</li>
+<li><strong>نتیجه‌ی نهایی:</strong> <code>197</code> = <strong><code>11000101</code></strong>!</li>
+</ul>
+<h3 id="۳-راز-۹-عدد-مقدس-در-subnet-mask">۳) راز ۹ عدد مقدس در Subnet Mask!</h3>
+<p>در Subnet Mask (که در بخش بعدی می‌بینیم)، یک قانون آهنین وجود دارد: <strong>چراغ‌های روشن (<code>1</code>) همیشه باید بدون هیچ فاصله‌ای از سمت چپ پشت‌سرهم ردیف شوند!</strong> (یعنی الگویی مثل <code>11010000</code> در Subnet Mask غیرقانونی است). به همین دلیل در تمام Subnet Maskهای دنیا شما هرگز عددی مثل <code>200</code> یا <code>150</code> نمی‌بینید، بلکه فقط و فقط یکی از همین <strong>۹ عدد</strong> ظاهر می‌شوند (این جدول عصای جادویی کل فصل است!):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">تعداد چراغ روشن از چپ</th>
+<th>وضعیت ۸ چراغ دودویی</th>
+<th style="text-align: right;">جمع چراغ‌های روشن (<strong>عدد Mask</strong>)</th>
+<th style="text-align: right;">ارزش آخرین چراغ روشن (<strong>Block Size!</strong>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0 بیت</td>
+<td><code>00000000</code></td>
+<td style="text-align: right;"><strong><code>0</code></strong></td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td style="text-align: right;">1 بیت</td>
+<td><strong><code>1</code></strong><code>0000000</code></td>
+<td style="text-align: right;"><strong><code>128</code></strong></td>
+<td style="text-align: right;"><strong>128</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">2 بیت</td>
+<td><code>1</code><strong><code>1</code></strong><code>000000</code></td>
+<td style="text-align: right;"><strong><code>192</code></strong> ($128+64$)</td>
+<td style="text-align: right;"><strong>64</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">3 بیت</td>
+<td><code>11</code><strong><code>1</code></strong><code>00000</code></td>
+<td style="text-align: right;"><strong><code>224</code></strong> ($192+32$)</td>
+<td style="text-align: right;"><strong>32</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">4 بیت</td>
+<td><code>111</code><strong><code>1</code></strong><code>0000</code></td>
+<td style="text-align: right;"><strong><code>240</code></strong> ($224+16$)</td>
+<td style="text-align: right;"><strong>16</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">5 بیت</td>
+<td><code>1111</code><strong><code>1</code></strong><code>000</code></td>
+<td style="text-align: right;"><strong><code>248</code></strong> ($240+8$)</td>
+<td style="text-align: right;"><strong>8</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">6 بیت</td>
+<td><code>11111</code><strong><code>1</code></strong><code>00</code></td>
+<td style="text-align: right;"><strong><code>252</code></strong> ($248+4$)</td>
+<td style="text-align: right;"><strong>4</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">7 بیت</td>
+<td><code>111111</code><strong><code>1</code></strong><code>0</code></td>
+<td style="text-align: right;"><strong><code>254</code></strong> ($252+2$)</td>
+<td style="text-align: right;"><strong>2</strong></td>
+</tr>
+<tr>
+<td style="text-align: right;">8 بیت</td>
+<td><code>1111111</code><strong><code>1</code></strong></td>
+<td style="text-align: right;"><strong><code>255</code></strong> ($254+1$)</td>
+<td style="text-align: right;"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>به دو ستون آخر دقت کردید؟ هر وقت حاصل جمع ستون سوم و چهارم را بگیرید، دقیقاً می‌شود <strong><code>256</code></strong>! ($192 + 64 = 256$، $224 + 32 = 256$، $240 + 16 = 256$!). این همان کلید طلایی سابنتینگ ۱۰ ثانیه‌ای ما خواهد بود!</p>
 <hr />
-<h2 id="۴۲-ساختار-ipv4-netid-hostid-و-subnet-mask">۴.۲ ساختار IPv4، NetID، HostID و Subnet Mask</h2>
-<p>یک آدرس <strong>IPv4</strong> دقیقاً <strong>۳۲ بیت</strong> است (۴ بخش ۸ بیتی به نام <strong>Octet</strong> که با نقطه جدا می‌شوند، مثل <code>192.168.100.1</code>). کل فضای ممکن آن برابر است با:
-$$2^{32} = 4,294,967,296 \text{ آدرس}$$</p>
-<p><em>(اصلاح تاریخی از جزوه: ذخیره‌ی مرکزی IANA در فوریه‌ی <strong>۲۰۱۱</strong> به پایان رسید؛ راه‌حل کوتاه‌مدت <strong>NAT</strong> و راه‌حل بلندمدت <strong>IPv6</strong> شد.)</em></p>
-<p>هر آدرس IP مثل آدرس پستی دو قسمت دارد:</p>
+<h2 id="۴۲-ساختار-ipv4-netid-hostid-subnet-mask-و-جادوی-عملیات-and">۴.۲ ساختار IPv4، NetID، HostID، Subnet Mask و جادوی عملیات <code>AND</code></h2>
+<p>یک آدرس <strong>IPv4</strong> رشته‌ای <strong>۳۲ بیتی</strong> است که برای راحتی چشم انسان، آن را به ۴ بخش ۸ بیتی (<strong>۴ اکتت</strong>) تقسیم کرده‌اند و بینشان نقطه گذاشته‌اند (به این نمایش <strong>Dotted Decimal</strong> می‌گویند، مثل <code>10.10.1.25</code>). از آنجا که ۳۲ جایگاه صفر و یک داریم، کل آدرس‌های IPv4 موجود در کره زمین برابر است با:
+$$2^{32} = 4,294,967,296 \text{ آدرس (حدود ۴.۳ میلیارد)}$$</p>
+<p>در دهه‌ی ۱۹۸۰ که اینترنت طراحی می‌شد، ۴.۳ میلیارد عدد بی‌نهایت به نظر می‌رسید؛ اما با انفجار گوشی‌های هوشمند، سرورهای ابری و اینترنت اشیاء، خزانه‌ی مرکزی سازمان جهانی <strong>IANA</strong> رسماً در <strong>فوریه‌ی ۲۰۱۱</strong> آخرین بلوک‌های آزاد IPv4 را بین ۵ ثبت‌کننده‌ی منطقه‌ای دنیا (<strong>RIR</strong>ها — مثل سازمان <strong>RIPE NCC</strong> که مسئول اروپا، خاورمیانه و ایران است) تقسیم کرد و تمام شد! جهان با دو سلاح به جنگ این کمبود رفت: در کوتاه‌مدت <strong>VLSM و NAT</strong> (صرفه‌جویی حداکثری) و در بلندمدت مهاجرت به <strong>IPv6</strong> (فصل ۵).</p>
+<h3 id="تشبیه-خیابان-و-پلاک-خانه-چرا-ip-بدون-subnet-mask-ناقص-است">تشبیه خیابان و پلاک خانه: چرا IP بدون Subnet Mask ناقص است؟</h3>
+<p>وقتی یک نامه پست می‌کنید، آدرس روی پاکت دو بخش دارد: <strong>نام شهر و خیابان</strong> (تا پستچی بسته را به محله‌ی درست برساند) و <strong>شماره پلاک خانه</strong> (تا در همان خیابان به درِ خانه‌ی شما تحویل دهد). آدرس IP هم دقیقاً همین دو بخش را دارد:</p>
 <ul>
-<li><strong>NetID (بخش شبکه):</strong> مثل <strong>نام خیابان</strong> — تمام کامپیوترهای یک LAN باید NetID یکسان داشته باشند.</li>
-<li><strong>HostID (بخش میزبان):</strong> مثل <strong>پلاک خانه</strong> — درون یک شبکه باید برای هر دستگاه یکتا باشد.</li>
+<li><strong>NetID (شناسه‌ی شبکه):</strong> بخش سمت چپ آدرس؛ مثل <strong>نام خیابان</strong>. تمام دستگاه‌هایی که در یک شبکه‌ی محلی (LAN / VLAN) هستند و می‌خواهند بدون واسطه‌ی روتر مستقیم با هم حرف بزنند، <strong>باید دقیقاً NetID یکسانی داشته باشند</strong>.</li>
+<li><strong>HostID (شناسه‌ی میزبان):</strong> بخش سمت راست آدرس؛ مثل <strong>پلاک خانه</strong>. در داخل یک خیابان هیچ دو خانه‌ای نباید پلاک تکراری داشته باشند (خطای معروف <code>IP Address Conflict</code>!).</li>
 </ul>
-<h3 id="subnet-mask-چیست-و-چه-کاری-میکند">Subnet Mask چیست و چه کاری می‌کند؟</h3>
-<p>به‌تنهایی از روی عدد <code>192.168.100.1</code> نمی‌توان فهمید کدام بخش «نام خیابان» و کدام بخش «پلاک خانه» است! <strong>Subnet Mask</strong> این مرز را مشخص می‌کند و به دو شکل نوشته می‌شود:</p>
+<p>اما یک سؤال مهم: اگر من فقط عدد <code>10.10.1.25</code> را روی تخته بنویسم، از کجا بفهمیم کجای این عدد «نام خیابان» تمام می‌شود و «پلاک خانه» شروع می‌شود؟ از خودِ آدرس به‌تنهایی اصلاً معلوم نیست! اینجاست که <strong>Subnet Mask</strong> وارد می‌شود. Subnet Mask یک خط‌کش ۳۲ بیتی همراهِ IP است که می‌گوید: <strong>«هر جا من بیت <code>1</code> گذاشتم یعنی نام خیابان (<code>NetID</code>) است، و هر جا بیت <code>0</code> گذاشتم یعنی پلاک خانه (<code>HostID</code>)!»</strong></p>
+<p>دو روش استاندارد برای نوشتن این خط‌کش وجود دارد:</p>
 <ol>
-<li><strong>Slash Notation (CIDR):</strong> مثلاً <code>/24</code> یعنی ۲۴ بیت سمت چپ NetID و $32 - 24 = 8$ بیت سمت راست HostID است.</li>
-<li><strong>Dotted Decimal:</strong> به تعداد بیت‌های NetID عدد <strong><code>1</code></strong> و برای HostID عدد <strong><code>0</code></strong> می‌گذاریم و هر ۸ بیت را دسیمال می‌خوانیم:
-   - <code>/24</code> ⟶ <code>11111111.11111111.11111111.00000000</code> ⟶ <strong><code>255.255.255.0</code></strong>
-   - <code>/26</code> ⟶ <code>11111111.11111111.11111111.11000000</code> ⟶ <strong><code>255.255.255.192</code></strong>
-   - <code>/28</code> ⟶ <code>11111111.11111111.11111111.11110000</code> ⟶ <strong><code>255.255.255.240</code></strong></li>
+<li><strong>نمایش اسلش یا CIDR (<code>Classless Inter-Domain Routing</code>):</strong> یک اسلش و تعداد بیت‌های <code>1</code> از سمت چپ! مثلاً <code>/27</code> یعنی: «۲۷ بیت اول از سمت چپ نام خیابان است و $32 - 27 = 5$ بیت آخر برای پلاک خانه‌ها باقی مانده است».</li>
+<li><strong>نمایش دسیمال نقطه‌دار (<code>Dotted Decimal</code>):</strong> همان ۲۷ تا <code>1</code> و ۵ تا <code>0</code> را ۸ تا ۸ تا جدا می‌کنیم:
+   - سه اکتت اول همگی هشت تا <code>1</code> دارند ($8 + 8 + 8 = 24$ بیت): <code>255.255.255</code>
+   - در اکتت چهارم ۳ چراغ اول روشن است ($24 + 3 = 27$ بیت): <code>11100000</code> ⟵ از جدول ۸ چراغ می‌شود $128 + 64 + 32 = \mathbf{224}$.
+   - پس <code>/27</code> دقیقاً همان <strong><code>255.255.255.224</code></strong> است!</li>
 </ol>
-<h3 id="عملیات-and-چطور-کامپیوتر-میفهمد-مقصد-داخل-شبکهی-خودش-است-یا-بیرون">عملیات AND (چطور کامپیوتر می‌فهمد مقصد داخل شبکه‌ی خودش است یا بیرون؟)</h3>
-<p>در منطق دودویی، عمل <strong>AND</strong> فقط وقتی خروجی <strong><code>1</code></strong> می‌دهد که <strong>هر دو بیت <code>1</code> باشند</strong> (<code>1 AND 1 = 1</code>، بقیه‌ی حالت‌ها <code>0</code>). کامپیوتر IP را با Mask خودش AND می‌کند تا <strong>Network Number (NN)</strong> را به دست آورد:</p>
-<pre><code class="language-text">IP Address:   192.168.100. 20   →  ... . 00010100
-Subnet Mask:  255.255.255.  0   →  ... . 00000000
--------------------------------------------------- (AND)
-Network ID:   192.168.100.  0   →  ... . 00000000
+<h3 id="مغز-کامپیوتر-چطور-تصمیم-میگیرد-عملیات-منطقی-and-در-عمل">مغز کامپیوتر چطور تصمیم می‌گیرد؟ (عملیات منطقی <code>AND</code> در عمل)</h3>
+<p>شاید بپرسید: <em>«وقتی من دستور <code>ping 10.10.1.35</code> را در کامپیوترم می‌زنم، کارت شبکه‌ی من از کجا می‌فهمد این مقصد توی اتاق بغل در همین سوییچ است یا باید بسته را بفرستد سراغ روتر (Default Gateway)؟»</em></p>
+<p>کامپیوتر از یک گیت منطقی بسیار سریع به نام <strong><code>AND</code> (ضرب دودویی)</strong> استفاده می‌کند: در عمل <code>AND</code>، فقط اگر <strong>هر دو رقم بالا و پایین <code>1</code> باشند</strong> جواب <code>1</code> می‌شود، و در بقیه‌ی حالت‌ها (<code>1 AND 0</code>، <code>0 AND 1</code>، <code>0 AND 0</code>) جواب <strong><code>0</code></strong> است!</p>
+<p>بیایید یک سناریوی واقعی از شرکت <strong>NovaTech</strong> را زیر میکروسکوپ ببینیم! کامپیوتر کارمند حسابداری دارای IP <strong><code>10.10.1.25</code></strong> و ماسک <strong><code>255.255.255.224</code> (<code>/27</code>)</strong> است. او می‌خواهد یک فایل را به سرور داخلی شرکت به آدرس <strong><code>10.10.1.35</code></strong> بفرستد. یک فرد مبتدی با نگاه به ظاهر دو عدد (<code>10.10.1.25</code> و <code>10.10.1.35</code>) گول می‌خورد و فکر می‌کند چون سه بخش اول هر دو <code>10.10.1</code> است، پس در یک شبکه‌اند! اما ببینید ویندوز در یک‌میلیونیم ثانیه چه محاسبه‌ای در اکتت چهارم انجام می‌دهد:</p>
+<pre><code class="language-text">۱) محاسبه خیابان خودِ کامپیوتر مبدأ (10.10.1.25 با ماسک .224):
+   25  در مبنای ۲ :   0 0 0 1 1 0 0 1
+   224 در مبنای ۲ :   1 1 1 0 0 0 0 0   (AND)
+   ----------------------------------
+   نتیجه خیابان مبدأ: 0 0 0 0 0 0 0 0  =  0   ⟹  خیابان من: 10.10.1.0
+
+۲) محاسبه خیابان مقصد با ماسک خودم (10.10.1.35 با ماسک .224):
+   35  در مبنای ۲ :   0 0 1 0 0 0 1 1
+   224 در مبنای ۲ :   1 1 1 0 0 0 0 0   (AND)
+   ----------------------------------
+   نتیجه خیابان مقصد: 0 0 1 0 0 0 0 0  =  32  ⟹  خیابان مقصد: 10.10.1.32
 </code></pre>
-<ul>
-<li>اگر NetID مقصد برابر NetID خودش بود ← مستقیم در همان LAN (با ARP) می‌فرستد.</li>
-<li>اگر متفاوت بود ← بسته را تحویل <strong>Default Gateway (روتر)</strong> می‌دهد!</li>
-</ul>
+<p>کامپیوتر می‌بیند <code>10.10.1.0 ≠ 10.10.1.32</code>! با اینکه هر دو با <code>10.10.1</code> شروع شده‌اند، در <strong>دو خیابان (سابنت) کاملاً جداگانه</strong> هستند! بنابراین کامپیوتر اصلاً دنبال مک‌آدرس سرور در شبکه‌ی محلی نمی‌گردد، بلکه بسته را مستقیم به مک‌آدرس <strong>Default Gateway (<code>10.10.1.1</code>)</strong> تحویل می‌دهد تا روتر آن را به شبکه‌ی سرورها مسیریابی کند!</p>
+<blockquote>
+<p>[!WARNING]
+<strong>داستان واقعی عیب‌یابی:</strong> اگر کارمند حسابداری به اشتباه Subnet Mask کامپیوترش را به جای <code>255.255.255.224</code> روی <code>255.255.255.0</code> (<code>/24</code>) تنظیم کند چه اتفاقی می‌افتد؟ وقتی بخواهد به سرور <code>10.10.1.35</code> وصل شود، کامپیوترش با ماسک غلطِ خودش حساب می‌کند و به اشتباه فکر می‌کند سرور هم‌خیابانی خودش است! در نتیجه به جای فرستادن بسته به روتر، مدام در شبکه‌ی حسابداری داد می‌زند (<em>«ARP: آهای 10.10.1.35 مک‌آدرست چیه؟»</em>) و هیچ‌وقت به سرور نمی‌رسد، در حالی که اینترنتش (که خارج از <code>10.10.1.x</code> است) کاملاً وصل است! همیشه در عیب‌یابی، Subnet Mask را به اندازه‌ی خودِ IP جدی بگیرید!</p>
+</blockquote>
 <hr />
-<h2 id="۴۳-جدول-جادویی-سابنتینگ-و-تکنیک-۱۵-ثانیهای-block-size">۴.۳ جدول جادویی سابنتینگ و تکنیک ۱۵ ثانیه‌ای (Block Size)</h2>
-<p>برای هر سابنت ۵ عدد حیاتی باید حساب شود (اگر $h = 32 - \text{prefix}$ تعداد بیت‌های Host باشد):</p>
+<h2 id="۴۳-روش-جادویی-block-size-در-۱۰-ثانیه-حل-ذهنی-هر-سؤال-سابنتینگ">۴.۳ روش جادویی Block Size در ۱۰ ثانیه (حل ذهنی هر سؤال سابنتینگ!)</h2>
+<p>در هر سابنت ۵ مشخصه‌ی اصلی وجود دارد که اگر تعداد بیت‌های Host را $h = 32 - \text{Prefix}$ بنامیم، قوانینشان همیشه ثابت است:</p>
 <ol>
-<li><strong>Network Number (NN):</strong> اولین آدرس (همه‌ی بیت‌های Host صفر) — قابل دادن به کامپیوتر <strong>نیست</strong>.</li>
-<li><strong>Broadcast Address (BC):</strong> آخرین آدرس (همه‌ی بیت‌های Host یک) — ارسال به همه‌ی سیستم‌های همان شبکه؛ قابل دادن به کامپیوتر <strong>نیست</strong>.</li>
-<li><strong>First Valid IP:</strong> یک عدد بعد از NN (<code>NN + 1</code>).</li>
-<li><strong>Last Valid IP:</strong> یک عدد قبل از BC (<code>BC - 1</code>).</li>
-<li><strong>تعداد هاست معتبر (Usable Hosts):</strong> برابر $2^h - 2$ (چون NN و BC رزرو هستند).</li>
+<li><strong>Network ID (<code>NN</code> — شناسه‌ی شبکه):</strong> اولین آدرس هر سابنت (زمانی که تمام بیت‌های Host صفرند). این آدرس مثل تابلوی سرِ خیابان است؛ <strong>اجازه نداریم آن را روی هیچ کامپیوتر یا روتری ست کنیم</strong> (در سابنت‌های چهار اکتتی همیشه عددی <strong>زوج</strong> است!).</li>
+<li><strong>Broadcast Address (<code>BC</code> — آدرس همگانی):</strong> آخرین آدرس هر سابنت (زمانی که تمام بیت‌های Host یک هستند). هر بسته‌ای که به این آدرس فرستاده شود به تمام دستگاه‌های همان سابنت تحویل داده می‌شود؛ پس این آدرس هم <strong>قابل اختصاص به هیچ دستگاهی نیست</strong> (همیشه عددی <strong>فرد</strong> است!).</li>
+<li><strong>First Usable Host (اولین IP قابل استفاده):</strong> دقیقاً یک عدد بعد از شناسه‌ی شبکه (<code>Network ID + 1</code>). معمولاً (به عنوان یک قرارداد تمیز مهندسی، نه اجبار فنی) آن را به Default Gateway (روتر) می‌دهند.</li>
+<li><strong>Last Usable Host (آخرین IP قابل استفاده):</strong> دقیقاً یک عدد قبل از آدرس برادکست (<code>Broadcast - 1</code>).</li>
+<li><strong>تعداد هاست‌های قابل استفاده (<code>Usable Hosts</code>):</strong> کل آدرس‌های سابنت منهای ۲ آدرس رزروشده‌ی بالا:
+   $$\text{Usable Hosts} = 2^h - 2$$
+   <em>(نکته‌ی حرفه‌ای برای لینک‌های روتر به روتر: در پیشوند خاص <code>/31</code> طبق استاندارد جدید RFC 3021 روی لینک نقطه‌به‌نقطه‌ی دو روتر که اصلاً برادکست معنی ندارد، هر ۲ آدرس قابل استفاده‌اند؛ و پیشوند <code>/32</code> یعنی تک‌آدرس خالص یا <code>1</code> هاست مشخص برای Loopback روتر و قوانین فایروال!)</em></li>
 </ol>
-<h3 id="جدول-طلایی-سابنتینگ-24-تا-30-۹۰-کار-روزمرهی-شما">جدول طلایی سابنتینگ (<code>/24</code> تا <code>/30</code> — ۹۰٪ کار روزمره‌ی شما!)</h3>
+<h3 id="جدول-مرجع-سریع-سابنتینگ-این-جدول-۹۵-نیاز-روزانهی-یک-مهندس-شبکه-و-devops-است">جدول مرجع سریع سابنتینگ (این جدول ۹۵٪ نیاز روزانه‌ی یک مهندس شبکه و DevOps است!)</h3>
 <table>
 <thead>
 <tr>
 <th>پیشوند CIDR</th>
-<th>Subnet Mask</th>
+<th>Subnet Mask دسیمال</th>
+<th style="text-align: right;">اکتت هدف</th>
 <th style="text-align: right;">بیت Host ($h$)</th>
-<th style="text-align: right;">کل آدرس‌ها (<strong>Block Size</strong>)</th>
-<th style="text-align: right;"><strong>هاست‌های قابل استفاده ($2^h - 2$)</strong></th>
+<th style="text-align: right;">گام پرش (<strong>Block Size</strong>)</th>
+<th style="text-align: right;">کل آدرس‌ها ($2^h$)</th>
+<th style="text-align: right;"><strong>هاست قابل استفاده ($2^h - 2$)</strong></th>
+<th>کاربرد متداول</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong><code>/24</code></strong></td>
-<td><code>255.255.255.0</code></td>
-<td style="text-align: right;">8</td>
-<td style="text-align: right;"><strong>256</strong></td>
-<td style="text-align: right;"><strong>254</strong></td>
-</tr>
-<tr>
-<td><strong><code>/25</code></strong></td>
-<td><code>255.255.255.128</code></td>
-<td style="text-align: right;">7</td>
-<td style="text-align: right;"><strong>128</strong></td>
-<td style="text-align: right;"><strong>126</strong></td>
-</tr>
-<tr>
-<td><strong><code>/26</code></strong></td>
-<td><code>255.255.255.192</code></td>
-<td style="text-align: right;">6</td>
-<td style="text-align: right;"><strong>64</strong></td>
-<td style="text-align: right;"><strong>62</strong></td>
-</tr>
-<tr>
-<td><strong><code>/27</code></strong></td>
-<td><code>255.255.255.224</code></td>
-<td style="text-align: right;">5</td>
-<td style="text-align: right;"><strong>32</strong></td>
-<td style="text-align: right;"><strong>30</strong></td>
-</tr>
-<tr>
-<td><strong><code>/28</code></strong></td>
-<td><code>255.255.255.240</code></td>
+<td><strong><code>/30</code></strong></td>
+<td><code>255.255.255.252</code></td>
+<td style="text-align: right;">چهارم</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;"><strong>4</strong></td>
 <td style="text-align: right;">4</td>
-<td style="text-align: right;"><strong>16</strong></td>
-<td style="text-align: right;"><strong>14</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td>لینک WAN نقطه‌به‌نقطه بین دو روتر</td>
 </tr>
 <tr>
 <td><strong><code>/29</code></strong></td>
 <td><code>255.255.255.248</code></td>
+<td style="text-align: right;">چهارم</td>
 <td style="text-align: right;">3</td>
 <td style="text-align: right;"><strong>8</strong></td>
+<td style="text-align: right;">8</td>
 <td style="text-align: right;"><strong>6</strong></td>
+<td>DMZ کوچک یا لینک HA فایروال‌ها</td>
 </tr>
 <tr>
-<td><strong><code>/30</code></strong></td>
-<td><code>255.255.255.252</code></td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;"><strong>4</strong></td>
-<td style="text-align: right;"><strong>2</strong> (لینک بین دو روتر)</td>
+<td><strong><code>/28</code></strong></td>
+<td><code>255.255.255.240</code></td>
+<td style="text-align: right;">چهارم</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;"><strong>16</strong></td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;"><strong>14</strong></td>
+<td>تیم کوچک (مثل IT و Mgmt در NovaTech)</td>
+</tr>
+<tr>
+<td><strong><code>/27</code></strong></td>
+<td><code>255.255.255.224</code></td>
+<td style="text-align: right;">چهارم</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><strong>32</strong></td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;"><strong>30</strong></td>
+<td>واحد متوسط (مالی و سرورهای NovaTech)</td>
+</tr>
+<tr>
+<td><strong><code>/26</code></strong></td>
+<td><code>255.255.255.192</code></td>
+<td style="text-align: right;">چهارم</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;"><strong>64</strong></td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;"><strong>62</strong></td>
+<td>واحد بزرگ (مهندسی و Wi-Fi مهمان)</td>
+</tr>
+<tr>
+<td><strong><code>/25</code></strong></td>
+<td><code>255.255.255.128</code></td>
+<td style="text-align: right;">چهارم</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;"><strong>128</strong></td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;"><strong>126</strong></td>
+<td>نصف یک شبکه‌ی کلاس C استاندارد</td>
+</tr>
+<tr>
+<td><strong><code>/24</code></strong></td>
+<td><code>255.255.255.0</code></td>
+<td style="text-align: right;">سوم/چهارم</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><strong>1</strong> (در ۳) / <strong>256</strong> (در ۴)</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;"><strong>254</strong></td>
+<td>استاندارد رایج مودم‌ها و LANهای معمولی</td>
+</tr>
+<tr>
+<td><strong><code>/23</code></strong></td>
+<td><code>255.255.254.0</code></td>
+<td style="text-align: right;">سوم</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;"><strong>2</strong> (در اکتت سوم)</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;"><strong>510</strong></td>
+<td>سالن همایش یا وای‌فای عمومی بزرگ</td>
+</tr>
+<tr>
+<td><strong><code>/22</code></strong></td>
+<td><code>255.255.252.0</code></td>
+<td style="text-align: right;">سوم</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;"><strong>4</strong> (در اکتت سوم)</td>
+<td style="text-align: right;">1,024</td>
+<td style="text-align: right;"><strong>1,022</strong></td>
+<td>کل بلوک دفتر تهران NovaTech</td>
+</tr>
+<tr>
+<td><strong><code>/20</code></strong></td>
+<td><code>255.255.240.0</code></td>
+<td style="text-align: right;">سوم</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;"><strong>16</strong> (در اکتت سوم)</td>
+<td style="text-align: right;">4,096</td>
+<td style="text-align: right;"><strong>4,094</strong></td>
+<td>سابنت‌های پیش‌فرض VPC در AWS Cloud</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>فرمول سریع Block Size (بهترین تکنیک دنیا!):</strong>
-آخرین عدد غیرصفر در Subnet Mask را از <strong><code>256</code></strong> کم کنید!
-مثلاً برای <code>/27</code> (ماسک <code>255.255.255.224</code>):
-$$\text{Block Size} = 256 - 224 = \mathbf{32}$$
-یعنی سابنت‌های شما دقیقاً ۳۲ تا ۳۲ تا جلو می‌روند: <code>0</code>، <code>32</code>، <code>64</code>، <code>96</code>، <code>128</code>، <code>160</code>، <code>192</code>، <code>224</code>!</p>
-</blockquote>
-<h3 id="سه-مثال-حلشده-از-ساده-تا-پیشرفته">سه مثال حل‌شده از ساده تا پیشرفته</h3>
-<h4 id="مثال-a-سطح-ساده-192168107526">مثال A (سطح ساده): <code>192.168.10.75/26</code></h4>
+<h3 id="فرمول-۴-مرحلهای-عدد-جادویی-block-size-در-۱۰-ثانیه">⚡ فرمول ۴ مرحله‌ای «عدد جادویی (Block Size) در ۱۰ ثانیه»</h3>
+<p>فرض کنید در جلسه مصاحبه از شما می‌پرسند: <em>«سرور <code>172.16.100.197/27</code> در کدام سابنت است، اولین و آخرین IP مجازش چیست و برادکستش کدام است؟»</em> بدون ذره‌ای استرس، این ۴ قدم را در ذهن بروید:</p>
 <ol>
-<li>پیشوند <code>/26</code> ⟹ ماسک <code>255.255.255.192</code> (در Octet چهارم) ⟹ <strong>Block Size</strong> = $256 - 192 = \mathbf{64}$.</li>
-<li>مضرب‌های ۶۴ عبارتند از: <code>0</code>، <strong><code>64</code></strong>، <strong><code>128</code></strong>، <code>192</code>. عدد <code>75</code> بین <code>64</code> و <code>128</code> افتاده است!</li>
-<li>پس:
-   - <strong>NN:</strong> <code>192.168.10.64/26</code>
-   - <strong>Broadcast (BC):</strong> یک عدد قبل از شروع سابنت بعدی (<code>128 - 1</code>) ⟹ <code>192.168.10.127</code>
-   - <strong>First IP:</strong> <code>192.168.10.65</code> | <strong>Last IP:</strong> <code>192.168.10.126</code> | <strong>هاست مجاز:</strong> $64 - 2 = \mathbf{62}$</li>
+<li><strong>قدم ۱ — پیدا کردن اکتت هدف (<code>Interesting Octet</code>):</strong> مرز پیشوند در کدام یک از ۴ عدد افتاده است؟
+   - اگر پیشوند بین <strong><code>/25</code> تا <code>/32</code></strong> باشد ⟵ مرز در <strong>اکتت چهارم</strong> است (سه عدد اول آدرس دست‌نخورده ثابت می‌مانند!).
+   - اگر پیشوند بین <strong><code>/17</code> تا <code>/24</code></strong> باشد ⟵ مرز در <strong>اکتت سوم</strong> است (دو عدد اول ثابت می‌مانند و اکتت چهارم آزاد است).
+   - اگر پیشوند بین <strong><code>/9</code> تا <code>/16</code></strong> باشد ⟵ مرز در <strong>اکتت دوم</strong> است.</li>
+<li><strong>قدم ۲ — پیدا کردن عدد جادویی (<code>Block Size / Magic Number</code>):</strong> دو راه معادل دارید (هر کدام به ذهنتان راحت‌تر است):
+   - <strong>راه ارزش چراغ:</strong> ببینید در آن اکتت چند چراغ روشن است؛ ارزش آخرین چراغ روشن از جدول (<code>128, 64, 32, 16, 8, 4, 2, 1</code>) دقیقاً خودِ Block Size است! (مثلاً <code>/27</code> یعنی $27 - 24 = 3$ چراغ در اکتت چهارم روشن است: چراغ اول <code>128</code>، دوم <code>64</code>، سوم <strong><code>32</code></strong> ⟵ پس Block Size = <strong>32</strong>!).
+   - <strong>راه تفریق از ۲۵۶:</strong> عدد غیرصفر ماسک را از <strong><code>256</code></strong> کم کنید ($256 - 224 = \mathbf{32}$).</li>
+<li><strong>قدم ۳ — پرش با مضرب‌های Block Size از صفر:</strong> در همان اکتت هدف، از <code>0</code> شروع کنید و به اندازه‌ی Block Size بپرید تا از روی عددِ آدرس داده شده رد شوید!
+   - مضربی که درست <strong>قبل (یا مساوی)</strong> عدد شماست = <strong>Network ID این سابنت</strong>.
+   - مضرب بعدی که از عدد شما <strong>رد شد</strong> = <strong>Network ID سابنت بعدی (<code>Next Subnet</code>)</strong>.</li>
+<li><strong>قدم ۴ — نوشتن فوری جواب‌ها:</strong>
+   - <strong>Broadcast:</strong> همیشه دقیقاً <strong>۱ شماره قبل از شروع <code>Next Subnet</code></strong> است!
+   - <strong>First Host:</strong> برابر <code>Network ID + 1</code> | <strong>Last Host:</strong> برابر <code>Broadcast - 1</code>.</li>
 </ol>
-<h4 id="مثال-b-سطح-متوسط-از-جزوه-2002002311419">مثال B (سطح متوسط — از جزوه): <code>200.200.231.14/19</code></h4>
-<ol>
-<li><code>/19</code> یعنی ۱۶ بیت + ۳ بیت در Octet سوم ⟹ ماسک <code>255.255.224.0</code>.</li>
-<li><strong>Block Size</strong> در Octet سوم: $256 - 224 = \mathbf{32}$.</li>
-<li>مضرب‌های ۳۲: <code>0, 32, 64, 96, 128, 160, 192, 224, 256</code>. عدد <code>231</code> بین <strong><code>224</code></strong> و <strong><code>256</code></strong> است!</li>
-<li>پس:
-   - <strong>NN:</strong> <code>200.200.224.0/19</code>
-   - <strong>BC:</strong> یک عدد قبل از <code>256.0</code> ⟹ <code>200.200.255.255</code>
-   - <strong>First IP:</strong> <code>200.200.224.1</code> | <strong>Last IP:</strong> <code>200.200.255.254</code>
-   - <strong>هاست مجاز:</strong> $h = 32 - 19 = 13 \implies 2^{13} - 2 = \mathbf{8,190}$</li>
-</ol>
-<h4 id="مثال-c-سطح-حرفهای-172164520022">مثال C (سطح حرفه‌ای): <code>172.16.45.200/22</code></h4>
-<ol>
-<li><code>/22</code> ⟹ ماسک <code>255.255.252.0</code> ⟹ Block Size در Octet سوم: $256 - 252 = \mathbf{4}$.</li>
-<li>مضرب ۴ نزدیک <code>45</code>: <strong><code>44</code></strong> تا <strong><code>48</code></strong>.</li>
-<li><strong>NN:</strong> <code>172.16.44.0/22</code> | <strong>BC:</strong> <code>172.16.47.255</code> | <strong>رنج معتبر:</strong> <code>172.16.44.1</code> تا <code>172.16.47.254</code> | <strong>هاست‌ها:</strong> $2^{10} - 2 = \mathbf{1,022}$.</li>
-</ol>
+<h3 id="سه-مثال-حلشدهی-کامل-از-آسان-تا-چند-اکتتی-مصاحبهای">سه مثال حل‌شده‌ی کامل (از آسان تا چند-اکتتی مصاحبه‌ای!)</h3>
+<h4 id="مثال-۱-سطح-آسان-پیشوند-26-تحلیل-آدرس-192168107526">مثال ۱ (سطح آسان — پیشوند <code>/26</code>): تحلیل آدرس <code>192.168.10.75/26</code></h4>
+<ul>
+<li><strong>قدم ۱ (اکتت هدف):</strong> چون <code>/26</code> بین ۲۵ و ۳۲ است، کار ما فقط با <strong>اکتت چهارم</strong> (عدد <code>75</code>) است و <code>192.168.10</code> ثابت می‌ماند.</li>
+<li><strong>قدم ۲ (Block Size):</strong> <code>/26</code> یعنی $26 - 24 = 2$ چراغ در اکتت چهارم روشن است (چراغ اول <code>128</code>، چراغ دوم <strong><code>64</code></strong>؛ یا ماسک <code>.192</code> و $256 - 192 = 64$). پس <strong><code>Block Size = 64</code></strong>.</li>
+<li><strong>قدم ۳ (پرش ۶۴ تایی از صفر):</strong> <code>0</code> ⟵ <strong><code>64</code></strong> ⟵ <strong><code>128</code></strong> ⟵ <code>192</code>. عدد <code>75</code> دقیقاً بین <strong><code>64</code></strong> و <strong><code>128</code></strong> گیر افتاده است!</li>
+<li><strong>قدم ۴ (نتیجه‌ی نهایی در چند ثانیه):</strong></li>
+<li><strong>Network ID:</strong> <code>192.168.10.64/26</code></li>
+<li><strong>Next Subnet (شروع سابنت بعدی):</strong> <code>192.168.10.128/26</code></li>
+<li><strong>Broadcast Address (یک شماره قبل از سابنت بعدی):</strong> <code>192.168.10.127</code></li>
+<li><strong>First Usable Host:</strong> <code>192.168.10.65</code></li>
+<li><strong>Last Usable Host:</strong> <code>192.168.10.126</code></li>
+<li><strong>تعداد هاست قابل استفاده:</strong> $h = 32 - 26 = 6 \implies 2^6 - 2 = 64 - 2 = \mathbf{62}$ دستگاه.</li>
+</ul>
+<h4 id="مثال-۲-سطح-متوسط-و-پرتکرار-شغلی-پیشوند-27-تحلیل-1721610019727-و-101015027">مثال ۲ (سطح متوسط و پرتکرار شغلی — پیشوند <code>/27</code>): تحلیل <code>172.16.100.197/27</code> (و <code>10.10.1.50/27</code>)</h4>
+<ul>
+<li><strong>قدم ۱ (اکتت هدف):</strong> <code>/27</code> در <strong>اکتت چهارم</strong> (عدد <code>197</code>) است؛ <code>172.16.100</code> ثابت می‌ماند.</li>
+<li><strong>قدم ۲ (Block Size):</strong> $27 - 24 = 3$ چراغ روشن (چراغ سوم = <strong><code>32</code></strong>؛ یا ماسک <code>.224</code> و $256 - 224 = 32$). پس <strong><code>Block Size = 32</code></strong>.</li>
+<li><strong>قدم ۳ (پرش ۳۲ تایی):</strong> <code>0, 32, 64, 96, 128, 160,</code> <strong><code>192</code></strong>, <strong><code>224</code></strong>. (نکته‌ی تیزهوشانه برای اعداد بزرگ: به جای شمردن از صفر، بگویید $6 \times 32 = 192$ و بعدی $192 + 32 = 224$!). عدد <code>197</code> بین <strong><code>192</code></strong> و <strong><code>224</code></strong> است!</li>
+<li><strong>قدم ۴ (نتیجه‌ی نهایی):</strong></li>
+<li><strong>Network ID:</strong> <code>172.16.100.192/27</code></li>
+<li><strong>Next Subnet:</strong> <code>172.16.100.224/27</code></li>
+<li><strong>Broadcast Address:</strong> <code>172.16.100.223</code></li>
+<li><strong>First Usable Host:</strong> <code>172.16.100.193</code></li>
+<li><strong>Last Usable Host:</strong> <code>172.16.100.222</code></li>
+<li><strong>تعداد هاست قابل استفاده:</strong> $2^5 - 2 = \mathbf{30}$ دستگاه.
+  <em>(تمرین ذهنی ۵ ثانیه‌ای روی همین الگو: پس سرور <code>10.10.1.50/27</code> در شرکت NovaTech کجاست؟ مضرب‌های ۳۲: <code>0</code>، <strong><code>32</code></strong>، <strong><code>64</code></strong> ⟵ عدد <code>50</code> بین <code>32</code> و <code>64</code> است! پس Network ID آن <code>10.10.1.32/27</code> — دقیقاً همان VLAN 40 سرورها — و برادکستش <code>10.10.1.63</code> است! دیدید چقدر سریع شد؟!)</em></li>
+</ul>
+<h4 id="مثال-۳-سطح-پیشرفته-چند-اکتتی-پیشوند-20-و-22-تحلیل-آدرس-172164520022-و-10501301920">مثال ۳ (سطح پیشرفته چند-اکتتی — پیشوند <code>/20</code> و <code>/22</code>): تحلیل آدرس <code>172.16.45.200/22</code> (و <code>10.50.130.19/20</code>)</h4>
+<p>وقتی پیشوند کوچک‌تر از <code>/24</code> می‌شود (مثلاً <code>/22</code> یا <code>/20</code> یا <code>/19</code>)، خیلی از مبتدی‌ها سرِ اکتت چهارم گیج می‌شوند. کافی است به اکتت سوم و چهارم مثل <strong>کنتور کیلومترشمار ماشین</strong> نگاه کنید: تا اکتت چهارم از <code>0</code> تا <code>255</code> پر نشود، اکتت سوم یک واحد بالا نمی‌رود! یعنی درست یک شماره قبل از <code>172.16.48.0</code> می‌شود <strong><code>172.16.47.255</code></strong>! بیایید هر دو را حل کنیم:</p>
+<ul>
+<li><strong>الف) آدرس <code>172.16.45.200/22</code>:</strong>
+  1. <strong>اکتت هدف:</strong> چون <code>/22</code> بین ۱۷ و ۲۴ است، مرز در <strong>اکتت سوم</strong> (عدد <code>45</code>) قرار دارد! (<code>172.16</code> ثابت می‌ماند).
+  2. <strong>Block Size در اکتت سوم:</strong> $22 - 16 = 6$ چراغ در اکتت سوم روشن است (چراغ ششم = <strong><code>4</code></strong>؛ یا ماسک <code>255.255.252.0</code> و $256 - 252 = 4$). پس <strong><code>Block Size = 4</code></strong> در اکتت سوم!
+  3. <strong>پرش ۴ تایی در اکتت سوم نزدیک ۴۵:</strong> <code>... 36, 40,</code> <strong><code>44</code></strong>, <strong><code>48</code></strong>. عدد <code>45</code> بین <code>44</code> و <code>48</code> است!
+  4. <strong>نتیجه‌ی نهایی:</strong><ul>
+<li><strong>Network ID:</strong> <code>172.16.44.0/22</code> <em>(همه‌ی بیت‌های هاست در اکتت چهارم صفر می‌شوند!)</em></li>
+<li><strong>Next Subnet:</strong> <code>172.16.48.0/22</code></li>
+<li><strong>Broadcast Address (یک شماره قبل از <code>48.0</code>):</strong> <code>172.16.47.255</code></li>
+<li><strong>First Usable Host:</strong> <code>172.16.44.1</code> (یک شماره بعد از <code>44.0</code>)</li>
+<li><strong>Last Usable Host:</strong> <code>172.16.47.254</code> (یک شماره قبل از <code>47.255</code>)</li>
+<li><strong>تعداد هاست قابل استفاده:</strong> $h = 32 - 22 = 10 \implies 2^{10} - 2 = 1024 - 2 = \mathbf{1,022}$ دستگاه!</li>
+</ul>
+</li>
+<li><strong>ب) آدرس <code>10.50.130.19/20</code> (یک مثال پرتکرار کلود و دیتاسنتر):</strong></li>
+<li><code>/20</code> یعنی $20 - 16 = 4$ چراغ در <strong>اکتت سوم</strong> روشن است ⟵ چراغ چهارم برابر <strong><code>16</code></strong> است (<code>Block Size = 16</code>، ماسک <code>255.255.240.0</code>).</li>
+<li>مضرب‌های ۱۶ نزدیک <code>130</code>: $8 \times 16 = \mathbf{128}$ و بعدی $128 + 16 = \mathbf{144}$! عدد <code>130</code> بین <code>128</code> و <code>144</code> است.</li>
+<li>پس <strong>NN:</strong> <code>10.50.128.0/20</code> | <strong>Next Subnet:</strong> <code>10.50.144.0/20</code> | <strong>BC:</strong> <code>10.50.143.255</code> | <strong>رنج معتبر:</strong> <code>10.50.128.1</code> تا <code>10.50.143.254</code> ($2^{12} - 2 = \mathbf{4,094}$ هاست).</li>
+</ul>
 <hr />
-<h2 id="۴۴-کلاسهای-ipv4-آدرسهای-خصوصی-private-و-انواع-ارسال-cast">۴.۴ کلاس‌های IPv4، آدرس‌های خصوصی (Private) و انواع ارسال (Cast)</h2>
-<p>در گذشته آدرس‌ها به شکل ثابت (<strong>Classful</strong>) تقسیم می‌شدند؛ امروز در اینترنت و شرکت‌ها فقط از روش انعطاف‌پذیر <strong>Classless (CIDR)</strong> استفاده می‌شود:</p>
+<h2 id="۴۴-کلاسهای-تاریخی-آدرسهای-خصوصی-rfc-1918-apipa-loopback-و-انواع-cast">۴.۴ کلاس‌های تاریخی، آدرس‌های خصوصی (<code>RFC 1918</code>)، <code>APIPA</code>، <code>Loopback</code> و انواع Cast</h2>
+<p>در سال‌های اولیه‌ی اینترنت (دهه‌ی ۱۹۸۰)، هنوز مفهومی به نام CIDR وجود نداشت و آدرس‌های IP را بر اساس عدد اکتت اول به ۵ کلاس ثابت (<strong>Classful Addressing</strong>) تقسیم می‌کردند. امروز در روترها و اینترنت مدرن همه‌چیز <strong>Classless (CIDR)</strong> است، اما شناخت کلاس‌ها برای آزمون Network+ و فهم چرایی انتخاب رنج‌های خصوصی ضروری است:</p>
 <table>
 <thead>
 <tr>
 <th>کلاس</th>
-<th>رنج Octet اول</th>
-<th>ماسک پیش‌فرض (تاریخی)</th>
-<th>کاربرد</th>
+<th>رنج عدد اول (اکتت اول)</th>
+<th>الگوی شروع باینری</th>
+<th>ماسک پیش‌فرض تاریخی</th>
+<th>ظرفیت هر شبکه و کاربرد</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>A</strong></td>
-<td><code>1 – 126</code></td>
-<td><strong><code>/8</code></strong> (<code>255.0.0.0</code>) <em>(اصلاح جزوه: نه <code>/18</code>)</em></td>
-<td>شبکه‌های بسیار بزرگ (16.7 میلیون هاست)</td>
+<td><strong>Class A</strong></td>
+<td><strong><code>1</code> تا <code>126</code></strong> <em>(صفر و ۱۲۷ رزرو هستند)</em></td>
+<td><code>0xxxxxxx</code></td>
+<td><strong><code>/8</code></strong> (<code>255.0.0.0</code>)</td>
+<td>۱۶.۷ میلیون هاست در هر شبکه (دولت‌ها و غول‌های فناوری اولیه)</td>
 </tr>
 <tr>
-<td><strong>B</strong></td>
-<td><code>128 – 191</code></td>
-<td><code>/16</code> (<code>255.255.0.0</code>)</td>
-<td>شبکه‌های متوسط (65,534 هاست)</td>
+<td><strong>Class B</strong></td>
+<td><strong><code>128</code> تا <code>191</code></strong></td>
+<td><code>10xxxxxx</code></td>
+<td><strong><code>/16</code></strong> (<code>255.255.0.0</code>)</td>
+<td>۶۵,۵۳۴ هاست در هر شبکه (دانشگاه‌ها و سازمان‌های بزرگ)</td>
 </tr>
 <tr>
-<td><strong>C</strong></td>
-<td><code>192 – 223</code></td>
-<td><code>/24</code> (<code>255.255.255.0</code>)</td>
-<td>شبکه‌های کوچک (254 هاست)</td>
+<td><strong>Class C</strong></td>
+<td><strong><code>192</code> تا <code>223</code></strong></td>
+<td><code>110xxxxx</code></td>
+<td><strong><code>/24</code></strong> (<code>255.255.255.0</code>)</td>
+<td>۲۵۴ هاست در هر شبکه (شرکت‌های کوچک و متوسط)</td>
 </tr>
 <tr>
-<td><strong>D</strong></td>
-<td><code>224 – 239</code></td>
-<td>—</td>
-<td><strong>Multicast</strong> (ارسال به یک گروه خاص)</td>
+<td><strong>Class D</strong></td>
+<td><strong><code>224</code> تا <code>239</code></strong></td>
+<td><code>1110xxxx</code></td>
+<td>ندارد</td>
+<td><strong>Multicast</strong> (ارسال گروهی؛ مثل پروتکل‌های مسیریابی OSPF روی <code>224.0.0.5</code>)</td>
 </tr>
 <tr>
-<td><strong>E</strong></td>
-<td><code>240 – 255</code></td>
-<td>—</td>
-<td>رزرو آزمایشی <em>(اصلاح جزوه: تا 255 نه 254)</em></td>
+<td><strong>Class E</strong></td>
+<td><strong><code>240</code> تا <code>255</code></strong></td>
+<td><code>1111xxxx</code></td>
+<td>ندارد</td>
+<td>رزرو آزمایشی و تحقیقاتی (در اینترنت عمومی قابل استفاده نیست)</td>
 </tr>
 </tbody>
 </table>
-<h3 id="آدرسهای-خصوصی-rfc-1918-و-ویژه-باید-حفظ-باشید">آدرس‌های خصوصی (RFC 1918) و ویژه (باید حفظ باشید!)</h3>
+<h3 id="آدرسهای-خصوصی-rfc-1918-در-برابر-آدرسهای-عمومی-public-ip">آدرس‌های خصوصی (<code>RFC 1918</code>) در برابر آدرس‌های عمومی (<code>Public IP</code>)</h3>
+<p>یک لحظه فکر کنید: در خانه شما IP مودمتان <code>192.168.1.1</code> است؛ در خانه‌ی همسایه‌تان هم <code>192.168.1.1</code> است؛ در میلیون‌ها خانه‌ی دیگر در ژاپن، برزیل و آلمان هم دقیقاً <code>192.168.1.1</code> است! چطور اینترنت قاطی نمی‌کند؟</p>
+<p>پاسخ در استاندارد تاریخی <strong><code>RFC 1918</code></strong> نهفته است. مهندسان اینترنت ۳ بلوک آدرس را برای همیشه از اینترنت عمومی خارج کردند و گفتند: <strong>«این آدرس‌ها مثل شماره‌ی اتاق‌های داخلی هتل هستند!»</strong> در هتل آزادی تهران اتاق <code>204</code> داریم و در هتل عباسی اصفهان هم اتاق <code>204</code> داریم؛ هیچ نامه‌ای از اداره‌ی پست با نوشتن «برسد به اتاق ۲۰۴» بدون ذکر آدرس خیابانِ خودِ هتل به مقصد نمی‌رسد! روترهای اینترنت عمومی هر بسته‌ای را که آدرس خصوصی در آن باشد بلافاصله دور می‌ریزند (<strong>Non-Routable on Public Internet</strong>)؛ بنابراین هر سازمان و خانه‌ای در دنیا می‌تواند آزادانه و رایگان در شبکه‌ی داخلی خودش از این سه رنج استفاده کند:</p>
 <table>
 <thead>
 <tr>
-<th>نام</th>
-<th>رنج آدرس</th>
-<th>CIDR</th>
-<th>کاربرد</th>
+<th>نام بلوک</th>
+<th>رنج دقیق آدرس‌های مجاز</th>
+<th>پیشوند CIDR</th>
+<th>کاربرد ملموس در دنیای واقعی</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Private A</strong></td>
-<td><code>10.0.0.0 – 10.255.255.255</code></td>
-<td><code>10.0.0.0/8</code></td>
-<td>شبکه‌های سازمانی بزرگ (مثل <strong>NovaTech</strong>)</td>
+<td><strong>Private Class A</strong></td>
+<td><code>10.0.0.0</code> تا <code>10.255.255.255</code></td>
+<td><strong><code>10.0.0.0/8</code></strong></td>
+<td>محبوب‌ترین رنج شبکه‌های سازمانی بزرگ، دیتاسنترها و کلود (مثل شرکت <strong>NovaTech</strong>)</td>
 </tr>
 <tr>
-<td><strong>Private B</strong></td>
-<td><code>172.16.0.0 – 172.31.255.255</code></td>
-<td><code>172.16.0.0/12</code></td>
-<td>شبکه‌های متوسط و لینک‌های داخلی</td>
+<td><strong>Private Class B</strong></td>
+<td><code>172.16.0.0</code> تا <strong><code>172.31.255.255</code></strong></td>
+<td><strong><code>172.16.0.0/12</code></strong></td>
+<td>شبکه‌های متوسط، شبکه‌ی پیش‌فرض کانتینرهای <strong>Docker</strong> (<code>172.17.0.0/16</code>) و لینک‌های WAN داخلی</td>
 </tr>
 <tr>
-<td><strong>Private C</strong></td>
-<td><code>192.168.0.0 – 192.168.255.255</code></td>
-<td><code>192.168.0.0/16</code></td>
-<td>مودم خانگی و دفاتر کوچک</td>
-</tr>
-<tr>
-<td><strong>Loopback</strong></td>
-<td><code>127.0.0.0 – 127.255.255.255</code></td>
-<td><code>127.0.0.0/8</code></td>
-<td>تست خود سیستم (<code>127.0.0.1</code> / <code>localhost</code>)</td>
-</tr>
-<tr>
-<td><strong>APIPA</strong></td>
-<td><code>169.254.0.0 – 169.254.255.255</code></td>
-<td><code>169.254.0.0/16</code></td>
-<td>آدرس اضطراری Link-Local هنگام نبود DHCP (جزو RFC 1918 نیست)</td>
+<td><strong>Private Class C</strong></td>
+<td><code>192.168.0.0</code> تا <code>192.168.255.255</code></td>
+<td><strong><code>192.168.0.0/16</code></strong></td>
+<td>مودم‌های خانگی ADSL/فیبر و دفاتر کار کوچک</td>
 </tr>
 </tbody>
 </table>
-<p><em>(سلسله‌مراتب توزیع IP عمومی: <strong>IANA</strong> ← ۵ دفتر منطقه‌ای <strong>RIR</strong> مثل <strong>RIPE NCC</strong> ← <strong>ISP</strong>ها ← مشتریان.)</em></p>
-<h3 id="انواع-ارسال-بسته-cast-types">انواع ارسال بسته (Cast Types)</h3>
+<blockquote>
+<p>[!CAUTION]
+<strong>تله‌ی معروف آزمون و محیط کار در رنج <code>172</code>:</strong> خیلی‌ها به اشتباه فکر می‌کنند هر آدرسی که با <code>172</code> شروع شود خصوصی است! دقت کنید پیشوند <code>/12</code> فقط اعداد <strong><code>172.16</code> تا <code>172.31</code></strong> را پوشش می‌دهد! آدرسی مثل <code>172.15.1.1</code> یا <strong><code>172.32.0.1</code></strong> یک <strong>IP عمومی واقعی در اینترنت جهانی</strong> است (مثلاً بخشی از <code>172.32.x.x</code> متعلق به اپراتور T-Mobile است و بخش‌هایی از <code>172.64.x.x</code> متعلق به سرورهای Cloudflare است!). اگر به اشتباه روی سرور داخلی شرکت IP <code>172.67.1.10</code> بگذارید، کارمندان شرکت دیگر نمی‌توانند سایت‌های پشت کلودفلر را باز کنند!</p>
+</blockquote>
+<h3 id="سه-آدرس-خاص-و-حیاتی-که-هر-روز-در-عیبیابی-میبینید">سه آدرس خاص و حیاتی که هر روز در عیب‌یابی می‌بینید</h3>
+<ol>
+<li><strong>Loopback (<code>127.0.0.0/8</code> — معروف‌ترین نماینده: <code>127.0.0.1</code> یا <code>localhost</code>):</strong>
+   وقتی یک برنامه‌نویس بک‌اند پروژه‌اش را روی <code>127.0.0.1:8000</code> اجرا می‌کند یا شما <code>ping 127.0.0.1</code> می‌گیرید، بسته حتی به کارت شبکه‌ی سخت‌افزاری یا سیم شبکه نزدیک هم نمی‌شود! در داخل خودِ هسته‌ی سیستم‌عامل (Kernel TCP/IP Stack) دور می‌زند و برمی‌گردد. اگر <code>ping 127.0.0.1</code> جواب داد، یعنی سرویس شبکه‌ی سیستم‌عامل سالم است؛ و یک نکته‌ی امنیتی طلایی برای DevOps: وقتی دیتابیس PostgreSQL یا Redis را فقط روی <code>127.0.0.1</code> بایند (Bind) می‌کنید، هیچ هکری از روی کارت شبکه‌ی بیرون نمی‌تواند به آن وصل شود و فقط برنامه‌های داخل همان سرور به آن دسترسی دارند!</li>
+<li><strong>APIPA (<code>169.254.0.0/16</code> — Automatic Private IP Addressing / Link-Local):</strong>
+   <strong>داستان واقعی میز امداد (Helpdesk):</strong> کارمندی تماس می‌گیرد که <em>«کابل شبکه‌ام وصل است، علامت شبکه پایین ویندوز هم قطع نیست، اما نه اینترنت دارم و نه سایت اتوماسیون شرکت باز می‌شود!»</em> از او می‌خواهید <code>ipconfig</code> بگیرد و می‌خواند: <strong><code>IPv4 Address: 169.254.92.14</code></strong> با ماسک <code>255.255.0.0</code> و <code>Default Gateway:</code> خالی!
+   به‌محض شنیدن عدد <strong><code>169.254</code></strong> باید چراغ در ذهنتان روشن شود: کامپیوتر روی حالت دریافت خودکار IP (<code>DHCP</code>) تنظیم بوده، ۴ بار در شبکه فریاد زده <em>«آهای DHCP Server به من IP بده!»</em> و <strong>هیچ پاسخی نشنیده است!</strong> در نتیجه سیستم‌عامل برای اینکه حداقل اگر دو لپ‌تاپ با یک کابل به هم وصل بودند بتوانند فایل ردوبدل کنند، از جیب خودش یک IP تصادفی در رنج <code>169.254.x.x</code> تولید کرده و قبل از ثبت آن با ARP چک کرده تکراری نباشد. دیدن <code>169.254</code> یعنی فاجعه‌ای در مسیر رسیدن به DHCP رخ داده: یا سرویس DHCP سرور خوابیده، یا استخر IPهایش پر شده (<code>Scope Exhausted</code>)، یا پورت سوییچ کارمند روی VLAN اشتباهی افتاده است!</li>
+<li><strong><code>0.0.0.0/0</code> (مسیر پیش‌فرض / همه‌ی اینترفیس‌ها):</strong>
+   در جدول مسیریابی روتر، <code>0.0.0.0/0</code> به معنی <strong>«هر آدرسی در دنیا که مسیر دقیق‌تری برایش بلد نبودی (اینترنت)»</strong> است (<strong>Default Route</strong>). و وقتی یک وب‌سرور Nginx یا برنامه‌ی پایتون روی <code>0.0.0.0:80</code> گوش می‌دهد، یعنی «روی همه‌ی کارت شبکه‌ها و همه‌ی IPهای این سرور آماده دریافت درخواستم!».</li>
+</ol>
+<h3 id="چهار-روش-ارسال-بسته-cast-types-به-زبان-ملموس">چهار روش ارسال بسته (Cast Types) به زبان ملموس</h3>
 <ul>
-<li><strong>Unicast:</strong> یک به یک | <strong>Broadcast:</strong> یک به همه در همان سابنت | <strong>Multicast:</strong> یک به گروه مشخص (<code>224.0.0.0/4</code>) | <strong>Anycast:</strong> یک IP روی چند سرور دنیا؛ بسته به نزدیک‌ترین سرور می‌رسد (مثل <code>1.1.1.1</code>).</li>
+<li><strong>Unicast (یک به یک):</strong> مثل تماس تلفنی خصوصی بین دو نفر؛ یک مبدأ مشخص به یک مقصد مشخص بسته می‌فرستد (۹۵٪ ترافیک وب، SSH و دانلود فایل).</li>
+<li><strong>Broadcast (یک به همه در همان شبکه):</strong> مثل بلندگوی پیجینگ داخل یک سالن اداری؛ وقتی یکی داد می‌زند، <strong>همه‌ی</strong> افراد حاضر در آن سالن (همان سابنت / VLAN) مجبورند کارشان را قطع کنند و گوش بدهند، اما صدا از دیوار سالن (روتر!) به سالن‌های دیگر رد نمی‌شود (مثل پیام کشف <code>ARP</code> و <code>DHCP Discover</code>).</li>
+<li><strong>Multicast (یک به یک گروه علاقه‌مند — رنج <code>224.0.0.0/4</code>):</strong> مثل یک کانال لایو اینستاگرام یا استریم تلویزیون سازمانی (<code>IPTV</code>)؛ فرستنده فقط یک جریان بسته می‌فرستد و فقط کسانی که عضو آن گروه خاص شده‌اند آن را دریافت می‌کنند، بدون اینکه مزاحم بقیه‌ی کامپیوترهای شبکه شود.</li>
+<li><strong>Anycast (یک به نزدیک‌ترین نفر از یک تیم هم‌نام!):</strong> یکی از شاهکارهای مهندسی اینترنت مدرن! وقتی شما DNS خود را روی <strong><code>1.1.1.1</code></strong> (Cloudflare) یا <strong><code>8.8.8.8</code></strong> (Google) می‌گذارید، آیا فقط یک سرور در کالیفرنیا این IP را دارد؟ خیر! صدها دیتاسنتر در فرانکفورت، دبی، توکیو، لندن و سیدنی همگی دقیقاً همان IP واحد <code>1.1.1.1</code> را تبلیغ می‌کنند؛ پروتکل مسیریابی اینترنت (<code>BGP</code>) درخواست شما از ایران را به <strong>نزدیک‌ترین دیتاسنتر فعال</strong> (مثلاً فرانکفورت یا دبی با پینگ پایین‌تر) تحویل می‌دهد و اگر آن دیتاسنتر قطع شود، ترافیک خودکار به دیتاسنتر بعدی می‌رود!</li>
 </ul>
 <hr />
-<h2 id="۴۵-طراحی-حرفهای-با-vlsm-قدمبهقدم-روی-شرکت-novatech">۴.۵ طراحی حرفه‌ای با VLSM (قدم‌به‌قدم روی شرکت NovaTech)</h2>
-<p><strong>VLSM (Variable Length Subnet Masking)</strong> یعنی به جای اینکه به یک تیم ۱۲ نفره ۲۵۴ تا IP بدهیم و ۲۴۲ آدرس هدر برود، <strong>دقیقاً به اندازه‌ی نیاز هر تیم</strong> سابنت ببریم!</p>
-<h3 id="قانون-طلایی-۳-مرحلهای-vlsm">قانون طلایی ۳ مرحله‌ای VLSM:</h3>
-<ol>
-<li>دپارتمان‌ها را از <strong>بزرگ‌ترین نیاز به کوچک‌ترین</strong> مرتب کنید (هرگز برعکس نروید وگرنه سابنت‌ها هم‌پوشانی پیدا می‌کنند!).</li>
-<li>برای هر بخش از جدول طلایی، کوچک‌ترین پیشوندی را بردارید که هاست‌هایش ≥ نیاز باشد.</li>
-<li>هر سابنت جدید دقیقاً از <strong><code>Broadcast قبلی + 1</code></strong> شروع می‌شود!</li>
-</ol>
-<h3 id="اجرای-گامبهگام-روی-بلوک-10100022-شرکت-novatech">🏢 اجرای گام‌به‌گام روی بلوک <code>10.10.0.0/22</code> شرکت NovaTech</h3>
+<h2 id="۴۵-طراحی-شبکه-با-vlsm-تشبیه-برش-کیک-از-بزرگترین-تکه-به-کوچکترین-تکه">۴.۵ طراحی شبکه با VLSM: تشبیه «برش کیک از بزرگ‌ترین تکه به کوچک‌ترین تکه»</h2>
+<p>فرض کنید مدیر شرکت یک بلوک آدرس <code>192.168.1.0/24</code> (مجموعاً ۲۵۶ آدرس) تحویل شما داده و گفته برای ۳ بخش آدرس‌دهی کنید: سالن مهندسی (۱۰۰ نفر)، واحد مالی (۲۵ نفر) و لینک بین دو روتر (فقط ۲ دستگاه). اگر سابنتینگ سنتی با اندازه‌ی مساوی (<strong>FLSM</strong>) بلد باشید و کیک ۲۵۶ تایی را به ۴ قاچ مساوی <code>/26</code> (۶۲ تایی) ببرید: اولاً سالن ۱۰۰ نفره اصلاً داخل ۶۲ تا جا نمی‌شود! ثانیاً برای لینک ۲ نفره‌ی بین دو روتر ۶۲ تا IP حرام کرده‌اید!</p>
+<p>اینجاست که تکنیک <strong>VLSM (Variable Length Subnet Masking — سابنتینگ با طول ماسک متغیر)</strong> وارد میدان می‌شود؛ یعنی <strong>هر قاچ از کیک را دقیقاً متناسب با اشتهای همان تیم می‌بریم!</strong></p>
+<h3 id="تشبیه-کیک-تولد-و-نمایش-فاجعهی-overlap-چرا-همیشه-باید-از-بزرگ-به-کوچک-برش-بزنیم">تشبیه کیک تولد و نمایش فاجعه‌ی Overlap (چرا همیشه باید از بزرگ به کوچک برش بزنیم؟)</h3>
+<p>یک کیک مربعی ۲۵۶ قسمتی (<code>10.10.0.0/24</code>) را جلوی چشمتان بیاورید:</p>
+<ul>
+<li>
+<p><strong>روش درست (از بزرگ‌ترین تکه به کوچک‌ترین تکه):</strong>
+  اول کیک را از وسط نصف می‌کنیم و نصفه‌ی چپ (<code>0</code> تا <code>127</code> یعنی <code>/25</code>) را می‌دهیم به تیم بزرگ ۱۰۰ نفره. حالا نصفه‌ی راست (<code>128</code> تا <code>255</code>) کاملاً دست‌نخورده است! نصفه‌ی راست را دوباره نصف می‌کنیم (<code>128</code> تا <code>191</code> یعنی <code>/26</code>) برای تیم ۵۰ نفره. حالا یک‌چهارم باقی‌مانده (<code>192</code> تا <code>255</code>) را ریزتر می‌کنیم: یک قاچ ۳۲ تایی (<code>192</code> تا <code>223</code> یعنی <code>/27</code>) برای تیم ۲۵ نفره، و در نهایت از تهِ باقی‌مانده (<code>224</code> به بعد) یک برش کوچولوی ۴ تایی (<code>224</code> تا <code>227</code> یعنی <code>/30</code>) برای لینک دو روتر! <strong>همه‌ی مرزها دقیقاً روی مضرب‌های مجاز باینری افتادند و حتی یک آدرس هم تصادم نکرد!</strong></p>
+</li>
+<li>
+<p><strong>فاجعه‌ی هم‌پوشانی (Overlap Disaster) اگر از کوچک به بزرگ برش بزنید!</strong>
+  بیایید ببینیم اگر یک مهندس تازه‌کار این قانون را رعایت نکند و <strong>اول لینک کوچک ۲ نفره‌ی روتر (<code>/30</code>) را از سرِ کیک بردارد</strong> چه بلایی سرش می‌آید!
+  1. او ابتدا می‌نویسد: لینک روتر = <strong><code>10.10.0.0/30</code></strong> (که ۴ آدرس <code>10.10.0.0</code>، <code>.1</code>، <code>.2</code> و برادکست <code>.3</code> را اشغال می‌کند).
+  2. حالا پیش خودش می‌گوید: <em>«خب آدرس <code>.3</code> تمام شد؛ از آدرس خالی بعدی یعنی <code>.4</code> یک سابنت ۶۴ تایی (<code>/26</code>) به تیم مهندسی می‌دهم: <code>10.10.0.4/26</code>!»</em>
+  3. <strong>بوم! خطای مرگبار روتر!</strong> وقتی روی روتر سیسکو یا لینوکس این آدرس را وارد می‌کند، روتر عملیات <code>AND</code> را انجام می‌دهد! یادتان هست در <code>/26</code> گام پرش (<code>Block Size</code>) عدد <strong>۶۴</strong> بود؟ در علم دودویی، یک سابنت <code>/26</code> <strong>فقط و فقط اجازه دارد از مضرب‌های ۶۴ (<code>0</code>، <code>64</code>، <code>128</code>، <code>192</code>) شروع شود!</strong> چیزی به اسم «سابنتی که از ۴ شروع شود و تا ۶۷ برود» در ریاضیات دودویی وجود خارجی ندارد! از نظر روتر، <code>10.10.0.4/26</code> یک آدرس هاست در داخل سابنت <strong><code>10.10.0.0/26</code></strong> (از <code>0</code> تا <code>63</code>) است که مستقیماً روی لینک روتر (<code>0</code> تا <code>3</code>) می‌افتد و پیام خطای <code>% 10.10.0.0 overlaps with GigabitEthernet0/0</code> می‌دهد! در نتیجه آن مهندس مجبور می‌شود کل آدرس‌های <code>.4</code> تا <code>.63</code> (۶۰ آدرس!) را خالی و پرت رها کند و بپرد روی <code>10.10.0.64/26</code>!</p>
+</li>
+</ul>
+<blockquote>
+<p>[!IMPORTANT]
+<strong>قانون طلایی و تخطی‌ناپذیر VLSM:</strong> همیشه نیازها را از <strong>بزرگ‌ترین تعداد هاست به کوچک‌ترین تعداد هاست</strong> مرتب کنید؛ در این صورت چون هر Block Size بعدی مقسوم‌علیهِ Block Size قبلی است، شروع هر سابنت جدید (<code>Broadcast قبلی + 1</code>) به طور خودکار و تضمینی روی مضرب صحیح خودش می‌نشیند!</p>
+</blockquote>
+<hr />
+<h3 id="طراحی-گامبهگام-و-کامل-vlsm-شرکت-novatech">🏢 طراحی گام‌به‌گام و کامل VLSM شرکت NovaTech</h3>
+<p>در پروژه‌ی محوری کل دوره‌ی ما (شرکت <strong>NovaTech</strong> با دامنه‌ی <code>corp.novatech.ir</code>)، برای دفتر مرکزی تهران بلوک خصوصی <strong><code>10.10.0.0/22</code></strong> (<code>10.10.0.0</code> تا <code>10.10.3.255</code> — جمعاً ۱,۰۲۴ آدرس) در نظر گرفته شده است. علاوه بر چیدمان بدون هم‌پوشانی از بزرگ به کوچک، یک هنر ظریف معماری شبکه هم به کار برده‌ایم: <strong>تمیز نگه داشتن مرز اکتت سوم برای خوانایی چشمی تیم DevOps و رزرو فضای رشد آینده!</strong> بیایید محاسبه‌ی خط‌به‌خط تمام سابنت‌های استاندارد NovaTech را با هم مرور کنیم:</p>
+<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="-8 -8 2464.59375 284.984375" style="max-width: 2464.59375px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="m_fb8e3c7fabde"><style>#m_fb8e3c7fabde{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#m_fb8e3c7fabde .error-icon{fill:#faf8ff;}#m_fb8e3c7fabde .error-text{fill:#050700;stroke:#050700;}#m_fb8e3c7fabde .edge-thickness-normal{stroke-width:2px;}#m_fb8e3c7fabde .edge-thickness-thick{stroke-width:3.5px;}#m_fb8e3c7fabde .edge-pattern-solid{stroke-dasharray:0;}#m_fb8e3c7fabde .edge-pattern-dashed{stroke-dasharray:3;}#m_fb8e3c7fabde .edge-pattern-dotted{stroke-dasharray:2;}#m_fb8e3c7fabde .marker{fill:#6c24cf;stroke:#6c24cf;}#m_fb8e3c7fabde .marker.cross{stroke:#6c24cf;}#m_fb8e3c7fabde svg{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#m_fb8e3c7fabde .label{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;color:#130829;}#m_fb8e3c7fabde .cluster-label text{fill:#050700;}#m_fb8e3c7fabde .cluster-label span,#m_fb8e3c7fabde p{color:#050700;}#m_fb8e3c7fabde .label text,#m_fb8e3c7fabde span,#m_fb8e3c7fabde p{fill:#130829;color:#130829;}#m_fb8e3c7fabde .node rect,#m_fb8e3c7fabde .node circle,#m_fb8e3c7fabde .node ellipse,#m_fb8e3c7fabde .node polygon,#m_fb8e3c7fabde .node path{fill:#f3ecff;stroke:#8136e5;stroke-width:1px;}#m_fb8e3c7fabde .flowchart-label text{text-anchor:middle;}#m_fb8e3c7fabde .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m_fb8e3c7fabde .node .label{text-align:center;}#m_fb8e3c7fabde .node.clickable{cursor:pointer;}#m_fb8e3c7fabde .arrowheadPath{fill:#0b0b0b;}#m_fb8e3c7fabde .edgePath .path{stroke:#6c24cf;stroke-width:2.0px;}#m_fb8e3c7fabde .flowchart-link{stroke:#6c24cf;fill:none;}#m_fb8e3c7fabde .edgeLabel{background-color:#e8fbff;text-align:center;}#m_fb8e3c7fabde .edgeLabel rect{opacity:0.5;background-color:#e8fbff;fill:#e8fbff;}#m_fb8e3c7fabde .labelBkg{background-color:rgba(232, 251, 255, 0.5);}#m_fb8e3c7fabde .cluster rect{fill:#faf8ff;stroke:hsl(257.1428571429, 60%, 88.6274509804%);stroke-width:1px;}#m_fb8e3c7fabde .cluster text{fill:#050700;}#m_fb8e3c7fabde .cluster span,#m_fb8e3c7fabde p{color:#050700;}#m_fb8e3c7fabde div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:12px;background:#faf8ff;border:1px solid hsl(257.1428571429, 60%, 88.6274509804%);border-radius:2px;pointer-events:none;z-index:100;}#m_fb8e3c7fabde .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#130829;}#m_fb8e3c7fabde :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="6" viewBox="0 0 10 10" class="marker flowchart" id="m_fb8e3c7fabde_flowchart-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart" id="m_fb8e3c7fabde_flowchart-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart" id="m_fb8e3c7fabde_flowchart-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart" id="m_fb8e3c7fabde_flowchart-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart" id="m_fb8e3c7fabde_flowchart-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart" id="m_fb8e3c7fabde_flowchart-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Root LE-Oct0" id="L-Root-Oct0-0" d="M1381.938,39.107L1197.702,47.521C1013.466,55.936,644.995,72.765,460.759,84.463C276.523,96.16,276.523,102.727,276.523,106.01L276.523,109.294"></path><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Root LE-Oct1" id="L-Root-Oct1-0" d="M1381.938,50.695L1329.397,57.178C1276.857,63.661,1171.776,76.627,1119.236,86.394C1066.695,96.16,1066.695,102.727,1066.695,106.01L1066.695,109.294"></path><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Root LE-Oct2" id="L-Root-Oct2-0" d="M1680.141,57.946L1710.803,63.22C1741.466,68.495,1802.792,79.044,1833.454,87.602C1864.117,96.16,1864.117,102.727,1864.117,106.01L1864.117,109.294"></path><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Root LE-Oct3" id="L-Root-Oct3-0" d="M1680.141,43.951L1777.467,51.558C1874.794,59.165,2069.448,74.379,2166.775,85.27C2264.102,96.16,2264.102,102.727,2264.102,106.01L2264.102,109.294"></path><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Oct0 LE-V20" id="L-Oct0-V20-0" d="M196.386,154.391L179.606,158.557C162.825,162.724,129.264,171.057,112.484,178.507C95.703,185.957,95.703,192.524,95.703,195.807L95.703,199.091"></path><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Oct0 LE-V60" id="L-Oct0-V60-0" d="M305.31,154.391L311.338,158.557C317.365,162.724,329.421,171.057,335.449,178.507C341.477,185.957,341.477,192.524,341.477,195.807L341.477,199.091"></path><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Oct0 LE-Res0" id="L-Oct0-Res0-0" d="M403.328,151.486L438.033,156.136C472.737,160.787,542.146,170.089,576.85,180.09C611.555,190.09,611.555,200.79,611.555,206.139L611.555,211.489"></path><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Oct1 LE-V30" id="L-Oct1-V30-0" d="M982.742,154.391L965.163,158.557C947.583,162.724,912.425,171.057,894.845,178.507C877.266,185.957,877.266,192.524,877.266,195.807L877.266,199.091"></path><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Oct1 LE-V40" id="L-Oct1-V40-0" d="M1091.666,154.391L1096.895,158.557C1102.124,162.724,1112.581,171.057,1117.81,178.507C1123.039,185.957,1123.039,192.524,1123.039,195.807L1123.039,199.091"></path><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Oct1 LE-Res1" id="L-Oct1-Res1-0" d="M1201.547,152.111L1236.345,156.658C1271.143,161.204,1340.74,170.297,1375.538,180.194C1410.336,190.09,1410.336,200.79,1410.336,206.139L1410.336,211.489"></path><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Oct2 LE-V10" id="L-Oct2-V10-0" d="M1788.398,154.391L1772.542,158.557C1756.687,162.724,1724.976,171.057,1709.121,178.507C1693.266,185.957,1693.266,192.524,1693.266,195.807L1693.266,199.091"></path><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Oct2 LE-V99" id="L-Oct2-V99-0" d="M1897.322,154.391L1904.275,158.557C1911.227,162.724,1925.133,171.057,1932.086,178.507C1939.039,185.957,1939.039,192.524,1939.039,195.807L1939.039,199.091"></path><path marker-end="url(#m_fb8e3c7fabde_flowchart-pointEnd)" style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Oct2 LE-V50" id="L-Oct2-V50-0" d="M2008.181,154.391L2038.347,158.557C2068.514,162.724,2128.847,171.057,2159.013,178.507C2189.18,185.957,2189.18,192.524,2189.18,195.807L2189.18,199.091"></path></g><g class="edgeLabels"><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><foreignObject height="0" width="0"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(1531.0390625, 32.296875)" data-id="Root" data-node="true" id="flowchart-Root-192" class="node default default flowchart-label"><rect height="64.59375" width="298.203125" y="-32.296875" x="-149.1015625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-141.6015625, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="283.203125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">بلوک مادر دفتر مرکزی تهران: 10.10.0.0/22<br>(10.10.0.0 تا 10.10.3.255 = 1024 آدرس)</span></div></foreignObject></g></g><g transform="translate(276.5234375, 134.4921875)" data-id="Oct0" data-node="true" id="flowchart-Oct0-194" class="node default default flowchart-label"><rect height="39.796875" width="253.609375" y="-19.8984375" x="-126.8046875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-119.3046875, -12.3984375)" style="" class="label"><rect></rect><foreignObject height="24.796875" width="238.609375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">10.10.0.0/24 (بخش‌های بزرگ /26)</span></div></foreignObject></g></g><g transform="translate(1066.6953125, 134.4921875)" data-id="Oct1" data-node="true" id="flowchart-Oct1-196" class="node default default flowchart-label"><rect height="39.796875" width="269.703125" y="-19.8984375" x="-134.8515625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-127.3515625, -12.3984375)" style="" class="label"><rect></rect><foreignObject height="24.796875" width="254.703125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">10.10.1.0/24 (بخش‌های متوسط /27)</span></div></foreignObject></g></g><g transform="translate(1864.1171875, 134.4921875)" data-id="Oct2" data-node="true" id="flowchart-Oct2-198" class="node default default flowchart-label"><rect height="39.796875" width="330.984375" y="-19.8984375" x="-165.4921875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-157.9921875, -12.3984375)" style="" class="label"><rect></rect><foreignObject height="24.796875" width="315.984375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">10.10.2.0/24 (بخش‌های حساس و کوچک /28)</span></div></foreignObject></g></g><g transform="translate(2264.1015625, 134.4921875)" data-id="Oct3" data-node="true" id="flowchart-Oct3-200" class="node default default flowchart-label"><rect height="39.796875" width="368.984375" y="-19.8984375" x="-184.4921875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-176.9921875, -12.3984375)" style="" class="label"><rect></rect><foreignObject height="24.796875" width="353.984375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">10.10.3.0/24 (۱۰۰٪ رزرو توسعه آینده / کلستر جدید)</span></div></foreignObject></g></g><g transform="translate(95.703125, 236.6875)" data-id="V20" data-node="true" id="flowchart-V20-202" class="node default default flowchart-label"><rect height="64.59375" width="191.40625" y="-32.296875" x="-95.703125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-88.203125, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="176.40625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">VLAN 20 Engineering<br>10.10.0.0/26 (62 هاست)</span></div></foreignObject></g></g><g transform="translate(341.4765625, 236.6875)" data-id="V60" data-node="true" id="flowchart-V60-204" class="node default default flowchart-label"><rect height="64.59375" width="200.140625" y="-32.296875" x="-100.0703125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-92.5703125, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="185.140625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">VLAN 60 Guest Wi-Fi<br>10.10.0.64/26 (62 هاست)</span></div></foreignObject></g></g><g transform="translate(611.5546875, 236.6875)" data-id="Res0" data-node="true" id="flowchart-Res0-206" class="node default default flowchart-label"><rect height="39.796875" width="240.015625" y="-19.8984375" x="-120.0078125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-112.5078125, -12.3984375)" style="" class="label"><rect></rect><foreignObject height="24.796875" width="225.015625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">رزرو رشد طبقات: 10.10.0.128/25</span></div></foreignObject></g></g><g transform="translate(877.265625, 236.6875)" data-id="V30" data-node="true" id="flowchart-V30-208" class="node default default flowchart-label"><rect height="64.59375" width="191.40625" y="-32.296875" x="-95.703125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-88.203125, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="176.40625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">VLAN 30 Finance<br>10.10.1.0/27 (30 هاست)</span></div></foreignObject></g></g><g transform="translate(1123.0390625, 236.6875)" data-id="V40" data-node="true" id="flowchart-V40-210" class="node default default flowchart-label"><rect height="64.59375" width="200.140625" y="-32.296875" x="-100.0703125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-92.5703125, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="185.140625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">VLAN 40 Servers<br>10.10.1.32/27 (30 هاست)</span></div></foreignObject></g></g><g transform="translate(1410.3359375, 236.6875)" data-id="Res1" data-node="true" id="flowchart-Res1-212" class="node default default flowchart-label"><rect height="39.796875" width="274.453125" y="-19.8984375" x="-137.2265625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-129.7265625, -12.3984375)" style="" class="label"><rect></rect><foreignObject height="24.796875" width="259.453125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">رزرو سرورهای آینده: 10.10.1.64 به بعد</span></div></foreignObject></g></g><g transform="translate(1693.265625, 236.6875)" data-id="V10" data-node="true" id="flowchart-V10-214" class="node default default flowchart-label"><rect height="64.59375" width="191.40625" y="-32.296875" x="-95.703125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-88.203125, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="176.40625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">VLAN 10 IT/DevOps<br>10.10.2.0/28 (14 هاست)</span></div></foreignObject></g></g><g transform="translate(1939.0390625, 236.6875)" data-id="V99" data-node="true" id="flowchart-V99-216" class="node default default flowchart-label"><rect height="64.59375" width="200.140625" y="-32.296875" x="-100.0703125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-92.5703125, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="185.140625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">VLAN 99 Management<br>10.10.2.16/28 (14 هاست)</span></div></foreignObject></g></g><g transform="translate(2189.1796875, 236.6875)" data-id="V50" data-node="true" id="flowchart-V50-218" class="node default default flowchart-label"><rect height="64.59375" width="200.140625" y="-32.296875" x="-100.0703125" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-92.5703125, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="185.140625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">VLAN 50 DMZ<br>10.10.2.32/28 (14 هاست)</span></div></foreignObject></g></g></g></g></g></svg></div>
+<p>جدول کامل محاسبات ریاضی آدرس‌های <strong>NovaTech</strong> (تهران، لینک WAN و شعبه‌ی شیراز):</p>
 <table>
 <thead>
 <tr>
-<th style="text-align: right;">گام</th>
-<th>بخش / VLAN</th>
-<th style="text-align: right;">نیاز</th>
-<th>سابنت انتخابی (Block)</th>
-<th>شروع (NN)</th>
-<th>رنج معتبر</th>
-<th>پایان (BC)</th>
+<th style="text-align: right;">ردیف</th>
+<th>نام واحد و VLAN</th>
+<th style="text-align: right;">نیاز فعلی (با رشد)</th>
+<th>پیشوند و Block Size</th>
+<th>Network ID (<code>NN</code>)</th>
+<th>اولین IP (<code>Gateway</code>)</th>
+<th>آخرین IP مجاز</th>
+<th>Broadcast (<code>BC</code>)</th>
+<th>معادل IPv6 (Dual-Stack)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: right;">۱</td>
-<td>Engineering (VLAN 20)</td>
-<td style="text-align: right;">50</td>
+<td><strong>Engineering (<code>VLAN 20</code>)</strong></td>
+<td style="text-align: right;">50 دستگاه</td>
 <td><strong><code>/26</code></strong> (Block=64, 62 هاست)</td>
 <td><code>10.10.0.0/26</code></td>
-<td><code>.0.1 – .0.62</code></td>
+<td><code>10.10.0.1</code></td>
+<td><code>10.10.0.62</code></td>
 <td><code>10.10.0.63</code></td>
+<td><code>fd00:1010:20::/64</code></td>
 </tr>
 <tr>
 <td style="text-align: right;">۲</td>
-<td>Guest Wi-Fi (VLAN 60)</td>
-<td style="text-align: right;">60</td>
+<td><strong>Guest Wi-Fi (<code>VLAN 60</code>)</strong></td>
+<td style="text-align: right;">60 مهمان</td>
 <td><strong><code>/26</code></strong> (Block=64, 62 هاست)</td>
 <td><code>10.10.0.64/26</code></td>
-<td><code>.0.65 – .0.126</code></td>
+<td><code>10.10.0.65</code></td>
+<td><code>10.10.0.126</code></td>
 <td><code>10.10.0.127</code></td>
+<td><code>fd00:1010:60::/64</code></td>
 </tr>
 <tr>
 <td style="text-align: right;">۳</td>
-<td>Finance &amp; HR (VLAN 30)</td>
-<td style="text-align: right;">25</td>
+<td><strong>Finance (<code>VLAN 30</code>)</strong></td>
+<td style="text-align: right;">25 دستگاه</td>
 <td><strong><code>/27</code></strong> (Block=32, 30 هاست)</td>
 <td><code>10.10.1.0/27</code></td>
-<td><code>.1.1 – .1.30</code></td>
+<td><code>10.10.1.1</code></td>
+<td><code>10.10.1.30</code></td>
 <td><code>10.10.1.31</code></td>
+<td><code>fd00:1010:30::/64</code></td>
 </tr>
 <tr>
 <td style="text-align: right;">۴</td>
-<td>Internal Servers (VLAN 40)</td>
-<td style="text-align: right;">20</td>
+<td><strong>Servers (<code>VLAN 40</code>)</strong></td>
+<td style="text-align: right;">20 سرور</td>
 <td><strong><code>/27</code></strong> (Block=32, 30 هاست)</td>
 <td><code>10.10.1.32/27</code></td>
-<td><code>.1.33 – .1.62</code></td>
+<td><code>10.10.1.33</code></td>
+<td><code>10.10.1.62</code></td>
 <td><code>10.10.1.63</code></td>
+<td><code>fd00:1010:40::/64</code></td>
 </tr>
 <tr>
 <td style="text-align: right;">۵</td>
-<td>IT &amp; DevOps (VLAN 10)</td>
-<td style="text-align: right;">12</td>
+<td><strong>IT / DevOps (<code>VLAN 10</code>)</strong></td>
+<td style="text-align: right;">12 نفر</td>
 <td><strong><code>/28</code></strong> (Block=16, 14 هاست)</td>
 <td><code>10.10.2.0/28</code></td>
-<td><code>.2.1 – .2.14</code></td>
+<td><code>10.10.2.1</code></td>
+<td><code>10.10.2.14</code></td>
 <td><code>10.10.2.15</code></td>
+<td><code>fd00:1010:10::/64</code></td>
 </tr>
 <tr>
 <td style="text-align: right;">۶</td>
-<td>Management (VLAN 99)</td>
-<td style="text-align: right;">12</td>
+<td><strong>Management (<code>VLAN 99</code>)</strong></td>
+<td style="text-align: right;">12 تجهیز شبکه</td>
 <td><strong><code>/28</code></strong> (Block=16, 14 هاست)</td>
 <td><code>10.10.2.16/28</code></td>
-<td><code>.2.17 – .2.30</code></td>
+<td><code>10.10.2.17</code></td>
+<td><code>10.10.2.30</code></td>
 <td><code>10.10.2.31</code></td>
+<td><code>fd00:1010:99::/64</code></td>
 </tr>
 <tr>
 <td style="text-align: right;">۷</td>
-<td>DMZ (VLAN 50)</td>
-<td style="text-align: right;">5</td>
+<td><strong>DMZ (<code>VLAN 50</code>)</strong></td>
+<td style="text-align: right;">5 سرور عمومی</td>
 <td><strong><code>/28</code></strong> (Block=16, 14 هاست)</td>
 <td><code>10.10.2.32/28</code></td>
-<td><code>.2.33 – .2.46</code></td>
+<td><code>10.10.2.33</code></td>
+<td><code>10.10.2.46</code></td>
 <td><code>10.10.2.47</code></td>
+<td><code>fd00:1010:50::/64</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">۸</td>
+<td><strong>لینک WAN تهران–شیراز</strong></td>
+<td style="text-align: right;">2 روتر مرزی</td>
+<td><strong><code>/30</code></strong> (Block=4, 2 هاست)</td>
+<td><code>172.16.0.0/30</code></td>
+<td><code>172.16.0.1</code></td>
+<td><code>172.16.0.2</code></td>
+<td><code>172.16.0.3</code></td>
+<td><code>fd00:1010:ff00::/126</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">۹</td>
+<td><strong>شعبه‌ی شیراز (<code>VLAN 110</code>)</strong></td>
+<td style="text-align: right;">22 کارمند</td>
+<td><strong><code>/27</code></strong> (Block=32, 30 هاست)</td>
+<td><code>10.20.0.0/27</code></td>
+<td><code>10.20.0.1</code></td>
+<td><code>10.20.0.30</code></td>
+<td><code>10.20.0.31</code></td>
+<td><code>fd00:1020:10::/64</code></td>
 </tr>
 </tbody>
 </table>
-<p><em>(توجه کنید در مثال بالا عمداً بخش‌های <code>/27</code> را در <code>10.10.1.x</code> و <code>/28</code>ها را در <code>10.10.2.x</code> چیدیم تا رنج‌های خالی <code>10.10.0.128/25</code> و <code>10.10.1.64/26</code> برای رشد آینده و خوانایی فوق‌العاده باقی بمانند!)</em></p>
+<p>ببینید چقدر حساب‌شده است:</p>
+<ul>
+<li>در ردیف ۱ و ۲: سابنت اول از <code>.0.0</code> تا <code>.0.63</code> رفت؛ سابنت دوم دقیقاً از <code>.0.64</code> (<code>63 + 1</code>) شروع شد و روی <code>.0.127</code> تمام شد؛ نصفه‌ی دوم یعنی <code>10.10.0.128/25</code> برای دو برابر شدن تیم مهندسی در سال آینده دست‌نخورده آماده است!</li>
+<li>در ردیف ۵، ۶ و ۷: سه بخش حساس امنیتی همگی پیشوند <code>/28</code> (پرش ۱۶ تایی) دارند و پشت‌سرهم از <code>.2.0</code> (تا <code>.15</code>)، <code>.2.16</code> (تا <code>.31</code>) و <code>.2.32</code> (تا <code>.47</code>) چیده شده‌اند؛ هر مهندس امنیتی در لاگ‌های فایروال به‌محض دیدن <code>10.10.2.x</code> می‌فهمد بسته مربوط به لایه‌ی زیرساخت/مدیریت/DMZ است!</li>
+</ul>
 <hr />
-<h2 id="۴۶-nat-و-pat-چگونه-۱۱۰-سیستم-خصوصی-با-یک-ip-عمومی-به-اینترنت-میروند">۴.۶ NAT و PAT (چگونه ۱۱۰ سیستم خصوصی با یک IP عمومی به اینترنت می‌روند؟)</h2>
-<p>روترهای اینترنت بسته‌های دارای IP مبدأ Private (<code>10.x</code>، <code>192.168.x</code>) را دور می‌ریزند. روتر مرزی (<code>HQ-R1</code>) با <strong>NAT</strong> آدرس مبدأ را در مرز شبکه ترجمه می‌کند:</p>
-<pre><code class="language-text">[PC1: 10.10.0.10:51200] ──► [HQ-R1 با PAT] ──► [اینترنت: 203.0.113.2:40001]
-[PC2: 10.10.0.11:51200] ──► [  NAT Table ] ──► [اینترنت: 203.0.113.2:40002]
-</code></pre>
+<h2 id="۴۶-کالبدشکافی-nat-pat-port-forwarding-و-راز-cgnat-در-اینترنت-ایران">۴.۶ کالبدشکافی NAT، PAT، Port Forwarding و راز <code>CGNAT</code> در اینترنت ایران</h2>
+<p>تا اینجا یک معمای بزرگ باقی مانده است: گفتیم تمام کارمندان شرکت NovaTech آدرس خصوصی <code>10.10.x.x</code> دارند و روترهای اینترنت جهانی هر بسته‌ای با آدرس خصوصی را درجا دور می‌ریزند! پس چطور ۱۱۰ کارمند شرکت فقط با <strong>یک IP عمومی (<code>203.0.113.2</code>)</strong> که از ISP خریده‌ایم هم‌زمان وارد سایت گوگل و گیت‌هاب می‌شوند، بدون اینکه جواب‌هایشان با هم قاطی شود؟</p>
+<p>قهرمان این داستان فناوری <strong>NAT (Network Address Translation)</strong> و به‌طور خاص نسخه‌ی هوشمند آن یعنی <strong>PAT (Port Address Translation / NAT Overload)</strong> است!</p>
+<h3 id="۱-ردیابی-بسته-به-بسته-packet-by-packet-walkthrough-در-جدول-ترجمهی-pat">۱) ردیابی بسته به بسته (Packet-by-Packet Walkthrough) در جدول ترجمه‌ی PAT</h3>
+<p>در ادبیات سیسکو و مهندسی شبکه، ۴ اصطلاح کلیدی در NAT داریم:</p>
+<ul>
+<li><strong>Inside Local:</strong> آدرس خصوصی واقعی کامپیوتر داخل شرکت (مثلاً <code>10.10.0.10</code>).</li>
+<li><strong>Inside Global:</strong> آدرس عمومی معتبری که روتر مرزی به نمایندگی از شما به دنیای اینترنت نشان می‌دهد (مثلاً <code>203.0.113.2</code>).</li>
+<li><strong>Outside Global / Outside Local:</strong> آدرس عمومی سرور مقصد در اینترنت (مثلاً وب‌سرور <code>93.184.216.34</code>).</li>
+</ul>
+<p>حالا بیایید یک صحنه‌ی واقعی را در یک‌هزارم ثانیه فریم‌به‌فریم دنبال کنیم! فرض کنید <strong>علی (<code>10.10.0.10</code>)</strong> و <strong>سارا (<code>10.10.0.11</code>)</strong> در واحد مهندسی دقیقاً در یک لحظه به سایت <code>93.184.216.34</code> (پورت مقصد <code>443</code> برای HTTPS) وصل می‌شوند؛ و حتی از تصادف عجیب روزگار، ویندوزِ هر دو لپ‌تاپ پورت مبدأ تصادفی یکسان <strong><code>51200</code></strong> را انتخاب کرده است! ببینید روتر مرزی <code>HQ-R1</code> چه شاهکاری می‌زند:</p>
+<ol>
+<li><strong>حرکت بسته‌ی علی به سمت بیرون:</strong> بسته‌ی علی با مشخصات <code>Src: 10.10.0.10:51200 ⟶ Dst: 93.184.216.34:443</code> به روتر <code>HQ-R1</code> می‌رسد. روتر آدرس مبدأ خصوصی را برمی‌دارد، IP عمومی خودش (<code>203.0.113.2</code>) را جای آن می‌گذارد، پورت <code>51200</code> را چون آزاد است دست نمی‌زند (یا یک پورت آزاد مثل <code>40001</code> انتخاب می‌کند) و یک سطر در حافظه‌ی موقت خودش (<strong>NAT Translation Table</strong>) یادداشت می‌کند.</li>
+<li><strong>حرکت بسته‌ی سارا ۱ میلی‌ثانیه بعد:</strong> بسته‌ی سارا با <code>Src: 10.10.0.11:51200 ⟶ Dst: 93.184.216.34:443</code> به روتر می‌رسد. روتر نگاه می‌کند می‌بیند زوجِ <code>203.0.113.2:51200</code> همین الان به نام علی ثبت شده است! بنابراین روتر پورت مبدأ بیرونِ سارا را به اولین پورت خالی بعدی یعنی <strong><code>51201</code></strong> تغییر می‌دهد و سطر دوم را در جدول می‌نویسد:</li>
+</ol>
 <table>
 <thead>
 <tr>
-<th>نوع NAT</th>
-<th>عملکرد</th>
-<th>مثال در NovaTech</th>
+<th style="text-align: right;">ردیف جدول NAT روی <code>HQ-R1</code></th>
+<th>پروتکل</th>
+<th>Inside Local (واقعی داخلی)</th>
+<th>Inside Global (ترجمه‌شده بیرون)</th>
+<th>Outside Global (سرور اینترنتی)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Static NAT (1:1)</strong></td>
-<td>یک IP داخلی همیشه به یک IP عمومی مشخص نگاشت می‌شود</td>
-<td>سرور عمومی خاص</td>
+<td style="text-align: right;">۱ (نشست علی)</td>
+<td><code>TCP</code></td>
+<td><code>10.10.0.10 : 51200</code></td>
+<td><strong><code>203.0.113.2 : 51200</code></strong></td>
+<td><code>93.184.216.34 : 443</code></td>
 </tr>
 <tr>
-<td><strong>Dynamic NAT (Pool)</strong></td>
-<td>اختصاص موقت از یک استخر چندتایی IP عمومی</td>
-<td>سازمان با چند IP عمومی</td>
-</tr>
-<tr>
-<td><strong>PAT / NAT Overload (Many:1)</strong></td>
-<td>صدها سیستم داخلی با <strong>یک IP عمومی</strong> و <strong>پورت‌های مبدأ متفاوت</strong> (جدول بالا!)</td>
-<td>اینترنت همه‌ی کارمندان و مودم خانگی شما</td>
-</tr>
-<tr>
-<td><strong>Port Forwarding (DNAT)</strong></td>
-<td>ارسال درخواست بیرونی روی یک پورت خاص (مثل <code>443</code>) به یک سرور داخلی</td>
-<td>وب‌سرور DMZ (<code>203.0.113.2:443 → 10.10.2.35:443</code>)</td>
+<td style="text-align: right;">۲ (نشست سارا)</td>
+<td><code>TCP</code></td>
+<td><code>10.10.0.11 : 51200</code></td>
+<td><strong><code>203.0.113.2 : 51201</code></strong></td>
+<td><code>93.184.216.34 : 443</code></td>
 </tr>
 </tbody>
 </table>
+<ol start="3">
+<li><strong>بازگشت پاسخ از اینترنت:</strong> وب‌سرور دو پاسخ به سمت <code>203.0.113.2</code> برمی‌گرداند: یکی به پورت مقصد <strong><code>51200</code></strong> و یکی به پورت مقصد <strong><code>51201</code></strong>. روتر مرزی به جدول بالا نگاه می‌کند، درجا می‌فهمد بسته‌ی <code>51200</code> متعلق به علی (<code>10.10.0.10:51200</code>) و بسته‌ی <code>51201</code> متعلق به سارا (<code>10.10.0.11:51200</code>) است، هدر مقصد را برمی‌گرداند به IP داخلی هر نفر و تحویل سوییچ می‌دهد! چون شماره‌ی پورت ۱۶ بیتی است (تا <code>65,535</code>)، یک IP عمومی واحد می‌تواند ده‌ها هزار اتصال هم‌زمان داخلی را مدیریت کند!</li>
+</ol>
+<h3 id="۲-مقایسهی-۴-نوع-استاندارد-nat-در-شبکههای-سازمانی">۲) مقایسه‌ی ۴ نوع استاندارد NAT در شبکه‌های سازمانی</h3>
+<table>
+<thead>
+<tr>
+<th>نوع NAT</th>
+<th>نحوه‌ی کارکرد</th>
+<th>کاربرد واقعی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Static NAT (<code>1:1</code>)</strong></td>
+<td>نگاشت دائمی و یک‌به‌یکِ یک IP داخلی به یک IP عمومی اختصاصی</td>
+<td>سرور ایمیل یا سرور خاصی که باید هم در ارسال و هم در دریافت روی کل پورت‌ها یک IP عمومی اختصاصی داشته باشد</td>
+</tr>
+<tr>
+<td><strong>Dynamic NAT (<code>Pool</code>)</strong></td>
+<td>سازمان مثلاً ۱۰ تا IP عمومی خریده؛ هر کارمندی به اینترنت برود یکی از آن ۱۰ تا را موقت برمی‌دارد</td>
+<td>بسیار نادر در امروز (چون نفر یازدهم پشت در می‌ماند!)؛ فقط در برخی ارتباطات خاص B2B بین بانک‌ها دیده می‌شود</td>
+</tr>
+<tr>
+<td><strong>PAT / NAT Overload (<code>Many:1</code>)</strong></td>
+<td>ترجمه‌ی صدها IP داخلی به <strong>یک IP عمومی</strong> با تفکیک شماره‌ی پورت (<code>Masquerade</code> در لینوکس)</td>
+<td><strong>۹۹٪ مودم‌های خانگی و اینترنت خروجی کارمندان شرکت‌ها (مثل NovaTech)</strong></td>
+</tr>
+<tr>
+<td><strong>Port Forwarding (<code>DNAT</code>)</strong></td>
+<td>هدایت ترافیک ورودی از اینترنت روی <strong>یک پورت مشخص</strong> به یک سرور داخلی در DMZ</td>
+<td>وقتی مشتری از بیرون به <code>https://203.0.113.2:443</code> وصل می‌شود، فایروال فقط پورت <code>443</code> را به وب‌سرور <code>10.10.2.35:443</code> در DMZ می‌فرستد (و بقیه‌ی پورت‌ها بسته می‌مانند!)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="۳-معمای-واقعی-اینترنت-ایران-cgnat-100640010-و-چرا-port-forwarding-کار-نمیکند">۳) 🇮🇷 معمای واقعی اینترنت ایران: <code>CGNAT</code> (<code>100.64.0.0/10</code>) و چرا Port Forwarding کار نمی‌کند؟</h3>
+<p>این داستان را تقریباً هر علاقه‌مند به شبکه، گیمر یا مهندس لینوکس در ایران تجربه کرده است:
+شما در منزل یک دستگاه DVR دوربین مداربسته، یک سرور بازی، یا یک مینی‌سرور اوبونتو (<code>192.168.1.50</code>) راه‌اندازی کرده‌اید و می‌خواهید از محل کار به خانه SSH بزنید یا تصویر دوربین‌ها را ببینید. وارد تنظیمات مودم فیبر نوری مخابرات یا مودم 4G/5G/TD-LTE ایرانسل و همراه اول می‌شوید، قانون <strong>Port Forwarding</strong> را کاملاً بی‌نقص تنظیم می‌کنید؛ سپس در گوگل سرچ می‌کنید <code>What is my IP</code>، عددی مثل <code>5.120.44.81</code> می‌بینید، از بیرون به آن وصل می‌شوید... <strong>و هیچ اتفاقی نمی‌افتد (<code>Connection Timed Out</code>)!</strong> چرا؟</p>
+<p>وقتی وارد صفحه‌ی <code>Status -&gt; WAN</code> خودِ مودم می‌شوید، با تعجب می‌بینید IP WAN مودم شما اصلاً <code>5.120.44.81</code> نیست، بلکه عددی مثل <strong><code>100.74.19.152</code></strong> (یا یک IP خصوصی <code>10.x.x.x</code>) است! این یعنی شما پشت دیوار <strong><code>CGNAT (Carrier-Grade NAT / Large Scale NAT)</code></strong> قرار دارید:</p>
+<div class="mermaid mermaid-static" data-processed="true"><svg aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="-8 -8 1560.234375 105.390625" style="max-width: 1560.234375px;" xmlns="http://www.w3.org/2000/svg" width="100%" id="m_75b56a6bda25"><style>#m_75b56a6bda25{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;fill:#130829;}#m_75b56a6bda25 .error-icon{fill:#faf8ff;}#m_75b56a6bda25 .error-text{fill:#050700;stroke:#050700;}#m_75b56a6bda25 .edge-thickness-normal{stroke-width:2px;}#m_75b56a6bda25 .edge-thickness-thick{stroke-width:3.5px;}#m_75b56a6bda25 .edge-pattern-solid{stroke-dasharray:0;}#m_75b56a6bda25 .edge-pattern-dashed{stroke-dasharray:3;}#m_75b56a6bda25 .edge-pattern-dotted{stroke-dasharray:2;}#m_75b56a6bda25 .marker{fill:#6c24cf;stroke:#6c24cf;}#m_75b56a6bda25 .marker.cross{stroke:#6c24cf;}#m_75b56a6bda25 svg{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:16px;}#m_75b56a6bda25 .label{font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;color:#130829;}#m_75b56a6bda25 .cluster-label text{fill:#050700;}#m_75b56a6bda25 .cluster-label span,#m_75b56a6bda25 p{color:#050700;}#m_75b56a6bda25 .label text,#m_75b56a6bda25 span,#m_75b56a6bda25 p{fill:#130829;color:#130829;}#m_75b56a6bda25 .node rect,#m_75b56a6bda25 .node circle,#m_75b56a6bda25 .node ellipse,#m_75b56a6bda25 .node polygon,#m_75b56a6bda25 .node path{fill:#f3ecff;stroke:#8136e5;stroke-width:1px;}#m_75b56a6bda25 .flowchart-label text{text-anchor:middle;}#m_75b56a6bda25 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#m_75b56a6bda25 .node .label{text-align:center;}#m_75b56a6bda25 .node.clickable{cursor:pointer;}#m_75b56a6bda25 .arrowheadPath{fill:#0b0b0b;}#m_75b56a6bda25 .edgePath .path{stroke:#6c24cf;stroke-width:2.0px;}#m_75b56a6bda25 .flowchart-link{stroke:#6c24cf;fill:none;}#m_75b56a6bda25 .edgeLabel{background-color:#e8fbff;text-align:center;}#m_75b56a6bda25 .edgeLabel rect{opacity:0.5;background-color:#e8fbff;fill:#e8fbff;}#m_75b56a6bda25 .labelBkg{background-color:rgba(232, 251, 255, 0.5);}#m_75b56a6bda25 .cluster rect{fill:#faf8ff;stroke:hsl(257.1428571429, 60%, 88.6274509804%);stroke-width:1px;}#m_75b56a6bda25 .cluster text{fill:#050700;}#m_75b56a6bda25 .cluster span,#m_75b56a6bda25 p{color:#050700;}#m_75b56a6bda25 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:'IRANSans','JetBrains Mono',Tahoma,sans-serif;font-size:12px;background:#faf8ff;border:1px solid hsl(257.1428571429, 60%, 88.6274509804%);border-radius:2px;pointer-events:none;z-index:100;}#m_75b56a6bda25 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#130829;}#m_75b56a6bda25 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="6" viewBox="0 0 10 10" class="marker flowchart" id="m_75b56a6bda25_flowchart-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="12" markerWidth="12" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart" id="m_75b56a6bda25_flowchart-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart" id="m_75b56a6bda25_flowchart-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart" id="m_75b56a6bda25_flowchart-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart" id="m_75b56a6bda25_flowchart-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart" id="m_75b56a6bda25_flowchart-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path style="fill:none;" class="edge-thickness-normal edge-pattern-solid flowchart-link LS-Srv LE-Modem" id="L-Srv-Modem-0" d="M192.375,44.695L202.971,44.695C213.568,44.695,234.76,44.695,255.953,44.695C277.146,44.695,298.339,44.695,308.935,44.695L319.531,44.695"></path><path style="stroke-width: 3.5px;fill:none;" class="edge-thickness-thick edge-pattern-solid flowchart-link LS-Modem LE-ISP" id="L-Modem-ISP-0" d="M539.609,44.695L561.801,44.695C583.992,44.695,628.375,44.695,672.758,44.695C717.141,44.695,761.523,44.695,783.715,44.695L805.906,44.695"></path><path style="stroke-width: 3.5px;fill:none;" class="edge-thickness-thick edge-pattern-solid flowchart-link LS-ISP LE-User" id="L-ISP-User-0" d="M1092.828,44.695L1104.93,44.695C1117.031,44.695,1141.234,44.695,1165.438,44.695C1189.641,44.695,1213.844,44.695,1225.945,44.695L1238.047,44.695"></path></g><g class="edgeLabels"><g transform="translate(255.953125, 44.6953125)" class="edgeLabel"><g transform="translate(-38.578125, -12.3984375)" class="label"><foreignObject height="24.796875" width="77.15625"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">LAN خانگی</span></div></foreignObject></g></g><g transform="translate(672.7578125, 44.6953125)" class="edgeLabel"><g transform="translate(-108.1484375, -24.796875)" class="label"><foreignObject height="49.59375" width="216.296875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">شبکه داخلی اپراتور<br>(رنج RFC 6598: 100.64.0.0/10)</span></div></foreignObject></g></g><g transform="translate(1165.4375, 44.6953125)" class="edgeLabel"><g transform="translate(-47.609375, -12.3984375)" class="label"><foreignObject height="24.796875" width="95.21875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel">اینترنت جهانی</span></div></foreignObject></g></g></g><g class="nodes"><g transform="translate(96.1875, 44.6953125)" data-id="Srv" data-node="true" id="flowchart-Srv-219" class="node default default flowchart-label"><rect height="64.59375" width="192.375" y="-32.296875" x="-96.1875" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-88.6875, -24.796875)" style="" class="label"><rect></rect><foreignObject height="49.59375" width="177.375"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">سرور خانگی / دوربین شما<br>192.168.1.50</span></div></foreignObject></g></g><g transform="translate(429.5703125, 44.6953125)" data-id="Modem" data-node="true" id="flowchart-Modem-220" class="node default default flowchart-label"><rect height="89.390625" width="220.078125" y="-44.6953125" x="-110.0390625" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-102.5390625, -37.1953125)" style="" class="label"><rect></rect><foreignObject height="74.390625" width="205.078125"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">مودم خانگی شما (NAT لایه ۱)<br>LAN: 192.168.1.1<br>WAN: 100.74.19.152</span></div></foreignObject></g></g><g transform="translate(949.3671875, 44.6953125)" data-id="ISP" data-node="true" id="flowchart-ISP-222" class="node default default flowchart-label"><rect height="89.390625" width="286.921875" y="-44.6953125" x="-143.4609375" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-135.9609375, -37.1953125)" style="" class="label"><rect></rect><foreignObject height="74.390625" width="271.921875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">روتر غول‌پیکر CGNAT مخابرات / اپراتور<br>(NAT لایه ۲ - اشتراک بین ۵۰۰ مشترک!)<br>Public IP: 5.120.44.81</span></div></foreignObject></g></g><g transform="translate(1391.140625, 44.6953125)" data-id="User" data-node="true" id="flowchart-User-224" class="node default default flowchart-label"><rect height="89.390625" width="306.1875" y="-44.6953125" x="-153.09375" ry="0" rx="0" style="" class="basic label-container"></rect><g transform="translate(-145.59375, -37.1953125)" style="" class="label"><rect></rect><foreignObject height="74.390625" width="291.1875"><div style="display: inline-block; white-space: nowrap;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel">گوشی شما بیرون از خانه<br>تلاش برای اتصال به 5.120.44.81:8080<br>❌ در روتر CGNAT مخابرات متوقف می‌شود!</span></div></foreignObject></g></g></g></g></g></svg></div>
+<ul>
+<li><strong>چرا اپراتورها از رنج عجیب <code>100.64.0.0/10</code> (<code>100.64.0.0</code> تا <code>100.127.255.255</code>) استفاده می‌کنند؟</strong>
+  اپراتورهای اینترنت و موبایل میلیون‌ها مشترک دارند اما فقط چندصدهزار IPv4 عمومی در اختیارشان است؛ پس مجبورند خودشان هم یک NAT لایه‌ی دوم (<strong>Double NAT</strong>) اجرا کنند. اگر اپراتور بین خودش و مودم شما از <code>192.168.1.x</code> یا <code>10.x.x.x</code> استفاده می‌کرد، با شبکه‌ی داخلی داخل خانه یا شرکت خودِ مشترک تداخل (<code>Overlap</code>) پیدا می‌کرد! به همین دلیل سازمان IETF طبق استاندارد <strong><code>RFC 6598</code></strong> بلوک ویژه <strong><code>100.64.0.0/10</code></strong> (شامل ۴ میلیون آدرس به نام <strong>Shared Address Space</strong>) را منحصراً برای لینک CGNAT بین ISP و مودم مشترکین رزرو کرد!</li>
+<li><strong>چرا Port Forwarding پشت CGNAT غیرممکن است و چاره چیست؟</strong>
+  چون بسته‌ی ورودی از اینترنت اول به روتر CGNAT مخابرات (<code>5.120.44.81</code>) برخورد می‌کند و روتر مخابرات اصلاً نمی‌داند پورت <code>8080</code> را باید به کدام یک از ۵۰۰ خانه‌ای که پشت این IP مشترک نشسته‌اند بفرستد (و شما هم ادمین روتر مخابرات نیستید!). سه راه‌حل مهندسی واقعی دارید:
+  1. خرید سرویس <strong>IP Static عمومی (Public Static IP)</strong> از ISP تا مودمتان از CGNAT خارج شود و مستقیم IP عمومی بگیرد.
+  2. ایجاد یک <strong>تونل خروجی معکوس</strong> از داخل خانه به بیرون (چون ترافیک خروجی از پشت CGNAT بدون مشکل رد می‌شود!): ابزارهایی مثل <strong>Cloudflare Tunnel (<code>cloudflared</code>)</strong>، شبکه‌های مش <strong>Tailscale / ZeroTier</strong> یا زدن یک تونل <strong>WireGuard</strong> از سرور خانگی به یک سرور مجازی ارزان دارای IP عمومی.
+  3. استفاده از <strong>IPv6 عمومی</strong> (در صورت پشتیبانی اپراتور در دو سمت ارتباط) که در آن هر دستگاه بدون هیچ NAT و CGNATای آدرس مستقیم جهانی دارد!</li>
+</ul>
 <hr />
-<h2 id="تمرینهای-فصل-۴-از-صفر-تا-پیشرفته-حتما-روی-کاغذ-حل-کنید">📝 تمرین‌های فصل ۴ (از صفر تا پیشرفته — حتماً روی کاغذ حل کنید!)</h2>
-<p><strong>تمرین ۱ (مبنای ۲):</strong> عدد دسیمال <code>172</code> را به دودویی ۸ بیتی و عدد دودویی <code>11111000</code> را به دسیمال تبدیل کنید.</p>
-<p><strong>تمرین ۲ (Mask):</strong> Subnet Mask دسیمال پیشوندهای <code>/25</code>، <code>/28</code> و <code>/21</code> چیست؟</p>
-<p><strong>تمرین ۳ (سابنت ساده):</strong> برای آدرس <code>192.168.50.100/27</code> مقادیر NN، First IP، Last IP، Broadcast و تعداد هاست معتبر را بیابید.</p>
-<p><strong>تمرین ۴ (سابنت متوسط):</strong> برای آدرس <code>172.16.45.200/22</code> مقادیر NN، First IP، Last IP، Broadcast و تعداد هاست را حساب کنید.</p>
-<p><strong>تمرین ۵ (تشخیص هم‌شبکه بودن):</strong> آیا دو سیستم <code>10.10.1.25/27</code> و <code>10.10.1.35/27</code> بدون روتر مستقیم با هم ارتباط می‌گیرند؟ چرا؟</p>
-<p><strong>تمرین ۶ (انتخاب سابنت):</strong> یک بخش جدید در شرکت ۴۰۰ کامپیوتر دارد. کوچک‌ترین پیشوند CIDR مناسب چیست و چند هاست می‌دهد؟</p>
-<p><strong>تمرین ۷ (لینک روتر به روتر):</strong> برای لینک بین دو روتر تهران و شیراز بهترین پیشوند CIDR کدام است؟</p>
-<p><strong>تمرین ۸ (VLSM):</strong> از شبکه‌ی <code>192.168.1.0/24</code>، با روش VLSM سه سابنت بدون هم‌پوشانی برای تیم A (۱۰۰ نفر)، تیم B (۴۵ نفر) و تیم C (۱۰ نفر) بسازید.</p>
+<h2 id="تمرینهای-فصل-۴-حتما-با-روش-۱۰-ثانیهای-حل-کنید">📝 تمرین‌های فصل ۴ (حتماً با روش ۱۰ ثانیه‌ای حل کنید!)</h2>
+<p><strong>تمرین ۱ (مدل ۸ چراغ):</strong> بدون ماشین‌حساب، عدد دسیمال <code>214</code> را به دودویی ۸ بیتی و عدد دودویی <code>11101100</code> را به دسیمال تبدیل کنید.</p>
+<p><strong>تمرین ۲ (خط‌کش ماسک):</strong> پیشوندهای <code>/26</code>، <code>/29</code> و <code>/20</code> را به Subnet Mask دسیمال تبدیل کنید و Block Size هر کدام را در اکتت هدفش بگویید.</p>
+<p><strong>تمرین ۳ (سابنت ۱۰ ثانیه‌ای — مصاحبه‌ای):</strong> برای آدرس سرور <strong><code>172.16.100.197/27</code></strong> مقادیر Network ID، First Host، Last Host، Broadcast، شروع سابنت بعدی و تعداد هاست قابل استفاده را بنویسید.</p>
+<p><strong>تمرین ۴ (سابنت چند-اکتتی):</strong> یک کلاستر ابری در آدرس <strong><code>10.80.139.250/21</code></strong> قرار دارد. شناسه‌ی شبکه (NN)، آدرس برادکست (BC)، اولین و آخرین IP معتبر و تعداد کل هاست‌های مجاز آن را حساب کنید.</p>
+<p><strong>تمرین ۵ (عیب‌یابی عملیات AND):</strong> کامپیوتر A دارای آدرس <code>10.10.2.14/28</code> و کامپیوتر B دارای آدرس <code>10.10.2.17/28</code> است و هر دو مستقیم به یک سوییچ ساده (بدون روتر و بدون VLAN) وصل شده‌اند. با اینکه فقط ۳ شماره فاصله دارند، چرا <code>ping</code> بین آن‌ها کار نمی‌کند؟</p>
+<p><strong>تمرین ۶ (تشخیص آدرس‌های خاص):</strong> وضعیت هر کدام از این ۴ آدرس را مشخص کنید (آیا روی اینترنت عمومی مسیریابی می‌شوند؟): الف) <code>172.25.10.5</code> — ب) <code>172.32.10.5</code> — ج) <code>169.254.18.90</code> — د) <code>100.85.12.4</code>.</p>
+<p><strong>تمرین ۷ (طراحی VLSM بدون هم‌پوشانی):</strong> شبکه‌ی <code>192.168.10.0/24</code> را با رعایت قانون طلایی «از بزرگ به کوچک» برای ۴ بخش زیر با کمترین هدررفت آدرس سابنت‌بندی کنید:
+- واحد فروش: ۵۵ نفر
+- واحد پشتیبانی: ۲۶ نفر
+- اتاق سرور: ۱۱ سرور
+- لینک نقطه‌به‌نقطه بین روتر و فایروال: ۲ اینترفیس</p>
+<p><strong>تمرین ۸ (عیب‌یابی CGNAT):</strong> دوستی روی مودم فیبر خانگی‌اش Port Forwarding پورت <code>22</code> (SSH) را به سرور لینوکس خانگی‌اش (<code>192.168.1.100</code>) تنظیم کرده اما از بیرون وصل نمی‌شود. در صفحه‌ی وضعیت مودم، WAN IP برابر <code>100.91.4.22</code> نمایش داده می‌شود. علت دقیق فنی چیست و چه راه‌حلی به او پیشنهاد می‌کنید؟</p>
 <details>
-<summary>نمایش پاسخ گام‌به‌گام تمرین‌ها</summary>
+<summary>نمایش پاسخ تمرین‌ها</summary>
 <ol>
-<li><code>172</code> = $128 + 32 + 8 + 4$ ⟹ <strong><code>10101100</code></strong>. عدد <code>11111000</code> = $128+64+32+16+8$ = <strong><code>248</code></strong>.</li>
-<li><code>/25</code> = <code>255.255.255.128</code> | <code>/28</code> = <code>255.255.255.240</code> | <code>/21</code> = <code>255.255.248.0</code>.</li>
-<li><code>/27</code> ⟹ ماسک <code>.224</code> ⟹ Block Size = 32. مضرب‌ها: <code>0, 32, 64, 96, 128</code>. عدد <code>100</code> بین <code>96</code> و <code>128</code> است:
-   - <strong>NN:</strong> <code>192.168.50.96/27</code> | <strong>First:</strong> <code>.97</code> | <strong>Last:</strong> <code>.126</code> | <strong>BC:</strong> <code>.127</code> | <strong>هاست:</strong> <code>30</code>.</li>
-<li><code>/22</code> ⟹ ماسک <code>255.255.252.0</code> ⟹ Block Size = 4 در Octet سوم. مضرب نزدیک ۴۵: <code>44</code> تا <code>48</code>:
-   - <strong>NN:</strong> <code>172.16.44.0/22</code> | <strong>First:</strong> <code>172.16.44.1</code> | <strong>Last:</strong> <code>172.16.47.254</code> | <strong>BC:</strong> <code>172.16.47.255</code> | <strong>هاست:</strong> $2^{10}-2 = 1,022$.</li>
-<li><strong>خیر!</strong> در <code>/27</code> (Block=32)، سابنت اول <code>10.10.1.0 – .31</code> (شامل <code>.25</code>) و سابنت دوم <code>10.10.1.32 – .63</code> (شامل <code>.35</code>) است؛ پس در دو شبکه‌ی مختلفند و نیاز به روتر دارند.</li>
-<li>کوچک‌ترین توان ۲ بزرگ‌تر از ۴۰۰ عدد ۵۱۲ ($2^9 = 512$) است ⟹ $h = 9$ ⟹ پیشوند $32 - 9 = \mathbf{/23}$ (ماسک <code>255.255.254.0</code>) با $512 - 2 = \mathbf{510}$ هاست معتبر.</li>
-<li>پیشوند <strong><code>/30</code></strong> (<code>255.255.255.252</code>) با دقیقاً ۲ هاست معتبر (یا در لینک‌های مدرن طبق RFC 3021 پیشوند <code>/31</code>).</li>
-<li>مرتب از بزرگ به کوچک:
-   - <strong>تیم A (100 نفر):</strong> <code>/25</code> (126 هاست) ⟹ <code>192.168.1.0/25</code> (رنج <code>.1</code> تا <code>.126</code>، BC: <code>.127</code>)
-   - <strong>تیم B (45 نفر):</strong> <code>/26</code> (62 هاست) ⟹ <code>192.168.1.128/26</code> (رنج <code>.129</code> تا <code>.190</code>، BC: <code>.191</code>)
-   - <strong>تیم C (10 نفر):</strong> <code>/28</code> (14 هاست) ⟹ <code>192.168.1.192/28</code> (رنج <code>.193</code> تا <code>.206</code>، BC: <code>.207</code>)</li>
+<li>تبدیل <code>214</code>: چراغ‌های <code>128</code> (<code>1</code>، مانده ۸۶) + <code>64</code> (<code>1</code>، مانده ۲۲) + <code>32</code> (<code>0</code>) + <code>16</code> (<code>1</code>، مانده ۶) + <code>8</code> (<code>0</code>) + <code>4</code> (<code>1</code>، مانده ۲) + <code>2</code> (<code>1</code>، مانده ۰) + <code>1</code> (<code>0</code>) ⟹ <strong><code>11010110</code></strong>.
+   تبدیل <code>11101100</code>: جمع چراغ‌های روشن = $128 + 64 + 32 + 8 + 4 = \mathbf{236}$.</li>
+<li><code>/26</code> = <strong><code>255.255.255.192</code></strong> (<code>Block Size = 64</code> در اکتت چهارم) | <code>/29</code> = <strong><code>255.255.255.248</code></strong> (<code>Block Size = 8</code> در اکتت چهارم) | <code>/20</code> = <strong><code>255.255.240.0</code></strong> (<code>Block Size = 16</code> در اکتت سوم).</li>
+<li>در <code>/27</code> اکتت چهارم هدف است و <code>Block Size = 32</code>. مضرب‌های ۳۲: <code>... 160, 192, 224</code>. عدد <code>197</code> بین <code>192</code> و <code>224</code> افتاده است:
+   - <strong>Network ID:</strong> <code>172.16.100.192/27</code>
+   - <strong>Next Subnet:</strong> <code>172.16.100.224/27</code>
+   - <strong>Broadcast:</strong> <code>172.16.100.223</code>
+   - <strong>First Host:</strong> <code>172.16.100.193</code> | <strong>Last Host:</strong> <code>172.16.100.222</code> | <strong>هاست مجاز:</strong> $2^5 - 2 = \mathbf{30}$.</li>
+<li>در <code>/21</code> اکتت سوم هدف است ($21 - 16 = 5$ چراغ روشن ⟹ چراغ پنجم = <strong><code>8</code></strong>، ماسک <code>255.255.248.0</code>، <code>Block Size = 8</code>). مضرب‌های ۸ نزدیک <code>139</code>: $17 \times 8 = \mathbf{136}$ و بعدی $136 + 8 = \mathbf{144}$! عدد <code>139</code> بین <code>136</code> و <code>144</code> است:
+   - <strong>Network ID:</strong> <code>10.80.136.0/21</code>
+   - <strong>Broadcast:</strong> <code>10.80.143.255</code> (یک شماره قبل از <code>10.80.144.0</code>)
+   - <strong>First Host:</strong> <code>10.80.136.1</code> | <strong>Last Host:</strong> <code>10.80.143.254</code> | <strong>هاست مجاز:</strong> $h = 32 - 21 = 11 \implies 2^{11} - 2 = \mathbf{2,046}$.</li>
+<li>در پیشوند <code>/28</code> گام پرش (<code>Block Size</code>) برابر <strong>۱۶</strong> است! سابنت اول از <code>10.10.2.0</code> تا <code>10.10.2.15</code> است (که <code>.14</code> آخرین هاست معتبر آن در VLAN 10 است و <code>.15</code> برادکست آن است) و سابنت دوم از <strong><code>10.10.2.16</code></strong> تا <code>10.10.2.31</code> است (که <code>.17</code> اولین هاست معتبر آن در VLAN 99 است!). بنابراین با انجام عملیات <code>AND</code>، دو کامپیوتر متوجه می‌شوند در دو شبکه‌ی مجزا قرار دارند و بدون حضور <strong>روتر (Default Gateway)</strong> هرگز مستقیم با هم ارتباط نمی‌گیرند.</li>
+<li>الف) <code>172.25.10.5</code>: <strong>Private (RFC 1918)</strong> چون بین <code>172.16</code> و <code>172.31</code> است (غیرقابل روت در اینترنت) — ب) <code>172.32.10.5</code>: <strong>Public IP واقعی اینترنت</strong> (خارج از سقف <code>172.31</code> است!) — ج) <code>169.254.18.90</code>: آدرس <strong>APIPA / Link-Local</strong> نشان‌دهنده‌ی عدم دسترسی به سرور DHCP (غیرقابل روت حتی از روتر داخلی!) — د) <code>100.85.12.4</code>: آدرس فضای اشتراکی <strong><code>CGNAT</code> (RFC 6598 — رنج <code>100.64.0.0/10</code>)</strong> بین اپراتور اینترنت و مودم مشترک (غیرقابل دسترسی مستقیم از اینترنت عمومی).</li>
+<li>مرتب‌سازی از بزرگ‌ترین نیاز به کوچک‌ترین نیاز روی <code>192.168.10.0/24</code>:
+   - <strong>۱. فروش (۵۵ نفر):</strong> پیشوند <strong><code>/26</code></strong> (Block=64، ۶۲ هاست) ⟹ <strong><code>192.168.10.0/26</code></strong> (معتبر: <code>.1</code> تا <code>.62</code> | برادکست: <code>.63</code>)
+   - <strong>۲. پشتیبانی (۲۶ نفر):</strong> پیشوند <strong><code>/27</code></strong> (Block=32، ۳۰ هاست) ⟹ شروع از <code>63 + 1</code> = <strong><code>192.168.10.64/27</code></strong> (معتبر: <code>.65</code> تا <code>.94</code> | برادکست: <code>.95</code>)
+   - <strong>۳. اتاق سرور (۱۱ سرور):</strong> پیشوند <strong><code>/28</code></strong> (Block=16، ۱۴ هاست) ⟹ شروع از <code>95 + 1</code> = <strong><code>192.168.10.96/28</code></strong> (معتبر: <code>.97</code> تا <code>.110</code> | برادکست: <code>.111</code>)
+   - <strong>۴. لینک روتر-فایروال (۲ اینترفیس):</strong> پیشوند <strong><code>/30</code></strong> (Block=4، ۲ هاست) ⟹ شروع از <code>111 + 1</code> = <strong><code>192.168.10.112/30</code></strong> (معتبر: <code>.113</code> و <code>.114</code> | برادکست: <code>.115</code>)
+   <em>(و کل رنج <code>192.168.10.116</code> تا <code>.255</code> کاملاً یکپارچه برای توسعه‌ی آینده آزاد می‌ماند!)</em></li>
+<li>آدرس <code>100.91.4.22</code> متعلق به بلوک <code>100.64.0.0/10</code> است؛ یعنی ISP از فناوری <strong><code>CGNAT</code></strong> استفاده کرده و مودم خانگی پشت یک لایه NAT دوم در دیتاسنتر مخابرات قرار دارد، لذا ترافیک ورودی از اینترنت اصلاً به پورت WAN مودم خانه نمی‌رسد. راه‌حل: درخواست خرید <strong>IP Static عمومی</strong> از ISP، و یا استفاده از ابزارهای تونل معکوس امن مثل <strong>Tailscale</strong>، <strong>WireGuard به یک VPS</strong> یا <strong>Cloudflare Tunnel</strong>.</li>
 </ol>
 </details>
 <hr />
 <h2 id="پرسشهای-متداول-فصل-۴">❓ پرسش‌های متداول فصل ۴</h2>
-<p><strong>چرا همیشه ۲ آدرس از ظرفیت هر سابنت کم می‌شود ($2^h - 2$)؟</strong>
-چون اولین آدرس (وقتی همه‌ی بیت‌های Host صفرند) به عنوان نام/شناسه‌ی شبکه (<strong>Network Number</strong>) و آخرین آدرس (وقتی همه‌ی بیت‌های Host یک‌اند) برای ارسال همگانی (<strong>Broadcast</strong>) رزرو شده و به کامپیوتر اختصاص داده نمی‌شود.</p>
-<p><strong>چطور روی سابنتینگ واقعاً مسلط شوم؟</strong>
-فقط با تمرین مداوم! روزی ۱۰ دقیقه وارد سایت رایگان <code>subnetipv4.com</code> شوید و با تکنیک <strong>Block Size</strong> ده سؤال حل کنید؛ بعد از ۵ روز، چشمی جواب می‌دهید!</p>
-<p>حالا که IPv4 را کامل قورت دادید، برویم سراغ نسل جدید اینترنت: <strong><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></strong>!</p>
+<p><strong>چرا در فرمول محاسبه‌ی هاست همیشه عدد ۲ را کم می‌کنیم ($2^h - 2$)؟ آیا هیچ استثنایی دارد؟</strong>
+در تمام سابنت‌های معمولی شبکه (از <code>/8</code> تا <code>/30</code>) همیشه دو آدرس رزرو هستند: اولین آدرس سابنت (که همه‌ی بیت‌های هاست آن <code>0</code> هستند) به عنوان نام خودِ شبکه (<strong>Network ID</strong>) و آخرین آدرس سابنت (که همه‌ی بیت‌های هاست آن <code>1</code> هستند) برای ارسال همگانی به کل اعضای آن شبکه (<strong>Broadcast Address</strong>) استفاده می‌شوند. تنها استثنای مدرن در مهندسی مسیریابی، پیشوند <strong><code>/31</code></strong> (<code>255.255.255.254</code> طبق RFC 3021) روی لینک‌های نقطه‌به‌نقطه بین دو روتر است که چون روی یک سیم دو نفره برادکست بی‌معنی است، روترهای مدرن اجازه می‌دهند هر ۲ آدرس را روی دو سرِ لینک ست کنید تا نصف آدرس‌ها در لینک‌های WAN صرفه‌جویی شود!</p>
+<p><strong>اگر برای یک واحد ۳۰ کامپیوتر دارم، آیا انتخاب سابنت <code>/27</code> (که دقیقاً ۳۰ هاست می‌دهد) تصمیم درستی است؟</strong>
+در سؤالات تستی امتحان که می‌گوید «کوچک‌ترین سابنت ممکن برای ۳۰ کامپیوتر»، پاسخ قطعاً <code>/27</code> است؛ <strong>اما در طراحی واقعی مهندسی شرکت‌ها خیر!</strong> اولاً یکی از آن ۳۰ آدرس باید به <strong>Default Gateway (پورت روتر یا SVI سوییچ لایه ۳)</strong> اختصاص یابد، پس عملاً ۲۹ آدرس برای کامپیوترها می‌ماند! ثانیاً اگر ماه آینده حتی ۲ کارمند جدید یا یک پرینتر شبکه‌ای به آن اتاق اضافه شود، کل سابنت پر می‌شود و مجبور به تغییر آدرس‌دهی کل واحد می‌شوید! در پروژه‌های واقعی همیشه <strong>۲۰ تا ۳۰ درصد ظرفیت رشد</strong> در نظر بگیرید (مثلاً برای ۲۵ کارمند <code>/27</code> عالی است، اما برای ۳۰ کارمند <code>/26</code> با ۶۲ ظرفیت انتخاب هوشمندانه‌تری است).</p>
+<p><strong>تفاوت NAT با فایروال چیست؟ آیا داشتن NAT روی مودم یعنی شبکه‌ی من امن است؟</strong>
+خیر! اگرچه <strong>PAT</strong> به عنوان یک اثر جانبی مثبت باعث می‌شود کامپیوترهای داخلی از دید اینترنت مستقیم قابل آدرس‌دهی نباشند (چون تا وقتی کامپیوتر داخلی ارتباطی را شروع نکند، سطری در جدول ترجمه‌ی NAT وجود ندارد که ترافیک بیرونی بتواند وارد شود)، اما NAT جایگزین <strong>فایروال (Firewall)</strong> نیست! NAT هیچ کنترلی روی بدافزاری که از داخل شبکه‌ی شما به سرور فرماندهی هکر وصل می‌شود، یا حملاتی که به پورت‌های Port-Forward شده می‌خورند، یا ترافیک مخرب بین VLANهای داخلی ندارد. وظیفه‌ی NAT ترجمه‌ی آدرس است و وظیفه‌ی فایروال بازرسی امنیتی و اعمال سیاست‌های دسترسی.</p>
+<p><strong>چرا کانتینرهای Docker روی سرور لینوکس من خودبه‌خود آدرس <code>172.17.0.2</code> می‌گیرند و چطور به اینترنت وصل می‌شوند؟</strong>
+داکر هنگام نصب روی لینوکس، یک سوییچ مجازی داخلی به نام <code>docker0</code> می‌سازد و از بلوک خصوصی دوم RFC 1918 یک سابنت (معمولاً <code>172.17.0.0/16</code>) به آن اختصاص می‌دهد. سپس داکر به کمک قوانین فایروال لینوکس (<code>iptables / nftables MASQUERADE</code>) دقیقاً همان عملیات <strong>PAT (NAT Overload)</strong> را روی سرور لینوکس شما اجرا می‌کند تا کانتینرها با IP اصلی سرور بتوانند پکیج از اینترنت دانلود کنند، و وقتی شما <code>-p 8080:80</code> می‌زنید، دقیقاً دارد <strong>Port Forwarding (<code>DNAT</code>)</strong> انجام می‌دهد!</p>
+<p><strong>بهترین تمرین برای اینکه سرعت سابنتینگ ذهنی‌ام زیر ۱۰ ثانیه بیاید چیست؟</strong>
+فقط کافی است دو چیز را ملکه ذهن کنید: جدول ۸ چراغ (<code>128, 64, 32, 16, 8, 4, 2, 1</code>) و مضرب‌های ۱۶ و ۳۲! به مدت ۵ روز، روزی ۱۰ دقیقه در سایت تمرین رایگان <code>subnetipv4.com</code> ده سؤال را فقط با تکنیک <strong>Block Size</strong> به صورت ذهنی حل کنید؛ بعد از روز پنجم، مغز شما ناخودآگاه به‌محض دیدن <code>/27</code> عدد <code>32</code> و به‌محض دیدن <code>/28</code> عدد <code>16</code> را می‌بیند!</p>
+<p>حالا که منطق IPv4، سابنتینگ، VLSM و پیچیدگی‌های NAT و CGNAT را تا عمیق‌ترین لایه شکافتیم، آماده‌ایم ببینیم مهندسان اینترنت چطور با طراحی نسل جدید پروتکل شبکه، تمام این محدودیت‌ها و دردسرهای NAT را از ریشه حل کردند: <strong><a href="/courses/network-plus/05-ipv6-addressing/">فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></strong>!</p>
           </article>
           <nav class="pager" aria-label="ناوبری بین فصل‌ها"><a href="/courses/network-plus/03-physical-media-and-cabling/"><small><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> فصل قبلی</small>فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور</a><a class="next" href="/courses/network-plus/05-ipv6-addressing/"><small>فصل بعدی <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></small>فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل</a></nav>
         </main>
@@ -674,7 +1007,7 @@ $$\text{Block Size} = 256 - 224 = \mathbf{32}$$
     </div>
   </div>
 
-  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: ابزارهای رایگان مورد نیاز (Packet Tracer و Wireshark)، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با ۵ دامنه‌ی CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق: تعریف شبکه به زبان ساده، اشتراک منابع، تفاوت Device/Node/Host، خواندن خروجی واقعی ipconfig /all، انواع شبکه (PAN تا WAN)، توپولوژی‌ها و تفاوت Workgroup با Domain.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک کامل ۷ لایه‌ی OSI و نگاشت به TCP/IP با داستان واقعی باز شدن یک سایت از لایه ۷ تا ۱، کپسوله‌سازی (PDU)، تفاوت TCP و UDP، جدول کامل پورت‌های آزمون N10-009 و لابراتوار ۵ دقیقه‌ای Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش کامل لایه‌ی ۱ از صفر: تفاوت Bandwidth/Throughput/Latency، کابل‌های Twisted Pair (Cat5e تا Cat8)، رنگ‌بندی 568A/568B، Straight و Cross، PoE، فیبر نوری، ترنسیورها، استانداردهای Ethernet و اصول رک و MDF/IDF.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین راهنمای سابنتینگ به زبان ساده: آموزش تبدیل دسیمال به دودویی (Binary) از صفر، جدول جادویی سابنتینگ، عملیات AND، ۳ مثال حل‌شده از ساده تا سخت، VLSM قدم‌به‌قدم روی شبکه‌ی NovaTech، انواع NAT/PAT و ۸ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "راهنمای ساده‌ی IPv6 برای مبتدی‌ها: آشنایی با مبنای ۱۶ (هگزادسیمال)، ساختار ۱۲۸ بیتی و دو قانون خلاصه‌سازی، انواع آدرس (GUA، ULA، Link-Local، Multicast)، محاسبه‌ی EUI-64، SLAAC و NDP، روش‌های گذار و ۶ تمرین حل‌شده.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "آموزش کامل لایه ۲ برای مبتدی‌ها: تفاوت هاب و سوییچ (Collision/Broadcast Domain)، یادگیری MAC Table، مفهوم VLAN و Access/Trunk، تگ‌زنی 802.1Q، جلوگیری از حلقه با STP/RSTP، تجمیع لینک با LACP و اولین لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "درک کامل Routing از صفر: تغییر MAC در برابر ثابت ماندن IP در هر گام، ۳ قانون طلایی جدول مسیریابی (Longest Prefix Match، AD، Metric)، پروتکل‌های RIP/OSPF/EIGRP/BGP، Wildcard Mask، Inter-VLAN و لابراتوار گام‌به‌گام Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "درک کامل ۴ سرویس حیاتی از صفر: فرآیند DORA و تمدید Lease در DHCP، DHCP Relay، داستان کامل باز شدن یک دامنه در DNS و جدول ۹ رکورد کلیدی (A تا SRV)، همگام‌سازی زمان با NTP Stratum، عملکرد ARP و تست عملی با dig/nslookup و Wireshark.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از صفر تا سازمانی (802.11n تا Wi-Fi 7، کانال‌های 2.4/5/6 GHz، قدرت سیگنال dBm، امنیت WPA3 و 802.1X) به همراه معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش کامل امنیت شبکه از صفر تا پیاده‌سازی: مثلث CIA و AAA، رمزنگاری متقارن و نامتقارن با تشبیه قفل و کلید، چرخه‌ی CA/CSR/TLS، پروتکل‌های VPN، فایروال و قوانین ACL (ورودی/خروجی و جایگذاری)، حملات رایج و سخت‌سازی لایه ۲ تا ۷.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "آموزش کامل Domain 3 از CompTIA N10-009 (۱۹٪ آزمون): افزونگی و VRRP/HSRP، جدول نُه‌های SLA، شاخص‌های RPO/RTO/MTBF/MTTR، سایت‌های DR، مستندسازی و Change Management، و مانیتورینگ با SNMPv3، ساختار واقعی پیام Syslog و NetFlow.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): متدولوژی ۷ گام عیب‌یابی، ابزارهای سخت‌افزاری و خط فرمان، ۸ فیلتر طلایی Wireshark برای مبتدی‌ها، زنجیره‌ی ۶۰ ثانیه‌ای تست، دفترچه‌ی رفع خطا و ۳ پرونده‌ی واقعی در شرکت NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد: توپولوژی فیزیکی و منطقی، جدول VLSM و IPv6، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS (VLAN، Trunk، OSPF، NAT، DHCP Relay، ACL، Hardening) و ۵ سناریوی عیب‌یابی واقعی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}, {"title": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "summary": "آموزش کاملاً مستقل و گام‌به‌گام FreeIPA از صفرِ صفر بر پایه‌ی مستندات رسمی (FreeIPA / Red Hat IdM): معماری ۶ جزء اصلی (LDAP، Kerberos، Dogtag CA، DNS، SSSD)، راه‌اندازی لابراتوار ۲ ماشین مجازی، مدیریت کاربران و کلید SSH، قوانین HBAC و Sudo متمرکز، 2FA، گواهی خودکار TLS، Replica و اتصال به Active Directory.", "domain": "مقالات تخصصی • Linux & IAM", "url": "/blog/freeipa-complete-guide/"}];</script>
+  <script>window.__NT_SEARCH__ = [{"title": "معرفی دوره، نقشه‌ی یادگیری از صفرِ صفر و سناریوی شرکت NovaTech", "summary": "راهنمای کامل شروع یادگیری شبکه از صفرِ صفر: داستان ملموس سفر یک پیام در اینترنت، راه‌اندازی آزمایشگاه رایگان (Wireshark و Packet Tracer)، کالبدشکافی ipconfig و ip a، برنامه‌ی ۶ هفته‌ای، تطبیق ۱۰۰٪ با CompTIA N10-009 و معرفی پروژه‌ی واقعی شرکت NovaTech.", "domain": "نقشه‌ی راه • N10-009", "url": "/courses/network-plus/00-roadmap-and-scenario/"}, {"title": "فصل ۱: مبانی شبکه، معماری‌ها، توپولوژی‌ها و مدل‌های مدیریتی", "summary": "شروع از صفرِ مطلق با مثال‌های ملموس: کالبدشکافی مودم خانگی (SOHO)، تفاوت Device/Node/Host، Unicast تا Anycast، مقایسه‌ی عمیق SAN با NAS، توپولوژی فیزیکی در برابر منطقی، معماری دیتاسنتر Spine-Leaf و مقایسه‌ی رستورانی Client-Server با Peer-to-Peer.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/01-network-fundamentals/"}, {"title": "فصل ۲: مدل‌های OSI و TCP/IP، پروتکل‌ها و پورت‌های کلیدی", "summary": "درک عمیق ۷ لایه‌ی OSI و مدل TCP/IP با سفر میلی‌ثانیه‌به‌میلی‌ثانیه‌ی بسته، راز تغییر MAC در برابر ثبات IP، کالبدشکافی کامل TCP (Handshake، Windowing، FIN/RST)، راز اجرای HTTP/3 و QUIC روی UDP، داستان پورت‌های کلیدی و تحلیل واقعی خروجی ss، netstat و tcpdump/Wireshark.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/02-osi-tcpip-and-ports/"}, {"title": "فصل ۳: لایه‌ی فیزیکی، کابل‌کشی مسی، فیبر نوری، استانداردهای Ethernet و اتاق سرور", "summary": "آموزش عمیق و ملموس لایه‌ی ۱ از صفر تا دیتاسنتر: فیزیک تابیده شدن کابل‌های مسی، شیلدینگ و ایمنی Plenum، رنگ‌بندی 568A/568B، محاسبه‌ی عملی بودجه‌ی PoE، فیبر نوری SMF/MMF، تفاوت حیاتی کانکتورهای آبی UPC و سبز APC، طراحی اتاق سرور (Hot/Cold Aisle، UPS و ژنراتور) و ابزارهای عیب‌یابی میدانی.", "domain": "Domain 1 & 2 • Physical Infrastructure", "url": "/courses/network-plus/03-physical-media-and-cabling/"}, {"title": "فصل ۴: آدرس‌دهی IPv4، مبنای دودویی، سابنتینگ، CIDR، VLSM و NAT از صفرِ صفر", "summary": "جامع‌ترین آموزش سابنتینگ بدون ترس از ریاضی: مدل ذهنی ۸ چراغ برای مبنای دودویی، تکنیک جادویی Block Size در ۱۰ ثانیه با مثال‌های گام‌به‌گام، طراحی VLSM با تشبیه برش کیک و نمایش فاجعه‌ی Overlap، آدرس‌های RFC 1918 و APIPA، جدول ترجمه‌ی بسته به بسته‌ی NAT/PAT و راز CGNAT در اینترنت اپراتورهای ایران.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/04-ipv4-subnetting-and-vlsm/"}, {"title": "فصل ۵: آدرس‌دهی و معماری IPv6 از صفر تا عمل", "summary": "آموزش عمیق و ملموس IPv6 بدون ترس از آدرس‌های طولانی: چرایی پایان IPv4 و درک عظمت ۲ به توان ۱۲۸، حذف Broadcast و NAT، قوانین دقیق خلاصه‌نویسی با مثال‌های چالشی، تشبیه‌های ملموس برای GUA/ULA/Link-Local/Solicited-Node Multicast، کالبدشکافی پروتکل NDP، پرچم‌های M و O در SLAAC/DHCPv6، تحلیل خروجی واقعی لینوکس و معماری گذار Dual-Stack و NAT64.", "domain": "Domain 1 • Networking Concepts", "url": "/courses/network-plus/05-ipv6-addressing/"}, {"title": "فصل ۶: سوییچینگ، VLAN، Trunking (802.1Q)، STP و LACP", "summary": "کالبدشکافی عمیق لایه ۲ از صفر تا دیتاسنتر: طرز فکر واقعی سوییچ و جدول MAC/CAM گام‌به‌گام، تفاوت Collision/Broadcast Domain، مفهوم MTU و Jumbo Frames، معماری VLAN و تگ ۴ بایتی 802.1Q، Voice VLAN و امنیت Native VLAN، داستان طوفان برادکست و الگوریتم STP/RSTP، تجمیع لینک LACP، شنود مجاز با SPAN و لابراتوار عملی Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/06-switching-and-vlans/"}, {"title": "فصل ۷: مسیریابی (Routing)، پروتکل‌های پویا و Inter-VLAN Routing", "summary": "کالبدشکافی عمیق مسیریابی لایه ۳ از صفر تا دیتاسنتر: سفر گام‌به‌گام بسته (تغییر MAC و کاهش TTL در برابر ثبات IP)، طرز فکر روتر در میکروثانیه (Longest Prefix Match، فاصله اداری AD و Metric)، مقایسه عمیق Router-on-a-Stick و گلوگاه Hairpinning با سوییچ لایه ۳ (SVI)، مسیر ایستای شناور (Floating Static)، کالبدشکافی RIP، OSPF (از LSA و Dijkstra تا حالت‌های همسایگی، DR/BDR و passive-interface) و BGP، تحمل خطای گیت‌وی با FHRP (HSRP/VRRP) و لابراتوار عملی Packet Tracer.", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/07-routing-fundamentals/"}, {"title": "فصل ۸: سرویس‌های حیاتی شبکه — DHCP، DNS، NTP و ARP", "summary": "کالبدشکافی عمیق ۴ ستون نامرئی شبکه: تحلیل بسته‌به‌بسته DORA در DHCP (چرایی Broadcast بودن Request، تایمرهای T1/T2، مکانیزم DHCP Relay و داستان واقعی Rogue DHCP + DHCP Snooping)، سفر کامل باز شدن دامنه در DNS (تفاوت Recursive و Iterative، کالبدشکافی ۹ رکورد از A و محدودیت CNAME روی @ تا امنیت ایمیل با SPF/DKIM/DMARC، معماری Split-Horizon، امنیت DNSSEC/DoH/DoT و تحلیل خروجی واقعی dig +trace)، همگام‌سازی زمان با NTP Stratum و ۴ فاجعه ۵ دقیقه اختلاف ساعت، و پروتکل ARP (از Gratuitous ARP و Proxy ARP تا حمله ARP Spoofing و دفاع DAI).", "domain": "Domain 2 • Network Implementation", "url": "/courses/network-plus/08-core-network-services/"}, {"title": "فصل ۹: شبکه‌های بی‌سیم (Wi-Fi)، معماری ابری (Cloud)، SDN و Zero Trust", "summary": "آموزش کامل Wi-Fi از فیزیک امواج تا شبکه‌های سازمانی (802.11n تا Wi-Fi 7، فیزیک باندهای 2.4/5/6 GHz، راز کانال‌های 1/6/11، OFDMA، WLC/CAPWAP، WPA3 و 802.1X) به همراه مجازی‌سازی، معماری کلود (IaaS/PaaS/SaaS و VPC)، SDN، SD-WAN، VXLAN، IaC و Zero Trust.", "domain": "Domain 1 & 2 • Wireless & Modern Architectures", "url": "/courses/network-plus/09-wireless-and-modern-networks/"}, {"title": "فصل ۱۰: امنیت شبکه، رمزنگاری، PKI/TLS، فایروال، VPN و سخت‌سازی", "summary": "آموزش عمیق امنیت شبکه از صفر تا پیاده‌سازی سازمانی: مثلث CIA و دفاع در عمق، AAA (تفاوت دقیق RADIUS و TACACS+ و MFA)، رمزنگاری متقارن و نامتقارن، کالبدشکافی گام‌به‌گام PKI و TLS Handshake، حملات لایه ۲ تا ۷ و سخت‌سازی دقیق سوییچ، معماری فایروال/IDS/IPS/DMZ و تونل‌های IPsec (IKEv2) و WireGuard.", "domain": "Domain 4 • Network Security", "url": "/courses/network-plus/10-network-security-and-vpn/"}, {"title": "فصل ۱۱: عملیات شبکه، دسترس‌پذیری بالا (HA)، مستندسازی و مانیتورینگ", "summary": "کالبدشکافی عمیق Domain 3 از CompTIA N10-009 (۱۹٪ آزمون) با مثال‌های ملموس اتاق سرور: معماری بدون قطعی با FHRP (VRRP/HSRP) و Load Balancing، درک شهودی RPO در برابر RTO، قانون بکاپ ۳-۲-۱ در برابر باج‌افزار، تشریح کامل SNMPv3، Syslog/SIEM و NetFlow، مدیریت تغییر با برنامه Rollback و پیاده‌سازی در NovaTech.", "domain": "Domain 3 • Network Operations", "url": "/courses/network-plus/11-network-operations-and-monitoring/"}, {"title": "فصل ۱۲: متدولوژی عیب‌یابی CompTIA، ابزارها و دفترچه‌ی رفع خطا", "summary": "پوشش کامل و عمیق بزرگ‌ترین دامنه‌ی CompTIA N10-009 (۲۴٪ آزمون): روایت واقعی متدولوژی ۷ گام عیب‌یابی از دقیقه ۰ تا ۲۰ بحران، کالبدشکافی ابزارهای سخت‌افزاری (Certifier، فاکس و هوند، OTDR، توان‌سنج نوری) و خوانش حرفه‌ای خروجی دستورات خط فرمان، ۸ فیلتر طلایی Wireshark، دفترچه‌ی طلایی ۸ معمای واقعی اتاق سرور (از تله‌ی MTU Blackhole تا OSPF Exstart و err-disabled) و پرونده‌های عملی NovaTech.", "domain": "Domain 5 • Network Troubleshooting", "url": "/courses/network-plus/12-network-troubleshooting/"}, {"title": "لابراتوار یکپارچه‌ی نهایی — پیاده‌سازی کامل شبکه‌ی شرکت NovaTech", "summary": "پروژه‌ی عملی کامل از صفر تا صد در Cisco Packet Tracer و GNS3: چیدمان تجهیزات و کابل‌کشی، توپولوژی سه لایه و جدول IPAM/VLSM، کانفیگ کامل سوییچ‌های لایه ۲/۳ و روترهای Cisco IOS همراه با کالبدشکافی خط‌به‌خط مهندسی («چرا این دستور را زدیم و اگر حذف شود چه چیزی خراب می‌شود؟»)، پیکربندی شعبه شیراز و سرورهای اتاق سرور، نمونه خروجی‌های سالم دستورات show و ۵ چالش عیب‌یابی عملی.", "domain": "Capstone Lab • Packet Tracer & Linux", "url": "/courses/labs/novatech-capstone-lab/"}, {"title": "راهنمای جامع FreeIPA از صفر تا صد: مدیریت هویت، احراز هویت و دسترسی متمرکز در لینوکس", "summary": "مرجع کامل، عمیق و ۱۰۰٪ مستقل FreeIPA (Red Hat IdM) از صفرِ صفر: کالبدشکافی درخت LDAP در برابر SQL، داستان ملموس احراز هویت بدون رمز Kerberos (TGT و Service Ticket)، پشت‌پرده‌ی اتصال NSS/PAM/SSSD در لینوکس، راه‌اندازی عملی سرور و کلاینت، کلیدهای SSH، سیاست رمز عبور، 2FA، قوانین HBAC و Sudo، حساب‌های سرویس و Keytab، پوشه خانگی مشترک با NFS و Autofs، گواهی خودکار TLS، افزونگی Multi-Master Replica، اتصال به Active Directory و استراتژی Backup & Restore.", "domain": "مقالات تخصصی • Linux & IAM", "url": "/blog/freeipa-complete-guide/"}];</script>
   <script defer src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script defer src="/assets/app.js"></script>
   <script defer src="/assets/vendor/katex/katex.min.js"></script>
